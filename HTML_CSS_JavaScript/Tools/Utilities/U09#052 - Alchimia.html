@@ -800,7 +800,7 @@
 					return;
 				}
 				let t, q, ok, pool, key, guard = 0;
-				do {
+				do{
 					guard++;
 					t = Math.floor(Math.random()*5);
 					if(t == 0){
@@ -834,7 +834,7 @@
 						ok = p[0];
 						pool = PH.map(x => x[0]);
 					}
-				} while(used.includes(key) && guard < 200);
+				}while(used.includes(key) && guard < 200);
 				used.push(key);
 
 				const o = [ok];
