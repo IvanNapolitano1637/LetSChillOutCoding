@@ -888,8 +888,8 @@
 					document.getElementById('s' + j).hidden = i != j;
 					document.getElementById('nav').children[j].classList.toggle('on', i == j);
 				});
-				if(i == 3 && !qn){
-					newQ();
+				if(i == 3){
+					startQuiz();
 				}
 			}
 
@@ -1275,14 +1275,13 @@
 					h = Math.pow(10, -p);
 					oh = Math.pow(10, p - 14);
 				}else{
-					// x = [H⁺] (acidi) o [OH⁻] (basi): bilancio di carica x = Kw/x + contributo del soluto
 					let f;
 					if(o.sp){
 						f = x => x - Kw/x - C*(x + 2*K)/(x + K);
 					}else if(K === null){
 						f = x => x - Kw/x - n*C;
 					}else{
-						f = x => x - Kw/x - K*n*C (K + x);
+						f = x => x - Kw/x - K*n*C/(K + x);
 					}
 					const x = solveLog(f);
 					h = o.t == 'a' ? x : Kw/x;
@@ -1354,17 +1353,42 @@
 			phList();
 			phCalc();
 
-			let qn = 0, qs = 0, qa = 0, used = [];
+			let qn = 0, qs = 0, qa = 0, deck = [];
 			const R = a => a[Math.floor(Math.random()*a.length)];
+
+			function shuffle(arr){
+				const a = arr.slice();
+				for(let i = a.length - 1; i > 0; i--){
+					const j = Math.floor(Math.random()*(i + 1));
+					[a[i], a[j]] = [a[j], a[i]];
+				}
+				return a;
+			}
+
+			function buildDeck(count = 10){
+				const poolEl = shuffle(E.slice(0, 103));
+				const types = [0, 1, 2, 3];
+				return poolEl.slice(0, count).map((e, idx) => ({
+					e,
+					t: types[idx % types.length]
+				}));
+			}
+
+			function startQuiz(){
+				qn = 0;
+				qs = 0;
+				qa = 0;
+				deck = buildDeck(10);
+				newQ();
+			}
 
 			function newQ(){
 				qn = qn + 1;
-				if(qn > 10){
-					document.getElementById('qz').innerHTML = `<h3>Punteggio: ${qs}/10</h3><button class = btn onclick = "qn = 0;qs = 0;used = [];newQ()">Rigioca</button>`;
+				if(qn > deck.length){
+					document.getElementById('qz').innerHTML = `<h3>Punteggio: ${qs}/${deck.length}</h3><button class = btn onclick = "startQuiz()">Rigioca</button>`;
 					return;
 				}
-				const e = R(E.slice(0, 103).filter(x => !used.includes(x.z))), t = R([0, 1, 2, 3]);
-				used.push(e.z);
+				const {e, t} = deck[qn - 1];
 				let q, ok, pool;
 				if(t == 0){
 					q = `Qual è il simbolo di <b>${e.n}</b>?`;
@@ -1392,7 +1416,7 @@
 				}
 				o.sort(() => Math.random() - 0.5);
 				qa = 0;
-				document.getElementById('qz').innerHTML = `<div style = "opacity:.6">Domanda ${qn}/10 · punti ${qs}</div><h3>${q}</h3>` + o.map(x => `<button class = btn data-v = "${x}">${x}</button>`).join('') + '<div id = fb></div>';
+				document.getElementById('qz').innerHTML = `<div style = "opacity:.6">Domanda ${qn}/${deck.length} · punti ${qs}</div><h3>${q}</h3>` + o.map(x => `<button class = btn data-v = "${x}">${x}</button>`).join('') + '<div id = fb></div>';
 				document.querySelectorAll('#qz button[data-v]').forEach(b => b.onclick = () => {
 					if(qa){
 						return;

@@ -358,7 +358,32 @@
 				cb.appendChild(b);
 			});
 
-			var qz = document.getElementById("quiz"), qs = 0, qn = 0;
+			var qz = document.getElementById("quiz"), qs = 0, qn = 0, pool = [], MAX_Q = 10;
+
+			function shuffle(arr){
+				var a = arr.slice();
+				for(var i = a.length - 1; i > 0; i--){
+					var j = Math.floor(Math.random() * (i + 1));
+					var tmp = a[i];
+					a[i] = a[j];
+					a[j] = tmp;
+				}
+				return a;
+			}
+
+			function startQuiz(){
+				qs = 0;
+				qn = 0;
+				var combined = [];
+				D.forEach(function (item){
+					combined.push({d: item, f: true});
+				});
+				T.forEach(function (item){
+					combined.push({d: item, f: false});
+				});
+				pool = shuffle(combined).slice(0, MAX_Q);
+				nq();
+			}
 
 			function mode(z){
 				["list", "n", "q"].forEach(function (i){
@@ -380,18 +405,25 @@
 					x.className = x == qb ? "on" : "";
 				});
 				mode(true);
-				nq();
+				startQuiz();
 			};
 			cb.appendChild(qb);
 
 			function score(){
-				return "<p class='sub'>Risposte esatte: " + qs + " su " + qn + "</p>";
+				return "<p class='sub'>Domanda " + Math.min(qn + 1, MAX_Q) + "/" + MAX_Q + " · Risposte esatte: " + qs + " su " + qn + "</p>";
 			}
 
 			function nq(){
-				var f = Math.random() < .5,
-					A = f ? D : T,
-					d = A[Math.floor(Math.random()*A.length)],
+				if(qn >= MAX_Q || !pool.length){
+					qz.innerHTML = "<div class='c'><h3>Punteggio finale: " + qs + "/" + MAX_Q + "</h3>" +
+						"<p class='sub'>Hai risposto correttamente a " + qs + " domande su " + MAX_Q + ".</p>" +
+						"<button id='rst'>Rigioca</button></div>";
+					document.getElementById("rst").onclick = startQuiz;
+					return;
+				}
+				var item = pool.pop(),
+					f = item.f,
+					d = item.d,
 					vera = !f;
 				qz.innerHTML = "<div class='c'><div class='t'>" + d[0] + "</div>" +
 					"<div class='m big' style='color:var(--tx)'>«" + esc(d[1]) + "»</div>" +
@@ -403,11 +435,13 @@
 					if(ok){
 						qs++;
 					}
+					var btnLabel = qn >= MAX_Q ? "Vedi risultato" : "Prossima";
 					qz.innerHTML = "<div class='c'><div class='t'>" + d[0] + "</div>" +
 						"<div class='m' style='color:var(--tx)'>«" + esc(d[1]) + "»</div>" +
 						"<p class='r'><b style='color:var(--" + (ok ? "ok" : "ko") + ")'>" + (ok ? "✓ Esatto!" : "✗ Sbagliato.") + "</b> " +
 						"Era " + (vera ? "vera" : "falsa") + ". " + (f ? "In realtà: " : "") + esc(d[2]) + "</p>" +
-						"<button id='nx'>Prossima</button></div>" + score();
+						"<button id='nx'>" + btnLabel + "</button></div>" +
+						"<p class='sub'>Risposte esatte: " + qs + " su " + qn + "</p>";
 					document.getElementById("nx").onclick = nq;
 				}
 				document.getElementById("y").onclick = function (){
