@@ -763,11 +763,36 @@
 						}
 					});
 				}
+				// Con i comandi touch attivi il motore non deve bloccare il puntatore:
+				// col blocco attivo il browser manda gli eventi del dito con coordinate 0,0
+				// e il joystick crederebbe di essere sempre spinto in alto (solo avanti).
+				var lockNative = canvas.requestPointerLock || canvas.webkitRequestPointerLock || canvas.mozRequestPointerLock;
+				function noLock(){
+					return touchOn;
+				}
+				function freePointer(){
+					if(document.pointerLockElement && document.exitPointerLock){
+						document.exitPointerLock();
+					}
+				}
+				canvas.requestPointerLock = function (){
+					if(noLock() || !lockNative){
+						return;
+					}
+					return lockNative.apply(canvas, arguments);
+				};
+				document.addEventListener("pointerlockchange", function (){
+					if(noLock()){
+						freePointer();
+					}
+				});
 				function applyTouch(){
 					touchLayer.hidden = !(touchOn && started);
 					tBtn.setAttribute("aria-pressed", touchOn ? "true" : "false");
 					if(touchLayer.hidden){
 						tRelease();
+					}else{
+						freePointer();
 					}
 				}
 				tBtn.addEventListener("click", function (){
@@ -832,6 +857,7 @@
 				}
 				joy.addEventListener("pointerdown", function (e){
 					e.preventDefault();
+					freePointer();
 					if(jid !== null){
 						return;
 					}

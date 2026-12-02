@@ -20623,11 +20623,36 @@ document.addEventListener('click', function(e){
 						}
 					});
 				}
+				// Con i comandi touch attivi il motore non deve bloccare il puntatore:
+				// col blocco attivo il browser manda gli eventi del dito con coordinate 0,0
+				// e il joystick crederebbe di essere sempre spinto in alto (solo avanti).
+				var lockNative = canvas.requestPointerLock || canvas.webkitRequestPointerLock || canvas.mozRequestPointerLock;
+				function noLock(){
+					return touchOn;
+				}
+				function freePointer(){
+					if(document.pointerLockElement && document.exitPointerLock){
+						document.exitPointerLock();
+					}
+				}
+				canvas.requestPointerLock = function (){
+					if(noLock() || !lockNative){
+						return;
+					}
+					return lockNative.apply(canvas, arguments);
+				};
+				document.addEventListener("pointerlockchange", function (){
+					if(noLock()){
+						freePointer();
+					}
+				});
 				function applyTouch(){
 					touchLayer.hidden = !(touchOn && started);
 					tBtn.setAttribute("aria-pressed", touchOn ? "true" : "false");
 					if(touchLayer.hidden){
 						tRelease();
+					}else{
+						freePointer();
 					}
 				}
 				tBtn.addEventListener("click", function (){
@@ -20692,6 +20717,7 @@ document.addEventListener('click', function(e){
 				}
 				joy.addEventListener("pointerdown", function (e){
 					e.preventDefault();
+					freePointer();
 					if(jid !== null){
 						return;
 					}
@@ -70987,7 +71013,7 @@ document.addEventListener('click', function(e){
 				{number: "064", code: "R14", name_1: "Camilla", name_2: "Frogger.html", size: "33", rows: "1211"},
 				{number: "065", code: "A08", name_1: "Letizia", name_2: "Scopa.html", size: "3866", rows: "1199"},
 				{number: "066", code: "R15", name_1: "Alessio", name_2: "OutRun.html", size: "17", rows: "594"},
-				{number: "067", code: "R16", name_1: "Tommaso", name_2: "Doom.html", size: "8817", rows: "10194"},
+				{number: "067", code: "R16", name_1: "Tommaso", name_2: "Doom.html", size: "8817", rows: "10220"},
 				{number: "068", code: "L10", name_1: "Margherita", name_2: "Zen Bubbles.html", size: "16", rows: "516"},
 				{number: "069", code: "L11", name_1: "Andrea", name_2: "Differenze tra uomo e donna.html", size: "57", rows: "926"},
 				{number: "070", code: "L12", name_1: "Ginevra", name_2: "Note di quiete.html", size: "184", rows: "627"},
