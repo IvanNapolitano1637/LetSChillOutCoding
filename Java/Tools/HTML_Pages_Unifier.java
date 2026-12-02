@@ -7,7 +7,7 @@ import java.util.*;
 //La cartella "Games" contiene cinque sottocartelle: "Arcade", "Board", "Card", "Math and Logic" e "Puzzle".
 //La cartella "Tools" contiene tre sottocartelle: "Clocks", "Lab" e "Utilities".
 //Codice creato da Gemini e Claude lunedì nove febbraio duemilaventisei dopo un altro tentativo fatto con Gemini due giorni prima.
-//Ho fatto varie altre modifiche. L'ultima sabato ventiquattro ottobre duemilaventisei.
+//Ho fatto varie altre modifiche. L'ultima mercoledì due dicembre duemilaventisei.
 //Il numero di pagine cresce sempre più e stanno per arrivarne diverse altre.
 //Da mettere nella cartella in cui ci sono: "Games" e "Tools".
 //Da compilare e lanciare lì da terminale.
@@ -31,42 +31,41 @@ public class HTML_Pages_Unifier{
 		EMOJIS = Collections.unmodifiableMap(tempMap);
 	}
 
-	private static String injectEscHandler(String content) {
+	private static String injectEscHandler(String content){
 		String escScript = """
 			<script>
-			document.addEventListener('keydown', function(e) {
+			document.addEventListener('keydown', function(e){
 				if(e.key === 'Escape'){
 					window.parent.postMessage('CLOSE_REQUEST', '*');
 				}
 			});
-			document.addEventListener('click', function(e) {
+			document.addEventListener('click', function(e){
 				const target = e.target.closest('a');
-				if (target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')) {
+				if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
 					e.preventDefault();
 					const id = target.getAttribute('href').substring(1);
 					const element = document.getElementById(id);
-					if (element) {
+					if(element){
 						element.scrollIntoView({ behavior: 'smooth' });
 					}
 				}
 			});
 			</script>
 			""";
-		if(content.contains("</body>")){
-			return content.replace("</body>", escScript + "</body>");
+		int pos = content.lastIndexOf("</body>");
+		if(pos >= 0){
+			return content.substring(0, pos) + escScript + content.substring(pos);
 		}else{
 			return content + escScript;
 		}
 	}
 
-	public static void main(String[] args) {
+	public static void main(String[] args){
 		StringBuilder jsDataBuilder = new StringBuilder();
 		StringBuilder htmlMenuBuilder = new StringBuilder();
-
 		Map<String, String[]> subFolderMap = new LinkedHashMap<>();
 		subFolderMap.put("Games", new String[]{"Arcade", "Board", "Card", "Math and Logic", "Puzzle"});
 		subFolderMap.put("Tools", new String[]{"Clocks", "Lab", "Utilities"});
-
 		for(String folderName : FOLDERS){
 			File folder = new File(folderName);
 			String sectionId = "grid-" + folderName.toLowerCase().replace(" ", "-");
@@ -93,14 +92,12 @@ public class HTML_Pages_Unifier{
 			}
 			htmlMenuBuilder.append("</div></div>");
 		}
-
 		File documentationFile = new File("Documentazione.html");
 		if(documentationFile.exists() && documentationFile.isFile()){
 			processFile(documentationFile, "Documentation", jsDataBuilder, new StringBuilder());
 			String docKey = "Documentation_Documentazione_html";
 			htmlMenuBuilder.append("<a class='doc-link' href='#' onclick=\"openPage('").append(docKey).append("'); return false;\">Info</a>");
 		}
-
 		generateFinalHtml(htmlMenuBuilder.toString(), jsDataBuilder.toString());
 	}	
 
@@ -112,7 +109,7 @@ public class HTML_Pages_Unifier{
 			content = content.replace("\\", "\\\\").replace("`", "\\`").replace("${", "\\${").replace("</script>", "<\\/script>");
 			String fileName = file.getName();
 			String displayName = fileName.replace(".html", "").replace("_", " ");
-			String key = folderName.replace(" ", "_") + "_" + fileName.replaceAll("[^a-zA-Z0-8]", "_");
+			String key = folderName.replace(" ", "_") + "_" + fileName.replaceAll("[^a-zA-Z0-9]", "_");
 			if(fileName.contains(" - ")){
 				String[] parts = fileName.split(" - ");
 				if(parts.length > 1){
