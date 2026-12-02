@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="it"><!--M04#058 - Pasquale - Sudoku-->
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width,initial-scale=1">
+		<title>Sudoku</title>
+		<style>
+			*{
+				box-sizing: border-box;
+				-webkit-tap-highlight-color: transparent;
+			}
+			html, body{
+				margin: 0;
+				height: 100%;
+				background: #141826;
+				font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+			}
+			body{
+				display: flex;
+				flex-direction: column;
+			}
+			#tabs{
+				display: flex;
+				gap: 6px;
+				padding: 8px 10px 0;
+				background: #1d2748;
+			}
+			#tabs button{
+				flex: 1;
+				max-width: 220px;
+				font: inherit;
+				font-size: 15px;
+				font-weight: 700;
+				padding: 11px 8px;
+				border: 0;
+				border-radius: 10px 10px 0 0;
+				background: #35406a;
+				color: #cfe0ff;
+				cursor: pointer;
+			}
+			#tabs button.on{
+				background: #e8a317;
+				color: #222;
+			}
+			iframe{
+				flex: 1;
+				width: 100%;
+				min-height: 0;
+				border: 0;
+				display: none;
+				background: #141826;
+			}
+			iframe.on{
+				display: block;
+			}
+			#pick{
+				flex: 1;
+				display: none;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				gap: 18px;
+				background: radial-gradient(circle at 30% 0, #2b3558, #141826 70%);
+				color: #cfe0ff;
+				text-align: center;
+				padding: 20px;
+			}
+			#pick.on{
+				display: flex;
+			}
+			#pick h1{
+				margin: 0;
+				font-size: 22px;
+				letter-spacing: 3px;
+				font-weight: 800;
+			}
+			#pick p{
+				margin: 0;
+				font-size: 15px;
+			}
+			#pick div{
+				display: flex;
+				gap: 12px;
+			}
+			#pick button{
+				font: inherit;
+				font-size: 20px;
+				font-weight: 700;
+				width: 130px;
+				padding: 18px 0;
+				border: 0;
+				border-radius: 12px;
+				background: #46549b;
+				color: #fff;
+				box-shadow: 0 3px 0 #1b2240;
+				cursor: pointer;
+			}
+			#pick button:active{
+				transform: translateY(3px);
+				box-shadow: none;
+			}
+		</style>
+	</head>
+	<body>
+		<div id="tabs">
+			<button id="ta" class="on">Sudoku</button>
+			<button id="tb">Sudoku Killer</button>
+		</div>
+		<div id="pick">
+			<h1 id="pt">SUDOKU</h1>
+			<p>Scegli la griglia</p>
+			<div>
+				<button data-z="9">9×9</button>
+				<button data-z="16">16×16</button>
+			</div>
+			<p>Potrai cambiarla anche durante il gioco.</p>
+		</div>
+		<iframe id="fa"></iframe>
+		<iframe id="fb"></iframe>
+		<template id="sa">
+			<!DOCTYPE html>
+			<html lang="it"><!--M04#058 - Alberto - Sudoku-->
+				<head>
+					<meta charset="utf-8">
+					<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+					<title>Sudoku</title>
+					<style>
+						:root{
+							--n: 9;
+							--b: 3;
+							--pc: 9;
+							--ph: 1.2;
+							--nfs: calc(var(--s)*.24);
+							--mx: 520px;
+							--ofs: 310px;
+							--w: max(290px, min(96vw, var(--mx), calc(100vh - var(--ofs))));
+							--s: calc(var(--w)/var(--n));
+						}
+						*{
+							box-sizing: border-box;
+							-webkit-tap-highlight-color: transparent;
+						}
+						html, body{
+							margin: 0;
+							background: radial-gradient(circle at 30% 0, #2b3558, #141826 70%) fixed;
+							color: #eef;
+							font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+							user-select: none;
+							-webkit-user-select: none;
+							touch-action: manipulation;
+						}
+						body{
+							display: flex;
+							flex-direction: column;
+							align-items: center;
+							gap: 10px;
+							padding: 10px 0 22px;
+							min-height: 100vh;
+						}
+						h1{
+							margin: 0;
+							font-size: 22px;
+							letter-spacing: 3px;
+							font-weight: 800;
+							color: #cfe0ff;
+							text-shadow: 0 2px 8px rgba(0, 0, 0, .5);
+						}
+						#top{
+							display: flex;
+							flex-wrap: wrap;
+							gap: 6px;
+							align-items: center;
+							justify-content: space-between;
+							width: var(--w);
+						}
+						select, button{
+							font-size: 14px;
+							font-weight: 600;
+							font-family: inherit;
+							border: 0;
+							border-radius: 10px;
+							padding: 10px 12px;
+							background: #35406a;
+							color: #fff;
+							box-shadow: 0 2px 0 #1b2240;
+							cursor: pointer;
+						}
+						button:active{
+							transform: translateY(2px);
+							box-shadow: none;
+						}
+						button.on{
+							background: #e8a317;
+							color: #222;
+						}
+						#top button{
+							padding: 10px 9px;
+							font-size: 13px;
+						}
+						#tm{
+							font-variant-numeric: tabular-nums;
+							font-size: 18px;
+							font-weight: 700;
+							color: #cfe0ff;
+							min-width: 56px;
+							text-align: right;
+						}
+						.dd{
+							position: relative;
+						}
+						.dd > button::after{
+							content: "\25BE";
+							margin-left: 6px;
+							font-size: 12px;
+						}
+						.dm{
+							display: none;
+							position: absolute;
+							left: 0;
+							top: calc(100% + 4px);
+							min-width: 100%;
+							z-index: 50;
+							background: #35406a;
+							border-radius: 10px;
+							overflow: hidden;
+							box-shadow: 0 8px 24px rgba(0, 0, 0, .6);
+						}
+						.dm.open{
+							display: block;
+						}
+						.dm div{
+							padding: 11px 14px;
+							font-size: 14px;
+							font-weight: 600;
+							white-space: nowrap;
+							cursor: pointer;
+						}
+						.dm div:hover{
+							background: #46549b;
+						}
+						.dm div.cur{
+							background: #e8a317;
+							color: #222;
+						}
+						#bd{
+							display: grid;
+							grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+							grid-template-rows: repeat(var(--n), minmax(0, 1fr));
+							width: var(--w);
+							height: var(--w);
+							border: 3px solid #1d2748;
+							border-radius: 10px;
+							overflow: hidden;
+							background: #fff;
+							box-shadow: 0 10px 30px rgba(0, 0, 0, .55);
+						}
+						.cell{
+							position: relative;
+							min-width: 0;
+							min-height: 0;
+							overflow: hidden;
+							background: var(--cc, #fff);
+							border: 1px solid #c5cde0;
+							display: flex;
+							align-items: center;
+							justify-content: center;
+						}
+						.cell.r3{
+							border-right: 2px solid #1d2748;
+						}
+						.cell.b3{
+							border-bottom: 2px solid #1d2748;
+						}
+						.cell::after{
+							content: "";
+							position: absolute;
+							inset: 0;
+							pointer-events: none;
+						}
+						.cell.peer::after{
+							background: rgba(60, 110, 200, .13);
+						}
+						.cell.same::after{
+							background: rgba(60, 110, 200, .30);
+						}
+						.cell.sel::after{
+							background: rgba(60, 110, 200, .50);
+						}
+						.cell.wr::after{
+							background: rgba(220, 38, 38, .4);
+						}
+						.v{
+							position: relative;
+							z-index: 1;
+							line-height: 1;
+							font-size: calc(var(--s)*.6);
+							font-weight: 600;
+							color: #2563eb;
+						}
+						.cell.err .v{
+							color: #dc2626;
+						}
+						.nt{
+							position: absolute;
+							inset: 0;
+							display: grid;
+							grid-template-columns: repeat(var(--b), minmax(0, 1fr));
+							grid-template-rows: repeat(var(--b), minmax(0, 1fr));
+							font-size: var(--nfs);
+							white-space: nowrap;
+							color: #556;
+							z-index: 1;
+							line-height: 1;
+						}
+						.nt span{
+							display: flex;
+							align-items: center;
+							justify-content: center;
+						}
+						#pad{
+							display: grid;
+							grid-template-columns: repeat(var(--pc), minmax(0, 1fr));
+							gap: 4px;
+							width: var(--w);
+						}
+						#pad button{
+							position: relative;
+							padding: 0;
+							height: calc(var(--w)/var(--pc)*var(--ph));
+							font-size: calc(var(--w)/var(--pc)*.5);
+							border-radius: 8px;
+							background: #46549b;
+						}
+						#pad button small{
+							position: absolute;
+							right: 3px;
+							bottom: 1px;
+							font-size: calc(var(--w)/var(--pc)*.2);
+							opacity: .75;
+							font-weight: 500;
+						}
+						#pad button:disabled{
+							opacity: .25;
+						}
+						#tools{
+							display: grid;
+							grid-template-columns: repeat(5, minmax(0, 1fr));
+							gap: 4px;
+							width: var(--w);
+						}
+						#tools button{
+							padding: 10px 0;
+							font-size: clamp(11px, calc(var(--w)*.034), 13px);
+							white-space: nowrap;
+							overflow: hidden;
+						}
+						#msg{
+							min-height: 24px;
+							font-size: 16px;
+							font-weight: 600;
+							color: #ffd479;
+							text-align: center;
+							width: var(--w);
+						}
+						.cell.giv .v{
+							font-weight: 800;
+							color: #141b3a;
+						}
+					</style>
+				</head>
+				<body>
+					<h1>SUDOKU</h1>
+					<div id="top">
+						<div class="dd">
+							<button id="lv" type="button" data-v="2">Medio</button>
+							<div class="dm">
+								<div data-v="1">Facile</div>
+								<div data-v="2">Medio</div>
+								<div data-v="3">Difficile</div>
+							</div>
+						</div>
+						<div class="dd">
+							<button id="sz" type="button" data-v="9">9×9</button>
+							<div class="dm">
+								<div data-v="9">9×9</div>
+								<div data-v="16">16×16</div>
+							</div>
+						</div>
+						<button id="nw">Nuova partita</button>
+						<span id="tm">00:00</span>
+					</div>
+					<div id="bd"></div>
+					<div id="pad"></div>
+					<div id="tools"><button id="nt">Note: NO</button><button id="un">Annulla</button><button id="er">Cancella</button><button id="hn">Aiuto</button><button id="ck">Verifica</button></div>
+					<div id="msg"></div>
+					<script>
+						{
+							const $ = id => document.getElementById(id), CLUES = {9: [40, 32, 26], 16: [160, 130, 105]};
+							let N = 9, BS = 3, NN = 81, ALL = 1022, NL = 4e5, RW = [], CL = [], BXA = [];
+							const sym = v => N === 9 ? v : String.fromCharCode(64 + v);
+
+							function geo(n){
+								N = n;
+								BS = n === 9 ? 3 : 4;
+								NN = n*n;
+								ALL = (1 << (n + 1)) - 2;
+								NL = n === 9 ? 4e5 : 3000;
+								RW = [];
+								CL = [];
+								BXA = [];
+								for(let i = 0; i < NN; i++){
+									RW.push(i/N|0);
+									CL.push(i%N);
+									BXA.push(((i/N|0)/BS|0)*BS + ((i%N)/BS|0));
+								}
+								const st = document.documentElement.style;
+								document.querySelector('meta[name=viewport]').content = n === 9 ? 'width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no' : 'width=device-width,initial-scale=1';
+								st.setProperty('--n', N);
+								st.setProperty('--b', BS);
+								st.setProperty('--pc', n === 9 ? 9 : 8);
+								st.setProperty('--ph', n === 9 ? 1.2 : .95);
+								st.setProperty('--nfs', n === 9 ? 'calc(var(--s)*.24)' : 'calc((var(--s) - 5px)/4*.92)');
+								st.setProperty('--mx', n === 9 ? '520px' : '900px');
+								st.setProperty('--ofs', n === 9 ? '310px' : '375px');
+							}
+
+							geo(9);
+
+							const pc = m => {
+								let n = 0;
+								while(m){
+									m &= m - 1;
+									n++;
+								}
+								return n;
+							};
+
+							function solve(limit, rand, init){
+								const g = Array(NN).fill(0), R = Array(N).fill(0), C = Array(N).fill(0), B = Array(N).fill(0);
+								let cnt = 0, nodes = 0, sol = null;
+								function put(i, v){
+									g[i] = v;
+									R[RW[i]] ^= 1 << v;
+									C[CL[i]] ^= 1 << v;
+									B[BXA[i]] ^= 1 << v;
+								}
+								function out(i, v){
+									g[i] = 0;
+									R[RW[i]] ^= 1 << v;
+									C[CL[i]] ^= 1 << v;
+									B[BXA[i]] ^= 1 << v;
+								}
+								function rec(){
+									if(cnt >= limit || nodes > NL){
+										return;
+									}
+									nodes++;
+									let bi = -1, bm = 0, bc = N + 1;
+									for(let i = 0; i < NN; i++){
+										if(!g[i]){
+											const m = ALL & ~(R[RW[i]]|C[CL[i]]|B[BXA[i]]), c = pc(m);
+											if(c < bc){
+												bc = c;
+												bi = i;
+												bm = m;
+												if(c < 2){
+													break;
+												}
+											}
+										}
+									}
+									if(bi < 0){
+										cnt++;
+										if(!sol){
+											sol = g.slice();
+										}
+										return;
+									}
+									if(!bc){
+										return;
+									}
+									const vs = [];
+									for(let v = 1; v <= N; v++){
+										if(bm >> v & 1){
+											vs.push(v);
+										}
+									}
+									if(rand){
+										vs.sort(() => Math.random() - .5);
+									}
+									for(const v of vs){
+										put(bi, v);
+										rec();
+										out(bi, v);
+										if(cnt >= limit || nodes > NL){
+											return;
+										}
+									}
+								}
+								if(init){
+									for(let i = 0; i < NN; i++){
+										if (init[i]){
+											put(i, init[i]);
+										}
+									}
+								}
+								rec();
+								return {cnt, sol, to: nodes > NL};
+							}
+
+							function patternGrid(){
+								const shuf = a => a.sort(() => Math.random() - .5);
+								const sh = () => {
+									const o = [];
+									for(const a of shuf([...Array(BS).keys()])){
+										for(const b of shuf([...Array(BS).keys()])){
+											o.push(a*BS + b);
+										}
+									}
+									return o;
+								};
+								const rows = sh(), cols = sh(), dg = shuf([...Array(N).keys()].map(x => x + 1)), f = [];
+								for(let r = 0; r < N; r++){
+									for(let c = 0; c < N; c++){
+										f.push(dg[(BS*(rows[r]%BS) + (rows[r]/BS|0) + cols[c])%N]);
+									}
+								}
+								return f;
+							}
+
+							function gen(target){
+								const T = Date.now(), full = N === 9 ? solve(1, true).sol : patternGrid(), p = full.slice(), ord = [...Array(NN).keys()].sort(() => Math.random() - .5);
+								let left = NN;
+								for(const i of ord){
+									if(left <= target || (N > 9 && Date.now() - T > 5000)){
+										break;
+									}
+									const s = p[i];
+									p[i] = 0;
+									const r = solve(2, false, p);
+									if(r.cnt === 1 && !r.to){
+										left--;
+									}else{
+										p[i] = s;
+									}
+								}
+								return {full, p};
+							}
+
+							function peers(i, j){
+								return i !== j && (RW[i] === RW[j] || CL[i] === CL[j] || BXA[i] === BXA[j]);
+							}
+
+							let sol, giv, val, nts, sel = -1, noteMode = false, hist = [], t0, timer, done = false, gt;
+							const bd = $('bd'), cells = [];
+
+							function build(){
+								bd.innerHTML = '';
+								$('pad').innerHTML = '';
+								cells.length = 0;
+								for(let i = 0; i < NN; i++){
+									const d = document.createElement('div');
+									d.className = 'cell';
+									d.innerHTML = '<div class="v"></div>';
+									d.onpointerdown = () => {sel = i; render();};
+									bd.appendChild(d);
+									cells.push(d);
+								}
+								for(let n = 1; n <= N; n++){
+									const b = document.createElement('button');
+									b.id = 'p' + n;
+									b.innerHTML = sym(n) + '<small></small>';
+									b.onclick = () => setNum(n);
+									$('pad').appendChild(b);
+								}
+							}
+
+							build();
+
+							function newGame(){
+								$('msg').textContent = 'Generazione...';
+								clearInterval(timer);
+								clearTimeout(gt);
+								gt = setTimeout(() => {
+									const z = +$('sz').dataset.v;
+									if(z !== N){
+										geo(z);
+										build();
+									}
+									const r = gen(CLUES[N][+$('lv').dataset.v - 1]);
+									sol = r.full;
+									giv = r.p.map(x => !!x);
+									val = r.p.slice();
+									nts = Array(NN).fill(0);
+									hist = [];
+									sel = -1;
+									done = false;
+									$('msg').textContent = '';
+									$('tm').textContent = '00:00';
+									t0 = Date.now();
+									timer = setInterval(() => {const s = (Date.now() - t0)/1000|0; $('tm').textContent = String(s/60|0).padStart(2, '0') + ':' + String(s%60).padStart(2, '0')}, 1000);
+									render();
+								}, 30)
+							}
+
+							function push(){
+								hist.push([val.slice(), nts.slice()]);
+								if(hist.length > 200){
+									hist.shift();
+								}
+							}
+
+							function setNum(n){
+								if(sel < 0 || giv[sel] || done){
+									return;
+								}
+								push();
+								if(noteMode && !val[sel]){
+									nts[sel] ^= 1 << n;
+								}else{
+									if(val[sel] === n){
+										val[sel] = 0;
+									}else{
+										val[sel] = n;
+										nts[sel] = 0;
+										for(let j = 0; j < NN; j++){
+											if(peers(sel, j)){
+												nts[j] &= ~(1 << n);
+											}
+										}
+									}
+								}
+								render();
+								check();
+							}
+
+							function check(){
+								if(val.every((v, i) => v === sol[i])){
+									done = true;
+									clearInterval(timer);
+									$('msg').textContent = 'Complimenti, hai risolto il Sudoku!';
+								}
+							}
+
+							function render(){
+								const sv = sel >= 0 ? val[sel] : 0, cnt = Array(N + 1).fill(0);
+								for(let i = 0; i < NN; i++){
+									const d = cells[i], v = val[i];
+									let c = 'cell' + (CL[i]%BS === BS - 1 && CL[i] < N - 1 ? ' r3' : '') + (RW[i]%BS === BS - 1 && RW[i] < N - 1 ? ' b3' : '') + (giv[i] ? ' giv' : '');
+									if(v){
+										cnt[v]++;
+									}
+									if(i === sel){
+										c += ' sel';
+									}else if(sel >= 0 && peers(sel, i)){
+										c += ' peer';
+									}
+									if(sv && v === sv && i !== sel){
+										c += ' same';
+									}
+									if(v){
+										for(let j = 0; j < NN; j++){
+											if(peers(i, j) && val[j] === v){
+												c += ' err';
+												break;
+											}
+										}
+									}
+									d.className = c;
+									const e = d.firstChild;
+									if(v){
+										e.className = 'v';
+										e.textContent = sym(v);
+									}else if(nts[i]){
+										e.className = 'nt';
+										let h = '';
+										for(let n = 1; n <= N; n++){
+											h += '<span>' + (nts[i] >> n & 1 ? sym(n) : '') + '</span>';
+										}
+										e.innerHTML = h;
+									}else{
+										e.className = 'v';
+										e.textContent = '';
+									}
+								}
+								for(let n = 1; n <= N; n++){
+									const b = $('p' + n);
+									b.disabled = cnt[n] >= N;
+									b.lastChild.textContent = N - cnt[n];
+								}
+							}
+
+							const closeDD = () => document.querySelectorAll('.dm').forEach(m => m.classList.remove('open'));
+
+							function dd(id, fn){
+								const b = $(id), m = b.nextElementSibling;
+								const mark = () => {
+									for(const o of m.children){
+										o.className = o.dataset.v === b.dataset.v ? 'cur' : '';
+									}
+								};
+								mark();
+								b.onclick = e => {
+									e.stopPropagation();
+									const op = m.classList.contains('open');
+									closeDD();
+									if(!op){
+										m.classList.add('open');
+									}
+								};
+								for(const o of m.children){
+									o.onclick = e => {
+										e.stopPropagation();
+										closeDD();
+										if(o.dataset.v !== b.dataset.v){
+											b.dataset.v = o.dataset.v;
+											b.textContent = o.textContent;
+											mark();
+											fn();
+										}
+									};
+								}
+							}
+
+							dd('lv', newGame);
+
+							dd('sz', newGame);
+
+							document.addEventListener('pointerdown', e => {
+								if(!e.target.closest('.dd')){
+									closeDD();
+								}
+							});
+
+							$('nw').onclick = newGame;
+
+							$('nt').onclick = () => {
+								noteMode = !noteMode;
+								$('nt').textContent = 'Note: ' + (noteMode ? 'SI' : 'NO');
+								$('nt').className = noteMode ? 'on' : ''
+							};
+
+							$('un').onclick = () => {
+								if(hist.length && !done){
+									[val, nts] = hist.pop();
+									render()
+								}
+							};
+
+							$('er').onclick = () => {
+								if(sel >= 0 && !giv[sel] && !done){
+									push();
+									val[sel] = 0;
+									nts[sel] = 0;
+									render();
+								}
+							};
+
+							$('hn').onclick = () => {
+								if(done){
+									return;
+								}
+								let i = sel;
+								if(i < 0 || giv[i] || val[i] === sol[i]){
+									const e = [];
+									for(let k = 0; k < NN; k++){
+										if (val[k] !== sol[k]){
+											e.push(k);
+										}
+									}
+									if(!e.length){
+										return;
+									}
+									i = e[Math.random()*e.length|0];
+								}
+								push();
+								sel = i;
+								val[i] = sol[i];
+								nts[i] = 0;
+								for(let j = 0; j < NN; j++){
+									if(peers(i, j)){
+										nts[j] &= ~(1 << sol[i]);
+									}
+								}
+								render();
+								check();
+							};
+
+							$('ck').onclick = () => {
+								if(done){
+									return;
+								}
+								let n = 0;
+								for(let i = 0; i < NN; i++){
+									if(val[i] && val[i] !== sol[i]){
+										n++;
+										cells[i].classList.add('wr');
+									}
+								}
+								$('msg').textContent = n ? n + (n > 1 ? ' numeri sbagliati' : ' numero sbagliato') : 'Nessun errore finora!';
+								setTimeout(() => {$('msg').textContent = done ? $('msg').textContent : ''; render()}, 1800);
+							};
+
+							addEventListener('keydown', e => {
+								const k = e.key.toLowerCase();
+								if(N === 9 && e.key >= '1' && e.key <= '9'){
+									setNum(+e.key);
+								}else if(N === 16 && !e.ctrlKey && !e.metaKey && k.length === 1 && k >= 'a' && k <= 'p'){
+									setNum(k.charCodeAt(0) - 96);
+								}else if(e.key === 'Backspace' || e.key === 'Delete' || e.key === '0'){
+									$('er').click();
+								}else if((N === 9 && k === 'n') || (N === 16 && e.key === '.')){
+									$('nt').click();
+								}else if((e.ctrlKey || e.metaKey) && k === 'z'){
+									e.preventDefault();
+									$('un').click();
+								}else if(e.key.startsWith('Arrow')){
+									e.preventDefault();
+									if(sel < 0){
+										sel = (N >> 1)*N + (N >> 1);
+									}else{
+										const r = sel/N|0, c = sel%N;
+										sel = e.key === 'ArrowUp' ? ((r + N - 1)%N)*N + c : e.key === 'ArrowDown' ? ((r + 1)%N)*N + c : e.key === 'ArrowLeft' ? r*N + (c + N - 1)%N : r*N + (c + 1)%N;
+									}
+									render();
+								}
+							});
+
+							newGame();
+						}
+					</script>
+				</body>
+			</html>
+		</template>
+		<template id="sb">
+			<!DOCTYPE html>
+			<html lang="it"><!--M05#059 - Domenico - Sudoku Killer-->
+				<head>
+					<meta charset="utf-8">
+					<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+					<title>Sudoku Killer</title>
+					<style>
+						:root{
+							--n: 9;
+							--b: 3;
+							--pc: 9;
+							--ph: 1.2;
+							--vf: .6;
+							--nfs: calc(var(--s)*.27);
+							--nls: calc(var(--s)*.2);
+							--np: calc(var(--s)*.06) calc(var(--s)*.04);
+							--ls: 0em;
+							--lfs: max(11px, calc(var(--s)*.3));
+							--cgd: block;
+							--w: max(290px, min(96vw, 520px, calc(100vh - 310px)));
+							--bw: var(--w);
+							--wh: var(--w);
+							--s: calc(var(--bw)/var(--n));
+						}
+						*{
+							box-sizing: border-box;
+							-webkit-tap-highlight-color: transparent;
+						}
+						html, body{
+							margin: 0;
+							background: radial-gradient(circle at 30% 0, #2b3558, #141826 70%) fixed;
+							color: #eef;
+							font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+							user-select: none;
+							-webkit-user-select: none;
+							touch-action: manipulation;
+						}
+						body{
+							display: flex;
+							flex-direction: column;
+							align-items: center;
+							gap: 10px;
+							padding: 10px 0 22px;
+							min-height: 100vh;
+						}
+						h1{
+							margin: 0;
+							font-size: 22px;
+							letter-spacing: 3px;
+							font-weight: 800;
+							color: #cfe0ff;
+							text-shadow: 0 2px 8px rgba(0, 0, 0, .5);
+						}
+						#top{
+							display: flex;
+							flex-wrap: wrap;
+							gap: 6px;
+							align-items: center;
+							justify-content: space-between;
+							width: var(--w);
+						}
+						select, button{
+							font-size: 14px;
+							font-weight: 600;
+							font-family: inherit;
+							border: 0;
+							border-radius: 10px;
+							padding: 10px 12px;
+							background: #35406a;
+							color: #fff;
+							box-shadow: 0 2px 0 #1b2240;
+							cursor: pointer;
+						}
+						button:active{
+							transform: translateY(2px);
+							box-shadow: none;
+						}
+						button.on{
+							background: #e8a317;
+							color: #222;
+						}
+						#top button{
+							padding: 10px 9px;
+							font-size: 13px;
+						}
+						#tm{
+							font-variant-numeric: tabular-nums;
+							font-size: 18px;
+							font-weight: 700;
+							color: #cfe0ff;
+							min-width: 56px;
+							text-align: right;
+						}
+						.dd{
+							position: relative;
+						}
+						.dd > button::after{
+							content: "\25BE";
+							margin-left: 6px;
+							font-size: 12px;
+						}
+						.dm{
+							display: none;
+							position: absolute;
+							left: 0;
+							top: calc(100% + 4px);
+							min-width: 100%;
+							z-index: 50;
+							background: #35406a;
+							border-radius: 10px;
+							overflow: hidden;
+							box-shadow: 0 8px 24px rgba(0, 0, 0, .6);
+						}
+						.dm.open{
+							display: block;
+						}
+						.dm div{
+							padding: 11px 14px;
+							font-size: 14px;
+							font-weight: 600;
+							white-space: nowrap;
+							cursor: pointer;
+						}
+						.dm div:hover{
+							background: #46549b;
+						}
+						.dm div.cur{
+							background: #e8a317;
+							color: #222;
+						}
+						#bd{
+							display: grid;
+							grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+							grid-template-rows: repeat(var(--n), minmax(0, 1fr));
+							width: var(--bw);
+							height: var(--bw);
+							border: 3px solid #1d2748;
+							border-radius: 10px;
+							overflow: hidden;
+							background: #fff;
+						}
+						#bw{
+							width: var(--w);
+							height: var(--wh);
+							overflow: auto;
+							overscroll-behavior: contain;
+							border-radius: 10px;
+							box-shadow: 0 10px 30px rgba(0, 0, 0, .55);
+						}
+						.cell{
+							position: relative;
+							min-width: 0;
+							min-height: 0;
+							overflow: hidden;
+							background: var(--cc, #fff);
+							border: 1px solid #c5cde0;
+							display: flex;
+							align-items: center;
+							justify-content: center;
+						}
+						.cell.r3{
+							border-right: 2px solid #1d2748;
+						}
+						.cell.b3{
+							border-bottom: 2px solid #1d2748;
+						}
+						.cell::after{
+							content: "";
+							position: absolute;
+							inset: 0;
+							pointer-events: none;
+						}
+						.cell.peer::after{
+							background: rgba(60, 110, 200, .13);
+						}
+						.cell.same::after{
+							background: rgba(60, 110, 200, .30);
+						}
+						.cell.sel::after{
+							background: rgba(60, 110, 200, .50);
+						}
+						.cell.wr::after{
+							background: rgba(220, 38, 38, .4);
+						}
+						.v{
+							position: relative;
+							z-index: 1;
+							line-height: 1;
+							font-size: calc(var(--s)*var(--vf));
+							font-weight: 600;
+							color: #2563eb;
+							margin: calc(var(--s)*.12) 0 0 calc(var(--s)*.08);
+						}
+						.cell.err .v{
+							color: #dc2626;
+						}
+						.nt{
+							position: absolute;
+							inset: 0;
+							display: grid;
+							grid-template-columns: repeat(var(--b), minmax(0, 1fr));
+							grid-template-rows: repeat(var(--b), minmax(0, 1fr));
+							padding: var(--np);
+							font-size: var(--nfs);
+							letter-spacing: var(--ls);
+							white-space: nowrap;
+							font-weight: 800;
+							color: #0d1b6e;
+							z-index: 1;
+							line-height: 1;
+						}
+						.sm:not(:empty) ~ .nt{
+							padding-top: calc(var(--lfs)*1.05 + 2px);
+							font-size: var(--nls);
+						}
+						.nt span{
+							display: flex;
+							align-items: center;
+							justify-content: center;
+						}
+						#pad{
+							display: grid;
+							grid-template-columns: repeat(var(--pc), minmax(0, 1fr));
+							gap: 4px;
+							width: var(--w);
+						}
+						#pad button{
+							position: relative;
+							padding: 0;
+							height: calc(var(--w)/var(--pc)*var(--ph));
+							font-size: calc(var(--w)/var(--pc)*.5);
+							border-radius: 8px;
+							background: #46549b;
+						}
+						#pad button:disabled{
+							opacity: .25;
+						}
+						#tools{
+							display: grid;
+							grid-template-columns: repeat(5, minmax(0, 1fr));
+							gap: 4px;
+							width: var(--w);
+						}
+						#tools button{
+							padding: 10px 0;
+							font-size: clamp(11px, calc(var(--w)*.034), 13px);
+							white-space: nowrap;
+							overflow: hidden;
+						}
+						#msg{
+							min-height: 24px;
+							font-size: 16px;
+							font-weight: 600;
+							color: #ffd479;
+							text-align: center;
+							width: var(--w);
+						}
+						.cg{
+							position: absolute;
+							inset: 4px;
+							display: var(--cgd);
+							border: 0 dashed #4a5578;
+							z-index: 1;
+							pointer-events: none;
+						}
+						.sm{
+							position: absolute;
+							left: 1px;
+							top: 0;
+							z-index: 3;
+							font-size: var(--lfs);
+							font-weight: 800;
+							color: #141b3a;
+							line-height: 1.05;
+							background: var(--cc, #fff);
+							padding: 1px 3px 1px 2px;
+							border-radius: 0 0 5px 0;
+						}
+					</style>
+				</head>
+				<body>
+					<h1>SUDOKU KILLER</h1>
+					<div id="top">
+						<div class="dd">
+							<button id="lv" type="button" data-v="2">Medio</button>
+							<div class="dm">
+								<div data-v="1">Facile</div>
+								<div data-v="2">Medio</div>
+								<div data-v="3">Difficile</div>
+							</div>
+						</div>
+						<div class="dd">
+							<button id="sz" type="button" data-v="9">9×9</button>
+							<div class="dm">
+								<div data-v="9">9×9</div>
+								<div data-v="16">16×16</div>
+							</div>
+						</div>
+						<button id="nw">Nuova partita</button>
+						<span id="tm">00:00</span>
+					</div>
+					<div id="bw"><div id="bd"></div></div>
+					<div id="pad"></div>
+					<div id="tools"><button id="nt">Note: NO</button><button id="un">Annulla</button><button id="er">Cancella</button><button id="hn">Aiuto</button><button id="ck">Verifica</button></div>
+					<div id="msg"></div>
+					<script>
+						{
+							const $ = id => document.getElementById(id);
+							let N = 9, BS = 3, NN = 81, ALL = 1022, NL = 4e5, RW = [], CL = [], BXA = [], CB = [];
+
+							function geo(n){
+								N = n;
+								BS = n === 9 ? 3 : 4;
+								NN = n*n;
+								ALL = (1 << (n + 1)) - 2;
+								NL = n === 9 ? 4e5 : 1500;
+								RW = [];
+								CL = [];
+								BXA = [];
+								for(let i = 0; i < NN; i++){
+									RW.push(i/N|0);
+									CL.push(i%N);
+									BXA.push(((i/N|0)/BS|0)*BS + ((i%N)/BS|0));
+								}
+								CB = [];
+								const K = n === 9 ? 9 : 6;
+								for(let k = 0; k <= K; k++){
+									CB.push({});
+								}
+								(function f(k, d, sum, mask){
+									if(k > 0){
+										(CB[k][sum] = CB[k][sum] || []).push(mask);
+									}
+									if(k >= K){
+										return;
+									}
+									for(let v = d; v <= N; v++){
+										f(k + 1, v + 1, sum + v, mask | 1 << v);
+									}
+								})(0, 1, 0, 0);
+								const st = document.documentElement.style;
+								document.querySelector('meta[name=viewport]').content = n === 9 ? 'width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no' : 'width=device-width,initial-scale=1';
+								st.setProperty('--n', N);
+								st.setProperty('--b', BS);
+								st.setProperty('--pc', n === 9 ? 9 : 8);
+								st.setProperty('--ph', n === 9 ? 1.2 : .95);
+								st.setProperty('--vf', n === 9 ? .6 : .5);
+								st.setProperty('--nfs', n === 9 ? 'calc(var(--s)*.27)' : 'calc((var(--s) - 5px)/4*.88)');
+								st.setProperty('--nls', n === 9 ? 'calc(var(--s)*.2)' : 'calc((var(--s) - 5px - (var(--lfs)*1.05 + 2px))/4*.88)');
+								st.setProperty('--np', n === 9 ? 'calc(var(--s)*.06) calc(var(--s)*.04)' : '1px');
+								st.setProperty('--ls', n === 9 ? '0em' : '-.07em');
+								st.setProperty('--w', n === 9 ? 'max(290px, min(96vw, 520px, calc(100vh - 310px)))' : 'max(290px, min(96vw, var(--bw)))');
+								st.setProperty('--bw', n === 9 ? 'var(--w)' : 'max(' + (innerWidth <= 700 ? 840 : 600) + 'px, min(96vw, 900px, calc(100vh - 340px)))');
+								st.setProperty('--wh', n === 9 ? 'var(--w)' : 'min(var(--bw), max(var(--w), calc(100vh - 340px)))');
+								st.setProperty('--lfs', n === 9 ? 'max(11px, calc(var(--s)*.3))' : 'calc(var(--s)*.2)');
+								st.setProperty('--cgd', n === 9 ? 'block' : 'none');
+							}
+
+							geo(9);
+
+							const pc = m => {
+								let n = 0;
+								while(m){
+									m &= m - 1;
+									n++;
+								}
+								return n;
+							};
+
+							function solve(co, cg, limit, rand, init){
+								const g = Array(NN).fill(0), R = Array(N).fill(0), C = Array(N).fill(0), B = Array(N).fill(0);
+								const cs = cg ? cg.map(() => 0) : 0, cn = cg ? cg.map(() => 0) : 0, cm = cg ? cg.map(() => 0) : 0;
+								let cnt = 0, nodes = 0, sol = null, sol2 = null;
+								function put(i, v){
+									g[i] = v;
+									R[RW[i]] ^= 1 << v;
+									C[CL[i]] ^= 1 << v;
+									B[BXA[i]] ^= 1 << v;
+									if(cg){
+										const k = co[i];
+										cs[k] += v;
+										cn[k]++;
+										cm[k] ^= 1 << v;
+									}
+								}
+								function out(i, v){
+									g[i] = 0;
+									R[RW[i]] ^= 1 << v;
+									C[CL[i]] ^= 1 << v;
+									B[BXA[i]] ^= 1 << v;
+									if(cg){
+										const k = co[i];
+										cs[k] -= v;
+										cn[k]--;
+										cm[k] ^= 1 << v;
+									}
+								}
+								function cand(i){
+									let m = ALL & ~(R[RW[i]]|C[CL[i]]|B[BXA[i]]);
+									if(cg){
+										const k = co[i], left = cg[k].cells.length - cn[k] - 1, rem = cg[k].sum - cs[k], lst = CB[left + 1] && CB[left + 1][rem];
+										m &= ~cm[k];
+										let ok = 0;
+										if(lst){
+											for(const c of lst){
+												if(!(c & cm[k])){
+													ok |= c;
+												}
+											}
+										}
+										m &= ok;
+									}
+									return m;
+								}
+								function rec(){
+									if(cnt >= limit || nodes > NL){
+										return;
+									}
+									nodes++;
+									let bi = -1, bm = 0, bc = N + 1;
+									for(let i = 0; i < NN; i++){
+										if (!g[i]){
+											const m = cand(i), c = pc(m);
+											if(c < bc){
+												bc = c;
+												bi = i;
+												bm = m;
+												if(c < 2){
+													break;
+												}
+											}
+										}
+									}
+									if(bi < 0){
+										cnt++;
+										if(!sol){
+											sol = g.slice();
+										}else if(!sol2){
+											sol2 = g.slice();
+										}
+										return;
+									}
+									if(!bc){
+										return;
+									}
+									const vs = [];
+									for(let v = 1; v <= N; v++){
+										if(bm >> v & 1){
+											vs.push(v);
+										}
+									}
+									if(rand){
+										vs.sort(() => Math.random() - .5);
+									}
+									for(const v of vs){
+										put(bi, v);
+										rec();
+										out(bi, v);
+										if(cnt >= limit || nodes > NL){
+											return;
+										}
+									}
+								}
+								if(init){
+									for(let i = 0; i < NN; i++){
+										if(init[i]){
+											put(i, init[i]);
+										}
+									}
+								}
+								rec();
+								return {cnt, sol, sol2, to: nodes > NL};
+							}
+
+							function patternGrid(){
+								const shuf = a => a.sort(() => Math.random() - .5);
+								const sh = () => {
+									const o = [];
+									for(const a of shuf([...Array(BS).keys()])){
+										for(const b of shuf([...Array(BS).keys()])){
+											o.push(a*BS + b);
+										}
+									}
+									return o;
+								};
+								const rows = sh(), cols = sh(), dg = shuf([...Array(N).keys()].map(x => x + 1)), f = [];
+								for(let r = 0; r < N; r++){
+									for(let c = 0; c < N; c++){
+										f.push(dg[(BS*(rows[r]%BS) + (rows[r]/BS|0) + cols[c])%N]);
+									}
+								}
+								return f;
+							}
+
+							const nbr = c => {
+								const r = c/N|0, k = c%N, a = [];
+								if(r > 0){
+									a.push(c - N);
+								}
+								if(r < N - 1){
+									a.push(c + N);
+								}
+								if(k > 0){
+									a.push(c - 1);
+								}
+								if(k < N - 1){
+									a.push(c + 1);
+								}
+								return a;
+							};
+
+							function conn(cs){
+								if(cs.length < 2){
+									return true;
+								}
+								const st = new Set(cs), seen = new Set([cs[0]]), k = [cs[0]];
+								while(k.length){
+									const c = k.pop();
+									for(const n of nbr(c)){
+										if(st.has(n) && !seen.has(n)){
+											seen.add(n);
+											k.push(n);
+										}
+									}
+								}
+								return seen.size === cs.length;
+							}
+
+							function splitCage(cages, q, sol){
+								const cs = q.cells, n = cs.length;
+								let a = null;
+								for(let t = 0; t < 15 && !a; t++){
+									const k = Math.max(1, Math.min(n - 1, Math.round(n/2))), part = [cs[Math.random()*n|0]];
+									while(part.length < k){
+										const fr = [];
+										for(const c of part){
+											for(const m of nbr(c)){
+												if(cs.includes(m) && !part.includes(m)){
+													fr.push(m);
+												}
+											}
+										}
+										if(!fr.length){
+											break;
+										}
+										part.push(fr[Math.random()*fr.length|0]);
+									}
+									const rest = cs.filter(c => !part.includes(c));
+									if(rest.length && conn(rest)){
+										a = part;
+									}
+								}
+								if(!a){
+									const lf = cs.filter(c => conn(cs.filter(x => x !== c)));
+									a = [lf[Math.random()*lf.length|0]];
+								}
+								q.cells = cs.filter(c => !a.includes(c));
+								q.sum = q.cells.reduce((t, c) => t + sol[c], 0);
+								cages.push({cells: a, sum: a.reduce((t, c) => t + sol[c], 0)});
+							}
+
+							function gen1(mn, mx, maxS){
+								const sol = N === 9 ? solve(null, null, 1, true).sol : patternGrid(), asg = Array(NN).fill(-1);
+								let cages = [];
+								const ord = [...Array(NN).keys()].sort(() => Math.random() - .5);
+								for(const s of ord){
+									if(asg[s] >= 0){
+										continue;
+									}
+									const cells = [s], id = cages.length;
+									asg[s] = id;
+									const t = mn + (Math.random()*(mx - mn + 1)|0);
+									while(cells.length < t){
+										const fr = [];
+										for(const c of cells){
+											for(const n of nbr(c)){
+												if(asg[n] < 0 && !cells.some(x => sol[x] === sol[n])){
+													fr.push(n);
+												}
+											}
+										}
+										if(!fr.length){
+											break;
+										}
+										const n = fr[Math.random()*fr.length | 0];
+										asg[n] = id;
+										cells.push(n);
+									}
+									cages.push({cells});
+								}
+								for(const q of cages.slice()){
+									if(q.cells.length !== 1){
+										continue;
+									}
+									const c = q.cells[0], opts = [];
+									for(const n of nbr(c)){
+										const p = cages[asg[n]];
+										if(p !== q && p.cells.length < mx && !p.cells.some(x => sol[x] === sol[c])){
+											opts.push(p);
+										}
+									}
+									if(opts.length){
+										const p = opts[Math.random()*opts.length|0];
+										p.cells.push(c);
+										asg[c] = cages.indexOf(p);
+										q.cells = [];
+									}
+								}
+								cages = cages.filter(q => q.cells.length);
+								cages.forEach(q => q.sum = q.cells.reduce((a, c) => a + sol[c], 0));
+								const mk = () => {const co = Array(NN); cages.forEach((q, k) => q.cells.forEach(c => co[c] = k)); return co;}, t0 = Date.now();
+								for(let it = 0; it < 500; it++){
+									const r = solve(mk(), cages, 2, false);
+									if(r.cnt === 1 && !r.to){
+										break;
+									}
+									let picks = [];
+									if(r.sol2){
+										const d = new Set();
+										for(let i = 0; i < NN; i++){
+											if(r.sol[i] !== r.sol2[i]){
+												d.add(i);
+											}
+										}
+										picks = cages.filter(q => q.cells.length > 1 && q.cells.some(c => d.has(c)));
+									}
+									if(!picks.length){
+										picks = cages.filter(q => q.cells.length > 2);
+									}
+									if(!picks.length){
+										picks = cages.filter(q => q.cells.length > 1);
+									}
+									if(!picks.length){
+										break;
+									}
+									const m = N === 9 ? (Date.now() - t0 > 6000 ? 3 : 1) : (r.to ? 6 : 1);
+									for(let z = 0; z < m; z++){
+										let pool = picks.filter(q => q.cells.length > 1);
+										if(!pool.length){
+											break;
+										}
+										const big = pool.filter(q => q.cells.length > 2);
+										if(big.length){
+											pool = big;
+										}
+										const q = pool[Math.random()*pool.length | 0], add = q.cells.length === 2 ? 2 : q.cells.length === 3 ? 1 : 0;
+										if(cages.filter(c => c.cells.length === 1).length + add > maxS){
+											return null;
+										}
+										splitCage(cages, q, sol);
+									}
+								}
+								return {sol, cages, co: mk()};
+							}
+
+							function gen(mn, mx, maxS){
+								const T = Date.now();
+								let r;
+								do{
+									r = gen1(mn, mx, Date.now() - T > (N === 9 ? 3000 : 5000) ? 999 : maxS);
+								}while(!r);
+								return r;
+							}
+
+							let sol, cages, co, val, nts, sel = -1, noteMode = false, hist = [], t0, timer, done = false, gt, kb = '', kt;
+							const bd = $('bd'), cells = [];
+
+							function build(){
+								bd.innerHTML = '';
+								$('pad').innerHTML = '';
+								cells.length = 0;
+								for(let i = 0; i < NN; i++){
+									const d = document.createElement('div');
+									d.className = 'cell';
+									d.innerHTML = '<div class="cg"></div><b class="sm"></b><div class="v"></div>';
+									d.onclick = () => {
+										sel = i;
+										render()
+									};
+									bd.appendChild(d);
+									cells.push(d);
+								}
+								for(let n = 1; n <= N; n++){
+									const b = document.createElement('button');
+									b.id = 'p' + n;
+									b.textContent = n;
+									b.onclick = () => setNum(n);
+									$('pad').appendChild(b);
+								}
+							}
+
+							build();
+
+							const PAL9 = ['#ffe6e6', '#e3f0ff', '#e6f7e1', '#fff3d1', '#efe5ff', '#dff5f2'], PAL16 = ['#f6b8b8', '#b3d3f7', '#b9e5ad', '#f7de93', '#d3bdf3', '#95ddd3', '#f5b0d3', '#cfcfcf'];
+
+							function setup(){
+								const PAL = N === 9 ? PAL9 : PAL16;
+								const cc = Array(cages.length).fill(-1);
+								for(let k = 0; k < cages.length; k++){
+									const u = new Set();
+									for(const c of cages[k].cells){
+										for(const n of nbr(c)){
+											if(co[n] !== k && cc[co[n]] >= 0){
+												u.add(cc[co[n]]);
+											}
+										}
+									}
+									let x = 0;
+									while(u.has(x)){
+										x++;
+									}
+									cc[k] = x%PAL.length;
+								}
+								for(let i = 0; i < NN; i++){
+									const d = cells[i], cg = d.firstChild, k = co[i], q = cages[k], r = i/N|0, c = i%N;
+									d.style.setProperty('--cc', PAL[cc[k]]);
+									const diff = j => co[j] !== k ? '1.5px' : '0';
+									cg.style.borderTopWidth = r > 0 ? diff(i - N) : '1.5px'; cg.style.borderBottomWidth = r < N - 1 ? diff(i + N) : '1.5px';
+									cg.style.borderLeftWidth = c > 0 ? diff(i - 1) : '1.5px'; cg.style.borderRightWidth = c < N - 1 ? diff(i + 1) : '1.5px';
+									d.children[1].textContent = Math.min(...q.cells) === i ? q.sum : ''
+								}
+							}
+
+							function newGame(){
+								$('msg').textContent = 'Generazione... (i livelli più difficili e il 16×16 possono richiedere qualche secondo)';
+								clearInterval(timer);
+								clearTimeout(gt);
+								gt = setTimeout(() => {
+									const z = +$('sz').dataset.v;
+									if(z !== N){
+										geo(z);
+										build();
+									}
+									const l = +$('lv').dataset.v, P = N === 9 ? [[2, 3, 6], [3, 4, 5], [4, 5, 4]] : [[2, 3, 90], [3, 4, 75], [4, 5, 62]], p = P[l - 1], r = gen(p[0], p[1], p[2]);
+									sol = r.sol;
+									cages = r.cages;
+									co = r.co;
+									val = Array(NN).fill(0);
+									nts = Array(NN).fill(0);
+									hist = [];
+									sel = -1;
+									done = false;
+									setup();
+									$('bw').scrollLeft = 0;
+									$('bw').scrollTop = 0;
+									$('msg').textContent = '';
+									$('tm').textContent = '00:00';
+									t0 = Date.now();
+									timer = setInterval(() => {
+										const s = (Date.now() - t0)/1000|0;
+										$('tm').textContent = String(s/60|0).padStart(2, '0') + ':' + String(s%60).padStart(2, '0')}, 1000);
+									render();
+								}, 30);
+							}
+
+							function reveal(){
+								if(sel < 0){
+									return;
+								}
+								const w = $('bw'), a = cells[sel].getBoundingClientRect(), b = w.getBoundingClientRect();
+								if(a.left < b.left){
+									w.scrollLeft -= b.left - a.left;
+								}else if(a.right > b.right){
+									w.scrollLeft += a.right - b.right;
+								}
+								if(a.top < b.top){
+									w.scrollTop -= b.top - a.top;
+								}else if(a.bottom > b.bottom){
+									w.scrollTop += a.bottom - b.bottom;
+								}
+							}
+
+							function push(){
+								hist.push([val.slice(), nts.slice()]);
+								if(hist.length > 200){
+									hist.shift();
+								}
+							}
+
+							function peers(i, j){
+								return i !== j && (RW[i] === RW[j] || CL[i] === CL[j] || BXA[i] === BXA[j]);
+							}
+
+							function setNum(n){
+								if(sel < 0 || done){
+									return;
+								}
+								push();
+								if(noteMode && !val[sel]){
+									nts[sel] ^= 1 << n;
+								}else{
+									if(val[sel] === n){
+										val[sel] = 0;
+									}else{
+										val[sel] = n;
+										nts[sel] = 0;
+										for(let j = 0; j < NN; j++){
+											if(peers(sel, j)){
+												nts[j] &= ~(1 << n);
+											}
+										}
+									}
+								}
+								render();
+								check();
+							}
+
+							function check(){
+								if(val.every((v, i) => v === sol[i])){
+									done = true;
+									clearInterval(timer);
+									$('msg').textContent = 'Complimenti, hai risolto il Killer Sudoku!';
+								}
+							}
+
+							function bad(i){
+								const v = val[i];
+								if(!v){
+									return false;
+								}
+								for(let j = 0; j < NN; j++){
+									if(peers(i, j) && val[j] === v){
+										return true;
+									}
+								}
+								const q = cages[co[i]];
+								let s = 0, f = true;
+								for(const j of q.cells){
+									if(j !== i && val[j] === v){
+										return true;
+									}
+									if(val[j]){
+										s += val[j];
+									}else{
+										f = false;
+									}
+								}
+								return s > q.sum || (f && s !== q.sum);
+							}
+
+							function render(){
+								const sv = sel >= 0 ? val[sel] : 0, cnt = Array(N + 1).fill(0);
+								for(let i = 0; i < NN; i++){
+									const d = cells[i], v = val[i];
+									let c = 'cell' + (CL[i]%BS === BS - 1 && CL[i] < N - 1 ? ' r3' : '') + (RW[i]%BS === BS - 1 && RW[i] < N - 1 ? ' b3' : '');
+									if(v){
+										cnt[v]++;
+									}
+									if(i === sel){
+										c += ' sel';
+									}else if(sel >= 0 && peers(sel, i)){
+										c += ' peer';
+									}
+									if(sv && v === sv && i !== sel){
+										c += ' same';
+									}
+									if(bad(i)){
+										c += ' err';
+									}
+									d.className = c;
+									const e = d.lastChild;
+									if(v){
+										e.className = 'v';
+										e.textContent = v;
+									}else if(nts[i]){
+										e.className = 'nt';
+										let h = '';
+										for(let n = 1; n <= N; n++){
+											h += '<span>' + (nts[i] >> n & 1 ? n : '') + '</span>';
+										}
+										e.innerHTML = h;
+									}else{
+										e.className = 'v';
+										e.textContent = '';
+									}
+								}
+								for(let n = 1; n <= N; n++){
+									$('p' + n).disabled = cnt[n] >= N;
+								}
+							}
+
+							const closeDD = () => document.querySelectorAll('.dm').forEach(m => m.classList.remove('open'));
+
+							function dd(id, fn){
+								const b = $(id), m = b.nextElementSibling;
+								const mark = () => {
+									for(const o of m.children){
+										o.className = o.dataset.v === b.dataset.v ? 'cur' : '';
+									}
+								};
+								mark();
+								b.onclick = e => {
+									e.stopPropagation();
+									const op = m.classList.contains('open');
+									closeDD();
+									if(!op){
+										m.classList.add('open');
+									}
+								};
+								for(const o of m.children){
+									o.onclick = e => {
+										e.stopPropagation();
+										closeDD();
+										if(o.dataset.v !== b.dataset.v){
+											b.dataset.v = o.dataset.v;
+											b.textContent = o.textContent;
+											mark();
+											fn();
+										}
+									};
+								}
+							}
+
+							dd('lv', newGame);
+
+							dd('sz', newGame);
+
+							document.addEventListener('pointerdown', e => {
+								if(!e.target.closest('.dd')){
+									closeDD();
+								}
+							});
+
+							$('nw').onclick = newGame;
+
+							$('nt').onclick = () => {
+								noteMode = !noteMode;
+								$('nt').textContent = 'Note: ' + (noteMode ? 'SI' : 'NO');
+								$('nt').className = noteMode ? 'on' : ''
+							};
+
+							$('un').onclick = () => {
+								if(hist.length && !done){
+									[val, nts] = hist.pop();
+									render();
+								}
+							};
+
+							$('er').onclick = () => {
+								if(sel >= 0 && !done){
+									push();
+									val[sel] = 0;
+									nts[sel] = 0;
+									render();
+								}
+							};
+
+							$('hn').onclick = () => {
+								if(done){
+									return;
+								}
+								let i = sel;
+								if(i < 0 || val[i] === sol[i]){
+									const e = [];
+									for(let k = 0; k < NN; k++){
+										if(val[k] !== sol[k]){
+											e.push(k);
+										}
+									}
+									if(!e.length){
+										return;
+									}
+									i = e[Math.random()*e.length|0];
+								}
+								push();
+								sel = i;
+								val[i] = sol[i];
+								nts[i] = 0;
+								for(let j = 0; j < NN; j++){
+									if(peers(i, j)){
+										nts[j] &= ~(1 << sol[i]);
+									}
+								}
+								render();
+								reveal();
+								check();
+							};
+
+							$('ck').onclick = () => {
+								if(done){
+									return;
+								}
+								let n = 0;
+								for(let i = 0; i < NN; i++){
+									if(val[i] && val[i] !== sol[i]){
+										n++;
+										cells[i].classList.add('wr');
+									}
+								}
+								$('msg').textContent = n ? n + (n > 1 ? ' numeri sbagliati' : ' numero sbagliato') : 'Nessun errore finora!';
+								setTimeout(() => {if(!done){$('msg').textContent = '';} render();}, 1800);
+							};
+
+							function digit(k){
+								clearTimeout(kt);
+								if(kb === '1' && k <= '6'){
+									kb = '';
+									setNum(10 + +k);
+									return;
+								}
+								if(kb){
+									kb = '';
+									setNum(1);
+								}
+								if(k === '0'){
+									$('er').click();
+								}else if(k === '1'){
+									kb = '1';
+									kt = setTimeout(() => {
+										kb = '';
+										setNum(1);
+									}, 600);
+								}else{
+									setNum(+k);
+								}
+							}
+
+							addEventListener('keydown', e => {
+								if(/^[0-9]$/.test(e.key) && !e.ctrlKey && !e.metaKey){
+									if(N === 9){
+										if(e.key === '0'){
+											$('er').click();
+										}else{
+											setNum(+e.key);
+										}
+									}else{
+										digit(e.key);
+									}
+								}else if(e.key === 'Backspace' || e.key === 'Delete'){
+									$('er').click();
+								}else if(e.key === 'n' || e.key === 'N'){
+									$('nt').click();
+								}else if((e.ctrlKey || e.metaKey) && e.key === 'z'){
+									e.preventDefault();
+									$('un').click();
+								}else if(e.key.startsWith('Arrow')){
+									e.preventDefault();
+									if(sel < 0){
+										sel = (N >> 1)*N + (N >> 1);
+									}else{
+										const r = sel/N|0, c = sel%N;
+										sel = e.key === 'ArrowUp' ? ((r + N - 1)%N)*N + c : e.key === 'ArrowDown' ? ((r + 1)%N)*N + c : e.key === 'ArrowLeft' ? r*N + (c + N - 1)%N : r*N + (c + 1)%N;
+									}
+									render();
+									reveal();
+								}
+							});
+
+							newGame();
+						}
+					</script>
+				</body>
+			</html>
+		</template>
+
+		<script>
+			{
+				const load = {}, NAME = {a: 'SUDOKU', b: 'SUDOKU KILLER'};
+				let cur = 'a';
+
+				function show(k){
+					cur = k;
+					for(const x of ['a', 'b']){
+						document.getElementById('t' + x).className = x === k ? 'on' : '';
+						document.getElementById('f' + x).className = x === k && load[x] ? 'on' : '';
+					}
+					document.getElementById('pt').textContent = NAME[k];
+					document.getElementById('pick').className = load[k] ? '' : 'on';
+				}
+
+				function start(z){
+					const k = cur;
+					load[k] = true;
+					let html = document.getElementById('s' + k).innerHTML;
+					if(z === '16'){
+						html = html.replace('<button id="sz" type="button" data-v="9">9×9</button>', '<button id="sz" type="button" data-v="16">16×16</button>');
+					}
+					document.getElementById('f' + k).srcdoc = '<!DOCTYPE html>\n<html lang="it">' + html + '</html>';
+					show(k);
+				}
+
+				document.getElementById('ta').onclick = () => show('a');
+				document.getElementById('tb').onclick = () => show('b');
+
+				for(const b of document.querySelectorAll('#pick button')){
+					b.onclick = () => start(b.dataset.z);
+				}
+
+				show('a');
+			}
+		</script>
+	</body>
+</html>

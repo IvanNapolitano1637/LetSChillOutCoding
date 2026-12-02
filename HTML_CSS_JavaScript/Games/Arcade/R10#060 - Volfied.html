@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it"><!--R10#062 - Gabriele - Volfied-->
+<html lang="it"><!--R10#060 - Gabriele - Volfied-->
 	<head>
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
@@ -235,7 +235,7 @@
 				var tmpX = tmpC.getContext("2d");
 				var $ = function (id){return document.getElementById(id);};
 				var level = START.level, score = START.score, lives = START.lives, pct = 0;
-				var px, py, drawing, trail, bosses = [], borderPath, obsR = [], obsN = 0, pang = 0, freeze = 0, fast = 0, borders, tick, state = "menu", fire = false;
+				var px, py, drawing, trail, bosses = [], borderPath, obsR = [], obsN = 0, pang = 0, freeze = 0, fast = 0, tick, state = "menu", fire = false;
 				var keys = [], touchDir = null, moveT = 0;
 				var D4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 				var THEMES = [
@@ -674,15 +674,17 @@
 				function g(x, y){
 					return (x < 0 || y < 0 || x >= W || y >= H) ? 1 : grid[y*W + x];
 				}
+				function field(v){
+					return v === 0 || v === 3;
+				}
 				function isBorder(x, y){
-					var v = g(x, y);
-					if(v !== 1 && v !== 3){
+					if(g(x, y) !== 1){
 						return false;
 					}
 					for(var dy = -1; dy <= 1; dy++){
 						for(var dx = -1; dx <= 1; dx++){
 							var nx = x + dx, ny = y + dy;
-							if(nx >= 0 && ny >= 0 && nx < W && ny < H && grid[ny*W + nx] === 0){
+							if(nx >= 0 && ny >= 0 && nx < W && ny < H && field(grid[ny*W + nx])){
 								return true;
 							}
 						}
@@ -690,30 +692,16 @@
 					return false;
 				}
 				function pinchTo(x, y, dx, dy){
-					if(g(x + dx, y + dy) !== 0){
+					if(!field(g(x + dx, y + dy))){
 						return null;
 					}
 					for(var sg = -1; sg <= 1; sg += 2){
-						var p0 = dy ? sg : 0, p1 = dx ? sg : 0, ex = x + dx + p0, ey = y + dy + p1, ev = g(ex, ey);
-						if(g(x + p0, y + p1) === 0 && (ev === 1 || ev === 3) && isBorder(ex, ey)){
+						var p0 = dy ? sg : 0, p1 = dx ? sg : 0, ex = x + dx + p0, ey = y + dy + p1;
+						if(field(g(x + p0, y + p1)) && isBorder(ex, ey)){
 							return [ex, ey];
 						}
 					}
 					return null;
-				}
-				function linked(ax, ay, bx, by){
-					var x0 = Math.max(ax, bx) - 1, x1 = Math.min(ax, bx) + 1, y0 = Math.max(ay, by) - 1, y1 = Math.min(ay, by) + 1, x, y;
-					for(y = y0; y <= y1; y++){
-						for(x = x0; x <= x1; x++){
-							if((x === ax && y === ay) || (x === bx && y === by)){
-								continue;
-							}
-							if(x >= 0 && y >= 0 && x < W && y < H && grid[y*W + x] === 0){
-								return true;
-							}
-						}
-					}
-					return false;
 				}
 				function makeBg(){
 					var T = THEMES[level - 1], T2 = THEMES[level], h = T2.h, t = T2.t, x = bgC.getContext("2d"), f = fldC.getContext("2d"), r = Math.random, i, k, j;
@@ -973,81 +961,38 @@
 						d[i*4 + 3] = grid[i] === 1 ? 255 : 0;
 					}
 					maskX.putImageData(maskI, 0, 0);
-					borders = [];
 					obsN = 0;
 					for(var y = 0; y < H; y++){
 						for(var x = 0; x < W; x++){
 							var gv = grid[y*W + x];
 							if(gv === 3){
 								obsN++;
-							}
-							if(gv === 1 || gv === 3){
-								if(gv === 1 && x > 0 && y > 0 && x < W - 1 && y < H - 1){
-									n++;
-								}
-								if(isBorder(x, y)){
-									borders.push(x, y);
-								}
+							}else if(gv === 1 && x > 0 && y > 0 && x < W - 1 && y < H - 1){
+								n++;
 							}
 						}
 					}
-					var bset = new Uint8Array(W*H), cid = new Int16Array(W*H).fill(-1), keepB = [], bi2, nc = 0;
-					for(bi2 = 0; bi2 < borders.length; bi2 += 2){
-						bset[borders[bi2 + 1]*W + borders[bi2]] = 1;
-					}
-					for(bi2 = 0; bi2 < borders.length; bi2 += 2){
-						var s0 = borders[bi2 + 1]*W + borders[bi2];
-						if(cid[s0] >= 0){
-							continue;
-						}
-						var st = [s0], mem = [], has1 = false; cid[s0] = nc;
-						while(st.length){
-							var cc = st.pop();
-							mem.push(cc);
-							if(grid[cc] === 1){
-								has1 = true;
-							}
-							var ccx = cc%W, ccy = (cc/W)|0;
-							for(var dk = 0; dk < 4; dk++){
-								var nx2 = ccx + D4[dk][0], ny2 = ccy + D4[dk][1];
-								if(nx2 < 0 || ny2 < 0 || nx2 >= W || ny2 >= H){
-									continue;
-								}
-								var n2 = ny2*W + nx2;
-								if(bset[n2] && cid[n2] < 0){
-									cid[n2] = nc;
-									st.push(n2);
-								}
-							}
-						}
-						nc++;
-						if(has1){
-							mem.forEach(function (m){keepB.push(m%W, (m/W)|0);});
-						}
-					}
-					borders = keepB;
 					borderPath = new Path2D();
 					for(var ey = 0; ey < H; ey++){
 						for(var ex = 0; ex < W; ex++){
 							var gv0 = grid[ey*W + ex];
-								if(gv0 !== 1 && gv0 !== 3){
-									continue;
+							if(gv0 !== 1){
+								continue;
 							}
-							
 							var x0 = ex*C, y0 = ey*C;
-							if(ex > 0 && grid[ey*W + ex - 1] === 0){
+							if(ex > 0 && field(grid[ey*W + ex - 1])){
 								borderPath.moveTo(x0, y0);
 								borderPath.lineTo(x0, y0 + C);
 							}
-							if(ex < W - 1 && grid[ey*W + ex + 1] === 0){
+							if(ex < W - 1 && field(grid[ey*W + ex + 1])){
 								borderPath.moveTo(x0 + C, y0);
 								borderPath.lineTo(x0 + C, y0 + C);
 							}
-							if(ey > 0 && grid[(ey - 1)*W + ex] === 0){
+							if(ey > 0 && field(grid[(ey - 1)*W + ex])){
 								borderPath.moveTo(x0, y0);
 								borderPath.lineTo(x0 + C, y0);
 							}
-							if(ey < H - 1 && grid[(ey + 1)*W + ex] === 0){
+							if(ey < H - 1 && field(grid[(ey + 1)*W + ex])){
 								borderPath.moveTo(x0, y0 + C);
 								borderPath.lineTo(x0 + C, y0 + C);
 							}
@@ -1158,14 +1103,14 @@
 					return m;
 				}
 				function fixPinches(){
-					var cnt = 0, x, y, sol = function (v){return v === 1 || v === 3;};
+					var cnt = 0, x, y, sol = function (v){return v === 1;};
 					for(y = 0; y < H - 1; y++){
 						for(x = 0; x < W - 1; x++){
 							var a = grid[y*W + x], b = grid[y*W + x + 1], c = grid[(y + 1)*W + x], d = grid[(y + 1)*W + x + 1], p = null, r = null;
-							if(sol(a) && sol(d) && b === 0 && c === 0){
+							if(sol(a) && sol(d) && field(b) && field(c)){
 								p = [x + 1, y];
 								r = [x, y + 1];
-							}else if(sol(b) && sol(c) && a === 0 && d === 0){
+							}else if(sol(b) && sol(c) && field(a) && field(d)){
 								p = [x, y];
 								r = [x + 1, y + 1];
 							}
@@ -1173,8 +1118,13 @@
 								continue;
 							}
 							var t = bossDist(p[0], p[1]) >= bossDist(r[0], r[1]) ? p : r;
-							grid[t[1]*W + t[0]] = 1;
-							cnt++;
+							if(grid[t[1]*W + t[0]] !== 0){
+								t = t === p ? r : p;
+							}
+							if(grid[t[1]*W + t[0]] === 0){
+								grid[t[1]*W + t[0]] = 1;
+								cnt++;
+							}
 						}
 					}
 					return cnt;
@@ -1245,7 +1195,7 @@
 					}
 					gained += floodClaim();
 					for(k = 0; k < 30; k++){
-						f = absorbObstacles();
+						f = absorbObstacles() + fixPinches();
 						if(!f){
 							break;
 						}
@@ -1429,7 +1379,7 @@
 								continue;
 							}
 							var ni = ny*W + nx, v = grid[ni];
-							if(!seen[ni] && (v === 1 || v === 3)){
+							if(!seen[ni] && v === 1){
 								seen[ni] = 1;
 								q.push(ni);
 							}
@@ -1447,7 +1397,7 @@
 								if(ax < 0 || ay < 0 || ax >= W || ay >= H){
 									continue;
 								}
-								if(grid[ay*W + ax] === 0 || isBorder(ax, ay)){
+								if(field(grid[ay*W + ax]) || isBorder(ax, ay)){
 									free = true;
 								}
 							}
@@ -1481,7 +1431,7 @@
 					}
 					var v = grid[ny*W + nx];
 					if(!drawing){
-						if((v === 1 || v === 3) && isBorder(nx, ny) && linked(px, py, nx, ny)){
+						if(v === 1 && isBorder(nx, ny)){
 							px = nx;
 							py = ny;
 						}else if(v === 0 && !fire && pinchTo(px, py, d[0], d[1])){
@@ -1502,7 +1452,7 @@
 							trail.push(ny*W + nx);
 							px = nx;
 							py = ny;
-						}else if(v === 1 || v === 3){
+						}else if(v === 1){
 							px = nx;
 							py = ny;
 							closeTrail();
@@ -2173,7 +2123,7 @@
 						var sox = 0, soy = 0, q4;
 						if(!drawing){
 							for(q4 = 0; q4 < 4; q4++){
-								if(g(px + D4[q4][0], py + D4[q4][1]) === 0){
+								if(field(g(px + D4[q4][0], py + D4[q4][1]))){
 									sox += D4[q4][0];
 									soy += D4[q4][1];
 								}
@@ -2182,7 +2132,7 @@
 						if(!drawing && !sox && !soy){
 							for(q4 = 0; q4 < 4; q4++){
 								var ddx = q4 < 2 ? -1 : 1, ddy = q4%2 ? 1 : -1;
-								if(g(px + ddx, py + ddy) === 0){
+								if(field(g(px + ddx, py + ddy))){
 									sox += ddx;
 									soy += ddy;
 								}
@@ -2379,9 +2329,12 @@
 				hudBtn("bp", function (){if(state === "play"){pauseGame();}else if(state === "pause"){go();}});
 				hudBtn("bm", toggleMute);
 				$("bm").innerHTML = muted ? "&#128263;" : "&#128266;";
-				var KM = {ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], w: [0, -1], s: [0, 1], a: [-1, 0], d: [1, 0], W: [0, -1], S: [0, 1], A: [-1, 0], D: [1, 0]};
+				var KM = {ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], w: [0, -1], s: [0, 1], a: [-1, 0], d: [1, 0]};
+				function keyOf(e){
+					return e.key.length === 1 ? e.key.toLowerCase() : e.key;
+				}
 				addEventListener("keydown", function (e){
-					var k = e.key;
+					var k = keyOf(e);
 					if(KM[k]){
 						e.preventDefault();
 						for(var i = keys.length - 1; i >= 0; i--){
@@ -2390,22 +2343,22 @@
 							}
 						}
 						keys.push(KM[k]);
-					}else if(k === " " || k === "z" || k === "Z" || k === "Shift"){
+					}else if(k === " " || k === "z" || k === "Shift"){
 						e.preventDefault();
 						fire = true;
 						if(state === "menu"){
 							go();
 						}
-					}else if(k === "x" || k === "X"){
+					}else if(k === "x"){
 						e.preventDefault();
 						fire2 = true;
-					}else if(k === "p" || k === "P" || k === "Escape"){
+					}else if(k === "p" || k === "Escape"){
 						if(state === "play"){
 							pauseGame();
 						}else if(state === "pause"){
 							go();
 						}
-					}else if((k === "m" || k === "M") && !e.repeat){
+					}else if(k === "m" && !e.repeat){
 						toggleMute();
 					}
 					if(k === "Enter" && (state === "menu" || state === "msg" || state === "over" || state === "pause")){
@@ -2413,14 +2366,15 @@
 					}
 				});
 				addEventListener("keyup", function (e){
-					if(KM[e.key]){
-						var i = keys.indexOf(KM[e.key]);
+					var k = keyOf(e);
+					if(KM[k]){
+						var i = keys.indexOf(KM[k]);
 						if(i >= 0){
 							keys.splice(i, 1);
 						}
-					}else if(e.key === " " || e.key === "z" || e.key === "Z" || e.key === "Shift"){
+					}else if(k === " " || k === "z" || k === "Shift"){
 						fire = false;
-					}else if(e.key === "x" || e.key === "X"){
+					}else if(k === "x"){
 						fire2 = false;
 					}
 				});
