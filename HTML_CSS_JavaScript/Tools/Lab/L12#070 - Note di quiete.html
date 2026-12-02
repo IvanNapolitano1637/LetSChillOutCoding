@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="it"><!--L12#070 - Ginevra - Note di quiete-->
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+		<title>Note di quiete</title>
+		<style>
+			*{
+				box-sizing: border-box;
+				-webkit-tap-highlight-color: transparent;
+			}
+			html, body{
+				margin: 0;
+				height: 100%;
+				overflow: hidden;
+				background: #070b1a;
+				color: #e8ecff;
+				font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+			}
+			canvas{
+				position: fixed;
+				inset: 0;
+				width: 100%;
+				height: 100%;
+				display: block;
+			}
+			#top{
+				position: fixed;
+				left: 0;
+				right: 0;
+				top: 0;
+				padding: max(18px, env(safe-area-inset-top)) 16px 0;
+				text-align: center;
+				pointer-events: none;
+			}
+			#top h1{
+				margin: 0;
+				font-family: Georgia, "Times New Roman", serif;
+				font-weight: 400;
+				font-size: clamp(26px, 6vw, 44px);
+				letter-spacing: 4px;
+				color: #f3f0ff;
+				text-shadow: 0 0 24px rgba(160, 170, 255, .45);
+			}
+			#top p{
+				margin: 6px 0 0;
+				font-size: 14px;
+				color: #aab2e0;
+				letter-spacing: 1px;
+			}
+			#nota{
+				position: fixed;
+				left: 50%;
+				top: 50%;
+				transform: translate(-50%, -50%);
+				font-family: Georgia, "Times New Roman", serif;
+				font-size: clamp(40px, 12vw, 96px);
+				color: rgba(255, 255, 255, 0);
+				pointer-events: none;
+				transition: color 2.5s ease;
+				text-shadow: 0 0 30px rgba(180, 190, 255, .6);
+			}
+			#nota.on{
+				color: rgba(255, 255, 255, .85);
+				transition: color .25s ease;
+			}
+			#play{
+				position: fixed;
+				left: 50%;
+				top: 50%;
+				transform: translate(-50%, -50%);
+				width: 120px;
+				height: 120px;
+				border-radius: 50%;
+				border: 2px solid rgba(220, 225, 255, .55);
+				background: radial-gradient(circle at 35% 30%, rgba(140, 150, 255, .35), rgba(40, 40, 110, .35));
+				backdrop-filter: blur(6px);
+				-webkit-backdrop-filter: blur(6px);
+				color: #fff;
+				font-size: 44px;
+				cursor: pointer;
+				box-shadow: 0 0 40px rgba(120, 130, 255, .35);
+				transition: opacity .8s, transform .3s;
+			}
+			#play:hover{
+				transform: translate(-50%, -50%) scale(1.05);
+			}
+			#play.hide{
+				opacity: 0;
+				pointer-events: none;
+			}
+			#panel{
+				position: fixed;
+				left: 50%;
+				bottom: max(14px, env(safe-area-inset-bottom));
+				transform: translateX(-50%);
+				width: min(760px, calc(100% - 20px));
+				padding: 12px 14px;
+				border-radius: 18px;
+				background: rgba(16, 20, 48, .55);
+				border: 1px solid rgba(170, 180, 255, .22);
+				backdrop-filter: blur(10px);
+				-webkit-backdrop-filter: blur(10px);
+				display: grid;
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				gap: 10px 14px;
+				transition: opacity .6s;
+			}
+			#panel.dim{
+				opacity: .25;
+			}
+			#panel.dim:hover{
+				opacity: 1;
+			}
+			.f label{
+				display: block;
+				font-size: 11px;
+				letter-spacing: 1.5px;
+				text-transform: uppercase;
+				color: #9ea8de;
+				margin-bottom: 5px;
+			}
+			.seg{
+				display: flex;
+				gap: 4px;
+				flex-wrap: wrap;
+			}
+			.seg button, select, #stop{
+				font: inherit;
+				font-size: 13px;
+				color: #eef;
+				background: rgba(255, 255, 255, .07);
+				border: 1px solid rgba(190, 200, 255, .22);
+				border-radius: 9px;
+				padding: 7px 10px;
+				cursor: pointer;
+			}
+			.seg button.on{
+				background: rgba(150, 160, 255, .38);
+				border-color: rgba(210, 215, 255, .7);
+			}
+			select{
+				width: 100%;
+				appearance: none;
+				-webkit-appearance: none;
+			}
+			select option{
+				background: #141a3a;
+			}
+			input[type=range]{
+				width: 100%;
+				accent-color: #a8b0ff;
+			}
+			#stop{
+				grid-column: 1 / -1;
+				justify-self: center;
+				padding: 9px 26px;
+			}
+			#tm{
+				font-size: 12px;
+				color: #aab2e0;
+				margin-left: 6px;
+			}
+			@media (max-width: 640px){
+				#panel{
+					grid-template-columns: repeat(2, minmax(0, 1fr));
+					max-height: 52vh;
+					overflow-y: auto;
+				}
+				#top p{
+					font-size: 12px;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<canvas id="c"></canvas>
+		<div id="top">
+			<h1>Note di quiete</h1>
+			<p id="sub">Respira piano. Una nota alla volta.</p>
+		</div>
+		<div id="nota"></div>
+		<button id="play" type="button" title="Avvia (barra spaziatrice)">&#9654;</button>
+		<div id="panel">
+			<div class="f">
+				<label>Ritmo</label>
+				<div class="seg" id="ritmo">
+					<button data-v="1" type="button">1 s</button>
+					<button data-v="2" type="button" class="on">2 s</button>
+					<button data-v="0" type="button">Libero</button>
+				</div>
+			</div>
+			<div class="f">
+				<label>Scala</label>
+				<select id="scala">
+					<option value="pmag">Pentatonica serena</option>
+					<option value="pmin">Pentatonica malinconica</option>
+					<option value="lid">Lidia, sognante</option>
+					<option value="dor">Dorica, calda</option>
+					<option value="giap">Giapponese</option>
+				</select>
+			</div>
+			<div class="f">
+				<label>Timbro</label>
+				<select id="timbro">
+					<option value="campana">Campane</option>
+					<option value="piano">Piano morbido</option>
+					<option value="arpa">Arpa</option>
+					<option value="cristallo">Cristallo</option>
+				</select>
+			</div>
+			<div class="f">
+				<label>Sottofondo</label>
+				<select id="fondo">
+					<option value="no">Nessuno</option>
+					<option value="bordone">Bordone</option>
+					<option value="pioggia">Pioggia leggera</option>
+					<option value="onde">Onde del mare</option>
+				</select>
+			</div>
+			<div class="f">
+				<label>Volume</label>
+				<input id="vol" type="range" min="0" max="100" value="70">
+			</div>
+			<div class="f">
+				<label>Spegnimento <span id="tm"></span></label>
+				<div class="seg" id="timer">
+					<button data-v="0" type="button" class="on">Mai</button>
+					<button data-v="15" type="button">15'</button>
+					<button data-v="30" type="button">30'</button>
+					<button data-v="60" type="button">60'</button>
+				</div>
+			</div>
+			<button id="stop" type="button">Pausa</button>
+		</div>
+		<script>
+			(function (){
+				"use strict";
+				const $ = id => document.getElementById(id);
+				const NOMI = ["Do", "Do♯", "Re", "Re♯", "Mi", "Fa", "Fa♯", "Sol", "Sol♯", "La", "La♯", "Si"];
+				const SCALE = {pmag: {i: [0, 2, 4, 7, 9], hue: 215, root: 60}, pmin: {i: [0, 3, 5, 7, 10], hue: 255, root: 57}, lid: {i: [0, 2, 4, 6, 7, 9, 11], hue: 285, root: 62}, dor: {i: [0, 2, 3, 5, 7, 9, 10], hue: 30, root: 55}, giap: {i: [0, 1, 5, 7, 8], hue: 340, root: 57}};
+				let AC = null, master, dry, wet, comp, fondo = null, playing = false, tmo = null, last = -1, step = 0;
+				let ritmo = 2, scala = "pmag", timbro = "campana", fine = 0, tmTick = null;
+				function impulse(sec){
+					const n = AC.sampleRate*sec, b = AC.createBuffer(2, n, AC.sampleRate);
+					for(let ch = 0; ch < 2; ch++){
+						const d = b.getChannelData(ch);
+						for(let i = 0; i < n; i++){
+							d[i] = (Math.random()*2 - 1)*Math.pow(1 - i/n, 3.2);
+						}
+					}
+					return b;
+				}
+				function initAudio(){
+					if(AC){
+						return;
+					}
+					AC = new (window.AudioContext || window.webkitAudioContext)();
+					master = AC.createGain();
+					comp = AC.createDynamicsCompressor();
+					comp.threshold.value = -18;
+					comp.ratio.value = 3;
+					dry = AC.createGain();
+					wet = AC.createGain();
+					const rev = AC.createConvolver();
+					rev.buffer = impulse(4.5);
+					dry.gain.value = .7;
+					wet.gain.value = .55;
+					dry.connect(master);
+					wet.connect(rev);
+					rev.connect(master);
+					master.connect(comp);
+					comp.connect(AC.destination);
+					setVol();
+				}
+				function setVol(){
+					if(master){
+						master.gain.setTargetAtTime(($("vol").value/100)**1.6*.9, AC.currentTime, .1);
+					}
+				}
+				function out(node){
+					node.connect(dry);
+					node.connect(wet);
+				}
+				function env(g, t, a, peak, dec){
+					g.gain.setValueAtTime(0, t);
+					g.gain.linearRampToValueAtTime(peak, t + a);
+					g.gain.exponentialRampToValueAtTime(.0001, t + a + dec);
+				}
+				function osc(type, f, t, stop){
+					const o = AC.createOscillator();
+					o.type = type;
+					o.frequency.setValueAtTime(f, t);
+					o.start(t);
+					o.stop(t + stop);
+					return o;
+				}
+				const VOCI = {
+					campana(f, t){
+						const g = AC.createGain(), c = osc("sine", f, t, 6), m = osc("sine", f*3.5, t, 6), mg = AC.createGain();
+						mg.gain.setValueAtTime(f*2.2, t);
+						mg.gain.exponentialRampToValueAtTime(f*.05, t + 3);
+						m.connect(mg);
+						mg.connect(c.frequency);
+						env(g, t, .008, .16, 5.5);
+						c.connect(g);
+						out(g);
+					},
+					piano(f, t){
+						[[1, .2], [2, .07], [3, .03], [4.02, .012]].forEach(h => {
+							const g = AC.createGain(), o = osc("sine", f*h[0], t, 4.5);
+							o.detune.value = (Math.random() - .5)*6;
+							env(g, t, .01, h[1], 3.6/h[0] + .6);
+							o.connect(g);
+							out(g);
+						});
+					},
+					arpa(f, t){
+						const g = AC.createGain(), lp = AC.createBiquadFilter(), o = osc("triangle", f, t, 3.5), o2 = osc("sine", f*2, t, 3.5), g2 = AC.createGain();
+						lp.type = "lowpass";
+						lp.frequency.setValueAtTime(f*8, t);
+						lp.frequency.exponentialRampToValueAtTime(f*1.5, t + 1.2);
+						g2.gain.value = .3;
+						o2.connect(g2);
+						g2.connect(lp);
+						o.connect(lp);
+						lp.connect(g);
+						env(g, t, .004, .2, 2.8);
+						out(g);
+					},
+					cristallo(f, t){
+						[[2, .09], [4.01, .03], [2.995, .025]].forEach(h => {
+							const g = AC.createGain(), o = osc("sine", f*h[0], t, 7);
+							env(g, t, .05, h[1], 6);
+							o.connect(g);
+							out(g);
+						});
+					}
+				};
+				function noiseBuf(brown){
+					const n = AC.sampleRate*4, b = AC.createBuffer(1, n, AC.sampleRate), d = b.getChannelData(0);
+					let l = 0;
+					for(let i = 0; i < n; i++){
+						const w = Math.random()*2 - 1;
+						l = brown ? (l + .02*w)/1.02 : w;
+						d[i] = brown ? l*3.5 : w;
+					}
+					return b;
+				}
+				function startFondo(tipo){
+					stopFondo();
+					if(tipo === "no" || !AC){
+						return;
+					}
+					const t = AC.currentTime, g = AC.createGain(), parts = [];
+					g.gain.setValueAtTime(0, t);
+					g.gain.linearRampToValueAtTime(1, t + 3);
+					g.connect(master);
+					if(tipo === "bordone"){
+						const lp = AC.createBiquadFilter(), lfo = osc("sine", .07, t, 1e5), lg = AC.createGain(), r = 440*Math.pow(2, (SCALE[scala].root - 24 - 69)/12);
+						lp.type = "lowpass";
+						lp.frequency.value = 420;
+						lg.gain.value = 180;
+						lfo.connect(lg);
+						lg.connect(lp.frequency);
+						[r, r*1.5, r*2.003].forEach((f, i) => {
+							const o = osc("sawtooth", f, t, 1e5), og = AC.createGain();
+							og.gain.value = [.05, .03, .02][i];
+							o.connect(og);
+							og.connect(lp);
+							parts.push(o);
+						});
+						const pg = AC.createGain();
+						pg.gain.value = .9;
+						lp.connect(pg);
+						pg.connect(g);
+						pg.connect(wet);
+						parts.push(lfo);
+					}else{
+						const s = AC.createBufferSource(), lp = AC.createBiquadFilter(), hp = AC.createBiquadFilter(), ng = AC.createGain();
+						s.buffer = noiseBuf(tipo === "onde");
+						s.loop = true;
+						lp.type = "lowpass";
+						hp.type = "highpass";
+						if(tipo === "pioggia"){
+							hp.frequency.value = 900;
+							lp.frequency.value = 7000;
+							ng.gain.value = .07;
+						}else{
+							hp.frequency.value = 40;
+							lp.frequency.value = 900;
+							ng.gain.value = .25;
+							const lfo = osc("sine", .09, t, 1e5), lg = AC.createGain();
+							lg.gain.value = .22;
+							lfo.connect(lg);
+							lg.connect(ng.gain);
+							parts.push(lfo);
+						}
+						s.connect(hp);
+						hp.connect(lp);
+						lp.connect(ng);
+						ng.connect(g);
+						s.start(t);
+						parts.push(s);
+					}
+					fondo = {g: g, parts: parts};
+				}
+				function stopFondo(){
+					if(!fondo){
+						return;
+					}
+					const f = fondo, t = AC.currentTime;
+					f.g.gain.cancelScheduledValues(t);
+					f.g.gain.setValueAtTime(f.g.gain.value, t);
+					f.g.gain.linearRampToValueAtTime(0, t + 2);
+					setTimeout(() => f.parts.forEach(p => {
+						try{
+							p.stop();
+						}catch(e){
+						}
+					}), 2200);
+					fondo = null;
+				}
+				function nextNote(){
+					const sc = SCALE[scala], n = sc.i.length*2 + 1;
+					let k;
+					if(last < 0){
+						k = Math.floor(Math.random()*n);
+					}else{
+						do{
+							const d = [-3, -2, -1, 1, 2, 3, -4, 4][Math.floor(Math.random()*Math.random()*8)];
+							k = last + d;
+						}while(k < 0 || k >= n || k === last);
+					}
+					last = k;
+					const oct = Math.floor(k/sc.i.length), midi = sc.root + oct*12 + sc.i[k%sc.i.length];
+					return {midi: midi, k: k, n: n};
+				}
+				function play(){
+					if(!playing){
+						return;
+					}
+					const t = AC.currentTime + .02, nt = nextNote(), f = 440*Math.pow(2, (nt.midi - 69)/12);
+					VOCI[timbro](f, t);
+					step++;
+					if(step%7 === 0 && Math.random() < .5){ // ogni tanto una seconda voce lontana, un'ottava sotto
+						const g = AC.createGain(), o = osc("sine", f/2, t + .4, 5);
+						env(g, t + .4, .8, .05, 4);
+						o.connect(g);
+						out(g);
+					}
+					ripple(nt);
+					const el = $("nota");
+					el.textContent = NOMI[nt.midi%12];
+					el.className = "on";
+					setTimeout(() => el.className = "", 400);
+					const d = ritmo ? ritmo*1000 : 900 + Math.random()*2600;
+					tmo = setTimeout(play, d);
+				}
+				function start(){
+					initAudio();
+					AC.resume();
+					if(playing){
+						return;
+					}
+					playing = true;
+					master.gain.cancelScheduledValues(AC.currentTime);
+					setVol();
+					$("play").className = "hide";
+					$("stop").textContent = "Pausa";
+					$("sub").textContent = "Respira piano. Una nota alla volta.";
+					startFondo($("fondo").value);
+					play();
+					setTimeout(() => $("panel").classList.add("dim"), 6000);
+				}
+				function stop(){
+					playing = false;
+					clearTimeout(tmo);
+					stopFondo();
+					$("play").className = "";
+					$("stop").textContent = "Riprendi";
+					$("panel").classList.remove("dim");
+				}
+				function setTimer(min){
+					clearInterval(tmTick);
+					fine = min ? Date.now() + min*60000 : 0;
+					$("tm").textContent = "";
+					if(!min){
+						return;
+					}
+					tmTick = setInterval(() => {
+						const r = Math.max(0, fine - Date.now()), m = Math.floor(r/60000), s = Math.floor(r/1000)%60;
+						$("tm").textContent = "· " + m + ":" + String(s).padStart(2, "0");
+						if(r <= 0){
+							clearInterval(tmTick);
+							$("tm").textContent = "";
+							if(playing){
+								master.gain.setTargetAtTime(0, AC.currentTime, 3);
+								setTimeout(() => {
+									stop();
+									$("sub").textContent = "Buon riposo.";
+								}, 12000);
+							}
+							document.querySelectorAll("#timer button").forEach(b => b.className = b.dataset.v === "0" ? "on" : "");
+						}
+					}, 1000);
+				}
+				const cv = $("c"), ctx = cv.getContext("2d");
+				let W = 0, H = 0, DPR = 1, stars = [], rip = [], hue = SCALE[scala].hue, hueT = hue;
+				function fit(){
+					DPR = Math.min(window.devicePixelRatio || 1, 2);
+					W = innerWidth;
+					H = innerHeight;
+					cv.width = W*DPR;
+					cv.height = H*DPR;
+					ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+					stars = [];
+					for(let i = 0; i < Math.round(W*H/5000); i++){
+						stars.push({x: Math.random()*W, y: Math.random()*H*.85, r: Math.random()*1.3 + .2, p: Math.random()*6.28, s: .3 + Math.random()});
+					}
+				}
+				function ripple(nt){
+					const k = nt.k/(nt.n - 1);
+					rip.push({x: W*(.15 + .7*k) + (Math.random() - .5)*W*.08, y: H*(.3 + Math.random()*.4), h: hue - 40 + k*90, t: 0});
+					if(rip.length > 40){
+						rip.shift();
+					}
+				}
+				function draw(ms){
+					const t = ms/1000;
+					hue += (hueT - hue)*.01;
+					const g = ctx.createLinearGradient(0, 0, 0, H);
+					g.addColorStop(0, "hsl(" + (hue + 10) + ",55%,6%)");
+					g.addColorStop(.6, "hsl(" + hue + ",50%,11%)");
+					g.addColorStop(1, "hsl(" + (hue - 20) + ",45%,16%)");
+					ctx.fillStyle = g;
+					ctx.fillRect(0, 0, W, H);
+					ctx.globalCompositeOperation = "lighter";
+					for(let i = 0; i < 4; i++){
+						const x = W*(.5 + .38*Math.sin(t*.05 + i*1.7)), y = H*(.35 + .18*Math.cos(t*.04 + i*2.3)), r = Math.max(W, H)*(.35 + .1*Math.sin(t*.07 + i));
+						const rg = ctx.createRadialGradient(x, y, 0, x, y, r);
+						rg.addColorStop(0, "hsla(" + (hue + i*28 - 30) + ",80%,55%,.10)");
+						rg.addColorStop(1, "hsla(" + hue + ",80%,40%,0)");
+						ctx.fillStyle = rg;
+						ctx.fillRect(0, 0, W, H);
+					}
+					stars.forEach(s => {
+						ctx.fillStyle = "rgba(255,255,255," + (.25 + .35*Math.sin(t*s.s + s.p)) + ")";
+						ctx.beginPath();
+						ctx.arc(s.x, s.y, s.r, 0, 7);
+						ctx.fill();
+					});
+					for(let i = rip.length - 1; i >= 0; i--){
+						const r = rip[i];
+						r.t += 1/60;
+						const k = r.t/6;
+						if(k >= 1){
+							rip.splice(i, 1);
+							continue;
+						}
+						for(let j = 0; j < 3; j++){
+							const kk = k - j*.08;
+							if(kk <= 0){
+								continue;
+							}
+							ctx.strokeStyle = "hsla(" + r.h + ",85%,72%," + (.5*(1 - kk)*(1 - kk)) + ")";
+							ctx.lineWidth = 2*(1 - kk) + .5;
+							ctx.beginPath();
+							ctx.ellipse(r.x, r.y, 12 + kk*Math.min(W, H)*.45, (12 + kk*Math.min(W, H)*.45)*.42, 0, 0, 7);
+							ctx.stroke();
+						}
+						const gl = ctx.createRadialGradient(r.x, r.y, 0, r.x, r.y, 60);
+						gl.addColorStop(0, "hsla(" + r.h + ",90%,80%," + (.45*(1 - k)**3) + ")");
+						gl.addColorStop(1, "hsla(" + r.h + ",90%,60%,0)");
+						ctx.fillStyle = gl;
+						ctx.fillRect(r.x - 60, r.y - 60, 120, 120);
+					}
+					ctx.globalCompositeOperation = "source-over";
+					// colline in lontananza
+					ctx.fillStyle = "hsla(" + (hue - 10) + ",40%,5%,.9)";
+					ctx.beginPath();
+					ctx.moveTo(0, H);
+					for(let x = 0; x <= W + 10; x += 10){
+						ctx.lineTo(x, H*.86 - Math.sin(x*.004 + 1)*H*.04 - Math.sin(x*.011)*H*.015);
+					}
+					ctx.lineTo(W, H);
+					ctx.fill();
+					requestAnimationFrame(draw);
+				}
+				function seg(id, fn){
+					document.querySelectorAll("#" + id + " button").forEach(b => b.onclick = () => {
+						document.querySelectorAll("#" + id + " button").forEach(x => x.className = x === b ? "on" : "");
+						fn(+b.dataset.v);
+					});
+				}
+				seg("ritmo", v => ritmo = v);
+				seg("timer", setTimer);
+				$("scala").onchange = e => {
+					scala = e.target.value;
+					hueT = SCALE[scala].hue;
+					last = -1;
+					if(playing && $("fondo").value === "bordone"){
+						startFondo("bordone");
+					}
+				};
+				$("timbro").onchange = e => timbro = e.target.value;
+				$("fondo").onchange = e => {
+					if(playing){
+						startFondo(e.target.value);
+					}
+				};
+				$("vol").oninput = setVol;
+				$("play").onclick = start;
+				$("stop").onclick = () => playing ? stop() : start();
+				addEventListener("keydown", e => {
+					if(e.code === "Space" && e.target.tagName !== "SELECT"){
+						e.preventDefault();
+						playing ? stop() : start();
+					}
+				});
+				addEventListener("resize", fit);
+				fit();
+				requestAnimationFrame(draw);
+			})();
+		</script>
+	</body>
+</html>

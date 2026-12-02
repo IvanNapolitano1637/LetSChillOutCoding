@@ -1,0 +1,2114 @@
+<!DOCTYPE html>
+<html lang="it"><!--R17#071 - Alice - Rufo-->
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+		<meta name="theme-color" content="#10131f">
+		<meta name="apple-mobile-web-app-capable" content="yes">
+		<title>Rufo – Avventura a piattaforme</title>
+		<style>
+			:root{
+				--b: clamp(56px, 11vmin, 100px);
+			}
+			*{
+				box-sizing: border-box;
+			}
+			html, body{
+				margin: 0;
+				height: 100%;
+				background: #10131f;
+				overflow: hidden;
+				touch-action: none;
+				user-select: none;
+				-webkit-user-select: none;
+				-webkit-touch-callout: none;
+				-webkit-tap-highlight-color: transparent;
+				font-family: "Trebuchet MS", "Segoe UI", Roboto, sans-serif;
+			}
+			body{
+				display: flex;
+				justify-content: center;
+				align-items: center;
+			}
+			body.verticale{
+				align-items: flex-start;
+				padding-top: max(8px, env(safe-area-inset-top));
+			}
+			#schermo{
+				position: relative;
+				flex: none;
+				box-shadow: 0 0 0 2px #000, 0 12px 40px rgba(0, 0, 0, .6);
+				overflow: hidden;
+			}
+			#gioco{
+				display: block;
+				width: 100%;
+				height: 100%;
+				image-rendering: pixelated;
+				image-rendering: crisp-edges;
+			}
+			#hud{
+				position: absolute;
+				left: 0;
+				right: 0;
+				top: 0;
+				display: none;
+				justify-content: space-between;
+				padding: .45em .9em;
+				color: #fff;
+				font: bold 1em/1.15 ui-monospace, Menlo, Consolas, "Courier New", monospace;
+				text-shadow: 0 .14em 0 #000, .14em 0 0 #000, -.1em 0 0 #000, 0 -.1em 0 #000;
+				pointer-events: none;
+			}
+			#hud div{
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+			}
+			#hud b{
+				font-size: .72em;
+				color: #ffd27a;
+				letter-spacing: .04em;
+			}
+			#hud i{
+				font-style: normal;
+			}
+			#hud .vuoto{
+				color: #4a3040;
+			}
+			#hud .pieno{
+				color: #ff4f6a;
+			}
+			#hud .ala{
+				color: #6fd3ff;
+			}
+			#pannello{
+				position: absolute;
+				inset: 0;
+				display: none;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				text-align: center;
+				color: #fff;
+				background: rgba(10, 12, 30, .5);
+				padding: 1em;
+				text-shadow: 0 .12em 0 #000;
+			}
+			#pannello.vis{
+				display: flex;
+			}
+			#pannello h1{
+				margin: 0;
+				font: 900 4.6em/1 "Arial Black", Impact, sans-serif;
+				color: #ff9a3c;
+				letter-spacing: .05em;
+				text-shadow: .06em .06em 0 #7a2c06, .12em .12em 0 #000;
+			}
+			#pannello h2{
+				margin: .2em 0 .9em;
+				font-size: 1.4em;
+				color: #ffe3b0;
+				font-weight: bold;
+			}
+			#pannello h3{
+				margin: 0 0 .3em;
+				font: 900 2.4em/1.1 "Arial Black", Impact, sans-serif;
+				color: #ffd27a;
+				text-shadow: .08em .08em 0 #000;
+			}
+			#pannello p{
+				margin: .3em 0;
+				font-size: 1.05em;
+			}
+			#pannello .lampeggia{
+				font-weight: bold;
+				font-size: 1.3em;
+				color: #fff;
+				animation: lamp 1s steps(2) infinite;
+			}
+			#pannello .aiuto{
+				font-size: .85em;
+				color: #cfe3ff;
+				max-width: 34em;
+				line-height: 1.5;
+			}
+			#pannello .aiuto b{
+				color: #ffd27a;
+			}
+			@keyframes lamp{
+				50%{
+					opacity: .25;
+				}
+			}
+			#touch{
+				position: fixed;
+				left: 0;
+				right: 0;
+				bottom: 0;
+				display: none;
+				justify-content: space-between;
+				align-items: flex-end;
+				padding: 0 max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+				pointer-events: none;
+			}
+			body.touch #touch{
+				display: flex;
+			}
+			.gruppo{
+				display: flex;
+				gap: calc(var(--b)*.16);
+				align-items: flex-end;
+				pointer-events: auto;
+			}
+			.gruppo.centro{
+				align-self: flex-end;
+				gap: 10px;
+			}
+			#touch button{
+				width: var(--b);
+				height: var(--b);
+				border-radius: 50%;
+				border: 3px solid rgba(255, 255, 255, .55);
+				background: rgba(255, 255, 255, .13);
+				color: #fff;
+				font: bold calc(var(--b)*.36)/1 sans-serif;
+				touch-action: none;
+				padding: 0;
+			}
+			#touch button.piccolo{
+				width: calc(var(--b)*.62);
+				height: calc(var(--b)*.62);
+				font-size: calc(var(--b)*.24);
+			}
+			#touch button.testo{
+				font-size: calc(var(--b)*.2);
+				letter-spacing: .03em;
+			}
+			#touch button[data-k="salta"]{
+				width: calc(var(--b)*1.2);
+				height: calc(var(--b)*1.2);
+				margin-bottom: calc(var(--b)*.45);
+				border-color: rgba(255, 170, 80, .8);
+			}
+			#touch button[data-k="giu"]{
+				margin-bottom: calc(var(--b)*-.1);
+			}
+			#touch button.premuto{
+				background: rgba(255, 160, 70, .55);
+				transform: scale(.94);
+			}
+			body.verticale{
+				--b: clamp(56px, 16vw, 110px);
+			}
+			body.verticale #touch{
+				padding-bottom: max(28px, env(safe-area-inset-bottom));
+			}
+			body.verticale .gruppo.centro{
+				position: absolute;
+				left: 50%;
+				bottom: calc(var(--b)*2.3 + 28px);
+				transform: translateX(-50%);
+			}
+			body.verticale #touch button{
+				background: rgba(255, 255, 255, .08);
+			}
+		</style>
+	</head>
+	<body>
+		<div id="schermo">
+			<canvas id="gioco" width="320" height="240"></canvas>
+			<div id="hud">
+				<div><b>PUNTI</b><span id="hPunti">000000</span></div>
+				<div><b>GEMME</b><span id="hGemme">00</span></div>
+				<div><b>VITA</b><span id="hCuori"></span></div>
+				<div><b>RUFO</b><span id="hVite">×3</span></div>
+				<div><b>LIVELLO</b><span id="hLiv">1</span></div>
+				<div><b>TEMPO</b><span id="hTempo">300</span></div>
+			</div>
+			<div id="pannello"></div>
+		</div>
+		<div id="touch">
+			<div class="gruppo">
+				<button data-k="sx" aria-label="Sinistra">&#9664;&#xFE0E;</button>
+				<button data-k="giu" class="piccolo" aria-label="Picchiata">&#9660;&#xFE0E;</button>
+				<button data-k="dx" aria-label="Destra">&#9654;&#xFE0E;</button>
+			</div>
+			<div class="gruppo centro">
+				<button data-c="pausa" class="piccolo" aria-label="Pausa">II</button>
+				<button data-c="audio" class="piccolo" aria-label="Audio">&#9835;&#xFE0E;</button>
+			</div>
+			<div class="gruppo">
+				<button data-k="corri" class="testo" aria-label="Corri">CORRI</button>
+				<button data-k="salta" class="testo" aria-label="Salta">SALTA</button>
+			</div>
+		</div>
+		<script>
+			(function (){
+				"use strict";
+				const T = 16, VH = 240, RIGHE = 15, PASSO = 1000/60;
+				const cv = document.getElementById("gioco");
+				const cx = cv.getContext("2d");
+				const schermo = document.getElementById("schermo");
+				const pannello = document.getElementById("pannello");
+				const hud = document.getElementById("hud");
+				const zonaTouch = document.getElementById("touch");
+				const hPunti = document.getElementById("hPunti");
+				const hGemme = document.getElementById("hGemme");
+				const hCuori = document.getElementById("hCuori");
+				const hVite = document.getElementById("hVite");
+				const hLiv = document.getElementById("hLiv");
+				const hTempo = document.getElementById("hTempo");
+				let VW = 320, scala = 2;
+				let touchAttivo = matchMedia("(pointer: coarse)").matches || "ontouchstart" in window;
+				function sprite(righe, pal){
+					const c = document.createElement("canvas");
+					c.width = righe[0].length;
+					c.height = righe.length;
+					const g = c.getContext("2d");
+					righe.forEach((r, y) => {
+						for(let x = 0; x < r.length; x++){
+							const col = pal[r[x]];
+							if(col){
+								g.fillStyle = col;
+								g.fillRect(x, y, 1, 1);
+							}
+						}
+					});
+					return c;
+				}
+				function specchia(c){
+					const m = document.createElement("canvas");
+					m.width = c.width;
+					m.height = c.height;
+					const g = m.getContext("2d");
+					g.translate(c.width, 0);
+					g.scale(-1, 1);
+					g.drawImage(c, 0, 0);
+					return m;
+				}
+				function coppia(righe, pal){
+					const d = sprite(righe, pal);
+					return [d, specchia(d)];
+				}
+				const CORPO = [".........k...k..", ".........ko..ko.", ".........ooooo..", "........oooooko.", "........ooowwwwk", "........oowwwww.", "..dd.....owwww..", ".dood..oooooo...", "dooooooooooww...", "dwooooooooowww..", ".wwooooooooowww.", "..wwoooooooowww.", "....ooooooooww.."];
+				const ZAMPE = {fermo: ["....oo....oo....", "....dd....dd....", "....kk....kk...."], corsa1: ["...oo......oo...", "..dd........dd..", ".kk..........kk."], corsa2: [".....oo..oo.....", "......dddd......", "......kkkk......"], salto: ["...oo.....oo....", "..dd.......dd...", "................"]};
+				function creaRufo(pal){
+					const f = {};
+					for(const k in ZAMPE){
+						f[k] = coppia(CORPO.concat(ZAMPE[k]), pal);
+					}
+					return f;
+				}
+				const VUOTA = "................";
+				const LUMACA = [VUOTA, VUOTA, VUOTA, VUOTA, VUOTA, "......pppp......", ".....pqqqqp.....", "....pqppppqp....", "....pqpqqpqp.k.k", "....pqpqpqqp.g.g", "....pqppqqqpggg.", "....ppqqqqppgggg", "...gGppppppGgggg"];
+				const APE = [VUOTA, "......ww..ww....", ".....wWWwwWWw...", ".....wWWwwWWw...", "......wwwwww....", "....yybyybyyy...", "...yybbyybbyyyb.", "..yyybbyybbyykyy", "..yyybbyybbyyyyy", "...yybbyybbyyyy.", "....yybyybyyy...", "..b...b..b......", VUOTA, VUOTA, VUOTA, VUOTA];
+				const APE2 = APE.slice();
+				APE2[1] = VUOTA;
+				APE2[2] = ".....wwwwwww....";
+				APE2[3] = "......WWWWW.....";
+				const RICCIO = [VUOTA, VUOTA, VUOTA, VUOTA, VUOTA, "...s.s.s.s......", "..sSsSsSsSs.....", ".sSSSSSSSSSs....", "sSSsSSsSSsSSff..", ".sSSSSSSSSSffkf.", "sSSsSSsSSsSffffk", ".sSSSSSSSSSfff..", "..sSSSSSSSSff..."];
+				const PAL_RUFO = {k: "#1c1410", o: "#e8742a", d: "#a94a18", w: "#fff1dc"};
+				const PAL_RUFO_ALA = {k: "#1c1410", o: "#f08a34", d: "#2f9fd6", w: "#ffffff"};
+				const PAL_LUMACA = {p: "#6a2f8e", q: "#c07ae0", g: "#a8d84a", G: "#5e8c1e", k: "#1a1a1a"};
+				const PAL_APE = {y: "#f5c518", b: "#2a2018", w: "#e8f8ff", W: "#9fd0ef", k: "#000"};
+				const PAL_RICCIO = {s: "#4a2e1a", S: "#8a5a34", f: "#f0caa0", k: "#1a1010"};
+				const SPR = {
+					rufo: creaRufo(PAL_RUFO),
+					rufoAla: creaRufo(PAL_RUFO_ALA),
+					lumaca: [coppia(LUMACA.concat(["..gggggggggggggg", ".GGGGGGGGGGGGGG.", VUOTA]), PAL_LUMACA), coppia(LUMACA.concat(["...ggggggggggggg", "..GGGGGGGGGGGGG.", VUOTA]), PAL_LUMACA)],
+					ape: [coppia(APE, PAL_APE), coppia(APE2, PAL_APE)],
+					riccio: [coppia(RICCIO.concat(["...ff.....ff....", "...kk.....kk....", VUOTA]), PAL_RICCIO), coppia(RICCIO.concat(["..ff.......ff...", "..kk.......kk...", VUOTA]), PAL_RICCIO)],
+					cuore: sprite([".rr.rr.", "rwrrrrr", "rrrrrrr", ".rrrrr.", "..rrr..", "...r..."], {r: "#ff4f6a", w: "#ffffff"}),
+					ala: sprite(["......bw", ".....bbw", "....bbw.", "...bbbw.", "...bbw..", "..bbbw..", "..bbw...", ".bbbw...", ".bw.....", ".k......", "k.......", "k......."], {b: "#6fd3ff", w: "#ffffff", k: "#8a6a4a"})
+				};
+				const TEMI = {
+					prato: {cielo: ["#57b4f2", "#cdeeff"], erba: "#4caf3c", erbaChiara: "#86e05e", terra: "#9a5b2e", terraScura: "#74401c", pietra: "#a3abb5", pietraScura: "#6b737c", lontano: "#9ad874", vicino: "#5fae4a"},
+					grotta: {cielo: ["#0b0a18", "#2a2246"], erba: "#3fb7cf", erbaChiara: "#a4f4ff", terra: "#4a4660", terraScura: "#34314a", pietra: "#6c6888", pietraScura: "#4a4664", lontano: "#1d1a33", vicino: "#2c2750"},
+					tramonto: {cielo: ["#3f2a68", "#ff9e5e"], erba: "#3d8b3a", erbaChiara: "#7cc35a", terra: "#7a3b2a", terraScura: "#56261a", pietra: "#9a7f86", pietraScura: "#68505a", lontano: "#7a3f6e", vicino: "#2b1838"}
+				};
+				function rng(s){
+					return () => {
+						s = (s*16807)%2147483647;
+						return (s%10000)/10000;
+					};
+				}
+				function nuovaTile(){
+					const c = document.createElement("canvas");
+					c.width = c.height = T;
+					return [c, c.getContext("2d")];
+				}
+				function creaTileset(t){
+					const r = rng(12345);
+					const ts = {};
+					let c, g;
+					[c, g] = nuovaTile();
+					g.fillStyle = t.terra;
+					g.fillRect(0, 0, T, T);
+					g.fillStyle = t.terraScura;
+					for(let i = 0; i < 12; i++){
+						g.fillRect(r()*15 | 0, r()*15 | 0, 2, 1);
+					}
+					ts.terra = c;
+					[c, g] = nuovaTile();
+					g.drawImage(ts.terra, 0, 0);
+					g.fillStyle = t.erba;
+					g.fillRect(0, 0, T, 4);
+					for(let x = 0; x < T; x += 2){
+						g.fillRect(x, 4, 2, 1 + (r()*3 | 0));
+					}
+					g.fillStyle = t.erbaChiara;
+					g.fillRect(0, 0, T, 1);
+					for(let i = 0; i < 5; i++){
+						g.fillRect(r()*15 | 0, 1 + (r()*2 | 0), 1, 1);
+					}
+					ts.erba = c;
+					[c, g] = nuovaTile();
+					g.fillStyle = t.pietra;
+					g.fillRect(0, 0, T, T);
+					g.fillStyle = t.pietraScura;
+					g.fillRect(0, 7, T, 1);
+					g.fillRect(0, 15, T, 1);
+					g.fillRect(7, 0, 1, 7);
+					g.fillRect(15, 0, 1, 7);
+					g.fillRect(3, 8, 1, 7);
+					g.fillRect(11, 8, 1, 7);
+					g.fillStyle = "rgba(255,255,255,.3)";
+					g.fillRect(0, 0, 7, 1);
+					g.fillRect(8, 0, 7, 1);
+					g.fillRect(0, 8, 3, 1);
+					g.fillRect(4, 8, 7, 1);
+					g.fillRect(12, 8, 4, 1);
+					ts.pietra = c;
+					[c, g] = nuovaTile();
+					g.fillStyle = "#c8883e";
+					g.fillRect(0, 0, T, T);
+					g.fillStyle = "#8a5522";
+					g.fillRect(0, 0, T, 2);
+					g.fillRect(0, 14, T, 2);
+					g.fillRect(0, 0, 2, T);
+					g.fillRect(14, 0, 2, T);
+					for(let i = 2; i < 14; i++){
+						g.fillRect(i, i, 1, 1);
+						g.fillRect(15 - i, i, 1, 1);
+					}
+					g.fillStyle = "#ebb066";
+					g.fillRect(2, 2, 12, 1);
+					g.fillStyle = "#ffe08a";
+					g.fillRect(7, 7, 2, 2);
+					ts.cassa = c;
+					[c, g] = nuovaTile();
+					g.fillStyle = "#b9773a";
+					g.fillRect(0, 0, T, 5);
+					g.fillStyle = "#e8a862";
+					g.fillRect(0, 0, T, 1);
+					g.fillStyle = "#7a4a20";
+					g.fillRect(0, 5, T, 1);
+					g.fillRect(5, 1, 1, 4);
+					g.fillRect(12, 1, 1, 4);
+					g.fillRect(3, 6, 2, 4);
+					g.fillRect(11, 6, 2, 4);
+					ts.pedana = c;
+					[c, g] = nuovaTile();
+					for(let i = 0; i < 4; i++){
+						g.fillStyle = "#c9d1d9";
+						g.beginPath();
+						g.moveTo(i*4, 13);
+						g.lineTo(i*4 + 2, 2);
+						g.lineTo(i*4 + 4, 13);
+						g.fill();
+						g.fillStyle = "#ffffff";
+						g.fillRect(i*4 + 1, 7, 1, 5);
+					}
+					g.fillStyle = "#596270";
+					g.fillRect(0, 13, T, 3);
+					ts.punte = c;
+					ts.molla = [];
+					for(let f = 0; f < 2; f++){
+						[c, g] = nuovaTile();
+						const cima = f ? 10 : 6;
+						g.fillStyle = "#3a3f4a";
+						g.fillRect(1, 13, 14, 3);
+						g.fillStyle = "#c9d1d9";
+						for(let y = cima + 2; y < 13; y += 2){
+							g.fillRect(3, y, 10, 1);
+						}
+						g.fillStyle = "#8a929e";
+						g.fillRect(3, cima + 2, 1, 13 - cima - 2);
+						g.fillRect(12, cima + 2, 1, 13 - cima - 2);
+						g.fillStyle = "#e8413c";
+						g.fillRect(1, cima, 14, 2);
+						g.fillStyle = "#ff9a8a";
+						g.fillRect(1, cima, 14, 1);
+						ts.molla.push(c);
+					}
+					return ts;
+				}
+				const TILESET = {};
+				const CIELO = {};
+				for(const k in TEMI){
+					TILESET[k] = creaTileset(TEMI[k]);
+					const gr = cx.createLinearGradient(0, 0, 0, VH);
+					gr.addColorStop(0, TEMI[k].cielo[0]);
+					gr.addColorStop(1, TEMI[k].cielo[1]);
+					CIELO[k] = gr;
+				}
+				const LIVELLI = [
+					{
+						nome: "Prato del Mattino", tema: "prato", w: 200,
+						costr(b){
+							b.terra(0, 36);
+							b.gemme(7, 10, 4);
+							b.pedana(12, 9, 4);
+							b.gemme(12, 8, 4);
+							b.lumaca(18);
+							b.cassa(22, 12, 2);
+							b.pedana(26, 8, 3);
+							b.piuma(27, 7);
+							b.lumaca(31);
+							b.blocco(34, 11, 2, 2);
+							b.gemme(37, 9, 3);
+							b.terra(40, 64);
+							b.lumaca(45);
+							b.lumaca(47);
+							b.blocco(50, 10, 3, 1);
+							b.gemme(50, 9, 3);
+							b.molla(56, 12);
+							b.gemme(55, 4, 3);
+							b.punte(59, 61, 12);
+							b.terra(68, 96);
+							b.lanterna(70, 12);
+							b.blocco(74, 12, 1, 1);
+							b.blocco(75, 11, 1, 2);
+							b.blocco(76, 10, 1, 3);
+							b.blocco(77, 9, 1, 4);
+							b.gemme(78, 7, 3);
+							b.lumaca(79);
+							b.blocco(81, 9, 1, 4);
+							b.blocco(82, 10, 1, 3);
+							b.blocco(83, 11, 1, 2);
+							b.blocco(84, 12, 1, 1);
+							b.ape(89, 8);
+							b.pedana(92, 10, 3);
+							b.cuore(93, 9);
+							b.mobile(99, 10, 3, 1, 0, 4);
+							b.gemme(101, 8, 3);
+							b.terra(107, 150);
+							b.riccio(113);
+							b.pedana(117, 10, 5);
+							b.gemme(117, 9, 5);
+							b.ape(122, 7);
+							b.cassa(127, 12, 3);
+							b.lumaca(134);
+							b.lumaca(137);
+							b.blocco(141, 9, 4, 1);
+							b.gemme(141, 8, 4);
+							b.riccio(146);
+							b.terra(154, 199, 3);
+							b.gemme(160, 9, 5);
+							b.ape(166, 7);
+							b.lumaca(172, 11);
+							b.portale(188, 10);
+						}
+					},
+					{
+						nome: "Grotta di Cristallo", tema: "grotta", w: 210,
+						costr(b){
+							b.blocco(0, 0, 210, 2);
+							b.terra(0, 30);
+							b.gemme(6, 11, 3);
+							b.riccio(12);
+							b.blocco(16, 10, 2, 1);
+							b.gemme(16, 9, 2);
+							b.punte(20, 22, 12);
+							b.lumaca(26);
+							b.pedana(32, 10, 2);
+							b.terra(35, 60);
+							b.cassa(38, 12, 2);
+							b.cassa(38, 11, 2);
+							b.riccio(44);
+							b.riccio(48);
+							b.blocco(50, 11, 1, 2);
+							b.blocco(52, 9, 1, 4);
+							b.gemme(52, 7, 1);
+							b.molla(56, 12);
+							b.gemme(56, 4, 1);
+							b.lanterna(58, 12);
+							b.mobile(63, 11, 2, 0, -1, 4);
+							b.mobile(68, 7, 2, 0, 1, 4);
+							b.gemme(66, 6, 2);
+							b.terra(73, 110);
+							b.ape(78, 8);
+							b.ape(85, 6);
+							b.punte(88, 90, 12);
+							b.pedana(87, 9, 5);
+							b.gemme(87, 8, 5);
+							b.riccio(95);
+							b.lumaca(100);
+							b.blocco(103, 10, 3, 1);
+							b.piuma(104, 9);
+							b.terra(115, 160);
+							b.cassa(118, 12, 3);
+							b.lumaca(124);
+							b.riccio(130);
+							b.ape(136, 9);
+							b.blocco(140, 11, 6, 1);
+							b.cuore(142, 10);
+							b.riccio(150);
+							b.riccio(154);
+							b.mobile(162, 10, 3, 1, 0, 5);
+							b.terra(171, 209);
+							b.gemme(176, 10, 6);
+							b.lumaca(182);
+							b.ape(188, 8);
+							b.portale(200, 11);
+						}
+					},
+					{
+						nome: "Bosco al Tramonto", tema: "tramonto", w: 230,
+						costr(b){
+							b.terra(0, 24);
+							b.gemme(6, 10, 3);
+							b.ape(14, 8);
+							b.lumaca(18);
+							b.terra(29, 40);
+							b.molla(38, 12);
+							b.pedana(42, 6, 4);
+							b.gemme(42, 5, 4);
+							b.terra(50, 75);
+							b.riccio(54);
+							b.ape(60, 9);
+							b.riccio(64);
+							b.punte(68, 70, 12);
+							b.blocco(72, 10, 3, 1);
+							b.piuma(73, 9);
+							b.mobile(77, 9, 2, 1, 0, 2);
+							b.terra(81, 120);
+							b.lanterna(83, 12);
+							b.cassa(88, 12, 2);
+							b.ape(94, 6);
+							b.ape(100, 9);
+							b.lumaca(104);
+							b.riccio(108);
+							b.lumaca(112);
+							b.blocco(116, 12, 1, 1);
+							b.blocco(117, 11, 1, 2);
+							b.blocco(118, 10, 1, 3);
+							b.pedana(122, 9, 2);
+							b.pedana(125, 8, 2);
+							b.terra(127, 160);
+							b.punte(132, 134, 12);
+							b.punte(140, 142, 12);
+							b.pedana(131, 9, 5);
+							b.gemme(131, 8, 5);
+							b.riccio(146);
+							b.ape(150, 7);
+							b.blocco(154, 10, 3, 1);
+							b.cuore(155, 9);
+							b.mobile(163, 10, 2, 0, -1, 3);
+							b.mobile(168, 7, 2, 1, 0, 2);
+							b.terra(173, 229);
+							b.lumaca(178);
+							b.lumaca(181);
+							b.riccio(186);
+							b.ape(190, 8);
+							b.cassa(192, 12, 2);
+							b.blocco(195, 12, 1, 1);
+							b.blocco(196, 11, 1, 2);
+							b.blocco(197, 10, 1, 3);
+							b.blocco(198, 9, 1, 4);
+							b.gemme(200, 6, 4);
+							b.riccio(206);
+							b.ape(212, 8);
+							b.portale(220, 11);
+						}
+					}
+				];
+				function costruisci(n){
+					const d = LIVELLI[n];
+					const L = {w: d.w, g: [], nemici: [], oggetti: [], piatt: [], lanterne: [], portale: null, tema: d.tema, nome: d.nome, molle: {}};
+					for(let y = 0; y < RIGHE; y++){
+						L.g.push(new Array(d.w).fill("."));
+					}
+					const metti = (x, y, c) => {
+						if(x >= 0 && x < d.w && y >= 0 && y < RIGHE){
+							L.g[y][x] = c;
+						}
+					};
+					const nemico = (tipo, x, y, raggio) => {
+						const dim = {lumaca: [14, 11, .35], riccio: [14, 10, .5], ape: [12, 10, .6]}[tipo];
+						const n = {tipo, w: dim[0], h: dim[1], vx: -dim[2], vy: 0, attivo: false, morto: null, tm: 0, t: (x*7)%60, via: false};
+						n.x = x*T + (T - n.w)/2;
+						n.y = (y + 1)*T - n.h;
+						n.x0 = n.x;
+						n.y0 = n.y;
+						n.r = (raggio || 3)*T;
+						L.nemici.push(n);
+					};
+					const b = {
+						terra(x0, x1, h = 2){
+							for(let x = x0; x <= x1; x++){
+								for(let y = RIGHE - h; y < RIGHE; y++){
+									metti(x, y, "#");
+								}
+							}
+						},
+						blocco(x, y, w = 1, h = 1, c = "="){
+							for(let i = 0; i < w; i++){
+								for(let j = 0; j < h; j++){
+									metti(x + i, y + j, c);
+								}
+							}
+						},
+						pedana(x, y, w){
+							for(let i = 0; i < w; i++){
+								metti(x + i, y, "-");
+							}
+						},
+						punte(x0, x1, y){
+							for(let x = x0; x <= x1; x++){
+								metti(x, y, "^");
+							}
+						},
+						molla(x, y){
+							metti(x, y, "J");
+						},
+						cassa(x, y, w = 1){
+							for(let i = 0; i < w; i++){
+								metti(x + i, y, "X");
+							}
+						},
+						gemme(x, y, n = 1){
+							for(let i = 0; i < n; i++){
+								L.oggetti.push({tipo: "gemma", x: (x + i)*T + 4, y: y*T + 3, w: 8, h: 10});
+							}
+						},
+						cuore(x, y){
+							L.oggetti.push({tipo: "cuore", x: x*T + 4, y: y*T + 4, w: 8, h: 8});
+						},
+						piuma(x, y){
+							L.oggetti.push({tipo: "ala", x: x*T + 4, y: y*T + 2, w: 8, h: 12});
+						},
+						lanterna(x, y){
+							L.lanterne.push({tx: x, x: x*T, y: (y - 1)*T, w: 16, h: 32, accesa: false});
+						},
+						portale(x, y){
+							L.portale = {x: x*T - 4, y: y*T, w: 24, h: 32};
+						},
+						lumaca(x, y = 12){
+							nemico("lumaca", x, y);
+						},
+						riccio(x, y = 12){
+							nemico("riccio", x, y);
+						},
+						ape(x, y, r = 3){
+							nemico("ape", x, y, r);
+						},
+						mobile(x, y, w, ddx, ddy, dist){
+							L.piatt.push({x0: x*T, y0: y*T, x: x*T, y: y*T, w: w*T, h: 6, ddx, ddy, dist: dist*T, t: 0, dx: 0, dy: 0});
+						}
+					};
+					d.costr(b);
+					return L;
+				}
+				const G = {stato: "titolo", liv: 0, punti: 0, gemme: 0, vite: 3, cuori: 3, tempo: 300, check: null, record: 0, pausa: false, timer: 0, cam: 0, scossa: 0, muto: false, frame: 0, combo: 0, ala: false};
+				let L = null, P = null;
+				let particelle = [], testi = [];
+				try{
+					G.record = parseInt(localStorage.getItem("rufo_record") || "0", 10) || 0;
+				}catch(e){
+				}
+				function salvaRecord(){
+					if(G.punti > G.record){
+						G.record = G.punti;
+						try{
+							localStorage.setItem("rufo_record", String(G.record));
+						}catch(e){
+						}
+					}
+				}
+				let actx = null, bufRumore = null;
+				function sbloccaAudio(){
+					try{
+						if(!actx){
+							actx = new (window.AudioContext || window.webkitAudioContext)();
+							bufRumore = actx.createBuffer(1, actx.sampleRate*.4, actx.sampleRate);
+							const d = bufRumore.getChannelData(0);
+							for(let i = 0; i < d.length; i++){
+								d[i] = Math.random()*2 - 1;
+							}
+						}
+						if(actx.state === "suspended"){
+							actx.resume();
+						}
+					}catch(e){
+					}
+				}
+				function tono(tipo, f0, f1, dur, vol, rit = 0){
+					if(!actx || G.muto){
+						return;
+					}
+					const t = actx.currentTime + rit;
+					const o = actx.createOscillator(), g = actx.createGain();
+					o.type = tipo;
+					o.frequency.setValueAtTime(f0, t);
+					if(f1){
+						o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+					}
+					g.gain.setValueAtTime(vol, t);
+					g.gain.exponentialRampToValueAtTime(.001, t + dur);
+					o.connect(g);
+					g.connect(actx.destination);
+					o.start(t);
+					o.stop(t + dur + .02);
+				}
+				function rumore(dur, vol){
+					if(!actx || G.muto){
+						return;
+					}
+					const t = actx.currentTime;
+					const s = actx.createBufferSource(), g = actx.createGain(), f = actx.createBiquadFilter();
+					s.buffer = bufRumore;
+					f.type = "lowpass";
+					f.frequency.value = 1400;
+					g.gain.setValueAtTime(vol, t);
+					g.gain.exponentialRampToValueAtTime(.001, t + dur);
+					s.connect(f);
+					f.connect(g);
+					g.connect(actx.destination);
+					s.start(t);
+					s.stop(t + dur);
+				}
+				function arpeggio(note, tipo, passo, vol){
+					note.forEach((f, i) => tono(tipo, f, 0, passo*1.6, vol, i*passo));
+				}
+				const SUONI = {
+					salto: () => tono("square", 240, 560, .14, .06),
+					doppio: () => tono("triangle", 520, 1200, .16, .12),
+					gemma: () => {
+						tono("triangle", 1046, 2093, .09, .1);
+						tono("sine", 2637, 0, .12, .06, .06);
+					},
+					schiaccia: () => tono("square", 220, 70, .12, .08),
+					danno: () => tono("sawtooth", 420, 90, .35, .08),
+					molla: () => tono("triangle", 180, 900, .3, .14),
+					rompi: () => {
+						rumore(.2, .25);
+						tono("square", 160, 60, .12, .05);
+					},
+					tonfo: () => {
+						rumore(.12, .2);
+						tono("sine", 130, 40, .2, .25);
+					},
+					picchiata: () => tono("triangle", 900, 300, .15, .08),
+					ala: () => arpeggio([523, 659, 784, 1046, 1318], "triangle", .06, .1),
+					vita: () => arpeggio([784, 988, 1175, 1568, 1976], "square", .07, .05),
+					cuore: () => arpeggio([660, 880, 1320], "sine", .07, .12),
+					check: () => arpeggio([392, 523, 784], "triangle", .09, .12),
+					morte: () => arpeggio([494, 440, 392, 349, 294, 247], "square", .13, .05),
+					vittoria: () => arpeggio([392, 494, 587, 784, 587, 784, 988], "square", .1, .05),
+					fine: () => arpeggio([523, 659, 784, 1046, 784, 880, 1046, 1318], "triangle", .13, .12),
+					gameover: () => arpeggio([392, 330, 262, 196], "triangle", .25, .14),
+					pausa: () => tono("square", 880, 0, .08, .05),
+					allarme: () => arpeggio([1046, 1046, 1046], "square", .12, .04)
+				};
+				function suono(n){
+					try{
+						SUONI[n]();
+					}catch(e){
+					}
+				}
+				const MAPPA = {
+					sx: ["ArrowLeft", "KeyA"],
+					dx: ["ArrowRight", "KeyD"],
+					giu: ["ArrowDown", "KeyS"],
+					salta: ["Space", "KeyZ", "ArrowUp", "KeyW", "KeyK"],
+					corri: ["ShiftLeft", "ShiftRight", "KeyX", "KeyJ"]
+				};
+				const DA_CODICE = {};
+				for(const a in MAPPA){
+					for(const c of MAPPA[a]){
+						DA_CODICE[c] = a;
+					}
+				}
+				const codici = new Set();
+				const tocco = {sx: false, dx: false, giu: false, salta: false, corri: false};
+				const pad = {sx: false, dx: false, giu: false, salta: false, corri: false, start: false};
+				const ev = {salta: false, giu: false};
+				function attivo(a){
+					return tocco[a] || pad[a] || MAPPA[a].some(c => codici.has(c));
+				}
+				addEventListener("keydown", e => {
+					sbloccaAudio();
+					const a = DA_CODICE[e.code];
+					if(a || e.code === "Enter" || e.code === "Escape" || e.code === "KeyP"){
+						e.preventDefault();
+					}
+					if(e.repeat){
+						return;
+					}
+					if(a){
+						codici.add(e.code);
+						if(a === "salta"){
+							ev.salta = true;
+						}
+						if(a === "giu"){
+							ev.giu = true;
+						}
+					}
+					if(e.code === "Enter" || (e.code === "Space" && G.stato !== "gioco")){
+						azioneInvio();
+					}else if(e.code === "KeyP" || e.code === "Escape"){
+						alternaPausa();
+					}else if(e.code === "KeyM"){
+						alternaAudio();
+					}
+				});
+				addEventListener("keyup", e => codici.delete(e.code));
+				addEventListener("blur", () => {
+					codici.clear();
+					if(G.stato === "gioco" && !G.pausa){
+						alternaPausa();
+					}
+				});
+				document.addEventListener("visibilitychange", () => {
+					if(document.hidden && G.stato === "gioco" && !G.pausa){
+						alternaPausa();
+					}
+				});
+				const puntatori = new Map();
+				const bottoni = [...zonaTouch.querySelectorAll("[data-k]")];
+				function chiaveDa(x, y){
+					const el = document.elementFromPoint(x, y);
+					const b = el && el.closest ? el.closest("[data-k]") : null;
+					return b ? b.dataset.k : null;
+				}
+				function aggiornaTocco(){
+					const s = {sx: false, dx: false, giu: false, salta: false, corri: false};
+					for(const k of puntatori.values()){
+						if(k){
+							s[k] = true;
+						}
+					}
+					if(s.salta && !tocco.salta){
+						ev.salta = true;
+						if(G.stato !== "gioco"){
+							azioneInvio();
+						}
+					}
+					if(s.giu && !tocco.giu){
+						ev.giu = true;
+					}
+					Object.assign(tocco, s);
+					for(const b of bottoni){
+						b.classList.toggle("premuto", !!s[b.dataset.k]);
+					}
+				}
+				zonaTouch.addEventListener("pointerdown", e => {
+					sbloccaAudio();
+					const c = e.target.closest ? e.target.closest("[data-c]") : null;
+					if(c){
+						e.preventDefault();
+						if(c.dataset.c === "pausa"){
+							if(G.pausa || G.stato === "gioco"){
+								alternaPausa();
+							}
+						}else{
+							alternaAudio();
+						}
+						return;
+					}
+					const k = chiaveDa(e.clientX, e.clientY);
+					if(!k){
+						return;
+					}
+					e.preventDefault();
+					try{
+						zonaTouch.setPointerCapture(e.pointerId);
+					}catch(err){
+					}
+					puntatori.set(e.pointerId, k);
+					aggiornaTocco();
+				});
+				zonaTouch.addEventListener("pointermove", e => {
+					if(puntatori.has(e.pointerId)){
+						puntatori.set(e.pointerId, chiaveDa(e.clientX, e.clientY));
+						aggiornaTocco();
+					}
+				});
+				const rilascia = e => {
+					if(puntatori.delete(e.pointerId)){
+						aggiornaTocco();
+					}
+				};
+				zonaTouch.addEventListener("pointerup", rilascia);
+				zonaTouch.addEventListener("pointercancel", rilascia);
+				zonaTouch.addEventListener("contextmenu", e => e.preventDefault());
+				schermo.addEventListener("pointerdown", () => {
+					sbloccaAudio();
+					azioneInvio();
+				});
+				addEventListener("touchstart", () => {
+					if(!touchAttivo){
+						touchAttivo = true;
+						adatta();
+						if(G.stato === "titolo"){
+							mostraTitolo();
+						}
+					}
+				}, {passive: true});
+				function leggiGamepad(){
+					const lista = navigator.getGamepads ? navigator.getGamepads() : [];
+					let gp = null;
+					for(const g of lista){
+						if(g){
+							gp = g;
+							break;
+						}
+					}
+					if(!gp){
+						pad.sx = pad.dx = pad.giu = pad.salta = pad.corri = pad.start = false;
+						return;
+					}
+					const b = i => !!(gp.buttons[i] && gp.buttons[i].pressed);
+					const ax = gp.axes[0] || 0, ay = gp.axes[1] || 0;
+					const salta = b(0) || b(1), giu = b(13) || ay > .6, start = b(9);
+					if(salta && !pad.salta){
+						ev.salta = true;
+						if(G.stato !== "gioco"){
+							azioneInvio();
+						}
+					}
+					if(giu && !pad.giu){
+						ev.giu = true;
+					}
+					if(start && !pad.start){
+						if(G.stato === "gioco"){
+							alternaPausa();
+						}else{
+							azioneInvio();
+						}
+					}
+					pad.sx = b(14) || ax < -.4;
+					pad.dx = b(15) || ax > .4;
+					pad.giu = giu;
+					pad.salta = salta;
+					pad.corri = b(2) || b(3);
+					pad.start = start;
+				}
+				function mostraPannello(html){
+					pannello.innerHTML = html;
+					pannello.classList.add("vis");
+				}
+				function nascondiPannello(){
+					pannello.classList.remove("vis");
+				}
+				function cifre(n, k){
+					return String(Math.max(0, n)).padStart(k, "0");
+				}
+				function mostraTitolo(){
+					G.stato = "titolo";
+					G.pausa = false;
+					L = costruisci(0);
+					P = null;
+					particelle = [];
+					testi = [];
+					const aiuto = touchAttivo ? "<b>◀ ▶</b> muovi · <b>SALTA</b> salta · tieni <b>CORRI</b> per correre<br><b>▼</b> in aria = picchiata (rompe le casse e stordisce i nemici)" : "<b>← →</b> muovi · <b>Z / Spazio / ↑</b> salta · <b>X / Shift</b> corri<br><b>↓</b> in aria = picchiata (rompe le casse) · <b>P</b> pausa · <b>M</b> audio";
+					mostraPannello("<h1>RUFO</h1><h2>e le gemme del bosco</h2><p class=\"lampeggia\">" + (touchAttivo ? "Tocca per giocare" : "Premi INVIO per giocare") + "</p><p class=\"aiuto\">" + aiuto + "<br>Salta sui nemici per batterli · attento al riccio: si batte solo con la picchiata<br>La piuma azzurra dà il doppio salto · 100 gemme = 1 vita</p><p>Record: <b>" + cifre(G.record, 6) + "</b></p>");
+				}
+				function azioneInvio(){
+					if(G.pausa){
+						alternaPausa();
+						return;
+					}
+					if(G.stato === "titolo"){
+						nuovaPartita();
+					}else if((G.stato === "gameover" || G.stato === "fine") && G.timer <= 0){
+						mostraTitolo();
+					}
+				}
+				function alternaPausa(){
+					if(G.stato !== "gioco"){
+						return;
+					}
+					G.pausa = !G.pausa;
+					suono("pausa");
+					if(G.pausa){
+						mostraPannello("<h3>PAUSA</h3><p class=\"lampeggia\">" + (touchAttivo ? "Tocca per continuare" : "Premi P o INVIO per continuare") + "</p>");
+					}else{
+						nascondiPannello();
+					}
+				}
+				function alternaAudio(){
+					G.muto = !G.muto;
+					const b = zonaTouch.querySelector("[data-c=\"audio\"]");
+					if(b){
+						b.style.opacity = G.muto ? .4 : 1;
+					}
+				}
+				function nuovaPartita(){
+					G.punti = 0;
+					G.gemme = 0;
+					G.vite = 3;
+					G.liv = 0;
+					G.check = null;
+					G.ala = false;
+					avviaLivello(false);
+				}
+				function terraSotto(col){
+					let ty = RIGHE - 1;
+					while(ty > 0 && solido(tile(col, ty - 1))){
+						ty--;
+					}
+					return ty*T;
+				}
+				function avviaLivello(daCheck){
+					L = costruisci(G.liv);
+					particelle = [];
+					testi = [];
+					let sx = 2*T + 3;
+					if(daCheck && G.check && G.check.liv === G.liv){
+						sx = G.check.tx*T + 3;
+						for(const l of L.lanterne){
+							if(l.tx === G.check.tx){
+								l.accesa = true;
+							}
+						}
+					}else{
+						G.check = null;
+					}
+					P = nuovoRufo(sx, terraSotto(Math.floor(sx/T)) - 13);
+					P.ala = G.ala;
+					G.cuori = 3;
+					G.tempo = 300;
+					G.frame = 0;
+					G.combo = 0;
+					G.cam = Math.max(0, Math.min(L.w*T - VW, P.x - VW*.4));
+					G.stato = "intro";
+					G.timer = 130;
+					mostraPannello("<h3>LIVELLO " + (G.liv + 1) + "</h3><p style=\"font-size:1.4em\">" + L.nome + "</p><p>Rufo × " + G.vite + "</p>");
+				}
+				function nuovoRufo(x, y){
+					return {x, y, w: 10, h: 13, vx: 0, vy: 0, dir: 0, aterra: true, coyote: 0, bufSalto: 0, ala: false, doppio: false, picchiata: false, sospeso: 0, invuln: 0, anim: 0, piatt: null, morto: false, fondoPrima: 0, entra: 0, spinta: false};
+				}
+				function tile(tx, ty){
+					if(tx < 0 || tx >= L.w){
+						return "=";
+					}
+					if(ty < 0 || ty >= RIGHE){
+						return ".";
+					}
+					return L.g[ty][tx];
+				}
+				function solido(c){
+					return c === "#" || c === "=" || c === "X" || c === "^";
+				}
+				function sovrapp(a, b){
+					return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+				}
+				function muoviX(o, dx){
+					o.x += dx;
+					const y0 = Math.floor(o.y/T), y1 = Math.floor((o.y + o.h - .01)/T);
+					if(dx > 0){
+						const tx = Math.floor((o.x + o.w - .01)/T);
+						for(let y = y0; y <= y1; y++){
+							if(solido(tile(tx, y))){
+								o.x = tx*T - o.w;
+								return true;
+							}
+						}
+					}else if(dx < 0){
+						const tx = Math.floor(o.x/T);
+						for(let y = y0; y <= y1; y++){
+							if(solido(tile(tx, y))){
+								o.x = (tx + 1)*T;
+								return true;
+							}
+						}
+					}
+					return false;
+				}
+				function muoviY(o, dy){
+					const fondoPrima = o.y + o.h;
+					o.y += dy;
+					const x0 = Math.floor(o.x/T), x1 = Math.floor((o.x + o.w - .01)/T);
+					if(dy > 0){
+						const ty = Math.floor((o.y + o.h - .01)/T);
+						for(let x = x0; x <= x1; x++){
+							const c = tile(x, ty);
+							if(solido(c) || (c === "-" && fondoPrima <= ty*T + .5)){
+								o.y = ty*T - o.h;
+								o.vy = 0;
+								return {lato: "giu", ty};
+							}
+							const sy = ty*T + 6;
+							if(c === "J" && fondoPrima <= sy + .5 && o.y + o.h >= sy){
+								o.y = sy - o.h;
+								o.vy = 0;
+								return {lato: "giu", ty, molla: x + "," + ty};
+							}
+						}
+					}else if(dy < 0){
+						const ty = Math.floor(o.y/T);
+						for(let x = x0; x <= x1; x++){
+							if(solido(tile(x, ty))){
+								o.y = (ty + 1)*T;
+								o.vy = 0;
+								return {lato: "su", ty};
+							}
+						}
+					}
+					return null;
+				}
+				function particella(x, y, vx, vy, col, vita = 30, s = 2, g = .15){
+					particelle.push({x, y, vx, vy, col, vita, s, g});
+				}
+				function polvere(x, y, n = 5){
+					for(let i = 0; i < n; i++){
+						particella(x + (Math.random() - .5)*8, y, (Math.random() - .5)*1.6, -Math.random()*1.2, "rgba(255,255,255,.75)", 18, 2, .02);
+					}
+				}
+				function testo(x, y, t){
+					testi.push({x, y, t, vita: 50});
+				}
+				function punti(n, x, y){
+					G.punti += n;
+					if(x !== undefined){
+						testo(x, y, String(n));
+					}
+				}
+				function prendiGemma(x, y){
+					G.gemme++;
+					punti(50);
+					suono("gemma");
+					for(let i = 0; i < 6; i++){
+						const a = i/6*Math.PI*2;
+						particella(x, y, Math.cos(a)*1.5, Math.sin(a)*1.5, "#a4f4ff", 16, 2, 0);
+					}
+					if(G.gemme >= 100){
+						G.gemme -= 100;
+						G.vite++;
+						suono("vita");
+						testo(x, y - 8, "1 VITA!");
+					}
+				}
+				function rompiCassa(x, y){
+					L.g[y][x] = ".";
+					suono("rompi");
+					punti(50, x*T + 8, y*T);
+					for(let i = 0; i < 8; i++){
+						particella(x*T + 8, y*T + 8, (Math.random() - .5)*4, -Math.random()*4 - 1, i%2 ? "#c8883e" : "#8a5522", 45, 3, .25);
+					}
+					for(let i = 0; i < 2; i++){
+						L.oggetti.push({tipo: "gemma", x: x*T + 4, y: y*T + 2, w: 8, h: 10, fisica: true, vx: i ? 1.1 : -1.1, vy: -3.5, attesa: 12});
+					}
+				}
+				function uccidi(n, modo, combo){
+					n.morto = modo;
+					n.tm = 40;
+					if(modo === "vola"){
+						n.vy = -3.5;
+						n.vx = (n.x < P.x ? -1 : 1)*.8;
+					}
+					const molt = combo ? Math.min(8, 1 << Math.min(3, G.combo)) : 2;
+					punti(100*molt, n.x + n.w/2, n.y - 4);
+					if(combo){
+						G.combo++;
+					}
+					suono("schiaccia");
+				}
+				function danno(){
+					const p = P;
+					if(p.invuln > 0 || G.stato !== "gioco"){
+						return;
+					}
+					if(p.ala){
+						p.ala = false;
+						for(let i = 0; i < 8; i++){
+							particella(p.x + 5, p.y + 4, (Math.random() - .5)*3, -Math.random()*2, "#6fd3ff", 40, 2, .05);
+						}
+					}else{
+						G.cuori--;
+					}
+					suono("danno");
+					p.invuln = 100;
+					p.vy = -3.5;
+					p.vx = p.dir ? 1.5 : -1.5;
+					p.picchiata = false;
+					p.piatt = null;
+					G.scossa = 8;
+					if(G.cuori <= 0){
+						muori();
+					}
+				}
+				function muori(){
+					if(G.stato !== "gioco"){
+						return;
+					}
+					G.stato = "morte";
+					G.timer = 150;
+					P.morto = true;
+					P.vy = -5.5;
+					P.vx = 0;
+					G.ala = false;
+					suono("morte");
+				}
+				function aggiornaPiattaforme(){
+					for(const pl of L.piatt){
+						pl.t++;
+						const s = (1 - Math.cos(pl.t*.022))/2*pl.dist;
+						const nx = pl.x0 + pl.ddx*s, ny = pl.y0 + pl.ddy*s;
+						pl.dx = nx - pl.x;
+						pl.dy = ny - pl.y;
+						pl.x = nx;
+						pl.y = ny;
+					}
+				}
+				function aggiornaRufo(){
+					const p = P;
+					const inp = {sx: attivo("sx"), dx: attivo("dx"), salta: attivo("salta"), corri: attivo("corri")};
+					if(p.invuln > 0){
+						p.invuln--;
+					}
+					if(p.piatt){
+						const pl = p.piatt;
+						if(p.x + p.w > pl.x && p.x < pl.x + pl.w){
+							muoviX(p, pl.dx);
+							p.y = pl.y - p.h;
+						}else{
+							p.piatt = null;
+						}
+					}
+					let dir = (inp.dx ? 1 : 0) - (inp.sx ? 1 : 0);
+					if(p.picchiata){
+						dir = 0;
+					}
+					const max = inp.corri ? 2.7 : 1.6;
+					if(dir !== 0){
+						if(Math.sign(p.vx) === -dir && p.aterra){
+							p.vx += dir*.22;
+							if(Math.abs(p.vx) > 1.2 && G.frame%4 === 0){
+								polvere(p.x + 5, p.y + p.h, 1);
+							}
+						}else{
+							p.vx += dir*(p.aterra ? .11 : .08);
+						}
+						if(Math.abs(p.vx) > max){
+							p.vx = Math.sign(p.vx)*Math.max(max, Math.abs(p.vx) - .06);
+						}
+						p.dir = dir > 0 ? 0 : 1;
+					}else{
+						const f = p.aterra ? .12 : .03;
+						if(Math.abs(p.vx) <= f){
+							p.vx = 0;
+						}else{
+							p.vx -= Math.sign(p.vx)*f;
+						}
+					}
+					if(p.bufSalto > 0){
+						p.bufSalto--;
+					}
+					if(p.coyote > 0){
+						p.coyote--;
+					}
+					if(ev.salta){
+						p.bufSalto = 7;
+						ev.salta = false;
+					}
+					if(p.bufSalto > 0 && !p.picchiata){
+						if(p.aterra || p.coyote > 0){
+							p.vy = -(4.3 + Math.abs(p.vx)*.45);
+							p.aterra = false;
+							p.coyote = 0;
+							p.bufSalto = 0;
+							p.piatt = null;
+							suono("salto");
+						}else if(p.ala && !p.doppio){
+							p.vy = -4.4;
+							p.doppio = true;
+							p.bufSalto = 0;
+							suono("doppio");
+							for(let i = 0; i < 6; i++){
+								particella(p.x + 5, p.y + p.h, (Math.random() - .5)*2, Math.random(), "#e8f8ff", 20, 2, 0);
+							}
+						}
+					}
+					if(ev.giu){
+						ev.giu = false;
+						if(!p.aterra && !p.picchiata){
+							p.picchiata = true;
+							p.sospeso = 9;
+							p.vx = 0;
+							p.vy = 0;
+							p.spinta = false;
+							suono("picchiata");
+						}
+					}
+					if(p.picchiata){
+						if(p.sospeso > 0){
+							p.sospeso--;
+							p.vy = 0;
+						}else{
+							p.vy = 7;
+							if(G.frame%2 === 0){
+								particella(p.x + 5, p.y, 0, -.5, "rgba(255,255,255,.6)", 10, 2, 0);
+							}
+						}
+					}else{
+						if(p.vy >= 0){
+							p.spinta = false;
+						}
+						const g = (p.vy < 0 && (inp.salta || p.spinta)) ? .2 : .42;
+						p.vy = Math.min(p.vy + g, 6.5);
+					}
+					if(muoviX(p, p.vx)){
+						p.vx = 0;
+					}
+					const eraATerra = p.aterra;
+					p.fondoPrima = p.y + p.h;
+					p.aterra = false;
+					const r = muoviY(p, p.vy);
+					if(r && r.lato === "giu"){
+						p.aterra = true;
+						p.doppio = false;
+						p.coyote = 6;
+						G.combo = 0;
+						if(r.molla){
+							p.vy = -7.2;
+							p.spinta = true;
+							p.aterra = false;
+							p.coyote = 0;
+							p.picchiata = false;
+							L.molle[r.molla] = 14;
+							suono("molla");
+						}else if(p.picchiata){
+							atterraggioPicchiata(r.ty);
+						}else if(!eraATerra){
+							polvere(p.x + 5, p.y + p.h, 3);
+						}
+					}else if(r && r.lato === "su"){
+						suono("schiaccia");
+					}
+					if(!p.aterra && p.vy >= 0){
+						for(const pl of L.piatt){
+							if(p.x + p.w > pl.x && p.x < pl.x + pl.w && p.fondoPrima <= pl.y + 2 + Math.abs(pl.dy) && p.y + p.h >= pl.y){
+								p.y = pl.y - p.h;
+								p.vy = 0;
+								p.aterra = true;
+								p.piatt = pl;
+								p.doppio = false;
+								p.coyote = 6;
+								G.combo = 0;
+								if(p.picchiata){
+									p.picchiata = false;
+									G.scossa = 4;
+									suono("tonfo");
+								}
+								break;
+							}
+						}
+					}else if(!p.aterra || p.vy < 0){
+						p.piatt = null;
+					}
+					if(p.aterra && Math.abs(p.vx) > .15){
+						p.anim += Math.abs(p.vx)*.13;
+					}
+					const tx0 = Math.floor((p.x - 1)/T), tx1 = Math.floor((p.x + p.w + 1)/T);
+					const ty0 = Math.floor((p.y - 1)/T), ty1 = Math.floor((p.y + p.h + 1)/T);
+					for(let ty = ty0; ty <= ty1; ty++){
+						for(let tx = tx0; tx <= tx1; tx++){
+							if(tile(tx, ty) === "^"){
+								danno();
+							}
+						}
+					}
+					if(p.y > VH + 24){
+						G.cuori = 0;
+						muori();
+					}
+				}
+				function atterraggioPicchiata(ty){
+					const p = P;
+					p.picchiata = false;
+					G.scossa = 8;
+					suono("tonfo");
+					polvere(p.x + 5, p.y + p.h, 8);
+					const x0 = Math.floor(p.x/T), x1 = Math.floor((p.x + p.w - .01)/T);
+					let rotta = false;
+					for(let x = x0; x <= x1; x++){
+						if(tile(x, ty) === "X"){
+							rompiCassa(x, ty);
+							rotta = true;
+						}
+					}
+					if(rotta){
+						p.picchiata = true;
+						p.sospeso = 0;
+						p.aterra = false;
+					}
+					for(const n of L.nemici){
+						if(n.attivo && !n.morto && Math.abs((n.x + n.w/2) - (p.x + p.w/2)) < 42 && Math.abs((n.y + n.h) - (p.y + p.h)) < 12){
+							uccidi(n, "vola", false);
+						}
+					}
+				}
+				function aggiornaNemici(){
+					const p = P;
+					for(const n of L.nemici){
+						if(!n.attivo){
+							if(n.x < G.cam + VW + 40){
+								n.attivo = true;
+							}else{
+								continue;
+							}
+						}
+						n.t++;
+						if(n.morto){
+							if(n.morto === "schiaccia"){
+								if(--n.tm <= 0){
+									n.via = true;
+								}
+							}else{
+								n.vy += .3;
+								n.y += n.vy;
+								n.x += n.vx;
+								if(n.y > VH + 40){
+									n.via = true;
+								}
+							}
+							continue;
+						}
+						if(n.tipo === "ape"){
+							n.x += n.vx;
+							if(Math.abs(n.x - n.x0) > n.r){
+								n.x = n.x0 + Math.sign(n.x - n.x0)*n.r;
+								n.vx = -n.vx;
+							}
+							n.y = n.y0 + Math.sin(n.t*.06)*10;
+						}else{
+							n.vy = Math.min(n.vy + .3, 6);
+							if(muoviX(n, n.vx)){
+								n.vx = -n.vx;
+							}
+							const r = muoviY(n, n.vy);
+							if(n.tipo === "riccio" && r && r.lato === "giu"){
+								const fx = n.vx > 0 ? n.x + n.w + 1 : n.x - 1;
+								const c = tile(Math.floor(fx/T), Math.floor((n.y + n.h + 2)/T));
+								if(!solido(c) && c !== "-" && c !== "J"){
+									n.vx = -n.vx;
+								}
+							}
+							if(n.y > VH + 40){
+								n.via = true;
+							}
+						}
+						if(G.stato === "gioco" && !p.morto && sovrapp(p, n)){
+							const sopra = (p.vy > 0 || p.picchiata) && p.fondoPrima <= n.y + 7;
+							if(sopra && (n.tipo !== "riccio" || p.picchiata)){
+								uccidi(n, n.tipo === "lumaca" ? "schiaccia" : "vola", true);
+								if(p.picchiata){
+									p.picchiata = false;
+									p.vy = -3;
+								}else{
+									p.vy = attivo("salta") ? -5.4 : -3.6;
+								}
+								p.spinta = attivo("salta");
+							}else if(sopra){
+								danno();
+								p.vy = -4.5;
+							}else{
+								danno();
+							}
+						}
+					}
+					if(G.frame%30 === 0){
+						L.nemici = L.nemici.filter(n => !n.via && n.x > G.cam - 400);
+					}
+				}
+				function aggiornaOggetti(){
+					const p = P;
+					for(const o of L.oggetti){
+						if(o.fisica){
+							if(o.attesa > 0){
+								o.attesa--;
+							}
+							o.vy = Math.min(o.vy + .25, 5);
+							o.y += o.vy;
+							const ty = Math.floor((o.y + o.h)/T), tx = Math.floor((o.x + 4)/T);
+							if(o.vy > 0 && solido(tile(tx, ty))){
+								o.y = ty*T - o.h;
+								o.vy = o.vy > 1.5 ? -o.vy*.45 : 0;
+								o.vx *= .7;
+							}
+							o.x += o.vx;
+							const lx = Math.floor((o.x + (o.vx > 0 ? 8 : 0))/T);
+							if(solido(tile(lx, Math.floor((o.y + 5)/T)))){
+								o.vx = -o.vx;
+								o.x += o.vx*2;
+							}
+							if(o.y > VH + 20){
+								o.via = true;
+							}
+						}
+						if(o.via || (o.attesa > 0) || !sovrapp(p, o)){
+							continue;
+						}
+						o.via = true;
+						if(o.tipo === "gemma"){
+							prendiGemma(o.x + 4, o.y + 5);
+						}else if(o.tipo === "cuore"){
+							if(G.cuori < 3){
+								G.cuori++;
+								testo(o.x + 4, o.y, "+♥");
+							}else{
+								punti(500, o.x + 4, o.y);
+							}
+							suono("cuore");
+						}else if(o.tipo === "ala"){
+							if(p.ala){
+								punti(500, o.x + 4, o.y);
+							}else{
+								punti(300, o.x + 4, o.y);
+							}
+							p.ala = true;
+							suono("ala");
+						}
+					}
+					L.oggetti = L.oggetti.filter(o => !o.via);
+					for(const l of L.lanterne){
+						if(!l.accesa && sovrapp(p, l)){
+							l.accesa = true;
+							G.check = {liv: G.liv, tx: l.tx};
+							suono("check");
+							testo(l.x + 8, l.y - 4, "TAPPA!");
+						}
+					}
+					if(L.portale && sovrapp(p, {x: L.portale.x + 6, y: L.portale.y, w: 12, h: 32})){
+						G.stato = "vittoria";
+						G.timer = 90;
+						G.ala = p.ala;
+						p.vx = 0;
+						p.entra = 0;
+						suono("vittoria");
+					}
+				}
+				function aggiornaCamera(){
+					const ob = P.x + P.w/2 - VW*.42 + P.vx*10;
+					G.cam += (ob - G.cam)*.1;
+					G.cam = Math.max(0, Math.min(L.w*T - VW, G.cam));
+				}
+				function aggiornaEffetti(){
+					for(const q of particelle){
+						q.x += q.vx;
+						q.y += q.vy;
+						q.vy += q.g;
+						q.vita--;
+					}
+					particelle = particelle.filter(q => q.vita > 0);
+					for(const t of testi){
+						t.y -= .5;
+						t.vita--;
+					}
+					testi = testi.filter(t => t.vita > 0);
+					for(const k in L.molle){
+						if(L.molle[k] > 0){
+							L.molle[k]--;
+						}
+					}
+					if(G.scossa > 0){
+						G.scossa--;
+					}
+				}
+				function passo(){
+					G.frame++;
+					if(G.stato === "titolo"){
+						G.cam = (G.frame*.6)%(L.w*T - VW);
+						aggiornaPiattaforme();
+						return;
+					}
+					if(G.stato === "intro"){
+						if(--G.timer <= 0){
+							G.stato = "gioco";
+							nascondiPannello();
+						}
+						aggiornaCamera();
+						return;
+					}
+					if(G.stato === "gameover" || G.stato === "fine"){
+						if(G.timer > 0){
+							G.timer--;
+						}
+						aggiornaEffetti();
+						return;
+					}
+					if(G.stato === "gioco"){
+						if(G.frame%60 === 0){
+							G.tempo--;
+							if(G.tempo === 60){
+								suono("allarme");
+							}
+							if(G.tempo <= 0){
+								G.cuori = 0;
+								muori();
+							}
+						}
+						aggiornaPiattaforme();
+						aggiornaRufo();
+						if(G.stato === "gioco"){
+							aggiornaNemici();
+							aggiornaOggetti();
+						}
+						aggiornaCamera();
+					}else if(G.stato === "morte"){
+						const p = P;
+						if(G.timer < 125){
+							p.vy = Math.min(p.vy + .25, 6);
+							p.y += p.vy;
+						}
+						if(--G.timer <= 0){
+							G.vite--;
+							if(G.vite <= 0){
+								salvaRecord();
+								G.stato = "gameover";
+								G.timer = 50;
+								suono("gameover");
+								mostraPannello("<h3>PARTITA FINITA</h3><p>Punti: <b>" + cifre(G.punti, 6) + "</b></p><p>Record: <b>" + cifre(G.record, 6) + "</b></p><p class=\"lampeggia\">" + (touchAttivo ? "Tocca per continuare" : "Premi INVIO") + "</p>");
+							}else{
+								avviaLivello(true);
+							}
+						}
+					}else if(G.stato === "vittoria"){
+						const p = P;
+						const centro = L.portale.x + 12 - p.w/2;
+						p.x += (centro - p.x)*.1;
+						p.entra = Math.min(60, p.entra + 1);
+						if(G.tempo > 0){
+							const k = Math.min(G.tempo, 2);
+							G.tempo -= k;
+							G.punti += k*10;
+							if(G.frame%4 === 0){
+								suono("pausa");
+							}
+						}else if(--G.timer <= 0){
+							G.liv++;
+							G.check = null;
+							if(G.liv >= LIVELLI.length){
+								salvaRecord();
+								G.stato = "fine";
+								G.timer = 60;
+								suono("fine");
+								mostraPannello("<h3>HAI VINTO!</h3><p>Rufo ha ritrovato tutte le gemme del bosco.</p><p>Punti: <b>" + cifre(G.punti, 6) + "</b> · Record: <b>" + cifre(G.record, 6) + "</b></p><p class=\"lampeggia\">" + (touchAttivo ? "Tocca per continuare" : "Premi INVIO") + "</p>");
+							}else{
+								avviaLivello(false);
+							}
+						}
+						aggiornaCamera();
+					}
+					aggiornaEffetti();
+				}
+				const NUVOLE = [[20, 30, 1], [170, 55, .8], [300, 22, 1.2], [430, 60, .9], [560, 35, 1]];
+				const CRISTALLI = [];
+				{
+					const r = rng(99);
+					for(let i = 0; i < 40; i++){
+						CRISTALLI.push([r()*700, 30 + r()*170, r()*6]);
+					}
+				}
+				function nuvola(x, y, s){
+					cx.fillStyle = "rgba(255,255,255,.92)";
+					cx.fillRect(x, y + 6*s, 48*s, 10*s);
+					cx.fillRect(x + 8*s, y, 20*s, 10*s);
+					cx.fillRect(x + 22*s, y + 2*s, 18*s, 8*s);
+					cx.fillStyle = "rgba(190,225,255,.9)";
+					cx.fillRect(x, y + 14*s, 48*s, 2*s);
+				}
+				function disegnaSfondo(tema, cam){
+					const t = TEMI[tema];
+					cx.fillStyle = CIELO[tema];
+					cx.fillRect(0, 0, VW, VH);
+					if(tema === "prato"){
+						cx.fillStyle = "#fff6c8";
+						cx.beginPath();
+						cx.arc(VW - 50, 44, 16, 0, Math.PI*2);
+						cx.fill();
+						for(const [nx, ny, s] of NUVOLE){
+							const w = VW + 140;
+							const x = ((nx - cam*.12 - G.frame*.05)%w + w)%w - 70;
+							nuvola(Math.round(x), ny, s);
+						}
+						cx.fillStyle = t.lontano;
+						for(let x = 0; x < VW; x += 2){
+							const u = x + cam*.25;
+							const h = 62 + 18*Math.sin(u*.013) + 8*Math.sin(u*.031);
+							cx.fillRect(x, VH - h, 2, h);
+						}
+						cx.fillStyle = t.vicino;
+						for(let x = 0; x < VW; x += 2){
+							const u = x + cam*.5;
+							const h = 38 + 14*Math.sin(u*.021) + 6*Math.sin(u*.052);
+							cx.fillRect(x, VH - h, 2, h);
+						}
+					}else if(tema === "grotta"){
+						cx.fillStyle = t.lontano;
+						for(let x = 0; x < VW; x += 2){
+							const u = x + cam*.3;
+							const h1 = 40 + 14*Math.sin(u*.04) + 12*Math.abs(Math.sin(u*.11));
+							const h2 = 30 + 12*Math.sin(u*.03 + 2) + 10*Math.abs(Math.sin(u*.09));
+							cx.fillRect(x, 0, 2, h1);
+							cx.fillRect(x, VH - h2, 2, h2);
+						}
+						CRISTALLI.forEach(([kx, ky, f], i) => {
+							const w = VW + 40;
+							const x = ((kx - cam*.2)%w + w)%w - 20;
+							const a = .35 + .35*Math.sin(G.frame*.05 + f);
+							cx.fillStyle = i%3 ? "rgba(120,230,255," + a + ")" : "rgba(255,140,230," + a + ")";
+							cx.fillRect(Math.round(x), Math.round(ky), 2, 2);
+							cx.fillRect(Math.round(x) - 1, Math.round(ky) + 2, 4, 1);
+						});
+						cx.fillStyle = t.vicino;
+						for(let x = 0; x < VW; x += 2){
+							const u = x + cam*.55;
+							const h = 18 + 10*Math.abs(Math.sin(u*.07)) + 6*Math.sin(u*.02);
+							cx.fillRect(x, 32, 2, h);
+						}
+					}else{
+						cx.fillStyle = "#ffd36b";
+						cx.beginPath();
+						cx.arc(VW*.68, 150, 38, 0, Math.PI*2);
+						cx.fill();
+						cx.fillStyle = "rgba(255,140,90,.9)";
+						for(let i = 0; i < 5; i++){
+							cx.fillRect(VW*.68 - 40, 140 + i*9, 80, 2 + i*.6);
+						}
+						cx.fillStyle = t.lontano;
+						for(let x = 0; x < VW; x += 2){
+							const u = (x + cam*.15)%170;
+							const h = 70 + 40*(1 - Math.abs(u/85 - 1)) + 10*Math.sin((x + cam*.15)*.05);
+							cx.fillRect(x, VH - h, 2, h);
+						}
+						cx.fillStyle = t.vicino;
+						cx.fillRect(0, VH - 40, VW, 40);
+						const passoAlb = 34;
+						const off = (cam*.45)%passoAlb;
+						for(let i = -1; i < VW/passoAlb + 2; i++){
+							const bx = i*passoAlb - off;
+							const alt = 46 + ((i + Math.floor(cam*.45/passoAlb))*37%5)*6;
+							for(let k = 0; k < 3; k++){
+								cx.beginPath();
+								cx.moveTo(bx - 12 + k*2, VH - 36 - k*alt/4);
+								cx.lineTo(bx, VH - 36 - alt + k*2);
+								cx.lineTo(bx + 12 - k*2, VH - 36 - k*alt/4);
+								cx.fill();
+							}
+						}
+					}
+				}
+				function disegnaTiles(cam){
+					const ts = TILESET[L.tema];
+					const c0 = Math.max(0, Math.floor(cam/T) - 1), c1 = Math.min(L.w - 1, Math.floor((cam + VW)/T) + 1);
+					for(let y = 0; y < RIGHE; y++){
+						const riga = L.g[y];
+						for(let x = c0; x <= c1; x++){
+							const c = riga[x];
+							if(c === "."){
+								continue;
+							}
+							let img = null;
+							switch(c){
+								case "#":
+									img = (y > 0 && L.g[y - 1][x] === "#") ? ts.terra : ts.erba;
+									break;
+								case "=":
+									img = ts.pietra;
+									break;
+								case "X":
+									img = ts.cassa;
+									break;
+								case "-":
+									img = ts.pedana;
+									break;
+								case "^":
+									img = ts.punte;
+									break;
+								case "J":
+									img = ts.molla[L.molle[x + "," + y] > 0 ? 1 : 0];
+									break;
+							}
+							if(img){
+								cx.drawImage(img, x*T, y*T);
+							}
+						}
+					}
+				}
+				function disegnaGemma(x, y, s){
+					const m = x + 4, hw = Math.max(.7, 4*s);
+					cx.fillStyle = "#1a8cc0";
+					cx.beginPath();
+					cx.moveTo(m, y);
+					cx.lineTo(m + hw, y + 4);
+					cx.lineTo(m, y + 10);
+					cx.lineTo(m - hw, y + 4);
+					cx.closePath();
+					cx.fill();
+					cx.fillStyle = "#5ff0ff";
+					cx.beginPath();
+					cx.moveTo(m, y);
+					cx.lineTo(m - hw, y + 4);
+					cx.lineTo(m, y + 10);
+					cx.closePath();
+					cx.fill();
+					cx.fillStyle = "#ffffff";
+					cx.fillRect(Math.round(m - hw*.5), y + 3, 1, 2);
+				}
+				function disegnaOggetti(cam){
+					for(const o of L.oggetti){
+						if(o.x < cam - 20 || o.x > cam + VW + 20){
+							continue;
+						}
+						const bob = o.fisica ? 0 : Math.round(Math.sin(G.frame*.08 + o.x*.05)*1.5);
+						if(o.tipo === "gemma"){
+							disegnaGemma(Math.round(o.x), Math.round(o.y) + bob, Math.abs(Math.cos(G.frame*.05 + o.x*.02)));
+						}else if(o.tipo === "cuore"){
+							cx.drawImage(SPR.cuore, Math.round(o.x), Math.round(o.y) + bob);
+						}else{
+							cx.globalAlpha = .35 + .15*Math.sin(G.frame*.1);
+							cx.fillStyle = "#bff0ff";
+							cx.beginPath();
+							cx.arc(o.x + 4, o.y + 6 + bob, 9, 0, Math.PI*2);
+							cx.fill();
+							cx.globalAlpha = 1;
+							cx.drawImage(SPR.ala, Math.round(o.x), Math.round(o.y) + bob);
+						}
+					}
+				}
+				function disegnaLanterne(){
+					for(const l of L.lanterne){
+						if(l.accesa){
+							const gr = cx.createRadialGradient(l.x + 8, l.y + 6, 1, l.x + 8, l.y + 6, 22);
+							gr.addColorStop(0, "rgba(255,220,110,.55)");
+							gr.addColorStop(1, "rgba(255,220,110,0)");
+							cx.fillStyle = gr;
+							cx.fillRect(l.x - 16, l.y - 18, 48, 48);
+						}
+						cx.fillStyle = "#5a3a22";
+						cx.fillRect(l.x + 7, l.y + 10, 2, 22);
+						cx.fillRect(l.x + 4, l.y + 30, 8, 2);
+						cx.fillStyle = "#2a2a33";
+						cx.fillRect(l.x + 3, l.y + 1, 10, 10);
+						cx.fillRect(l.x + 5, l.y - 1, 6, 2);
+						cx.fillStyle = l.accesa ? (G.frame%20 < 10 ? "#ffe066" : "#ffcc44") : "#4a4a5a";
+						cx.fillRect(l.x + 5, l.y + 3, 6, 6);
+					}
+				}
+				function disegnaPortale(){
+					const q = L.portale;
+					if(!q){
+						return;
+					}
+					cx.fillStyle = "#5c5468";
+					cx.fillRect(q.x, q.y + 4, 4, 28);
+					cx.fillRect(q.x + 20, q.y + 4, 4, 28);
+					cx.fillRect(q.x + 2, q.y, 20, 5);
+					cx.fillStyle = "#8a8098";
+					cx.fillRect(q.x, q.y + 4, 1, 28);
+					cx.fillRect(q.x + 2, q.y, 20, 1);
+					for(let i = 0; i < 4; i++){
+						const f = (G.frame*.06 + i*.9)%4;
+						cx.fillStyle = ["#7a3cff", "#c45cff", "#ff7ad8", "#9ee8ff"][i];
+						cx.beginPath();
+						cx.ellipse(q.x + 12, q.y + 18, Math.max(.5, 8 - f*1.8), Math.max(.5, 13 - f*3), 0, 0, Math.PI*2);
+						cx.fill();
+					}
+					if(G.frame%6 === 0 && G.stato !== "titolo"){
+						particella(q.x + 4 + Math.random()*16, q.y + 30, 0, -.6, "#ffb8f0", 40, 1, 0);
+					}
+				}
+				function disegnaPiattaforme(){
+					const ts = TILESET[L.tema];
+					for(const pl of L.piatt){
+						for(let i = 0; i < pl.w; i += T){
+							cx.drawImage(ts.pedana, 0, 0, T, 6, Math.round(pl.x + i), Math.round(pl.y), T, 6);
+						}
+					}
+				}
+				function disegnaNemico(n){
+					const lato = n.vx > 0 ? 0 : 1;
+					let fr;
+					if(n.tipo === "lumaca"){
+						fr = SPR.lumaca[(n.t >> 4) & 1][lato];
+					}else if(n.tipo === "riccio"){
+						fr = SPR.riccio[(n.t >> 3) & 1][lato];
+					}else{
+						fr = SPR.ape[(n.t >> 2) & 1][lato];
+					}
+					const px = Math.round(n.x - (16 - n.w)/2);
+					const py = n.tipo === "ape" ? Math.round(n.y - 1) : Math.round(n.y + n.h - 15);
+					if(n.morto === "schiaccia"){
+						cx.drawImage(fr, 0, 0, 16, 16, px, Math.round(n.y + n.h - 6), 16, 6);
+					}else if(n.morto === "vola"){
+						cx.save();
+						cx.translate(px, py + 16);
+						cx.scale(1, -1);
+						cx.drawImage(fr, 0, 0);
+						cx.restore();
+					}else{
+						cx.drawImage(fr, px, py);
+					}
+				}
+				function disegnaRufo(){
+					const p = P;
+					if(!p || (p.invuln > 0 && (p.invuln >> 2)%2 && !p.morto)){
+						return;
+					}
+					const set = p.ala ? SPR.rufoAla : SPR.rufo;
+					let k = "fermo";
+					if(p.morto || !p.aterra){
+						k = "salto";
+					}else if(Math.abs(p.vx) > .15){
+						k = ["corsa1", "fermo", "corsa2", "fermo"][(p.anim | 0)%4];
+					}
+					const img = set[k][p.dir];
+					const px = Math.round(p.x) - 3, py = Math.round(p.y) - 3;
+					if(p.morto){
+						cx.save();
+						cx.translate(px, py + 16);
+						cx.scale(1, -1);
+						cx.drawImage(img, 0, 0);
+						cx.restore();
+						return;
+					}
+					if(G.stato === "vittoria"){
+						cx.globalAlpha = Math.max(0, 1 - p.entra/50);
+					}
+					if(p.picchiata){
+						cx.save();
+						cx.translate(px + 8, py + 8);
+						cx.rotate((p.dir ? -1 : 1)*Math.min(1, (9 - p.sospeso)/9)*Math.PI*2);
+						cx.drawImage(img, -8, -8);
+						cx.restore();
+					}else{
+						cx.drawImage(img, px, py);
+					}
+					if(p.ala && G.frame%12 === 0){
+						particella(p.x + Math.random()*10, p.y + Math.random()*12, 0, -.3, "#bff0ff", 20, 1, 0);
+					}
+					cx.globalAlpha = 1;
+				}
+				function disegna(){
+					if(!L){
+						return;
+					}
+					let cam = Math.round(G.cam), sy = 0;
+					if(G.scossa > 0){
+						cam += ((Math.random()*4) | 0) - 2;
+						sy = ((Math.random()*4) | 0) - 2;
+					}
+					disegnaSfondo(L.tema, cam);
+					cx.save();
+					cx.translate(-cam, sy);
+					disegnaTiles(cam);
+					disegnaLanterne();
+					disegnaPortale();
+					disegnaPiattaforme();
+					disegnaOggetti(cam);
+					for(const n of L.nemici){
+						if(n.x > cam - 20 && n.x < cam + VW + 20){
+							disegnaNemico(n);
+						}
+					}
+					if(G.stato !== "titolo"){
+						disegnaRufo();
+					}
+					for(const q of particelle){
+						cx.globalAlpha = Math.min(1, q.vita/12);
+						cx.fillStyle = q.col;
+						cx.fillRect(Math.round(q.x), Math.round(q.y), q.s, q.s);
+					}
+					cx.globalAlpha = 1;
+					cx.font = "bold 8px monospace";
+					cx.textAlign = "center";
+					for(const t of testi){
+						cx.fillStyle = "#000";
+						cx.fillText(t.t, Math.round(t.x) + 1, Math.round(t.y) + 1);
+						cx.fillStyle = "#fff";
+						cx.fillText(t.t, Math.round(t.x), Math.round(t.y));
+					}
+					cx.restore();
+					if(G.stato === "morte" && G.timer < 30){
+						cx.fillStyle = "rgba(0,0,0," + (1 - G.timer/30) + ")";
+						cx.fillRect(0, 0, VW, VH);
+					}
+					if(G.stato === "gioco" && G.tempo <= 60 && G.frame%60 < 30){
+						cx.fillStyle = "rgba(255,60,60,.12)";
+						cx.fillRect(0, 0, VW, VH);
+					}
+				}
+				let hudPrec = "";
+				function aggiornaHUD(){
+					const vis = G.stato === "intro" || G.stato === "gioco" || G.stato === "morte" || G.stato === "vittoria";
+					hud.style.display = vis ? "flex" : "none";
+					if(!vis || !P){
+						return;
+					}
+					const chiave = [G.punti, G.gemme, G.cuori, P.ala, G.vite, G.liv, G.tempo].join("|");
+					if(chiave === hudPrec){
+						return;
+					}
+					hudPrec = chiave;
+					hPunti.textContent = cifre(G.punti, 6);
+					hGemme.textContent = "◆︎" + cifre(G.gemme, 2);
+					let c = "";
+					for(let i = 0; i < 3; i++){
+						c += "<i class=\"" + (i < G.cuori ? "pieno" : "vuoto") + "\">♥︎</i>";
+					}
+					if(P.ala){
+						c += "<i class=\"ala\">✦︎</i>";
+					}
+					hCuori.innerHTML = c;
+					hVite.textContent = "×" + G.vite;
+					hLiv.textContent = (G.liv + 1) + "/" + LIVELLI.length;
+					hTempo.textContent = cifre(G.tempo, 3);
+				}
+				function adatta(){
+					const W = innerWidth, H = innerHeight;
+					const verticale = H > W;
+					document.body.classList.toggle("touch", touchAttivo);
+					document.body.classList.toggle("verticale", verticale);
+					const areaH = (verticale && touchAttivo) ? H*.6 : H;
+					VW = Math.round(Math.min(480, Math.max(256, VH*W/areaH)));
+					scala = Math.min(W/VW, areaH/VH);
+					cv.width = VW;
+					cv.height = VH;
+					cx.imageSmoothingEnabled = false;
+					schermo.style.width = Math.floor(VW*scala) + "px";
+					schermo.style.height = Math.floor(VH*scala) + "px";
+					schermo.style.fontSize = (scala*7) + "px";
+					if(L){
+						G.cam = Math.max(0, Math.min(L.w*T - VW, G.cam));
+					}
+				}
+				addEventListener("resize", adatta);
+				addEventListener("orientationchange", () => setTimeout(adatta, 200));
+				let ultimo = performance.now(), acc = 0;
+				function ciclo(t){
+					requestAnimationFrame(ciclo);
+					const dt = Math.min(100, t - ultimo);
+					ultimo = t;
+					leggiGamepad();
+					if(!G.pausa){
+						acc += dt;
+						while(acc >= PASSO){
+							passo();
+							acc -= PASSO;
+						}
+					}
+					disegna();
+					aggiornaHUD();
+				}
+				adatta();
+				mostraTitolo();
+				requestAnimationFrame(ciclo);
+			})();
+		</script>
+	</body>
+</html>

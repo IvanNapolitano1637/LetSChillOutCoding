@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="it"><!--L11#069 - Andrea - Differenza tra uomo e donna-->
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Uomo e donna: corpo e scheletro</title>
+		<style>
+			*{
+				box-sizing: border-box;
+				-webkit-tap-highlight-color: transparent;
+			}
+			html, body{
+				margin: 0;
+				background: #f5f1ea;
+				color: #2a2730;
+				font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+				line-height: 1.5;
+			}
+			header{
+				background: linear-gradient(135deg, #24324f, #4a2d4f);
+				color: #fff;
+				text-align: center;
+				padding: 26px 16px 18px;
+			}
+			header h1{
+				margin: 0;
+				font-family: Georgia, "Times New Roman", serif;
+				font-weight: 400;
+				font-size: clamp(24px, 5vw, 38px);
+				letter-spacing: 1px;
+			}
+			header p{
+				margin: 6px auto 0;
+				max-width: 720px;
+				font-size: 15px;
+				opacity: .85;
+			}
+			nav{
+				position: sticky;
+				top: 0;
+				z-index: 10;
+				display: flex;
+				gap: 6px;
+				justify-content: center;
+				flex-wrap: wrap;
+				padding: 10px;
+				background: rgba(245, 241, 234, .94);
+				backdrop-filter: blur(6px);
+				-webkit-backdrop-filter: blur(6px);
+				border-bottom: 1px solid #ddd3c4;
+			}
+			nav button{
+				font: inherit;
+				font-size: 15px;
+				font-weight: 700;
+				padding: 8px 16px;
+				border-radius: 999px;
+				border: 1px solid #c9bda8;
+				background: #fff;
+				color: #3a3440;
+				cursor: pointer;
+			}
+			nav button.on{
+				background: #3a3a6a;
+				border-color: #3a3a6a;
+				color: #fff;
+			}
+			main{
+				max-width: 1180px;
+				margin: 0 auto;
+				padding: 16px 12px 40px;
+			}
+			section{
+				display: none;
+			}
+			section.on{
+				display: block;
+			}
+			.intro{
+				max-width: 820px;
+				margin: 0 auto 14px;
+				text-align: center;
+				color: #5a5260;
+			}
+			.lay{
+				display: grid;
+				grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+				gap: 18px;
+				align-items: start;
+			}
+			.figs{
+				position: sticky;
+				top: 64px;
+				background: #fff;
+				border: 1px solid #e2d8c8;
+				border-radius: 16px;
+				padding: 10px;
+				box-shadow: 0 6px 20px rgba(60, 40, 20, .07);
+			}
+			.figs .row{
+				display: flex;
+				gap: 6px;
+				justify-content: center;
+			}
+			.figs figure{
+				margin: 0;
+				flex: 1;
+				text-align: center;
+			}
+			.figs figcaption{
+				font-weight: 800;
+				letter-spacing: 2px;
+				font-size: 14px;
+			}
+			.figs svg{
+				width: 100%;
+				height: auto;
+				max-height: 70vh;
+				display: block;
+			}
+			.m{
+				color: #2f5f9a;
+			}
+			.f{
+				color: #a8406a;
+			}
+			.tools{
+				display: flex;
+				justify-content: center;
+				gap: 8px;
+				margin-top: 6px;
+			}
+			.tools button{
+				font: inherit;
+				font-size: 13px;
+				padding: 6px 12px;
+				border-radius: 8px;
+				border: 1px solid #c9bda8;
+				background: #faf7f2;
+				cursor: pointer;
+			}
+			.tools button.on{
+				background: #3a3a6a;
+				color: #fff;
+				border-color: #3a3a6a;
+			}
+			.cards{
+				display: flex;
+				flex-direction: column;
+				gap: 10px;
+			}
+			.card{
+				background: #fff;
+				border: 1px solid #e2d8c8;
+				border-radius: 14px;
+				padding: 12px 14px;
+				cursor: pointer;
+				transition: box-shadow .2s, border-color .2s;
+			}
+			.card.sel{
+				border-color: #e0a030;
+				box-shadow: 0 0 0 3px rgba(224, 160, 48, .3);
+			}
+			.card h3{
+				margin: 0 0 6px;
+				font-size: 16px;
+				display: flex;
+				align-items: center;
+				gap: 8px;
+			}
+			.card h3 b{
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				min-width: 24px;
+				height: 24px;
+				border-radius: 50%;
+				background: #e0a030;
+				color: #fff;
+				font-size: 13px;
+			}
+			.card .two{
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 10px;
+				font-size: 14px;
+			}
+			.card .two div{
+				padding: 6px 8px;
+				border-radius: 8px;
+			}
+			.card .two .m{
+				background: #eef3fa;
+				color: #23354f;
+			}
+			.card .two .f{
+				background: #faeef3;
+				color: #4f2335;
+			}
+			.card .two strong{
+				display: block;
+				font-size: 11px;
+				letter-spacing: 1.5px;
+				text-transform: uppercase;
+			}
+			.card .two .m strong{
+				color: #2f5f9a;
+			}
+			.card .two .f strong{
+				color: #a8406a;
+			}
+			.card p{
+				margin: 6px 0 0;
+				font-size: 14px;
+				color: #5a5260;
+			}
+			.hs circle{
+				fill: #e0a030;
+				stroke: #fff;
+				stroke-width: 1.5;
+				cursor: pointer;
+			}
+			.hs text{
+				fill: #fff;
+				font: 700 10px system-ui, sans-serif;
+				text-anchor: middle;
+				dominant-baseline: central;
+				pointer-events: none;
+			}
+			.hs.sel circle{
+				fill: #c0392b;
+				animation: pu 1s ease-in-out infinite;
+			}
+			@keyframes pu{
+				50%{
+					stroke-width: 6;
+					stroke: rgba(192, 57, 43, .35);
+				}
+			}
+			.big{
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 14px;
+			}
+			.big .box{
+				background: #fff;
+				border: 1px solid #e2d8c8;
+				border-radius: 16px;
+				padding: 10px;
+				text-align: center;
+			}
+			.big .box h3{
+				margin: 4px 0;
+				letter-spacing: 2px;
+			}
+			.big svg{
+				width: 100%;
+				height: auto;
+				display: block;
+			}
+			.lbl{
+				font: 600 11px system-ui, sans-serif;
+				fill: #3a3440;
+			}
+			.ang{
+				font: 800 13px system-ui, sans-serif;
+				fill: #c0392b;
+			}
+			table{
+				width: 100%;
+				border-collapse: collapse;
+				background: #fff;
+				border-radius: 14px;
+				overflow: hidden;
+				border: 1px solid #e2d8c8;
+				font-size: 15px;
+			}
+			th, td{
+				padding: 9px 12px;
+				border-bottom: 1px solid #eee6da;
+				text-align: left;
+				vertical-align: top;
+			}
+			th{
+				background: #3a3a6a;
+				color: #fff;
+				font-size: 13px;
+				letter-spacing: 1px;
+			}
+			th.m{
+				color: #a8ccff;
+			}
+			th.f{
+				color: #ffb6d2;
+			}
+			td.m, td.f{
+				font-weight: 700;
+				white-space: nowrap;
+			}
+			td small{
+				color: #6a6270;
+			}
+			.note{
+				margin: 18px auto 0;
+				max-width: 900px;
+				background: #fff8e6;
+				border: 1px solid #eedcae;
+				border-radius: 12px;
+				padding: 12px 16px;
+				font-size: 14px;
+				color: #5a4a20;
+			}
+			@media (max-width: 820px){
+				.lay{
+					grid-template-columns: 1fr;
+				}
+				.figs{
+					position: static;
+				}
+				.figs svg{
+					max-height: 56vh;
+				}
+				.big{
+					grid-template-columns: 1fr;
+				}
+				table{
+					font-size: 13px;
+				}
+				th, td{
+					padding: 7px 8px;
+				}
+				td.m, td.f{
+					white-space: normal;
+				}
+			}
+			@media (max-width: 460px){
+				.card .two{
+					grid-template-columns: 1fr;
+					gap: 6px;
+				}
+				nav button{
+					font-size: 13px;
+					padding: 7px 11px;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<header>
+			<h1>Uomo e donna: corpo e scheletro</h1>
+			<p>Le principali differenze anatomiche tra i sessi, con figure, scheletri e dati medi. Tocca un numero o una scheda per evidenziare la parte del corpo.</p>
+		</header>
+		<nav>
+			<button data-s="corpo" class="on" type="button">Corpo</button>
+			<button data-s="scheletro" type="button">Scheletro</button>
+			<button data-s="bacino" type="button">Bacino</button>
+			<button data-s="cranio" type="button">Cranio</button>
+			<button data-s="numeri" type="button">Numeri</button>
+		</nav>
+		<main>
+			<section id="corpo" class="on">
+				<p class="intro">Figure in scala: la donna è disegnata più bassa del 7% circa, come la differenza media di statura.</p>
+				<div class="lay">
+					<div class="figs">
+						<div class="row" id="figCorpo"></div>
+						<div class="tools"><button type="button" data-o="corpo" class="on">Affiancati</button><button type="button" data-o="corpo">Sovrapposti</button></div>
+					</div>
+					<div class="cards" id="cardsCorpo"></div>
+				</div>
+			</section>
+			<section id="scheletro">
+				<p class="intro">Uomini e donne hanno le stesse ossa: 206 nell'adulto e 12 paia di costole. Cambiano dimensioni, forma e proporzioni.</p>
+				<div class="lay">
+					<div class="figs">
+						<div class="row" id="figSch"></div>
+						<div class="tools"><button type="button" data-o="sch" class="on">Affiancati</button><button type="button" data-o="sch">Sovrapposti</button></div>
+					</div>
+					<div class="cards" id="cardsSch"></div>
+				</div>
+			</section>
+			<section id="bacino">
+				<p class="intro">Il bacino è la parte dello scheletro più diversa tra i sessi: quello femminile è adattato al parto. Vista frontale.</p>
+				<div class="big" id="figBac"></div>
+				<div class="cards" id="cardsBac" style="margin-top:14px"></div>
+			</section>
+			<section id="cranio">
+				<p class="intro">Anche il cranio permette spesso di riconoscere il sesso: gli antropologi forensi osservano soprattutto questi punti.</p>
+				<div class="big" id="figCr"></div>
+				<div class="cards" id="cardsCr" style="margin-top:14px"></div>
+			</section>
+			<section id="numeri">
+				<p class="intro">Valori medi indicativi per adulti in buona salute. Variano con età, popolazione, allenamento e metodo di misura.</p>
+				<table id="tab"></table>
+			</section>
+			<div class="note">
+				<b>Da ricordare.</b> Sono differenze <i>medie</i>: le distribuzioni di uomini e donne si sovrappongono molto, e molte donne superano molti uomini in quasi ogni misura (e viceversa). Genetica, ormoni, alimentazione, sport ed età contano quanto il sesso. Esistono inoltre condizioni intersessuali con caratteristiche miste. Questa pagina ha scopo divulgativo e non sostituisce il parere di un medico.
+			</div>
+		</main>
+		<script>
+			(function (){
+				"use strict";
+				const $ = id => document.getElementById(id);
+				const NS = "http://www.w3.org/2000/svg";
+				function smooth(p){
+					let d = "";
+					for(let i = 0; i < p.length - 1; i++){
+						const a = p[Math.max(0, i - 1)], b = p[i], c = p[i + 1], e = p[Math.min(p.length - 1, i + 2)];
+						const c1 = [b[0] + (c[0] - a[0])/6, b[1] + (c[1] - a[1])/6], c2 = [c[0] - (e[0] - b[0])/6, c[1] - (e[1] - b[1])/6];
+						d += " C" + f(c1[0]) + "," + f(c1[1]) + " " + f(c2[0]) + "," + f(c2[1]) + " " + f(c[0]) + "," + f(c[1]);
+					}
+					return d;
+				}
+				function f(v){
+					return Math.round(v*10)/10;
+				}
+				function closedSmooth(p){
+					return "M" + f(p[0][0]) + "," + f(p[0][1]) + smooth(p) + "Z";
+				}
+				function limb(pts, ws){
+					const L = [], Rr = [];
+					for(let i = 0; i < pts.length; i++){
+						const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy/l, ny = dx/l, w = ws[i]/2;
+						L.push([pts[i][0] + nx*w, pts[i][1] + ny*w]);
+						Rr.push([pts[i][0] - nx*w, pts[i][1] - ny*w]);
+					}
+					return closedSmooth(L.concat(Rr.reverse()));
+				}
+				function mirror(p, cx){
+					return p.map(q => [2*cx - q[0], q[1]]);
+				}
+				const CX = 120;
+				const P = {
+					m: {s: 1, sh: 62, head: [24, 30], torso: [[96, 13], [106, 15], [113, 27], [119, 45], [126, 59], [138, 62], [156, 58], [180, 53], [205, 49], [230, 45], [250, 45], [270, 49], [294, 52], [318, 49]], legO: [[296, 52], [320, 52], [350, 48], [390, 42], [425, 35], [445, 31], [458, 31], [472, 33], [495, 34], [515, 30], [540, 24], [562, 19], [574, 18]], legI: [[318, 0], [334, 3], [350, 7], [390, 10], [430, 12], [448, 10], [462, 11], [480, 15], [500, 14], [530, 12], [562, 11], [574, 10]], arm: [[44, 117], [53, 126], [60, 150], [64, 190], [68, 232], [70, 248], [73, 270], [77, 300], [80, 326], [82, 336]], armW: [14, 24, 22, 18, 13, 12, 14, 12, 9, 9], hand: 46, sk: {pw: 50, pin: 30, sub: 18, ilH: 26, rib: 52, ribH: 1, cl: 50, el: [68, 244], wr: [77, 330], knee: 24, ank: 14, hip: 34, skull: [26, 31], jaw: 22, chin: 7, brow: 1}},
+					f: {s: .93, sh: 54, head: [22.5, 28.5], torso: [[96, 11.5], [106, 13], [113, 22], [119, 38], [126, 50], [138, 52], [156, 50], [176, 47], [200, 41], [225, 36], [244, 38], [266, 48], [292, 59], [318, 56]], legO: [[296, 60], [320, 60], [350, 55], [390, 46], [425, 35], [445, 29], [458, 28], [472, 30], [495, 31], [515, 27], [540, 21], [562, 16], [574, 16]], legI: [[318, 0], [334, 2], [350, 5], [390, 7], [430, 8], [446, 5], [460, 6], [480, 11], [500, 11], [530, 10], [562, 10], [574, 9]], arm: [[38, 117], [46, 126], [52, 150], [56, 188], [59, 228], [61, 242], [66, 266], [72, 296], [77, 318], [79, 328]], armW: [11, 19, 17, 14, 10, 10, 11, 10, 7.5, 7.5], hand: 41, sk: {pw: 58, pin: 40, sub: 32, ilH: 20, rib: 46, ribH: .92, cl: 43, el: [58, 238], wr: [76, 322], knee: 17, ank: 12, hip: 42, skull: [25, 29.5], jaw: 18, chin: 4, brow: 0}}
+				};
+				const COL = {m: "#2f5f9a", f: "#a8406a"};
+				let UID = 0;
+				function handPath(x, y, s, L, w){
+					const X = v => x + s*v;
+					return closedSmooth([[X(-w*.45), y], [X(w*.5), y], [X(w*.62), y + L*.18], [X(w*.95), y + L*.3], [X(w*.9), y + L*.42], [X(w*.55), y + L*.4], [X(w*.5), y + L*.75], [X(w*.2), y + L], [X(-w*.25), y + L*.97], [X(-w*.5), y + L*.7], [X(-w*.55), y + L*.3]]);
+				}
+				function footPath(xo, xi, y, s){
+					const a = Math.min(xo, xi), b = Math.max(xo, xi), w = b - a, m = (a + b)/2, o = s > 0 ? 1 : -1;
+					const md = o > 0 ? a : b, lt = o > 0 ? b : a;
+					const pts = [[a, y - 3], [b, y - 3], [lt + o*4, y + 9], [lt + o*5, y + 19], [lt + o*2, y + 24], [m, y + 25], [md - o*4, y + 24], [md - o*7, y + 19], [md - o*6, y + 8]];
+					return closedSmooth(pts);
+				}
+				function bodyShapes(k){
+					const p = P[k], out = [], clip = [];
+					const R = p.torso.map(q => [CX + q[1], q[0]]), Lt = mirror(R, CX).reverse();
+					out.push("M" + f(R[0][0]) + "," + f(R[0][1]) + smooth(R) + " L" + f(Lt[0][0]) + "," + f(Lt[0][1]) + smooth(Lt) + "Z");
+					clip.push(out[0]);
+					[1, -1].forEach(sg => {
+						const o = p.legO.map(q => [CX + sg*q[1], q[0]]), i = p.legI.map(q => [CX + sg*q[1], q[0]]).reverse();
+						out.push("M" + f(o[0][0]) + "," + f(o[0][1]) + smooth(o) + " L" + f(i[0][0]) + "," + f(i[0][1]) + smooth(i) + "Z");
+						clip.push(out[out.length - 1]);
+						const a = p.arm.map(q => [CX + sg*q[0], q[1]]), last = a[a.length - 1];
+						out.push(limb(a, p.armW));
+						out.push(handPath(last[0], last[1] - 4, sg, p.hand, p.armW[p.armW.length - 1]*1.5));
+						out.push(footPath(CX + sg*p.legO[p.legO.length - 1][1], CX + sg*p.legI[p.legI.length - 1][1], 572, sg));
+					});
+					out.clip = clip;
+					return out;
+				}
+				function bodySVG(k, mode){
+					const p = P[k], sh = bodyShapes(k), c = COL[k], hr = p.head, M = k === "m";
+					let g = "";
+					if(mode === "line"){
+						sh.forEach(d => g += "<path d=\"" + d + "\" fill=\"none\" stroke=\"" + c + "\" stroke-width=\"2\" stroke-opacity=\".8\"/>");
+						g += "<ellipse cx=\"" + CX + "\" cy=\"58\" rx=\"" + hr[0] + "\" ry=\"" + hr[1] + "\" fill=\"none\" stroke=\"" + c + "\" stroke-width=\"2\"/>";
+						return wrapScale(k, g);
+					}
+					const id = "b" + k + (UID++), sk = "url(#sk" + id + ")", hairC = M ? "#3e2a1c" : "#5e3820";
+					const defs = "<defs><linearGradient id=\"sk" + id + "\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#d9a888\"/><stop offset=\".35\" stop-color=\"#f2d0b6\"/><stop offset=\".6\" stop-color=\"#f6d8c0\"/><stop offset=\"1\" stop-color=\"#d4a282\"/></linearGradient><radialGradient id=\"hd" + id + "\" cx=\".45\" cy=\".4\" r=\".65\"><stop offset=\"0\" stop-color=\"#f8dcc6\"/><stop offset=\".75\" stop-color=\"#ecc4a6\"/><stop offset=\"1\" stop-color=\"#d6a484\"/></radialGradient><linearGradient id=\"hr" + id + "\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"" + shadeHex(hairC, .25) + "\"/><stop offset=\"1\" stop-color=\"" + hairC + "\"/></linearGradient><linearGradient id=\"uw" + id + "\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"" + (M ? "#33445f" : "#5e3352") + "\"/><stop offset=\".5\" stop-color=\"" + (M ? "#526a92" : "#8c5680") + "\"/><stop offset=\"1\" stop-color=\"" + (M ? "#33445f" : "#5e3352") + "\"/></linearGradient></defs>";
+					if(!M){
+						g += "<path d=\"M" + (CX - 25) + ",48 Q" + (CX - 31) + ",96 " + (CX - 27) + ",126 Q" + (CX - 12) + ",132 " + (CX - 8) + ",118 L" + (CX + 8) + ",118 Q" + (CX + 12) + ",132 " + (CX + 27) + ",126 Q" + (CX + 31) + ",96 " + (CX + 25) + ",48 Q" + CX + ",12 " + (CX - 25) + ",48Z\" fill=\"url(#hr" + id + ")\"/>";
+					}
+					[-1, 1].forEach(s => g += "<ellipse cx=\"" + (CX + s*(hr[0] - 1)) + "\" cy=\"62\" rx=\"4.5\" ry=\"7.5\" fill=\"#e2b294\" stroke=\"#9a7058\" stroke-width=\"1.2\"/>");
+					sh.forEach(d => g += "<path d=\"" + d + "\" fill=\"none\" stroke=\"#9a7058\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/>");
+					g += "<ellipse cx=\"" + CX + "\" cy=\"58\" rx=\"" + (hr[0] + 1.3) + "\" ry=\"" + (hr[1] + 1.3) + "\" fill=\"#9a7058\"/>";
+					sh.forEach(d => g += "<path d=\"" + d + "\" fill=\"" + sk + "\"/>");
+					g += "<path d=\"M" + (CX - hr[0]) + ",56 Q" + (CX - hr[0]) + "," + (58 - hr[1]) + " " + CX + "," + (58 - hr[1]) + " Q" + (CX + hr[0]) + "," + (58 - hr[1]) + " " + (CX + hr[0]) + ",56 Q" + (CX + hr[0]*.98) + "," + (M ? 78 : 76) + " " + (CX + (M ? 13 : 10)) + "," + (M ? 86 : 84) + " Q" + CX + "," + (M ? 91 : 88) + " " + (CX - (M ? 13 : 10)) + "," + (M ? 86 : 84) + " Q" + (CX - hr[0]*.98) + "," + (M ? 78 : 76) + " " + (CX - hr[0]) + ",56Z\" fill=\"url(#hd" + id + ")\" stroke=\"#9a7058\" stroke-width=\"1.3\"/>";
+					const ln = (d, o) => "<path d=\"" + d + "\" fill=\"none\" stroke=\"#a8765c\" stroke-width=\"1.1\" stroke-linecap=\"round\" opacity=\"" + (o || .55) + "\"/>";
+					g += ln("M" + (CX - 6) + ",119 Q" + (CX - 24) + ",115 " + (CX - (M ? 44 : 38)) + ",121 M" + (CX + 6) + ",119 Q" + (CX + 24) + ",115 " + (CX + (M ? 44 : 38)) + ",121");
+					g += ln("M" + (CX - 4) + ",104 L" + (CX - 10) + ",116 M" + (CX + 4) + ",104 L" + (CX + 10) + ",116", .4);
+					if(M){
+						g += ln("M" + (CX - 2) + ",101 Q" + CX + ",97 " + (CX + 2) + ",101", .8);
+						g += ln("M" + (CX - 46) + ",168 Q" + (CX - 22) + ",182 " + (CX - 3) + ",170 M" + (CX + 46) + ",168 Q" + (CX + 22) + ",182 " + (CX + 3) + ",170");
+						g += ln("M" + CX + ",182 L" + CX + ",262", .4);
+						[202, 222, 242].forEach(y => g += ln("M" + (CX - 18) + "," + y + " Q" + (CX - 9) + "," + (y + 3) + " " + (CX - 2) + "," + y + " M" + (CX + 18) + "," + y + " Q" + (CX + 9) + "," + (y + 3) + " " + (CX + 2) + "," + y, .35));
+						g += ln("M" + (CX - 36) + ",262 Q" + (CX - 26) + ",280 " + (CX - 12) + ",296 M" + (CX + 36) + ",262 Q" + (CX + 26) + ",280 " + (CX + 12) + ",296", .45);
+					}else{
+						g += ln("M" + (CX - 30) + ",262 Q" + (CX - 22) + ",280 " + (CX - 10) + ",296 M" + (CX + 30) + ",262 Q" + (CX + 22) + ",280 " + (CX + 10) + ",296", .3);
+					}
+					g += "<ellipse cx=\"" + CX + "\" cy=\"" + (M ? 262 : 256) + "\" rx=\"2\" ry=\"3\" fill=\"#b07c60\" opacity=\".7\"/>";
+					[-1, 1].forEach(s => {
+						const lo = p.legO[p.legO.length - 1][1], li = p.legI[p.legI.length - 1][1];
+						for(let t = 1; t < 5; t++){
+							const x = CX + s*(li - 6 + (lo - li + 11)*t/5);
+							g += ln("M" + x + ",592 L" + (x + s*.4) + ",596", .5);
+						}
+					});
+					[-1, 1].forEach(s => {
+						const kx = CX + s*(M ? 21 : 17);
+						g += ln("M" + (kx - 6) + ",448 Q" + kx + ",440 " + (kx + 6) + ",448 Q" + kx + ",464 " + (kx - 6) + ",448", .45);
+						g += ln("M" + (CX + s*(M ? 28 : 24)) + ",478 Q" + (CX + s*(M ? 33 : 28)) + ",500 " + (CX + s*(M ? 27 : 22)) + ",524", .3);
+						const e = p.arm[5];
+						g += ln("M" + (CX + s*(e[0] - 4)) + "," + (e[1] + 2) + " Q" + (CX + s*e[0]) + "," + (e[1] + 5) + " " + (CX + s*(e[0] + 4)) + "," + (e[1] + 2), .4);
+					});
+					g += "<clipPath id=\"cl" + id + "\">" + sh.clip.map(d => "<path d=\"" + d + "\"/>").join("") + "</clipPath><g clip-path=\"url(#cl" + id + ")\">";
+					if(M){
+						g += "<path d=\"M30,282 Q120,274 210,282 L210,350 Q166,356 134,344 L120,328 L106,344 Q74,356 30,350Z\" fill=\"url(#uw" + id + ")\"/>";
+						g += "<path d=\"M30,287 Q120,279 210,287\" fill=\"none\" stroke=\"#22304a\" stroke-width=\"4\"/>";
+						g += "<path d=\"M120,300 L120,326\" stroke=\"#22304a\" stroke-width=\"1\" opacity=\".6\"/>";
+					}else{
+						g += "<path d=\"M30,288 Q120,280 210,288 L210,314 Q150,320 127,336 L113,336 Q90,320 30,314Z\" fill=\"url(#uw" + id + ")\"/>";
+						g += "<path d=\"M30,144 L210,144 L210,188 Q164,200 142,194 Q122,184 120,188 Q118,184 98,194 Q76,200 30,188Z\" fill=\"url(#uw" + id + ")\"/>";
+						g += "<path d=\"M30,184 Q76,196 98,190 Q118,180 120,184 Q122,180 142,190 Q164,196 210,184\" fill=\"none\" stroke=\"#4a2440\" stroke-width=\"3.5\"/>";
+						g += "<path d=\"M90,160 Q100,182 116,184 M150,160 Q140,182 124,184\" fill=\"none\" stroke=\"#4a2440\" stroke-width=\"1\" opacity=\".6\"/>";
+						g += "<path d=\"M30,292 Q120,284 210,292\" fill=\"none\" stroke=\"#4a2440\" stroke-width=\"3\"/>";
+					}
+					g += "</g>";
+					const ey = 59;
+					[-1, 1].forEach(s => {
+						const ex = CX + s*9;
+						g += "<path d=\"M" + (ex - 4.5) + "," + ey + " Q" + ex + "," + (ey - 3.2) + " " + (ex + 4.5) + "," + ey + " Q" + ex + "," + (ey + 2.6) + " " + (ex - 4.5) + "," + ey + "Z\" fill=\"#fbf6f2\" stroke=\"#7a5444\" stroke-width=\".7\"/>";
+						g += "<circle cx=\"" + ex + "\" cy=\"" + ey + "\" r=\"1.8\" fill=\"#4a3426\"/>";
+						g += "<path d=\"M" + (ex - 5.5) + "," + (ey - (M ? 5 : 6.5)) + " Q" + ex + "," + (ey - (M ? 8 : 9.5)) + " " + (ex + 5.5) + "," + (ey - (M ? 5.5 : 7)) + "\" fill=\"none\" stroke=\"" + hairC + "\" stroke-width=\"" + (M ? 2.2 : 1.4) + "\" stroke-linecap=\"round\"/>";
+					});
+					g += "<path d=\"M" + (CX - 1) + "," + (ey + 2) + " L" + (CX - 2.5) + "," + (ey + 11) + " Q" + CX + "," + (ey + 13) + " " + (CX + 3) + "," + (ey + 11) + "\" fill=\"none\" stroke=\"#a8765c\" stroke-width=\"1.1\" stroke-linecap=\"round\"/>";
+					g += M ? "<path d=\"M" + (CX - 6.5) + "," + (ey + 19) + " Q" + CX + "," + (ey + 21) + " " + (CX + 6.5) + "," + (ey + 19) + "\" fill=\"none\" stroke=\"#9a6250\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>" : "<path d=\"M" + (CX - 6) + "," + (ey + 18) + " Q" + CX + "," + (ey + 15.5) + " " + (CX + 6) + "," + (ey + 18) + " Q" + CX + "," + (ey + 22) + " " + (CX - 6) + "," + (ey + 18) + "Z\" fill=\"#c97a7a\"/>";
+					if(M){
+						g += "<path d=\"M" + (CX - 25) + ",56 Q" + (CX - 27) + ",24 " + (CX + 2) + ",25 Q" + (CX + 28) + ",26 " + (CX + 25) + ",56 Q" + (CX + 22) + ",40 " + (CX + 12) + ",38 Q" + (CX - 2) + ",34 " + (CX - 8) + ",40 Q" + (CX - 18) + ",38 " + (CX - 25) + ",56Z\" fill=\"url(#hr" + id + ")\"/>";
+					}else{
+						g += "<path d=\"M" + (CX - 24) + ",62 Q" + (CX - 27) + ",26 " + CX + ",27 Q" + (CX + 27) + ",26 " + (CX + 24) + ",62 Q" + (CX + 18) + ",40 " + (CX + 4) + ",38 Q" + (CX - 12) + ",40 " + (CX - 24) + ",62Z\" fill=\"url(#hr" + id + ")\"/>";
+					}
+					return defs + wrapScale(k, g);
+				}
+				function shadeHex(c, k){
+					const n = parseInt(c.slice(1), 16), ch = [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round(k > 0 ? v + (255 - v)*k : v*(1 + k)));
+					return "rgb(" + ch.join(",") + ")";
+				}
+				function wrapScale(k, g){
+					const s = P[k].s;
+					return s === 1 ? "<g>" + g + "</g>" : "<g transform=\"translate(" + CX*(1 - s) + "," + 596*(1 - s) + ") scale(" + s + ")\">" + g + "</g>";
+				}
+				const BONE = "#f1e9d6", BL = "#857858", CART = "#d8e2e4";
+				const BG = "<linearGradient id=\"bone\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#d7c9a6\"/><stop offset=\".4\" stop-color=\"#f7f0df\"/><stop offset=\".7\" stop-color=\"#efe5cd\"/><stop offset=\"1\" stop-color=\"#cdbd98\"/></linearGradient>";
+				function bone(d, w, col){
+					return "<path d=\"" + d + "\" fill=\"none\" stroke=\"" + BL + "\" stroke-width=\"" + (w + 2.2) + "\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"" + d + "\" fill=\"none\" stroke=\"" + (col || BONE) + "\" stroke-width=\"" + w + "\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>";
+				}
+				function shape(d, fill, sw){
+					return "<path d=\"" + d + "\" fill=\"" + (fill || "url(#bone)") + "\" stroke=\"" + BL + "\" stroke-width=\"" + (sw || 1.2) + "\" stroke-linejoin=\"round\"/>";
+				}
+				function longBone(a, b, w, e1, e2){
+					const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy), ux = dx/l, uy = dy/l, nx = -uy, ny = ux, L = [], Rr = [];
+					const N = 14;
+					for(let i = 0; i <= N; i++){
+						const t = i/N, e = Math.max(0, 1 - t/.16), e3 = Math.max(0, 1 - (1 - t)/.16);
+						const hw = w/2 + (e1 - w)/2*e*e + (e2 - w)/2*e3*e3 - .06*w*Math.sin(Math.PI*t);
+						const x = a[0] + dx*t, y = a[1] + dy*t;
+						L.push([x + nx*hw, y + ny*hw]);
+						Rr.push([x - nx*hw, y - ny*hw]);
+					}
+					L.unshift([a[0] - ux*e1*.12 + nx*e1*.25, a[1] - uy*e1*.12 + ny*e1*.25]);
+					Rr.unshift([a[0] - ux*e1*.12 - nx*e1*.25, a[1] - uy*e1*.12 - ny*e1*.25]);
+					L.push([b[0] + ux*e2*.12 + nx*e2*.25, b[1] + uy*e2*.12 + ny*e2*.25]);
+					Rr.push([b[0] + ux*e2*.12 - nx*e2*.25, b[1] + uy*e2*.12 - ny*e2*.25]);
+					return shape(closedSmooth(L.concat(Rr.reverse())));
+				}
+				function skull(k, cx, cy, sc){
+					const q = P[k].sk, M = k === "m", rx = q.skull[0]*sc, ry = q.skull[1]*sc, j = q.jaw*sc, ch = q.chin*sc, u = sc;
+					let g = "";
+					g += shape("M" + (cx - rx*.84) + "," + (cy + ry*.42) + " L" + (cx - rx*.78) + "," + (cy + ry*.62) + " Q" + (cx - j - (M ? 2 : 0)*u) + "," + (cy + ry*(M ? .98 : .92)) + " " + (cx - j + (M ? 1 : 3)*u) + "," + (cy + ry*1.02) + " Q" + (cx - ch - 6*u) + "," + (cy + ry*1.3) + " " + (cx - ch) + "," + (cy + ry*1.34) + " L" + (cx + ch) + "," + (cy + ry*1.34) + " Q" + (cx + ch + 6*u) + "," + (cy + ry*1.3) + " " + (cx + j - (M ? 1 : 3)*u) + "," + (cy + ry*1.02) + " Q" + (cx + j + (M ? 2 : 0)*u) + "," + (cy + ry*(M ? .98 : .92)) + " " + (cx + rx*.78) + "," + (cy + ry*.62) + " L" + (cx + rx*.84) + "," + (cy + ry*.42) + " L" + (cx + rx*.6) + "," + (cy + ry*.62) + " Q" + (cx + rx*.55) + "," + (cy + ry*1.06) + " " + cx + "," + (cy + ry*1.1) + " Q" + (cx - rx*.55) + "," + (cy + ry*1.06) + " " + (cx - rx*.6) + "," + (cy + ry*.62) + "Z");
+					if(M){
+						g += "<path d=\"M" + (cx - ch - 2*u) + "," + (cy + ry*1.27) + " Q" + cx + "," + (cy + ry*1.22) + " " + (cx + ch + 2*u) + "," + (cy + ry*1.27) + "\" fill=\"none\" stroke=\"" + BL + "\" stroke-width=\"" + .8*u + "\"/>";
+					}
+					for(let i = -4; i < 4; i++){
+						g += "<rect x=\"" + (cx + i*2.6*u) + "\" y=\"" + (cy + ry*.84) + "\" width=\"" + 2.4*u + "\" height=\"" + 3.2*u + "\" rx=\"" + .6*u + "\" fill=\"#fbf8ee\" stroke=\"" + BL + "\" stroke-width=\".5\"/>";
+					}
+					g += shape("M" + (cx - rx) + "," + (cy + 4*u) + " C" + (cx - rx*1.02) + "," + (cy - ry*1.3) + " " + (cx + rx*1.02) + "," + (cy - ry*1.3) + " " + (cx + rx) + "," + (cy + 4*u) + " Q" + (cx + rx*1.08) + "," + (cy + ry*.42) + " " + (cx + rx*.82) + "," + (cy + ry*.56) + " Q" + (cx + rx*.6) + "," + (cy + ry*.6) + " " + (cx + rx*.48) + "," + (cy + ry*.84) + " L" + (cx - rx*.48) + "," + (cy + ry*.84) + " Q" + (cx - rx*.6) + "," + (cy + ry*.6) + " " + (cx - rx*.82) + "," + (cy + ry*.56) + " Q" + (cx - rx*1.08) + "," + (cy + ry*.42) + " " + (cx - rx) + "," + (cy + 4*u) + "Z");
+					for(let i = -4; i < 4; i++){
+						g += "<rect x=\"" + (cx + i*2.6*u) + "\" y=\"" + (cy + ry*.84 - 3.6*u) + "\" width=\"" + 2.4*u + "\" height=\"" + 3.8*u + "\" rx=\"" + .6*u + "\" fill=\"#fbf8ee\" stroke=\"" + BL + "\" stroke-width=\".5\"/>";
+					}
+					if(!M){
+						[-1, 1].forEach(s => g += "<ellipse cx=\"" + (cx + s*9*u) + "\" cy=\"" + (cy - ry*.5) + "\" rx=\"" + 7*u + "\" ry=\"" + 6*u + "\" fill=\"#fffaf0\" opacity=\".3\"/>");
+					}
+					const oy = cy + ry*(M ? .14 : .1), ow = (M ? 8.6 : 8)*u, oh = (M ? 6.8 : 8)*u;
+					[-1, 1].forEach(s => {
+						const ox = cx + s*10.5*u;
+						g += M ? "<rect x=\"" + (ox - ow) + "\" y=\"" + (oy - oh) + "\" width=\"" + 2*ow + "\" height=\"" + 2*oh + "\" rx=\"" + ow*.55 + "\" transform=\"rotate(" + s*8 + " " + ox + " " + oy + ")\" fill=\"#3a3026\"/>" : "<ellipse cx=\"" + ox + "\" cy=\"" + oy + "\" rx=\"" + ow + "\" ry=\"" + oh + "\" transform=\"rotate(" + s*4 + " " + ox + " " + oy + ")\" fill=\"#3a3026\"/>";
+						g += "<path d=\"M" + (ox - s*ow*1.05) + "," + (oy - oh*.3) + " Q" + (ox - s*ow*.15) + "," + (oy - oh*(M ? 1.7 : 1.42)) + " " + (ox + s*ow*1.15) + "," + (oy - oh*.4) + "\" fill=\"none\" stroke=\"" + BL + "\" stroke-width=\"" + (M ? 2.6 : .9)*u + "\" stroke-linecap=\"round\"/>";
+						g += "<path d=\"M" + (ox + s*ow*.7) + "," + (oy + oh*1.25) + " Q" + (ox + s*ow*1.35) + "," + (oy + oh*1.45) + " " + (ox + s*ow*1.55) + "," + (oy + oh*.4) + "\" fill=\"none\" stroke=\"" + BL + "\" stroke-width=\"" + .8*u + "\"/>";
+						g += "<path d=\"M" + (cx + s*rx*.97) + "," + (cy - ry*.25) + " Q" + (cx + s*rx*.78) + "," + (cy - ry*.78) + " " + (cx + s*rx*.25) + "," + (cy - ry*.86) + "\" fill=\"none\" stroke=\"" + BL + "\" stroke-width=\".6\" opacity=\".6\"/>";
+					});
+					if(M){
+						g += "<path d=\"M" + (cx - 4*u) + "," + (oy - oh*.9) + " Q" + cx + "," + (oy - oh*1.25) + " " + (cx + 4*u) + "," + (oy - oh*.9) + "\" fill=\"none\" stroke=\"" + BL + "\" stroke-width=\"" + 1.4*u + "\"/>";
+					}
+					const ny = oy + 3*u;
+					g += "<path d=\"M" + cx + "," + (ny + 2*u) + " Q" + (cx + 5*u) + "," + (ny + 9*u) + " " + (cx + 4.5*u) + "," + (ny + 14*u) + " Q" + cx + "," + (ny + 17*u) + " " + (cx - 4.5*u) + "," + (ny + 14*u) + " Q" + (cx - 5*u) + "," + (ny + 9*u) + " " + cx + "," + (ny + 2*u) + "Z\" fill=\"#3a3026\"/>";
+					g += "<path d=\"M" + cx + "," + (ny + 6*u) + " L" + cx + "," + (ny + 15*u) + "\" stroke=\"#9a8c6c\" stroke-width=\"" + .8*u + "\"/>";
+					return g;
+				}
+				function skullSide(k, x0, y0, u){
+					const M = k === "m", X = v => x0 + v*u, Y = v => y0 + v*u, pt = a => a.map(p => [X(p[0]), Y(p[1])]);
+					let g = "";
+					g += shape(closedSmooth(pt([[0, 2], [3, 6], [M ? 4 : 6, 30], M ? [7, 40] : [10, 37], M ? [14, 43] : [17, 41], [36, 46], M ? [45, 45] : [42, 42], M ? [47, 38] : [44, 35], [46, 27], [30, 25], [20, 14], [16, 6], [12, 13], [6, 8]])));
+					const top = [[-38, 18], [-47, -2], [-46, -28], [-31, -50], [-6, -60], [20, -56]];
+					const front = M ? [[34, -42], [40, -26], [46, -18], [41, -12]] : [[33, -48], [38, -36], [40, -22], [40, -13]];
+					g += shape(closedSmooth(pt(top.concat(front, [[46, -4], [44, 4], [48, 8], [46, 15], [46, 21], [28, 20], [16, 15], [4, 10], [-8, 12], [-22, 16]]))));
+					if(M){
+						g += shape(closedSmooth(pt([[-46, -8], [-52, -2], [-48, 4], [-44, 0]])));
+					}
+					for(let i = 0; i < 5; i++){
+						g += "<rect x=\"" + X(27 + i*3.7) + "\" y=\"" + Y(18) + "\" width=\"" + 3.2*u + "\" height=\"" + 4.4*u + "\" rx=\"" + .8*u + "\" fill=\"#fbf8ee\" stroke=\"" + BL + "\" stroke-width=\".5\"/>";
+						g += "<rect x=\"" + X(27 + i*3.6) + "\" y=\"" + Y(22.6) + "\" width=\"" + 3.1*u + "\" height=\"" + 4*u + "\" rx=\"" + .8*u + "\" fill=\"#fbf8ee\" stroke=\"" + BL + "\" stroke-width=\".5\"/>";
+					}
+					g += "<ellipse cx=\"" + X(32) + "\" cy=\"" + Y(-17) + "\" rx=\"" + 6.5*u + "\" ry=\"" + (M ? 7 : 8)*u + "\" fill=\"#3a3026\"/>";
+					g += "<path d=\"M" + X(30) + "," + Y(-6) + " Q" + X(36) + "," + Y(-4) + " " + X(38) + "," + Y(-10) + "\" fill=\"none\" stroke=\"" + BL + "\" stroke-width=\"1\"/>";
+					g += "<path d=\"M" + X(3) + "," + Y(4) + " Q" + X(16) + "," + Y(1) + " " + X(30) + "," + Y(3) + "\" fill=\"none\" stroke=\"" + BL + "\" stroke-width=\"" + 2.6*u + "\" stroke-opacity=\".45\" stroke-linecap=\"round\"/>";
+					g += shape(closedSmooth(pt([[-12, 8], [-4, 8], [-5, M ? 22 : 15], [-8, M ? 25 : 17], [-11, M ? 19 : 13]])));
+					g += "<circle cx=\"" + X(-2) + "\" cy=\"" + Y(2) + "\" r=\"" + 2.8*u + "\" fill=\"#3a3026\"/>";
+					g += "<path d=\"M" + X(4) + "," + Y(-59) + " Q" + X(10) + "," + Y(-30) + " " + X(6) + "," + Y(-4) + "\" fill=\"none\" stroke=\"" + BL + "\" stroke-width=\".7\" stroke-dasharray=\"2 1.5\" opacity=\".7\"/>";
+					if(M){
+						g += "<path d=\"M" + X(37) + "," + Y(-25) + " Q" + X(45) + "," + Y(-23) + " " + X(45) + "," + Y(-17) + "\" fill=\"none\" stroke=\"" + BL + "\" stroke-width=\"1.6\"/>";
+					}
+					return g;
+				}
+				function pelvis(k, cx, top, sc, detail){
+					const q = P[k].sk, M = k === "m", pw = q.pw, il = q.ilH, sub = q.sub;
+					let g = "";
+					[-1, 1].forEach(s => {
+						const X = v => cx + s*v*sc, Y = v => top + v*sc;
+						const pts = [[14, 6], [pw*.4, -il*.9], [pw*.72, -il], [pw*.95, -il*.55], [pw, 2], [pw*.97, 10], [pw*.9, 16], [pw*.9, 24], [pw*.88, 34], [pw*.78, 46], [pw*.64, 56], [sub + 20, 68], [sub + 10, 72], [sub*.5 + 6, 64], [5, 55], [5, 46], [pw*.36, 41], [pw*.44, 32], [pw*.36, 20], [18, 18]];
+						g += shape(closedSmooth(pts.map(p => [X(p[0]), Y(p[1])])), null, 1.3);
+						g += "<path d=\"" + closedSmooth([[18, 12], [pw*.42, -il*.6], [pw*.75, -il*.65], [pw*.88, -2], [pw*.72, 14], [pw*.42, 24]].map(p => [X(p[0]), Y(p[1])])) + "\" fill=\"#e4d8bb\" opacity=\".75\"/>";
+						g += "<path d=\"M" + X(pw*.4) + "," + Y(-il*.9 + 2) + " Q" + X(pw*.75) + "," + Y(-il - 1) + " " + X(pw*.96) + "," + Y(-il*.5) + "\" fill=\"none\" stroke=\"" + BL + "\" stroke-width=\"" + 1.6*sc + "\" opacity=\".55\"/>";
+						g += "<circle cx=\"" + X(pw*.74) + "\" cy=\"" + Y(38) + "\" r=\"" + (M ? 8 : 7)*sc + "\" fill=\"#cfc1a0\" stroke=\"" + BL + "\" stroke-width=\"1\"/><circle cx=\"" + X(pw*.74) + "\" cy=\"" + Y(38) + "\" r=\"" + (M ? 4.5 : 4)*sc + "\" fill=\"#b9aa86\"/>";
+						const ox = pw*.42 + sub*.2, oy = 56;
+						g += M ? "<ellipse cx=\"" + X(ox) + "\" cy=\"" + Y(oy) + "\" rx=\"" + 5.5*sc + "\" ry=\"" + 8.5*sc + "\" transform=\"rotate(" + (-s*14) + " " + X(ox) + " " + Y(oy) + ")\" fill=\"#3a3026\"/>" : "<path d=\"M" + X(ox - 7) + "," + Y(oy - 6) + " L" + X(ox + 8) + "," + Y(oy - 4) + " L" + X(ox - 1) + "," + Y(oy + 7) + "Z\" fill=\"#3a3026\" stroke=\"#3a3026\" stroke-width=\"" + 3*sc + "\" stroke-linejoin=\"round\"/>";
+					});
+					const sw = (M ? 14 : 17)*sc, sh2 = (M ? 46 : 38)*sc;
+					g += shape("M" + (cx - sw) + "," + (top + 3*sc) + " Q" + cx + "," + (top - 2*sc) + " " + (cx + sw) + "," + (top + 3*sc) + " Q" + (cx + sw*.9) + "," + (top + sh2*.6) + " " + (cx + 3*sc) + "," + (top + sh2) + " L" + (cx - 3*sc) + "," + (top + sh2) + " Q" + (cx - sw*.9) + "," + (top + sh2*.6) + " " + (cx - sw) + "," + (top + 3*sc) + "Z", "#e9dfc6");
+					for(let i = 1; i < 5; i++){
+						const y = top + (3 + i*sh2/sc/5.2)*sc, w = sw*(1 - i*.17);
+						g += "<line x1=\"" + (cx - w*.8) + "\" y1=\"" + y + "\" x2=\"" + (cx + w*.8) + "\" y2=\"" + y + "\" stroke=\"" + BL + "\" stroke-width=\".7\" opacity=\".7\"/>";
+						[-1, 1].forEach(s => g += "<circle cx=\"" + (cx + s*w*.55) + "\" cy=\"" + (y - 3*sc) + "\" r=\"" + 1.4*sc + "\" fill=\"#8a7a5a\"/>");
+					}
+					for(let i = 0; i < 3; i++){
+						g += "<rect x=\"" + (cx - (2.6 - i*.5)*sc) + "\" y=\"" + (top + sh2 + (1 + i*3.6)*sc) + "\" width=\"" + (5.2 - i)*sc + "\" height=\"" + 3*sc + "\" rx=\"" + sc + "\" fill=\"" + BONE + "\" stroke=\"" + BL + "\" stroke-width=\".7\"/>";
+					}
+					g += "<rect x=\"" + (cx - 4*sc) + "\" y=\"" + (top + 45*sc) + "\" width=\"" + 8*sc + "\" height=\"" + 13*sc + "\" rx=\"" + 2*sc + "\" fill=\"" + CART + "\" stroke=\"" + BL + "\" stroke-width=\"1\"/>";
+					if(detail){
+						const iw = q.pin*sc, iy = top + 28*sc;
+						g += M ? "<path d=\"M" + cx + "," + (iy - 8*sc) + " Q" + (cx + iw*.62) + "," + (iy - 20*sc) + " " + (cx + iw*.72) + "," + iy + " Q" + (cx + iw*.5) + "," + (iy + 15*sc) + " " + cx + "," + (iy + 21*sc) + " Q" + (cx - iw*.5) + "," + (iy + 15*sc) + " " + (cx - iw*.72) + "," + iy + " Q" + (cx - iw*.62) + "," + (iy - 20*sc) + " " + cx + "," + (iy - 8*sc) + "Z\" fill=\"rgba(47,95,154,.13)\" stroke=\"#2f5f9a\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/>" : "<ellipse cx=\"" + cx + "\" cy=\"" + (iy + 3*sc) + "\" rx=\"" + iw*.74 + "\" ry=\"" + 15*sc + "\" fill=\"rgba(168,64,106,.13)\" stroke=\"#a8406a\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/>";
+						const ax = cx, ay = top + 58*sc, a = M ? 64 : 92, r = 24*sc, t1 = (90 - a/2)*Math.PI/180, t2 = (90 + a/2)*Math.PI/180;
+						g += "<path d=\"M" + (ax + Math.cos(t1)*r*1.9) + "," + (ay + Math.sin(t1)*r*1.9) + " L" + ax + "," + ay + " L" + (ax + Math.cos(t2)*r*1.9) + "," + (ay + Math.sin(t2)*r*1.9) + "\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1.6\"/>";
+						g += "<path d=\"M" + (ax + Math.cos(t1)*r) + "," + (ay + Math.sin(t1)*r) + " A" + r + "," + r + " 0 0 1 " + (ax + Math.cos(t2)*r) + "," + (ay + Math.sin(t2)*r) + "\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/>";
+						g += "<text class=\"ang\" x=\"" + ax + "\" y=\"" + (ay + r + 16*sc) + "\" text-anchor=\"middle\">" + (M ? "≈ 60–70°" : "≈ 90°") + "</text>";
+					}
+					return g;
+				}
+				function hand(wx, wy, s, L){
+					let g = "";
+					for(let i = 0; i < 8; i++){
+						g += "<circle cx=\"" + (wx + (i%4 - 1.5)*3.2) + "\" cy=\"" + (wy + 3 + (i >> 2)*3.6) + "\" r=\"1.9\" fill=\"" + BONE + "\" stroke=\"" + BL + "\" stroke-width=\".7\"/>";
+					}
+					for(let d = 0; d < 4; d++){
+						const x0 = wx + (d - 1.5)*3.3 - s*1, y0 = wy + 10, x1 = wx + (d - 1.5)*3.9 - s*1.2, y1 = wy + 10 + L*.42, x2 = wx + (d - 1.5)*4.1 - s*1.3, y2 = y1 + L*(.38 - Math.abs(d - 1.4)*.05);
+						g += bone("M" + x0 + "," + y0 + " L" + x1 + "," + y1, 1.8);
+						g += bone("M" + x1 + "," + (y1 + 1.6) + " L" + (x1 + (x2 - x1)*.45) + "," + (y1 + (y2 - y1)*.45), 1.5);
+						g += bone("M" + (x1 + (x2 - x1)*.52) + "," + (y1 + (y2 - y1)*.52 + 1) + " L" + x2 + "," + y2, 1.3);
+					}
+					const tx = wx + s*7, ty = wy + 8;
+					g += bone("M" + tx + "," + ty + " L" + (tx + s*4) + "," + (ty + L*.3), 1.9);
+					g += bone("M" + (tx + s*4.4) + "," + (ty + L*.3 + 1.6) + " L" + (tx + s*6.5) + "," + (ty + L*.52), 1.5);
+					return g;
+				}
+				function footBones(ax, s){
+					let g = shape("M" + (ax - 8) + ",566 L" + (ax + 8) + ",566 L" + (ax + 9) + ",576 L" + (ax - 9) + ",576Z");
+					for(let d = 0; d < 5; d++){
+						const x0 = ax + (d - 2)*3.6 - s*.5, x1 = ax + (d - 2)*4.6 - s*.8;
+						g += bone("M" + x0 + ",578 L" + x1 + ",588", d === 0 ? 2.4 : 1.7);
+						g += bone("M" + x1 + ",590 L" + (x1 + (d - 2)*.4) + ",594", d === 0 ? 2.2 : 1.4);
+					}
+					return g;
+				}
+				function skeletonSVG(k, mode){
+					const p = P[k], q = p.sk, c = CX, M = k === "m";
+					let g = "";
+					if(mode === "line"){
+						const col = COL[k], ln = d => "<path d=\"" + d + "\" fill=\"none\" stroke=\"" + col + "\" stroke-width=\"2.2\" stroke-opacity=\".85\" stroke-linecap=\"round\"/>";
+						g += "<ellipse cx=\"" + c + "\" cy=\"46\" rx=\"" + q.skull[0] + "\" ry=\"" + q.skull[1] + "\" fill=\"none\" stroke=\"" + col + "\" stroke-width=\"2.2\"/>";
+						g += ln("M" + (c - q.cl) + ",120 L" + (c + q.cl) + ",120");
+						g += ln("M" + (c - q.rib) + ",160 Q" + c + ",112 " + (c + q.rib) + ",160 L" + (c + q.rib*.8) + ",218 M" + (c - q.rib) + ",160 L" + (c - q.rib*.8) + ",218");
+						g += ln("M" + (c - q.pw) + ",274 Q" + c + "," + (272 - q.ilH*1.6) + " " + (c + q.pw) + ",274 L" + (c + q.sub + 18) + ",340 L" + c + ",330 L" + (c - q.sub - 18) + ",340Z");
+						[-1, 1].forEach(s => {
+							g += ln("M" + (c + s*q.pw*.74) + ",310 L" + (c + s*q.knee) + ",450 L" + (c + s*q.ank) + ",570");
+							g += ln("M" + (c + s*(q.cl + 3)) + ",126 L" + (c + s*q.el[0]) + "," + q.el[1] + " L" + (c + s*q.wr[0]) + "," + q.wr[1]);
+						});
+						return wrapScale(k, g);
+					}
+					[-1, 1].forEach(s => {
+						g += "<path d=\"" + closedSmooth([[c + s*(q.cl - 2), 117], [c + s*q.cl*.5, 128], [c + s*q.cl*.58, 192], [c + s*q.cl*.82, 172], [c + s*(q.cl + 1), 130]]) + "\" fill=\"#e6dcc2\" stroke=\"" + BL + "\" stroke-width=\".9\" opacity=\".7\"/>";
+					});
+					for(let i = 0; i < 7; i++){
+						g += "<rect x=\"" + (c - 5) + "\" y=\"" + (84 + i*5) + "\" width=\"10\" height=\"4\" rx=\"1.5\" fill=\"" + BONE + "\" stroke=\"" + BL + "\" stroke-width=\".8\"/>";
+					}
+					for(let i = 0; i < 12; i++){
+						const y = 120 + i*8*q.ribH;
+						g += "<rect x=\"" + (c - 6.5) + "\" y=\"" + y + "\" width=\"13\" height=\"" + 6.4*q.ribH + "\" rx=\"2\" fill=\"" + BONE + "\" stroke=\"" + BL + "\" stroke-width=\".8\"/>";
+					}
+					const lt = 120 + 12*8*q.ribH + 2;
+					for(let i = 0; i < 5; i++){
+						const y = lt + i*(272 - lt)/5;
+						g += "<path d=\"M" + (c - 15) + "," + (y + 3) + " L" + (c + 15) + "," + (y + 3) + "\" stroke=\"" + BL + "\" stroke-width=\"4.4\" stroke-linecap=\"round\"/><path d=\"M" + (c - 15) + "," + (y + 3) + " L" + (c + 15) + "," + (y + 3) + "\" stroke=\"" + BONE + "\" stroke-width=\"2.6\" stroke-linecap=\"round\"/>";
+						g += "<rect x=\"" + (c - 9) + "\" y=\"" + y + "\" width=\"18\" height=\"" + ((272 - lt)/5 - 2) + "\" rx=\"3\" fill=\"url(#bone)\" stroke=\"" + BL + "\" stroke-width=\".9\"/>";
+					}
+					const st = 124, se = 124 + 76*q.ribH;
+					for(let i = 0; i < 12; i++){
+						const y = 122 + i*9.6*q.ribH, W = q.rib*(.55 + .45*Math.sin(Math.PI*(i + 1.6)/12.6)), A = W*(i < 7 ? .45 : .72), dy = 22 + i*1.4;
+						[-1, 1].forEach(s => {
+							const end = [c + s*A, y + dy + 6];
+							if(i < 10){
+								g += bone("M" + (c + s*7) + "," + y + " C" + (c + s*W*.6) + "," + (y - 8) + " " + (c + s*W*1.02) + "," + (y + 2) + " " + (c + s*W*.98) + "," + (y + dy*.6) + " Q" + (c + s*W*.9) + "," + (y + dy) + " " + end[0] + "," + end[1], 3.3);
+								const sy = i < 7 ? st + 4 + i*(se - st - 4)/7 : se + 2;
+								const cx2 = i < 7 ? c + s*6 : c + s*(A*.6 - (i - 7)*2);
+								g += "<path d=\"M" + end[0] + "," + end[1] + " Q" + (c + s*A*.5) + "," + (end[1] + (i < 7 ? 2 : -4)) + " " + cx2 + "," + (i < 7 ? sy : end[1] - 10) + "\" fill=\"none\" stroke=\"" + CART + "\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".95\"/>";
+							}else{
+								g += bone("M" + (c + s*9) + "," + y + " C" + (c + s*W*.6) + "," + (y - 4) + " " + (c + s*W*.95) + "," + (y + 4) + " " + (c + s*W*.92) + "," + (y + 14), 3);
+							}
+						});
+					}
+					g += shape("M" + (c - 8) + "," + (st - 2) + " L" + (c + 8) + "," + (st - 2) + " L" + (c + 6) + "," + (st + 12) + " L" + (c + 6) + "," + se + " Q" + c + "," + (se + 6) + " " + (c - 6) + "," + se + " L" + (c - 6) + "," + (st + 12) + "Z");
+					g += shape("M" + (c - 3) + "," + (se + 3) + " L" + (c + 3) + "," + (se + 3) + " L" + c + "," + (se + 12) + "Z", CART);
+					[-1, 1].forEach(s => {
+						g += bone("M" + (c + s*8) + "," + (st - 1) + " C" + (c + s*q.cl*.3) + "," + (st + 4) + " " + (c + s*q.cl*.6) + "," + (st - 9) + " " + (c + s*q.cl) + "," + (st - 6), 4.6);
+					});
+					g += skull(k, c, 46, 1);
+					g += pelvis(k, c, 272, 1, false);
+					[-1, 1].forEach(s => {
+						const sx = c + s*(q.cl + 3), ex = c + s*q.el[0], ey = q.el[1], wx = c + s*q.wr[0], wy = q.wr[1];
+						g += "<circle cx=\"" + sx + "\" cy=\"126\" r=\"8\" fill=\"url(#bone)\" stroke=\"" + BL + "\" stroke-width=\"1.2\"/>";
+						g += longBone([sx, 128], [ex, ey], 7, 13, 17);
+						g += longBone([ex - s*3, ey + 4], [wx - s*3, wy], 3.6, 7, 5);
+						g += longBone([ex + s*3, ey + 5], [wx + s*3.5, wy], 3.6, 5, 8);
+						g += hand(wx + s*.5, wy + 1, s, M ? 40 : 35);
+						const hx = c + s*q.pw*.74, tx = c + s*(q.hip + 7), kx = c + s*q.knee, ax = c + s*q.ank;
+						g += longBone([hx, 310], [tx - s*4, 322], 9, 11, 12);
+						g += "<circle cx=\"" + hx + "\" cy=\"310\" r=\"" + (M ? 8 : 7) + "\" fill=\"url(#bone)\" stroke=\"" + BL + "\" stroke-width=\"1.2\"/>";
+						g += longBone([tx - s*3, 320], [kx, 446], 10, 17, 24);
+						g += "<ellipse cx=\"" + (tx + s*1) + "\" cy=\"320\" rx=\"7\" ry=\"8\" fill=\"url(#bone)\" stroke=\"" + BL + "\" stroke-width=\"1.1\"/>";
+						g += longBone([kx + s*7.5, 462], [ax + s*8, 566], 3, 6, 7);
+						g += longBone([kx - s*1, 458], [ax, 562], 9, 23, 13);
+						g += "<ellipse cx=\"" + kx + "\" cy=\"445\" rx=\"7.5\" ry=\"9\" fill=\"url(#bone)\" stroke=\"" + BL + "\" stroke-width=\"1.2\"/>";
+						g += footBones(ax, s);
+					});
+					return wrapScale(k, g);
+				}
+				function hotspots(k, list, prefix){
+					const s = P[k].s;
+					let g = "";
+					list.forEach((h, i) => {
+						const x = CX*(1 - s) + h[k][0]*s, y = 596*(1 - s) + h[k][1]*s;
+						g += "<g class=\"hs\" data-n=\"" + prefix + (i + 1) + "\"><circle cx=\"" + x + "\" cy=\"" + y + "\" r=\"9\"/><text x=\"" + x + "\" y=\"" + y + "\">" + (i + 1) + "</text></g>";
+					});
+					return g;
+				}
+				function svg(vb, inner){
+					return "<svg xmlns=\"" + NS + "\" viewBox=\"" + vb + "\">" + inner + "</svg>";
+				}
+				const CORPO = [
+					{t: "Statura", m: "In media circa 12–14 cm più alto, con ossa e arti più lunghi.", f: "In media più bassa; le proporzioni sono simili, le dimensioni assolute minori.", m0: [120, 16], f0: [120, 16]},
+					{t: "Laringe e voce", m: "In pubertà la laringe cresce e sporge (pomo d'Adamo). Corde vocali più lunghe e spesse: voce più grave, circa 85–155 Hz.", f: "Laringe più piccola e poco sporgente, corde vocali più corte: voce più acuta, circa 165–255 Hz.", m0: [120, 104], f0: [120, 104]},
+					{t: "Spalle", m: "Spalle larghe rispetto ai fianchi: clavicole più lunghe, deltoidi e trapezi più sviluppati. Forma \"a V\".", f: "Spalle più strette, di larghezza simile o inferiore a quella dei fianchi.", m0: [182, 126], f0: [174, 126]},
+					{t: "Torace e seno", m: "Torace più ampio, con cuore e polmoni più grandi.", f: "Dalla pubertà, per effetto degli estrogeni, si sviluppa il seno (ghiandola mammaria e tessuto adiposo).", m0: [92, 170], f0: [92, 170]},
+					{t: "Vita", m: "Vita poco segnata: rapporto vita/fianchi tipico circa 0,9.", f: "Vita più stretta rispetto ai fianchi: rapporto tipico circa 0,7–0,8.", m0: [146, 240], f0: [142, 236]},
+					{t: "Fianchi e grasso corporeo", m: "Meno grasso in percentuale; si accumula soprattutto sull'addome (distribuzione \"androide\", a mela).", f: "Più grasso in percentuale, accumulato su fianchi, glutei e cosce (distribuzione \"ginoide\", a pera): una riserva legata a gravidanza e allattamento.", m0: [158, 304], f0: [164, 304]},
+					{t: "Muscoli", m: "Circa il 38% del peso è muscolo scheletrico, grazie al testosterone. Differenza più marcata nella parte superiore del corpo.", f: "Circa il 31%. In media la forza delle braccia è circa la metà di quella maschile, quella delle gambe circa il 70%.", m0: [56, 190], f0: [64, 188]},
+					{t: "Gomito", m: "Braccio quasi diritto: angolo di trasporto (tra braccio e avambraccio) di circa 5–10°.", f: "L'avambraccio piega di più verso l'esterno: circa 10–15°, anche per lasciare spazio ai fianchi più larghi.", m0: [190, 246], f0: [180, 240]},
+					{t: "Ginocchia", m: "Angolo Q (tra femore e tendine rotuleo) di circa 14°.", f: "Il bacino più largo inclina di più i femori: angolo Q di circa 17°, ginocchia un po' \"a X\". Nello sport il legamento crociato anteriore si lesiona più spesso.", m0: [89, 458], f0: [95, 456]},
+					{t: "Mani e piedi", m: "Più grandi. Spesso l'anulare è più lungo dell'indice (rapporto 2D:4D più basso).", f: "Più piccoli; indice e anulare di lunghezza più simile.", m0: [205, 372], f0: [203, 362]},
+					{t: "Pelle e peli", m: "Pelle più spessa e più grassa; barba e peli corporei più folti per gli androgeni.", f: "Pelle più sottile; peli del corpo più fini e chiari.", m0: [138, 72], f0: [138, 72]}
+				];
+				const SCH = [
+					{t: "Cranio", m: "Più grande e robusto; fronte inclinata, arcate sopraccigliari marcate, mastoidi grandi.", f: "Più piccolo e liscio; fronte verticale e arrotondata, arcate sopraccigliari quasi assenti.", m0: [120, 26], f0: [120, 26]},
+					{t: "Mandibola e mento", m: "Mandibola larga e squadrata, angoli marcati, mento quadrato.", f: "Mandibola più stretta, angoli meno pronunciati, mento più appuntito o arrotondato.", m0: [146, 82], f0: [142, 80]},
+					{t: "Clavicole e spalle", m: "Clavicole più lunghe e curve: spalle più larghe; scapole più grandi.", f: "Clavicole più corte e diritte: spalle più strette.", m0: [168, 112], f0: [160, 112]},
+					{t: "Gabbia toracica", m: "Più grande e più lunga.", f: "Più piccola e corta. Le costole sono 12 paia per entrambi: quella della costola in meno è solo una leggenda.", m0: [76, 170], f0: [80, 168]},
+					{t: "Bacino", m: "Alto e stretto, ali iliache più verticali, ingresso pelvico \"a cuore\".", f: "Largo e basso, ali iliache svasate, ingresso pelvico ovale o rotondo: adattato al parto.", m0: [174, 268], f0: [180, 268]},
+					{t: "Angolo sottopubico", m: "Stretto, di solito sotto i 70° (\"a V\").", f: "Ampio, di solito oltre gli 80°, spesso intorno ai 90° (\"a U\").", m0: [120, 350], f0: [120, 350]},
+					{t: "Femori e angolo Q", m: "Femori più lunghi e quasi verticali.", f: "Femori più convergenti verso le ginocchia per la maggiore larghezza del bacino.", m0: [146, 390], f0: [151, 390]},
+					{t: "Gomito", m: "Angolo di trasporto minore, circa 5–10°.", f: "Angolo di trasporto maggiore, circa 10–15°.", m0: [196, 244], f0: [186, 238]},
+					{t: "Ossa e densità", m: "Ossa più lunghe e spesse, inserzioni muscolari più marcate, picco di massa ossea più alto.", f: "Ossa più sottili. Dopo la menopausa il calo degli estrogeni accelera la perdita di osso: l'osteoporosi è più frequente.", m0: [94, 390], f0: [89, 390]},
+					{t: "Mani e piedi", m: "Ossa di mani e piedi più grandi.", f: "Ossa di mani e piedi più piccole e sottili.", m0: [208, 360], f0: [206, 352]}
+				];
+				const BAC = [
+					{t: "Forma generale", m: "Alto, stretto e robusto, con rilievi muscolari evidenti.", f: "Largo, basso e più leggero."},
+					{t: "Ingresso pelvico", m: "A forma di cuore (bacino \"androide\").", f: "Ovale o rotondo, più ampio (bacino \"ginecoide\"): è il passaggio della testa del bambino."},
+					{t: "Angolo sottopubico", m: "Stretto, di solito sotto i 70°.", f: "Ampio, di solito oltre gli 80°, spesso intorno ai 90°."},
+					{t: "Ali iliache", m: "Più alte e verticali.", f: "Più basse e svasate lateralmente."},
+					{t: "Forame otturato", m: "Ovale e grande.", f: "Più piccolo e triangolare."},
+					{t: "Sacro e coccige", m: "Sacro lungo, stretto e molto curvo.", f: "Sacro corto, largo e meno curvo; coccige più mobile."},
+					{t: "Grande incisura ischiatica", m: "Stretta e profonda (visibile di lato).", f: "Ampia, circa 90°."},
+					{t: "Cavità pelvica e acetaboli", m: "Cavità a imbuto; acetaboli grandi e ravvicinati.", f: "Cavità più cilindrica e spaziosa; acetaboli più piccoli e distanti."}
+				];
+				const CR = [
+					{t: "Dimensioni e robustezza", m: "Cranio più grande e pesante, superfici più rugose.", f: "Più piccolo, liscio e leggero."},
+					{t: "Fronte", m: "Inclinata all'indietro.", f: "Più verticale e arrotondata, con bozze frontali evidenti."},
+					{t: "Arcate sopraccigliari", m: "Prominenti (toro sopraorbitario).", f: "Poco rilevate o assenti."},
+					{t: "Orbite", m: "Più squadrate e basse, margine superiore spesso e arrotondato.", f: "Più rotonde e alte, margine superiore sottile e tagliente."},
+					{t: "Mandibola", m: "Larga, con angoli marcati e spesso rivolti in fuori.", f: "Più stretta e leggera, angoli più arrotondati."},
+					{t: "Mento", m: "Squadrato, a volte con due rilievi.", f: "Piccolo, appuntito o arrotondato."},
+					{t: "Processo mastoideo", m: "Grande e sporgente (dietro l'orecchio).", f: "Piccolo."},
+					{t: "Nuca", m: "Protuberanza occipitale esterna marcata, attacchi muscolari forti.", f: "Nuca liscia, protuberanza poco evidente."}
+				];
+				const NUM = [
+					["Statura media (Europa)", "≈ 175–180 cm", "≈ 162–167 cm", "Circa 12–14 cm di differenza media."],
+					["Muscolo scheletrico", "≈ 38% del peso", "≈ 31% del peso", "Dipende molto dall'allenamento."],
+					["Forza (in media)", "riferimento 100%", "≈ 50–60% braccia, ≈ 70% gambe", "Differenza minore negli arti inferiori."],
+					["Grasso corporeo (intervallo sano)", "≈ 8–20%", "≈ 21–33%", "Il grasso essenziale è più alto nelle donne."],
+					["Rapporto vita/fianchi tipico", "≈ 0,9", "≈ 0,7–0,8", "Oltre 0,90 (U) e 0,85 (D) aumenta il rischio cardiovascolare."],
+					["Emoglobina", "13,5–17,5 g/dL", "12–15,5 g/dL", "Il testosterone stimola la produzione di globuli rossi."],
+					["Volume di sangue", "≈ 5–6 L", "≈ 4–4,5 L", "Proporzionale anche al peso."],
+					["Capacità vitale polmonare", "≈ 4,5–5 L", "≈ 3,2–3,8 L", "Polmoni e torace più grandi negli uomini."],
+					["Peso del cuore", "≈ 300–350 g", "≈ 250–300 g", "In rapporto al corpo, simile."],
+					["Frequenza cardiaca a riposo", "≈ 60–75 /min", "≈ 65–80 /min", "Cuore più piccolo: batte un po' più spesso."],
+					["Voce (frequenza fondamentale)", "≈ 85–155 Hz", "≈ 165–255 Hz", "Corde vocali più lunghe e spesse = suono più grave."],
+					["Testosterone", "≈ 10–20 volte più alto", "valori bassi", "Responsabile di muscoli, peli e voce grave."],
+					["Estrogeni e progesterone", "valori bassi", "alti e ciclici", "Regolano ciclo, seno, distribuzione del grasso, ossa."],
+					["Metabolismo basale", "più alto", "più basso", "Soprattutto per la maggiore massa magra."],
+					["Angolo sottopubico", "< 70°", "> 80° (≈ 90°)", "Il segno più usato per riconoscere il sesso dallo scheletro."],
+					["Angolo Q del ginocchio", "≈ 14°", "≈ 17°", "Bacino più largo, femori più inclinati."],
+					["Angolo di trasporto del gomito", "≈ 5–10°", "≈ 10–15°", ""],
+					["Ossa e costole", "206 ossa, 12 paia di costole", "206 ossa, 12 paia di costole", "Nessuna differenza nel numero."],
+					["Aspettativa di vita (Italia)", "≈ 81 anni", "≈ 85 anni", "Le donne vivono in media circa 4 anni in più."]
+				];
+				function cards(id, list, prefix, withHs){
+					$(id).innerHTML = list.map((c, i) => "<div class=\"card\" data-n=\"" + prefix + (i + 1) + "\"><h3><b>" + (i + 1) + "</b>" + c.t + "</h3><div class=\"two\"><div class=\"m\"><strong>Uomo</strong>" + c.m + "</div><div class=\"f\"><strong>Donna</strong>" + c.f + "</div></div></div>").join("");
+				}
+				function hsList(list){
+					return list.map(c => ({m: c.m0, f: c.f0}));
+				}
+				const view = {corpo: "aff", sch: "aff"};
+				function drawFigs(){
+					const hc = hsList(CORPO), hs = hsList(SCH);
+					if(view.corpo === "aff"){
+						$("figCorpo").innerHTML = "<figure><figcaption class=\"m\">UOMO</figcaption>" + svg("0 0 240 600", bodySVG("m", "fig") + hotspots("m", hc, "c")) + "</figure><figure><figcaption class=\"f\">DONNA</figcaption>" + svg("0 0 240 600", bodySVG("f", "fig") + hotspots("f", hc, "c")) + "</figure>";
+					}else{
+						$("figCorpo").innerHTML = "<figure><figcaption><span class=\"m\">UOMO</span> e <span class=\"f\">DONNA</span> sovrapposti</figcaption>" + svg("0 0 240 600", bodySVG("m", "line") + bodySVG("f", "line")) + "</figure>";
+					}
+					if(view.sch === "aff"){
+						$("figSch").innerHTML = "<figure><figcaption class=\"m\">UOMO</figcaption>" + svg("0 0 240 600", skeletonSVG("m", "fig") + hotspots("m", hs, "s")) + "</figure><figure><figcaption class=\"f\">DONNA</figcaption>" + svg("0 0 240 600", skeletonSVG("f", "fig") + hotspots("f", hs, "s")) + "</figure>";
+					}else{
+						$("figSch").innerHTML = "<figure><figcaption><span class=\"m\">UOMO</span> e <span class=\"f\">DONNA</span> sovrapposti</figcaption>" + svg("0 0 240 600", skeletonSVG("m", "line") + skeletonSVG("f", "line")) + "</figure>";
+					}
+					bind();
+				}
+				function label(x, y, tx, ty, s, anchor){
+					const w = s.length*6, ex = anchor === "end" ? tx - w : tx + w;
+					return "<polyline points=\"" + x + "," + y + " " + tx + "," + ty + " " + ex + "," + ty + "\" fill=\"none\" stroke=\"#6a6270\" stroke-width=\".8\"/><circle cx=\"" + x + "\" cy=\"" + y + "\" r=\"2\" fill=\"#6a6270\"/><text class=\"lbl\" x=\"" + tx + "\" y=\"" + (ty - 4) + "\" text-anchor=\"" + (anchor || "start") + "\">" + s + "</text>";
+				}
+				function drawBig(){
+					let h = "";
+					["m", "f"].forEach(k => {
+						const q = P[k].sk, cx = 160, top = 70, sc = 1.75;
+						let g = pelvis(k, cx, top, sc, true);
+						g += label(cx + q.pw*sc*.9, top - 4, 268, 30, "Ala iliaca", "end");
+						g += label(cx - q.pin*sc*.62, top + 30*sc, 20, 100, "Ingresso pelvico");
+						g += label(cx + (q.pw*.42 + q.sub*.2)*sc, top + 56*sc, 290, 200, "Forame otturato", "end");
+						g += label(cx, top + 20*sc, 20, 40, "Sacro");
+						g += label(cx - q.pw*.72*sc, top + 40*sc, 20, 160, "Acetabolo");
+						h += "<div class=\"box\"><h3 class=\"" + k + "\">" + (k === "m" ? "UOMO" : "DONNA") + "</h3>" + svg("0 0 320 300", g) + "</div>";
+					});
+					$("figBac").innerHTML = h;
+					h = "";
+					["m", "f"].forEach(k => {
+						let g = skull(k, 82, 100, 2.1);
+						const M = k === "m", x0 = 220, y0 = 140, u = 1.12;
+						g += skullSide(k, x0, y0, u);
+						g += label(82, 100 - 31*2.1 + 8, 16, 18, "Fronte");
+						g += label(82 + 10.5*2.1, 100 + 31*2.1*.12, 150, 22, "Orbite", "end");
+						g += label(82 - P[k].sk.jaw*2.1, 100 + 31*2.1*1.0, 16, 234, "Angolo mandibolare");
+						g += label(82, 100 + 31*2.1*1.34, 120, 272, "Mento");
+						g += label(x0 - 8*u, y0 + (M ? 22 : 15)*u, 302, 268, "Mastoide", "end");
+						g += label(x0 + (M ? 45 : 40)*u, y0 - (M ? 19 : 22)*u, 304, 22, "Arcata sopraccigliare", "end");
+						h += "<div class=\"box\"><h3 class=\"" + k + "\">" + (k === "m" ? "UOMO" : "DONNA") + "</h3>" + svg("0 0 310 285", g) + "</div>";
+					});
+					$("figCr").innerHTML = h;
+				}
+				function drawTable(){
+					$("tab").innerHTML = "<tr><th>Caratteristica</th><th class=\"m\">Uomo</th><th class=\"f\">Donna</th><th>Nota</th></tr>" + NUM.map(r => "<tr><td>" + r[0] + "</td><td class=\"m\">" + r[1] + "</td><td class=\"f\">" + r[2] + "</td><td><small>" + r[3] + "</small></td></tr>").join("");
+				}
+				function select(n, scroll){
+					document.querySelectorAll(".card, .hs").forEach(e => e.classList.toggle("sel", e.dataset.n === n));
+					const c = document.querySelector(".card[data-n=\"" + n + "\"]");
+					if(scroll && c){
+						c.scrollIntoView({behavior: "smooth", block: "center"});
+					}
+				}
+				function bind(){
+					document.querySelectorAll(".hs").forEach(e => e.onclick = () => select(e.dataset.n, true));
+				}
+				cards("cardsCorpo", CORPO, "c");
+				cards("cardsSch", SCH, "s");
+				cards("cardsBac", BAC, "b");
+				cards("cardsCr", CR, "r");
+				document.querySelectorAll(".card").forEach(e => e.onclick = () => select(e.dataset.n, false));
+				document.querySelectorAll(".tools button").forEach(b => b.onclick = () => {
+					b.parentNode.querySelectorAll("button").forEach(x => x.className = x === b ? "on" : "");
+					view[b.dataset.o] = b.textContent === "Affiancati" ? "aff" : "sov";
+					drawFigs();
+				});
+				document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+					document.querySelectorAll("nav button").forEach(x => x.className = x === b ? "on" : "");
+					document.querySelectorAll("section").forEach(s => s.className = s.id === b.dataset.s ? "on" : "");
+					scrollTo({top: 0, behavior: "smooth"});
+				});
+				document.body.insertAdjacentHTML("afterbegin", "<svg width=\"0\" height=\"0\" style=\"position:absolute\" aria-hidden=\"true\"><defs>" + BG + "</defs></svg>");
+				drawFigs();
+				drawBig();
+				drawTable();
+			})();
+		</script>
+	</body>
+</html>
