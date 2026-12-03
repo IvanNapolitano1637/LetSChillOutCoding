@@ -137,7 +137,6 @@
 				const hourColor = COLORS[(date.getHours() + 11)%12];
 				const day = date.getDate();
 				const minutes = date.getMinutes().toString().padStart(2, '0');
-				//const fontSize = IS_TABLET ? (SIZE/20) + "px" : (DESKTOP ? "32px" : "16px");
 				const fontSize = (SIZE/20) + "px";
 				counter.style.fontSize = fontSize;
 				counter.innerHTML = `
