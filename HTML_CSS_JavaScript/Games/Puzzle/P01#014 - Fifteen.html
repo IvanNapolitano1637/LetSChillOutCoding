@@ -47,6 +47,20 @@
 				font-weight: 600;
 				line-height: var(--side);
 			}
+			#stats{
+				position: absolute;
+				display: flex;
+				justify-content: space-between;
+				box-sizing: border-box;
+				font-family: sans-serif;
+				font-weight: bold;
+				color: #444;
+				background: rgba(255,255,255,0.55);
+				border-radius: 8px;
+			}
+			#stats span{
+				white-space: nowrap;
+			}
 			#controls{
 				position: absolute;
 				display: flex;
@@ -298,6 +312,46 @@
 					helpShortcuts:[["↑","タイルを下に移動"],["↓","タイルを上に移動"],["←","タイルを右に移動"],["→","タイルを左に移動"],["R","シャッフル / リスタート"],["S","自動解決"],["L","次の言語"],["G","盤面を切替 (4×4 / 5×5)"],["?","このヘルプを表示 / 非表示"]] }
 			};
 			let currentLangIndex = 0;
+			const STATS_TXT = {en: ["Moves", "Time", "Best"], it: ["Mosse", "Tempo", "Record"], fr: ["Coups", "Temps", "Record"], es: ["Movimientos", "Tiempo", "Récord"], de: ["Züge", "Zeit", "Rekord"], pt: ["Jogadas", "Tempo", "Recorde"], ro: ["Mutări", "Timp", "Record"], uk: ["Ходи", "Час", "Рекорд"], el: ["Κινήσεις", "Χρόνος", "Ρεκόρ"], la: ["Motus", "Tempus", "Optimum"], zh: ["步数", "时间", "最佳"], ja: ["手数", "時間", "ベスト"]};
+			let startTime = null, elapsed = 0, autoSolved = false;
+
+			function fmtTime(ms){
+				const s = Math.floor(ms/1000);
+				return Math.floor(s/60) + ":" + String(s%60).padStart(2, "0");
+			}
+
+			function loadBest(){
+				try{
+					return JSON.parse(localStorage.getItem("fifteen_best_" + N));
+				}catch(err){
+					return null;
+				}
+			}
+
+			function saveBest(){
+				const best = loadBest();
+				if(!best || counterMoves < best.m || (counterMoves === best.m && elapsed < best.t)){
+					try{
+						localStorage.setItem("fifteen_best_" + N, JSON.stringify({m: counterMoves, t: elapsed}));
+					}catch(err){
+					}
+				}
+			}
+
+			function updateStats(){
+				const el = document.getElementById("stats");
+				if(!el){
+					return;
+				}
+				const w = STATS_TXT[LANG_KEYS[currentLangIndex]];
+				if(startTime && !gameFinished){
+					elapsed = Date.now() - startTime;
+				}
+				const best = loadBest();
+				el.innerHTML = "<span>" + w[0] + ": " + counterMoves + "</span><span>" + w[1] + ": " + fmtTime(elapsed) + "</span><span>" + w[2] + ": " + (best ? best.m + " / " + fmtTime(best.t) : "—") + "</span>";
+			}
+
+			setInterval(updateStats, 500);
 
 			function t(key){
 				return TRANSLATIONS[LANG_KEYS[currentLangIndex]][key];
@@ -317,6 +371,7 @@
 					solveBtn.innerHTML = t("solve");
 				}
 				buildHelpModal();
+				updateStats();
 			}
 
 			function buildHelpModal(){
@@ -468,6 +523,18 @@
 					container.appendChild(btn);
 				});
 				document.getElementById("Fifteen").appendChild(container);
+				const oldStats = document.getElementById("stats");
+				if(oldStats){
+					oldStats.remove();
+				}
+				const stats = document.createElement("div");
+				stats.id = "stats";
+				stats.style.left = boardStartX + "px";
+				stats.style.top = (boardBottomY + (UNIT*19)) + "px";
+				stats.style.width = BOARD_DIM + "px";
+				stats.style.fontSize = (UNIT*3) + "px";
+				stats.style.padding = UNIT + "px " + (UNIT*2) + "px";
+				document.getElementById("Fifteen").appendChild(stats);
 			}
 
 			function drawTile(row, column, val){
@@ -506,12 +573,21 @@
 					return;
 				}
 				if(r >= 0 && r < N && c >= 0 && c < N && (Math.abs(r - r1) + Math.abs(c - c1)) === 1){
+					if(!startTime){
+						startTime = Date.now();
+					}
 					swapTiles(r*N + c, r1*N + c1);
 					r1 = r;
 					c1 = c;
 					counterMoves++;
+					updateStats();
 					if(begun && checkWin()){
+						elapsed = Date.now() - startTime;
 						gameFinished = true;
+						if(!autoSolved){
+							saveBest();
+						}
+						updateStats();
 						document.body.style.background = WINNING_COLOR;
 						setTimeout(() => alert(t("solved") + counterMoves + t("moves")), 100);
 					}
@@ -550,6 +626,10 @@
 				c1 = zIdx%N;
 				counterMoves = 0;
 				begun = false;
+				startTime = null;
+				elapsed = 0;
+				autoSolved = false;
+				updateStats();
 			}
 
 			function isSolvable(a){
@@ -577,6 +657,7 @@
 				btn.innerHTML = t("wait");
 				btn.disabled = true;
 				isSolving = true;
+				autoSolved = true;
 				let state = tiles.slice();
 				setTimeout(() => {
 					let path = (N === 4) ? getFastPath(state.slice()) : null;

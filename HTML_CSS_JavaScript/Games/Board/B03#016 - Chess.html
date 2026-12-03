@@ -63,6 +63,28 @@
 			.light{
 				background-color: var(--light);
 			}
+			.coord{
+				position: absolute;
+				font-size: calc(var(--sq-size)*0.18);
+				font-weight: bold;
+				line-height: 1;
+				pointer-events: none;
+				text-shadow: none;
+			}
+			.coord.file{
+				right: 3px;
+				bottom: 2px;
+			}
+			.coord.rank{
+				left: 3px;
+				top: 2px;
+			}
+			.light .coord{
+				color: var(--dark);
+			}
+			.dark .coord{
+				color: var(--light);
+			}
 			.dark{
 				background-color: var(--dark);
 			}
@@ -2040,6 +2062,18 @@
 									sq.classList.add('legal-dot');
 								}
 							}
+						}
+						if(r === 7){
+							const fl = document.createElement('span');
+							fl.className = 'coord file';
+							fl.textContent = String.fromCharCode(97 + dc);
+							sq.appendChild(fl);
+						}
+						if(c === 0){
+							const rk = document.createElement('span');
+							rk.className = 'coord rank';
+							rk.textContent = 8 - dr;
+							sq.appendChild(rk);
 						}
 						sq.onclick = () => handleClick(dr, dc);
 						boardEl.appendChild(sq);

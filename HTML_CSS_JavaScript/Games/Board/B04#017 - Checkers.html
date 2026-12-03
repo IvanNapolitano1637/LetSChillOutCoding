@@ -131,6 +131,56 @@
 				box-shadow: 0 0 20px #f1c40f;
 				z-index: 10;
 			}
+			.cell.hint::after{
+				content: "";
+				position: absolute;
+				width: 30%;
+				height: 30%;
+				border-radius: 50%;
+				background: rgba(46, 204, 113, .85);
+				box-shadow: 0 0 10px #2ecc71;
+				pointer-events: none;
+			}
+			.cell.hint-cap::after{
+				background: rgba(231, 76, 60, .9);
+				box-shadow: 0 0 10px #e74c3c;
+			}
+			.cell.last-move{
+				box-shadow: inset 0 0 0 100px rgba(241, 196, 15, .28);
+			}
+			.piece.must{
+				animation: must-pulse 1s infinite;
+			}
+			@keyframes must-pulse{
+				0%, 100%{
+					box-shadow: 0 0 0 0 rgba(231, 76, 60, .9);
+				}
+				50%{
+					box-shadow: 0 0 0 6px rgba(231, 76, 60, .2);
+				}
+			}
+			#end-overlay{
+				position: fixed;
+				inset: 0;
+				background: rgba(0, 0, 0, .65);
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				z-index: 9000;
+			}
+			#end-overlay .end-box{
+				background: var(--panel);
+				border: 1px solid #555;
+				border-radius: 14px;
+				padding: 26px 30px;
+				text-align: center;
+				max-width: 90%;
+				box-shadow: 0 16px 48px rgba(0, 0, 0, .8);
+			}
+			#end-overlay h2{
+				margin: 0 0 18px;
+				color: #f1c40f;
+			}
 			.status-bar{
 				margin: 5px;
 				font-size: 1.4em;
@@ -640,7 +690,8 @@
 			document.getElementById('btnLang1').innerHTML = FLAGS_SVG[0];
 			document.getElementById('btnLang2').innerHTML = FLAGS_SVG[0];
 
-			let cfg ={}, turn = 'white', selected = null, isAITurn = false;
+			let cfg ={}, turn = 'white', selected = null, isAITurn = false, chain = null, gameOver = false;
+			let cellCache = [];
 			const AUDIO_CTX = new (window.AudioContext || window.webkitAudioContext)();
 
 			const VARIANTS ={
@@ -678,12 +729,23 @@
 				document.getElementById('setup-menu').style.display = 'none';
 				document.getElementById('game-container').style.display = 'flex';
 				document.getElementById('status').innerText = t('whiteMove');
+				const eo = document.getElementById('end-overlay');
+				if(eo){
+					eo.remove();
+				}
+				turn = 'white';
+				selected = null;
+				isAITurn = false;
+				chain = null;
+				gameOver = false;
 				initBoard();
+				markMust();
 			}
 
 			function initBoard(){
 				const b = document.getElementById('board');
 				b.innerHTML = '';
+				cellCache = [];
 				b.style.gridTemplateColumns = `repeat(${cfg.s}, minmax(30px, 50px))`;
 				for(let r = 0; r < cfg.s; r++){
 					for(let c = 0; c < cfg.s; c++){
@@ -701,6 +763,7 @@
 						}
 						cell.onclick = () => onCellClick(r, c);
 						b.appendChild(cell);
+						cellCache.push(cell);
 					}
 				}
 			}
@@ -711,24 +774,109 @@
 				cell.appendChild(p);
 			}
 
-			function onCellClick(r, c){
-				if(turn !== 'white' || isAITurn){
+			function pieceAt(r, c){
+				return getCell(r, c).querySelector('.piece');
+			}
+
+			function movesFor(r, c, col, isKing){
+				const out = [], range = (isKing && cfg.fly) ? cfg.s - 1 : 2;
+				const dirs = cfg.ortho ? [[0, 1], [0, -1], [1, 0], [-1, 0]] : [[1, 1], [1, -1], [-1, 1], [-1, -1]];
+				dirs.forEach(d => {
+					for(let k = 1; k <= range; k++){
+						const tr = r + d[0]*k, tc = c + d[1]*k;
+						if(tr < 0 || tr >= cfg.s || tc < 0 || tc >= cfg.s){
+							break;
+						}
+						if(!pieceAt(tr, tc)){
+							const m = checkMove(r, c, tr, tc, col, isKing);
+							if(m.valid){
+								out.push({r, c, tr, tc, cap: m.cap});
+							}
+						}
+					}
+				});
+				return out;
+			}
+
+			function allMoves(col){
+				let out = [];
+				document.querySelectorAll('.' + col + '-piece').forEach(p => {
+					const r = +p.parentElement.dataset.r, c = +p.parentElement.dataset.c;
+					out = out.concat(movesFor(r, c, col, p.classList.contains('king')));
+				});
+				return out;
+			}
+
+			function legalFor(r, c, col){
+				const p = pieceAt(r, c);
+				if(!p){
+					return [];
+				}
+				const own = movesFor(r, c, col, p.classList.contains('king'));
+				if(chain){
+					return (chain.r === r && chain.c === c) ? own.filter(m => m.cap) : [];
+				}
+				return allMoves(col).some(m => m.cap) ? own.filter(m => m.cap) : own;
+			}
+
+			function clearHints(){
+				document.querySelectorAll('.hint, .hint-cap').forEach(el => el.classList.remove('hint', 'hint-cap'));
+			}
+
+			function showHints(opts){
+				clearHints();
+				opts.forEach(m => getCell(m.tr, m.tc).classList.add('hint', ...(m.cap ? ['hint-cap'] : [])));
+			}
+
+			function markMust(){
+				document.querySelectorAll('.piece.must').forEach(p => p.classList.remove('must'));
+				if(turn !== 'white' || gameOver){
 					return;
+				}
+				const caps = allMoves('white').filter(m => m.cap);
+				caps.forEach(m => pieceAt(m.r, m.c).classList.add('must'));
+			}
+
+			function markLast(sr, sc, tr, tc){
+				document.querySelectorAll('.last-move').forEach(el => el.classList.remove('last-move'));
+				getCell(sr, sc).classList.add('last-move');
+				getCell(tr, tc).classList.add('last-move');
+			}
+
+			function onCellClick(r, c){
+				if(turn !== 'white' || isAITurn || gameOver){
+					return;
+				}
+				if(AUDIO_CTX.state === 'suspended'){
+					AUDIO_CTX.resume();
 				}
 				const cell = getCell(r, c);
 				const piece = cell.querySelector('.piece');
 				if(piece && piece.classList.contains('white-piece')){
+					const opts = legalFor(r, c, 'white');
+					if(!opts.length){
+						return;
+					}
 					deselect();
 					piece.classList.add('selected');
 					selected ={r, c, el: piece, king: piece.classList.contains('king')};
+					showHints(opts);
 				}else if(selected && !piece){
-					const move = checkMove(selected.r, selected.c, r, c, 'white', selected.king);
-					if(move.valid){
+					const move = legalFor(selected.r, selected.c, 'white').find(m => m.tr === r && m.tc === c);
+					if(move){
+						const wasKing = selected.king;
 						applyMove(selected.r, selected.c, r, c, move.cap);
+						markLast(selected.r, selected.c, r, c);
 						playSound(!!move.cap);
-						if(move.cap && canJumpAgain(r, c, 'white', selected.king)){
-							selected ={r, c, el: getCell(r,c).querySelector('.piece'), king: getCell(r,c).querySelector('.piece').classList.contains('king')};
-							selected.el.classList.add('selected');
+						const p = pieceAt(r, c);
+						const promoted = !wasKing && p.classList.contains('king');
+						chain = null;
+						if(move.cap && !promoted && movesFor(r, c, 'white', p.classList.contains('king')).some(m => m.cap)){
+							chain = {r, c};
+							deselect();
+							selected ={r, c, el: p, king: p.classList.contains('king')};
+							p.classList.add('selected');
+							showHints(legalFor(r, c, 'white'));
 						}else{
 							endTurn();
 						}
@@ -813,6 +961,7 @@
 
 			function endTurn(){
 				deselect();
+				chain = null;
 				turn = (turn === 'white') ? 'black' : 'white';
 				document.getElementById('status').innerText = (turn === 'white') ? t('whiteMove') : t('blackMove');
 				setTimeout(() => {
@@ -821,66 +970,112 @@
 					}
 					if(turn === 'black'){
 						isAITurn = true;
-						setTimeout(cpuBrain, 700);
+						setTimeout(() => cpuBrain(null), 500);
+					}else{
+						if(!allMoves('white').length){
+							showEnd(t('blackWins'));
+							return;
+						}
+						markMust();
 					}
-				}, 600);
+				}, 400);
 			}
 
-			function cpuBrain(){
-				const pieces = document.querySelectorAll('.black-piece');
-				let moves = [];
-				pieces.forEach(p => {
-					const r = parseInt(p.parentElement.dataset.r), c = parseInt(p.parentElement.dataset.c), isKing = p.classList.contains('king');
-					const range = (isKing && cfg.fly) ? cfg.s - 1 : 2;
-					for(let dr = -range; dr <= range; dr++){
-						for(let dc = -range; dc <= range; dc++){
-							let tr = r + dr, tc = c + dc;
-							if(tr >= 0 && tr < cfg.s && tc >= 0 && tc < cfg.s && !getCell(tr,tc).querySelector('.piece')){
-								const m = checkMove(r, c, tr, tc, 'black', isKing);
-								if(m.valid){
-									moves.push({r, c, tr, tc, cap: m.cap});
-								}
-							}
+			function safeAfter(m){
+				const p = pieceAt(m.r, m.c);
+				getCell(m.tr, m.tc).appendChild(p);
+				const danger = allMoves('white').some(x => x.cap && x.cap.r === m.tr && x.cap.c === m.tc);
+				getCell(m.r, m.c).appendChild(p);
+				return !danger;
+			}
+
+			function cpuBrain(pos){
+				if(gameOver){
+					return;
+				}
+				if(pos && !pieceAt(pos.r, pos.c)){
+					isAITurn = false;
+					endTurn();
+					return;
+				}
+				let moves = pos ? movesFor(pos.r, pos.c, 'black', pieceAt(pos.r, pos.c).classList.contains('king')).filter(m => m.cap) : allMoves('black');
+				const caps = moves.filter(m => m.cap);
+				if(caps.length){
+					moves = caps;
+				}
+				if(!moves.length){
+					isAITurn = false;
+					if(pos){
+						endTurn();
+					}else{
+						showEnd(t('youWin'));
+					}
+					return;
+				}
+				let best = null, bestS = -1e9;
+				moves.forEach(m => {
+					const p = pieceAt(m.r, m.c), king = p.classList.contains('king');
+					let s = Math.random()*3;
+					if(m.cap){
+						s += 100 + (pieceAt(m.cap.r, m.cap.c).classList.contains('king') ? 40 : 0);
+					}else{
+						s += safeAfter(m) ? 12 : -60;
+						if(!king){
+							s += (m.tr - m.r)*1.5;
 						}
 					}
-				});
-				if(moves.length > 0){
-					const best = moves.sort((a,b) => (b.cap ? 1:0) - (a.cap ? 1:0))[0];
-					applyMove(best.r, best.c, best.tr, best.tc, best.cap);
-					playSound(!!best.cap);
-					if(best.cap && canJumpAgain(best.tr, best.tc, 'black', getCell(best.tr, best.tc).querySelector('.piece').classList.contains('king'))){
-						setTimeout(cpuBrain, 600);
-					}else{
-						isAITurn = false;
-						endTurn();
+					if(!king && m.tr === cfg.s - 1){
+						s += 45;
 					}
+					if(s > bestS){
+						bestS = s;
+						best = m;
+					}
+				});
+				const wasKing = pieceAt(best.r, best.c).classList.contains('king');
+				applyMove(best.r, best.c, best.tr, best.tc, best.cap);
+				markLast(best.r, best.c, best.tr, best.tc);
+				playSound(!!best.cap);
+				const np = pieceAt(best.tr, best.tc);
+				if(best.cap && !(np.classList.contains('king') && !wasKing) && movesFor(best.tr, best.tc, 'black', np.classList.contains('king')).some(m => m.cap)){
+					setTimeout(() => cpuBrain({r: best.tr, c: best.tc}), 600);
 				}else{
-					alert(t('youWin'));
-					location.reload();
+					isAITurn = false;
+					endTurn();
 				}
+			}
+
+			function showEnd(msg){
+				gameOver = true;
+				isAITurn = false;
+				document.querySelectorAll('.piece.must').forEach(p => p.classList.remove('must'));
+				document.getElementById('status').innerText = msg;
+				const ov = document.createElement('div');
+				ov.id = 'end-overlay';
+				ov.innerHTML = `<div class="end-box"><h2>${msg}</h2><div class="button-row"><button class="btn btn-start" onclick="startGame();">${t('start')}</button><button class="btn btn-reset" onclick="location.reload();">${t('exit')}</button></div></div>`;
+				document.body.appendChild(ov);
 			}
 
 			function checkWin(){
 				const w = document.querySelectorAll('.white-piece').length, b = document.querySelectorAll('.black-piece').length;
 				if(w === 0){
-					alert(t('blackWins'));
-					location.reload();
+					showEnd(t('blackWins'));
 					return true;
 				}
 				if(b === 0){
-					alert(t('victory'));
-					location.reload();
+					showEnd(t('victory'));
 					return true;
 				}
 				return false;
 			}
 
 			function getCell(r, c){
-				return document.querySelector(`[data-r='${r}'][data-c='${c}']`);
+				return cellCache[r*cfg.s + c] || document.querySelector(`[data-r='${r}'][data-c='${c}']`);
 			}
 
 			function deselect(){
 				document.querySelectorAll('.piece').forEach(p => p.classList.remove('selected'));
+				clearHints();
 				selected = null;
 			}
 

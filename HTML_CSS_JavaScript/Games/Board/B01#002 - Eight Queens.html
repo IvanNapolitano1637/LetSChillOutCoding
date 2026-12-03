@@ -466,11 +466,59 @@
 				ctx.fillStyle = (row + col)%2 === 0 ? COLOR_1 : COLOR_2;
 				ctx.fillRect(row*side, col*side, side, side);
 				if(grid[row][col].occupied){
-					drawCircle(ctx, row*side + side/2, col*side + side/2, side/3, SELECTED);
-					drawCircle(ctx, row*side + side/2, col*side + side/2, side/6, QUEEN_CENTER_COLOR);
+					if(easy && grid[row][col].underAttack){
+						ctx.fillStyle = "rgba(255,0,0,0.45)";
+						ctx.fillRect(row*side, col*side, side, side);
+					}
+					drawQueen(ctx, row*side, col*side, side);
 				}else if(easy && grid[row][col].underAttack){
 					drawCircle(ctx, row*side + side/2, col*side + side/2, side/8, QUEEN_CENTER_COLOR);
 				}
+			}
+
+			function drawQueen(ctx, x0, y0, s){
+				const u = s/100;
+				ctx.save();
+				ctx.translate(x0, y0);
+				ctx.shadowColor = "rgba(0,0,0,0.35)";
+				ctx.shadowBlur = 4*u;
+				ctx.shadowOffsetY = 2*u;
+				const g = ctx.createLinearGradient(0, 20*u, 0, 88*u);
+				g.addColorStop(0, "#ffffff");
+				g.addColorStop(1, SELECTED);
+				ctx.fillStyle = g;
+				ctx.strokeStyle = QUEEN_CENTER_COLOR;
+				ctx.lineWidth = Math.max(1, 3*u);
+				ctx.lineJoin = "round";
+				ctx.beginPath();
+				ctx.moveTo(24*u, 72*u);
+				ctx.lineTo(14*u, 32*u);
+				ctx.lineTo(33*u, 54*u);
+				ctx.lineTo(38*u, 24*u);
+				ctx.lineTo(50*u, 52*u);
+				ctx.lineTo(62*u, 24*u);
+				ctx.lineTo(67*u, 54*u);
+				ctx.lineTo(86*u, 32*u);
+				ctx.lineTo(76*u, 72*u);
+				ctx.closePath();
+				ctx.fill();
+				ctx.stroke();
+				ctx.shadowColor = "transparent";
+				ctx.beginPath();
+				if(ctx.roundRect){
+					ctx.roundRect(20*u, 74*u, 60*u, 12*u, 4*u);
+				}else{
+					ctx.rect(20*u, 74*u, 60*u, 12*u);
+				}
+				ctx.fill();
+				ctx.stroke();
+				[[14, 30], [38, 21], [62, 21], [86, 30], [50, 50]].forEach(([px, py]) => {
+					ctx.beginPath();
+					ctx.arc(px*u, py*u, 5*u, 0, Math.PI*2);
+					ctx.fill();
+					ctx.stroke();
+				});
+				ctx.restore();
 			}
 
 			function drawCircle(ctx, x, y, r, color){

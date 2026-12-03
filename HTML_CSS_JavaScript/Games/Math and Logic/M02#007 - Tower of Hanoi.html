@@ -459,7 +459,9 @@
 			}
 
 			function updateMoveDisplay(){
-				document.getElementById("moveCounter").innerText = moves;
+				const minimum = Math.pow(2, numberOfDisks) - 1;
+				document.getElementById("moveCounter").innerText = moves + " / " + minimum;
+				document.getElementById("moveCounter").style.color = (moves > minimum) ? "#c62828" : "";
 			}
 
 			function drawAll(){
@@ -473,9 +475,31 @@
 				let x0 = H_SPACE + idx*(WIDTH + H_SPACE);
 				context.fillStyle = selectedTower[idx] ? ORANGE : "rgba(0,0,0,0.06)";
 				context.fillRect(x0, V_SPACE, WIDTH, totalHeight - V_SPACE);
-				context.fillStyle = BROWN;
-				context.fillRect(x0 + (WIDTH - PAGE_WIDTH)/2, V_SPACE + UPPER_MARGIN, PAGE_WIDTH, pegHeight);
-				context.fillRect(x0 + 3*UNIT, V_SPACE + UPPER_MARGIN + pegHeight, WIDTH - 6*UNIT, BASE_HEIGHT);
+				let px = x0 + (WIDTH - PAGE_WIDTH)/2;
+				let wood = context.createLinearGradient(px, 0, px + PAGE_WIDTH, 0);
+				wood.addColorStop(0, "#5D4037");
+				wood.addColorStop(0.45, "#A1887F");
+				wood.addColorStop(1, "#4E342E");
+				context.fillStyle = wood;
+				context.beginPath();
+				if(context.roundRect){
+					context.roundRect(px, V_SPACE + UPPER_MARGIN, PAGE_WIDTH, pegHeight + 2, [PAGE_WIDTH/2, PAGE_WIDTH/2, 0, 0]);
+				}else{
+					context.rect(px, V_SPACE + UPPER_MARGIN, PAGE_WIDTH, pegHeight + 2);
+				}
+				context.fill();
+				let by = V_SPACE + UPPER_MARGIN + pegHeight;
+				let base = context.createLinearGradient(0, by, 0, by + BASE_HEIGHT);
+				base.addColorStop(0, "#A1887F");
+				base.addColorStop(1, BROWN);
+				context.fillStyle = base;
+				context.beginPath();
+				if(context.roundRect){
+					context.roundRect(x0 + 3*UNIT, by, WIDTH - 6*UNIT, BASE_HEIGHT, 4);
+				}else{
+					context.rect(x0 + 3*UNIT, by, WIDTH - 6*UNIT, BASE_HEIGHT);
+				}
+				context.fill();
 				for(let i = 0; i < numberOfDisks; i++){
 					let diskValue = towers[idx][i];
 					if(diskValue >= 0){
@@ -490,8 +514,25 @@
 				let x = x0 + (WIDTH - w)/2;
 				let y = V_SPACE + level*DISK_HEIGHT + UPPER_MARGIN + UPPER_PAGE_MARGIN;
 				let h = DISK_HEIGHT - 2;
+				let grad = context.createLinearGradient(0, y, 0, y + h);
+				grad.addColorStop(0, "rgba(255,255,255,0.75)");
+				grad.addColorStop(0.35, COLORS[dSize]);
+				grad.addColorStop(1, COLORS[dSize]);
+				context.save();
+				context.shadowColor = "rgba(0,0,0,0.25)";
+				context.shadowOffsetY = 2;
+				context.shadowBlur = 3;
 				context.fillStyle = COLORS[dSize];
-				context.strokeStyle = "#000000";
+				context.beginPath();
+				if(context.roundRect){
+					context.roundRect(x, y, w, h, h/2);
+				}else{
+					context.rect(x, y, w, h);
+				}
+				context.fill();
+				context.restore();
+				context.fillStyle = grad;
+				context.strokeStyle = "rgba(0,0,0,0.6)";
 				context.lineWidth = 1.5;
 				context.beginPath();
 				if(context.roundRect){
