@@ -384,20 +384,20 @@
 			<div class="section">
 				<label data-key="findDay">Find the day of the week:</label>
 				<div class="row-group">
-					<button type="button" class="btn-today" onclick="setTodayAndClear(0)" data-key="today">Today</button>
-					<button type="button" class="btn-step" onclick="shiftDay('firstDate', -1)">-1</button>
+					<button type="button" class="btn-today" onclick="setTodayAndClear(0);" data-key="today">Today</button>
+					<button type="button" class="btn-step" onclick="shiftDay('firstDate', -1);">-1</button>
 					<input type="text" id="firstDate" data-key-ph="phDate" placeholder="dd/mm/yyyy"/>
-					<button type="button" class="btn-step" onclick="shiftDay('firstDate', 1)">+1</button>
+					<button type="button" class="btn-step" onclick="shiftDay('firstDate', 1);">+1</button>
 				</div>
 				<div class="row-group">
-					<button type="button" class="btn-action" onclick="handleAction('getDayOfTheWeek')"> → </button>
+					<button type="button" class="btn-action" onclick="handleAction('getDayOfTheWeek');"> → </button>
 					<input type="text" id="dayOfTheWeek" class="output-field" disabled data-key-ph="phResult" placeholder="Result">
 				</div>
 			</div>
 			<div class="section">
 				<label data-key="todayExtended">Today's date extended:</label>
 				<div class="row-group">
-					<button type="button" style="width: 100%;" onclick="handleAction('getFullTodayDate')" data-key="showFull">Show full date</button>
+					<button type="button" style="width: 100%;" onclick="handleAction('getFullTodayDate');" data-key="showFull">Show full date</button>
 				</div>
 				<div class="row-group">
 					<span style="font-size: 1.2em; padding-left: 10px;">📅</span>
@@ -407,27 +407,27 @@
 			<div class="section">
 				<label data-key="diffDates">Difference between two dates:</label>
 				<div class="row-group">
-					<button type="button" class="btn-today" onclick="setTodayAndClear(1)" data-key="today">Today</button>
-					<button type="button" class="btn-step" onclick="shiftDay('secondDate', -1)">-1</button>
+					<button type="button" class="btn-today" onclick="setTodayAndClear(1);" data-key="today">Today</button>
+					<button type="button" class="btn-step" onclick="shiftDay('secondDate', -1);">-1</button>
 					<input type="text" id="secondDate" data-key-ph="phDate" placeholder="First Date"/>
-					<button type="button" class="btn-step" onclick="shiftDay('secondDate', 1)">+1</button>
+					<button type="button" class="btn-step" onclick="shiftDay('secondDate', 1);">+1</button>
 				</div>
 				<div class="row-group">
-					<button type="button" class="btn-today" onclick="setTodayAndClear(2)" data-key="today">Today</button>
-					<button type="button" class="btn-step" onclick="shiftDay('thirdDate', -1)">-1</button>
+					<button type="button" class="btn-today" onclick="setTodayAndClear(2);" data-key="today">Today</button>
+					<button type="button" class="btn-step" onclick="shiftDay('thirdDate', -1);">-1</button>
 					<input type="text" id="thirdDate" data-key-ph="phDate" placeholder="Latter Date"/>
-					<button type="button" class="btn-step" onclick="shiftDay('thirdDate', 1)">+1</button>
+					<button type="button" class="btn-step" onclick="shiftDay('thirdDate', 1);">+1</button>
 				</div>
 				<div class="row-group">
-					<button type="button" onclick="handleAction('getDaysOfDifference')" data-key="calcDiff">Calculate the difference</button>
+					<button type="button" onclick="handleAction('getDaysOfDifference');" data-key="calcDiff">Calculate the difference</button>
 					<input type="text" id="daysOfDifference" class="output-field" disabled placeholder="0"/>
 				</div>
 			</div>
-			<button type="button" class="btn-clear" onclick="clearFields()" data-key="clear">Clear Fields</button>
+			<button type="button" class="btn-clear" onclick="clearFields();" data-key="clear">Clear Fields</button>
 		</div>
-		<div class="help-overlay" id="helpOverlay" onclick="closeHelp(event)">
+		<div class="help-overlay" id="helpOverlay" onclick="closeHelp(event);">
 			<div class="help-modal" id="helpModal">
-				<button class="help-close" onclick="toggleHelp()" title="Close">✕</button>
+				<button class="help-close" onclick="toggleHelp();" title="Close">✕</button>
 				<h4 data-key="helpTitle">Keyboard Shortcuts</h4>
 				<table class="help-table" id="helpTable"></table>
 				<div class="help-hint" data-key="helpHint">Press ? to close</div>

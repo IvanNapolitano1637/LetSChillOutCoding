@@ -138,7 +138,7 @@
 					H = innerHeight;
 					cv.width = W*DPR;
 					cv.height = H*DPR;
-					S = Math.max(.65, Math.min(1.5, Math.min(W, H)/600))
+					S = Math.max(.65, Math.min(1.5, Math.min(W, H)/600));
 				}
 
 				addEventListener('resize', rs);
@@ -155,7 +155,7 @@
 					if(dy > H/2){
 						dy = H - dy;
 					}
-					return dx*dx + dy*dy
+					return dx*dx + dy*dy;
 				}
 
 				let AC = null, master, noiseBuf, thG, mute = false;
@@ -165,7 +165,7 @@
 						if(AC.state === 'suspended'){
 							AC.resume();
 						}
-						return
+						return;
 					}
 					try{
 						AC = new (window.AudioContext || window.webkitAudioContext)();
@@ -190,7 +190,7 @@
 						thG.connect(master);
 						n.start();
 					}catch(e){
-						AC = null
+						AC = null;
 					}
 				}
 
@@ -239,21 +239,21 @@
 				let score = 0, hi = 0, lives = 3, wave = 0, nextLife = 10000, beatT = 1, beatI = 0, mass0 = 1, ufoT = 15, tm = 0;
 
 				try{
-					hi = +localStorage.getItem('ast_hi') || 0
+					hi = +localStorage.getItem('ast_hi') || 0;
 				}catch(e){
 				}
 
 				const tc = document.getElementById('tc'), muB = document.getElementById('mu'), paB = document.getElementById('pa');
 
 				function sync(){
-					tc.style.display = (coarse && st === 'play') ? 'block' : 'none'
+					tc.style.display = (coarse && st === 'play') ? 'block' : 'none';
 				}
 
 				function mkRock(sz, x, y, vx, vy){
 					const r = [0, 13, 26, 48][sz]*S, n = 10 + (R()*3|0), v = [];
 					for(let i = 0; i < n; i++){
 						const a = i/n*TAU, k = .7 + R()*.3;
-						v.push([Math.cos(a)*k, Math.sin(a)*k])
+						v.push([Math.cos(a)*k, Math.sin(a)*k]);
 					}
 					return {sz, x, y, vx, vy, r, v, a: R()*TAU, w: rnd(-1, 1)};
 				}
@@ -267,10 +267,10 @@
 						do{
 							if(R() < .5){
 								x = R() < .5 ? 0 : W;
-								y = R()*H
+								y = R()*H;
 							}else{
 								x = R()*W;
-								y = R() < .5 ? 0 : H
+								y = R() < .5 ? 0 : H;
 							}
 							k++;
 						}while(ship.alive && k < 30 && d2(x, y, ship.x, ship.y) < (170*S)**2);
@@ -281,7 +281,7 @@
 				}
 
 				function spawnShip(){
-					Object.assign(ship, {alive: true, x: W/2, y: H/2, vx: 0, vy: 0, a: -PI/2, inv: 3, cd: 0, hc: 0})
+					Object.assign(ship, {alive: true, x: W/2, y: H/2, vx: 0, vy: 0, a: -PI/2, inv: 3, cd: 0, hc: 0});
 				}
 
 				function start(){
@@ -312,7 +312,7 @@
 					ub = [];
 					sync();
 					try{
-						localStorage.setItem('ast_hi', hi)
+						localStorage.setItem('ast_hi', hi);
 					}catch(e){
 					}
 				}
@@ -326,14 +326,14 @@
 						lives++;
 						nextLife += 10000;
 						tone(600, .12, 'square', .12);
-						setTimeout(() => tone(900, .2, 'square', .12), 130)
+						setTimeout(() => tone(900, .2, 'square', .12), 130);
 					}
 				}
 
 				function dots(x, y, n, vx, vy){
 					for(let k = 0; k < n; k++){
 						const a = R()*TAU, s = rnd(30, 150)*S;
-						parts.push({t: 'd', x, y, vx: Math.cos(a)*s + vx*.3, vy: Math.sin(a)*s + vy*.3, l: rnd(.4, .9), m: .9})
+						parts.push({t: 'd', x, y, vx: Math.cos(a)*s + vx*.3, vy: Math.sin(a)*s + vy*.3, l: rnd(.4, .9), m: .9});
 					}
 				}
 
@@ -385,20 +385,20 @@
 				}
 
 				function safe(){
-					return !rocks.some(o => d2(W/2, H/2, o.x, o.y) < (o.r + 120*S)**2) && (!ufo || d2(W/2, H/2, ufo.x, ufo.y) > (160*S)**2)}
+					return !rocks.some(o => d2(W/2, H/2, o.x, o.y) < (o.r + 120*S)**2) && (!ufo || d2(W/2, H/2, ufo.x, ufo.y) > (160*S)**2);}
 
 				function drift(dt){
 					for(const o of rocks){
 						o.x = wr(o.x + o.vx*dt, W);
 						o.y = wr(o.y + o.vy*dt, H);
-						o.a += o.w*dt
+						o.a += o.w*dt;
 					}
 					for(const p of parts){
 						p.x = wr(p.x + p.vx*dt, W);
 						p.y = wr(p.y + p.vy*dt, H);
 						p.l -= dt;
 						if(p.t === 'l'){
-							p.a += p.w*dt
+							p.a += p.w*dt;
 						}
 					}
 					parts = parts.filter(p => p.l > 0);
@@ -415,7 +415,7 @@
 						}
 						if(K.t){
 							sh.vx += Math.cos(sh.a)*330*S*dt;
-							sh.vy += Math.sin(sh.a)*330*S*dt
+							sh.vy += Math.sin(sh.a)*330*S*dt;
 						}
 						const k = Math.exp(-.5*dt);
 						sh.vx *= k;
@@ -423,7 +423,7 @@
 						const sp = Math.hypot(sh.vx, sh.vy), mx = 430*S;
 						if(sp > mx){
 							sh.vx *= mx/sp;
-							sh.vy *= mx/sp
+							sh.vy *= mx/sp;
 						}
 						sh.x = wr(sh.x + sh.vx*dt, W);
 						sh.y = wr(sh.y + sh.vy*dt, H);
@@ -454,21 +454,21 @@
 						if(sh.t <= 0){
 							if(lives <= 0){
 								gameOver();
-								return
+								return;
 							}else if(safe()){
-								spawnShip()
+								spawnShip();
 							}
 						}
 					}
 					for(const b of bul){
 						b.x = wr(b.x + b.vx*dt, W);
 						b.y = wr(b.y + b.vy*dt, H);
-						b.l -= dt
+						b.l -= dt;
 					}
 					for(const b of ub){
 						b.x = wr(b.x + b.vx*dt, W);
 						b.y = wr(b.y + b.vy*dt, H);
-						b.l -= dt
+						b.l -= dt;
 					}
 					for(const b of bul){
 						if(b.l <= 0){
@@ -479,12 +479,12 @@
 							if(d2(b.x, b.y, o.x, o.y) < (o.r*.88)**2){
 								b.l = 0;
 								hit(i, 1);
-								break
+								break;
 							}
 						}
 						if(b.l > 0 && ufo && d2(b.x, b.y, ufo.x, ufo.y) < (ufo.r + 2*S)**2){
 							b.l = 0;
-							killUfo()
+							killUfo();
 						}
 					}
 					for(const b of ub){
@@ -493,7 +493,7 @@
 							if(d2(b.x, b.y, o.x, o.y) < (o.r*.88)**2){
 								b.l = 0;
 								hit(i, 0);
-								break
+								break;
 							}
 						}
 					}
@@ -503,7 +503,7 @@
 							if(d2(sh.x, sh.y, o.x, o.y) < (o.r*.88 + 9*S)**2){
 								hit(i, 1);
 								kill();
-								break
+								break;
 							}
 						}
 						if(sh.alive){
@@ -511,13 +511,13 @@
 								if(d2(sh.x, sh.y, b.x, b.y) < (10*S)**2){
 									b.l = 0;
 									kill();
-									break
+									break;
 								}
 							}
 						}
 						if(sh.alive && ufo && d2(sh.x, sh.y, ufo.x, ufo.y) < (ufo.r + 9*S)**2){
 							killUfo();
-							kill()
+							kill();
 						}
 					}
 					bul = bul.filter(b => b.l > 0);
@@ -533,7 +533,7 @@
 						u.ch -= dt;
 						if(u.ch <= 0){
 							u.ch = rnd(.8, 1.8);
-							u.vy = [-1, 0, 1][R()*3|0]*70*S
+							u.vy = [-1, 0, 1][R()*3|0]*70*S;
 						}
 						u.fc -= dt;
 						if(u.fc <= 0){
@@ -548,11 +548,11 @@
 						if(u.sc <= 0){
 							u.sc = .16;
 							u.ph ^= 1;
-							tone(u.small ? (u.ph ? 1300 : 1050) : (u.ph ? 620 : 480), .14, 'sine', .06)
+							tone(u.small ? (u.ph ? 1300 : 1050) : (u.ph ? 620 : 480), .14, 'sine', .06);
 						}
 						if(u.x < -45*S || u.x > W + 45*S){
 							ufo = null;
-							ufoT = rnd(12, 22)
+							ufoT = rnd(12, 22);
 						}
 					}
 					if(!rocks.length && !ufo && waveT < 0){
@@ -562,7 +562,7 @@
 						waveT -= dt;
 						if(waveT <= 0){
 							newWave();
-							waveT = -1
+							waveT = -1;
 						}
 					}
 					if(banner > 0){
@@ -588,7 +588,7 @@
 				function path(pts, cl){
 					g.beginPath();
 					for(let i = 0; i < pts.length; i++){
-						i ? g.lineTo(pts[i][0], pts[i][1]) : g.moveTo(pts[i][0], pts[i][1])
+						i ? g.lineTo(pts[i][0], pts[i][1]) : g.moveTo(pts[i][0], pts[i][1]);
 					}
 					if(cl){
 						g.closePath();
@@ -652,7 +652,7 @@
 							g.scale(o.r, o.r);
 							g.lineWidth = lw/o.r;
 							path(o.v, true);
-							g.restore()
+							g.restore();
 						});
 					}
 					if(ship.alive && (ship.inv <= 0 || ((tm*10)|0)%2 === 0)){
@@ -672,17 +672,17 @@
 					for(const b of bul){
 						g.beginPath();
 						g.arc(b.x, b.y, 1.8*S + .6, 0, TAU);
-						g.fill()
+						g.fill();
 					}
 					for(const b of ub){
 						g.beginPath();
 						g.arc(b.x, b.y, 2*S + .6, 0, TAU);
-						g.fill()
+						g.fill();
 					}
 					for(const p of parts){
 						g.globalAlpha = Math.max(0, p.l/p.m);
 						if (p.t === 'd'){
-							g.fillRect(p.x - 1.2, p.y - 1.2, 2.4, 2.4)
+							g.fillRect(p.x - 1.2, p.y - 1.2, 2.4, 2.4);
 						}else{
 							const dx = Math.cos(p.a)*p.len/2, dy = Math.sin(p.a)*p.len/2;
 							g.lineWidth = lw;
@@ -738,7 +738,7 @@
 							play(dt);
 						}
 						if(overT > 0){
-							overT -= dt
+							overT -= dt;
 						}
 					}
 					if(AC && thG){
@@ -752,14 +752,14 @@
 						return;
 					}
 					paused = v === undefined ? !paused : v;
-					paB.style.opacity = paused ? .5 : 1
+					paB.style.opacity = paused ? .5 : 1;
 				}
 
 				function toggleMute(){
 					mute = !mute;
 					muB.textContent = mute ? '\uD83D\uDD07' : '\uD83D\uDD0A';
 					if(master){
-						master.gain.value = mute ? 0 : .5
+						master.gain.value = mute ? 0 : .5;
 					}
 				}
 
@@ -767,7 +767,7 @@
 					if(st !== 'play' && overT <= 0){
 						start();
 					}else if(paused){
-						pause(false)
+						pause(false);
 					}
 				}
 
@@ -796,13 +796,13 @@
 					}
 				});
 
-				addEventListener('keyup', e => {if(km[e.code]){K[km[e.code]] = 0}});
+				addEventListener('keyup', e => {if(km[e.code]){K[km[e.code]] = 0;}});
 
-				addEventListener('blur', () => {K.l = K.r = K.t = K.f = 0; pause(true)});
+				addEventListener('blur', () => {K.l = K.r = K.t = K.f = 0; pause(true);});
 
-				document.addEventListener('visibilitychange', () => {if(document.hidden){pause(true)}});
+				document.addEventListener('visibilitychange', () => {if(document.hidden){pause(true);}});
 
-				cv.addEventListener('pointerdown', e => {ainit(); go()});
+				cv.addEventListener('pointerdown', e => {ainit(); go();});
 
 				function bind(id, key){
 					const e = document.getElementById(id);
@@ -810,7 +810,7 @@
 						ev.preventDefault();
 						ainit();
 						try{
-							e.setPointerCapture(ev.pointerId)
+							e.setPointerCapture(ev.pointerId);
 						}catch(x){
 						}
 						if(key === 'h'){
@@ -820,7 +820,7 @@
 						}
 						e.classList.add('on');
 					});
-					['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => e.addEventListener(n, () => {if(key !== 'h'){K[key] = 0;} e.classList.remove('on')}));
+					['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => e.addEventListener(n, () => {if(key !== 'h'){K[key] = 0;} e.classList.remove('on');}));
 				}
 
 				bind('bl', 'l');
@@ -829,9 +829,9 @@
 				bind('bf', 'f');
 				bind('bh', 'h');
 
-				muB.addEventListener('pointerdown', e => {e.stopPropagation(); ainit(); toggleMute()});
+				muB.addEventListener('pointerdown', e => {e.stopPropagation(); ainit(); toggleMute();});
 
-				paB.addEventListener('pointerdown', e => {e.stopPropagation(); pause()});
+				paB.addEventListener('pointerdown', e => {e.stopPropagation(); pause();});
 
 				document.addEventListener('contextmenu', e => e.preventDefault());
 
@@ -839,7 +839,7 @@
 
 				for(let i = 0; i < 7; i++){
 					const a = R()*TAU, s = rnd(25, 60)*S;
-					rocks.push(mkRock(1 + (R()*3|0), R()*W, R()*H, Math.cos(a)*s, Math.sin(a)*s))
+					rocks.push(mkRock(1 + (R()*3|0), R()*W, R()*H, Math.cos(a)*s, Math.sin(a)*s));
 				}
 
 				requestAnimationFrame(loop);

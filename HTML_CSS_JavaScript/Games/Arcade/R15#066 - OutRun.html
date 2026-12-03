@@ -48,10 +48,10 @@
 	</head>
 	<body>
 		<canvas id="c"></canvas>
-		<div class="b" data-k="ArrowLeft" style="left:14px">◀</div>
-		<div class="b" data-k="ArrowRight" style="left:96px">▶</div>
-		<div class="b" data-k="ArrowDown" style="right:96px">■</div>
-		<div class="b" data-k="ArrowUp" style="right:14px">▲</div>
+		<div class="b" data-k="ArrowLeft" style="left:14px;">◀</div>
+		<div class="b" data-k="ArrowRight" style="left:96px;">▶</div>
+		<div class="b" data-k="ArrowDown" style="right:96px;">■</div>
+		<div class="b" data-k="ArrowUp" style="right:14px;">▲</div>
 		<script>
 			const c = document.getElementById('c'), g = c.getContext('2d'), W = 320, H = 240, HZ = 100, SEG = 12;
 			c.width = W;
@@ -93,7 +93,7 @@
 					OS.type = 'sawtooth';
 					OS.connect(gn);
 					gn.connect(MG);
-					OS.start()
+					OS.start();
 				}
 				if(AC.state === 'suspended'){
 					AC.resume();
@@ -190,7 +190,7 @@
 			function eng(){
 				try{
 					aud();
-					OS.frequency.value = 40 + (sp%110)*1.6 + sp*.3
+					OS.frequency.value = 40 + (sp%110)*1.6 + sp*.3;
 				}catch(e){}
 			}
 
@@ -261,7 +261,7 @@
 						}
 					}
 				};
-				['onpointerup', 'onpointerleave', 'onpointercancel'].forEach(n => b[n] = () => K[k] = 0)
+				['onpointerup', 'onpointerleave', 'onpointercancel'].forEach(n => b[n] = () => K[k] = 0);
 			});
 
 			document.body.onpointerdown = () => {if(st != 1){go();}};
@@ -588,7 +588,7 @@
 				}
 			}
 			let last = performance.now();
-			(function loop(n){const dt = Math.min(.05, (n - last)/1000); last = n; if(st == 1){upd(dt); eng();}else if(OS){OS.frequency.value = 0;} draw(); requestAnimationFrame(loop)})(last);
+			(function loop(n){const dt = Math.min(.05, (n - last)/1000); last = n; if(st == 1){upd(dt); eng();}else if(OS){OS.frequency.value = 0;} draw(); requestAnimationFrame(loop);})(last);
 		</script>
 	</body>
 </html>

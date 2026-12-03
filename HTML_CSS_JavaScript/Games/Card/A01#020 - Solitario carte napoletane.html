@@ -372,7 +372,7 @@
 		</style>
 	</head>
 	<body>
-		<div class="help-overlay" id="help-overlay" onclick="closeHelp(event)">
+		<div class="help-overlay" id="help-overlay" onclick="closeHelp(event);">
 			<div class="help-box">
 				<h2>⌨️ Scorciatoie da tastiera</h2>
 				<table class="help-table">
@@ -425,7 +425,7 @@
 						</tr>
 					</tbody>
 				</table>
-				<button class="help-close" onclick="toggleHelp()">Chiudi</button>
+				<button class="help-close" onclick="toggleHelp();">Chiudi</button>
 			</div>
 		</div>
 		<div class="help-overlay" id="redeal-overlay">
@@ -435,8 +435,8 @@
 					Hai girato tutte le carte del pozzetto. Vuoi rigirarlo un'ultima volta (seconda ed ultima volta) oppure continuare usando solo le carte già scartate?
 				</p>
 				<div class="game-controls" style="margin-bottom:0;">
-					<button class="btn-action" onclick="chooseRedeal()">Rigira pozzetto</button>
-					<button class="btn-action" onclick="chooseWasteOnly()">Usa solo gli scarti</button>
+					<button class="btn-action" onclick="chooseRedeal();">Rigira pozzetto</button>
+					<button class="btn-action" onclick="chooseWasteOnly();">Usa solo gli scarti</button>
 				</div>
 			</div>
 		</div>
@@ -447,28 +447,28 @@
 					Questo solitario ha tre varianti. Scegli quella con cui vuoi giocare questa partita.
 				</p>
 				<div class="game-controls" style="margin-bottom:0; flex-direction:column; align-items:center;">
-					<button class="btn-action" onclick="selectRule('v1')" style="width:100%; max-width:280px;">Versione 1</button>
-					<button class="btn-action" onclick="selectRule('v2')" style="width:100%; max-width:280px; margin-top:10px;">Versione 2</button>
-					<button class="btn-action" onclick="selectRule('v3')" style="width:100%; max-width:280px; margin-top:10px;">Versione 3</button>
+					<button class="btn-action" onclick="selectRule('v1');" style="width:100%; max-width:280px;">Versione 1</button>
+					<button class="btn-action" onclick="selectRule('v2');" style="width:100%; max-width:280px; margin-top:10px;">Versione 2</button>
+					<button class="btn-action" onclick="selectRule('v3');" style="width:100%; max-width:280px; margin-top:10px;">Versione 3</button>
 				</div>
 			</div>
 		</div>
 		<h1>Solitario carte napoletane</h1>
 		<div class="game-controls">
-			<button class="btn-action" onclick="initGame()">Nuova Partita</button>
-			<button id="btn-undo" class="btn-undo" onclick="undoMove()" disabled>↩ Annulla</button>
-			<button class="btn-action" onclick="location.reload()">Cambia Versione</button>
+			<button class="btn-action" onclick="initGame();">Nuova Partita</button>
+			<button id="btn-undo" class="btn-undo" onclick="undoMove();" disabled>↩ Annulla</button>
+			<button class="btn-action" onclick="location.reload();">Cambia Versione</button>
 		</div>
 		<div class="top-row">
 			<div class="deck-area">
-				<div id="deck" class="deck-slot" onclick="handleDeckClick()">Mazzo</div>
+				<div id="deck" class="deck-slot" onclick="handleDeckClick();">Mazzo</div>
 				<div id="waste" class="waste-slot"></div>
 			</div>
 			<div class="foundation-area" id="foundation-area">
-				<div class="foundation-slot" data-fslot="0" onclick="handleFoundationSlotClick(0)">A</div>
-				<div class="foundation-slot" data-fslot="1" onclick="handleFoundationSlotClick(1)">A</div>
-				<div class="foundation-slot" data-fslot="2" onclick="handleFoundationSlotClick(2)">A</div>
-				<div class="foundation-slot" data-fslot="3" onclick="handleFoundationSlotClick(3)">A</div>
+				<div class="foundation-slot" data-fslot="0" onclick="handleFoundationSlotClick(0);">A</div>
+				<div class="foundation-slot" data-fslot="1" onclick="handleFoundationSlotClick(1);">A</div>
+				<div class="foundation-slot" data-fslot="2" onclick="handleFoundationSlotClick(2);">A</div>
+				<div class="foundation-slot" data-fslot="3" onclick="handleFoundationSlotClick(3);">A</div>
 			</div>
 		</div>
 		<div class="tableau" id="tableau"></div>
@@ -1075,20 +1075,20 @@
 				const miniSvg = SUIT_MINI[s] || '';
 				let centerHtml = '';
 				if(v >= 8){
-					centerHtml = `<div style="position:absolute;inset:0;z-index:2;pointer-events:none">${svgFigura(s,v)}</div>`;
+					centerHtml = `<div style="position:absolute;inset:0;z-index:2;pointer-events:none;">${svgFigura(s,v)}</div>`;
 				}else{
 					const positions = getPositions(v, s);
 					const [sw, sh] = symSize(v, s);
 					const symFn = {D:svgDenaro, C:svgCoppa, S:svgSpada, B:svgBastone}[s];
 					const symbols = positions.map(({x,y}) => {
-						return `<div style="position:absolute;left:${x}%;top:${y}%;transform:translate(-50%,-50%);line-height:0">${symFn(sw,sh)}</div>`;
+						return `<div style="position:absolute;left:${x}%;top:${y}%;transform:translate(-50%,-50%);line-height:0;">${symFn(sw,sh)}</div>`;
 					}).join('');
-					centerHtml = `<div style="position:absolute;inset:22% 0 22%;z-index:2;pointer-events:none;overflow:hidden">${symbols}</div>`;
+					centerHtml = `<div style="position:absolute;inset:22% 0 22%;z-index:2;pointer-events:none;overflow:hidden;">${symbols}</div>`;
 				}
 				card.innerHTML = `
-					<div class="card-val v-tl" style="color:${color}"><span class="num">${numLabel}</span>${miniSvg}</div>
+					<div class="card-val v-tl" style="color:${color};"><span class="num">${numLabel}</span>${miniSvg}</div>
 					${centerHtml}
-					<div class="card-val v-br" style="color:${color}"><span class="num">${numLabel}</span>${miniSvg}</div>
+					<div class="card-val v-br" style="color:${color};"><span class="num">${numLabel}</span>${miniSvg}</div>
 				`;
 				card.classList.remove('back');
 				card.dataset.faceUp = "true";

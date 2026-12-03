@@ -294,86 +294,86 @@
 	<body>
 		<div id="optionZone">
 			<div style="margin-bottom: 20px; display: flex; align-items: center; justify-content: center; gap: 15px;">
-				<button type="button" class="color-preset-btn" onclick="setColor(0, 0, 0)" style="background: black;"></button>
+				<button type="button" class="color-preset-btn" onclick="setColor(0, 0, 0);" style="background: black;"></button>
 				<output id="valueHexCode" title="Clicca per copiare">#FFFFFF</output>
-				<button type="button" class="color-preset-btn" onclick="setColor(255, 255, 255)" style="background: white;"></button>
+				<button type="button" class="color-preset-btn" onclick="setColor(255, 255, 255);" style="background: white;"></button>
 			</div>
 			<div class="btn-group">
-				<button type="button" class="random-btn" onclick="random()">🎲</button>
-				<button type="button" onclick="revert()">⇄</button>
+				<button type="button" class="random-btn" onclick="random();">🎲</button>
+				<button type="button" onclick="revert();">⇄</button>
 				<div id="colorPreviewCircle" title="Anteprima colore corrente"></div>
-				<button id="more" type="button" onclick="showMore()">↓</button>
-				<button id="less" type="button" onclick="showLess()">↑</button>
+				<button id="more" type="button" onclick="showMore();">↓</button>
+				<button id="less" type="button" onclick="showLess();">↑</button>
 			</div>
 			<div id="sliders">
-				<div class="slider-row"><label>R</label> <input type="range" id="red" class="slider" oninput="setAndPatch(0)"/> <output id="valueR"></output></div>
-				<div class="slider-row"><label>G</label> <input type="range" id="green" class="slider" oninput="setAndPatch(1)"/> <output id="valueG"></output></div>
-				<div class="slider-row"><label>B</label> <input type="range" id="blue" class="slider" oninput="setAndPatch(2)"/> <output id="valueB"></output></div>
-				<div class="slider-row"><label>▨</label> <input type="range" id="gray" class="slider" oninput="setAndPatch(3)"/> <output id="valueGray"></output></div>
-				<div class="slider-row"><label>☀</label> <input type="range" id="light" class="slider" oninput="setAndPatch(4)"/> <output id="valueLight"></output></div>
-				<div class="slider-row"><label>C</label> <input type="range" id="cyan" class="slider" oninput="setAndPatch(5)"/> <output id="valueC"></output></div>
-				<div class="slider-row"><label>M</label> <input type="range" id="magenta" class="slider" oninput="setAndPatch(6)"/> <output id="valueM"></output></div>
-				<div class="slider-row"><label>Y</label> <input type="range" id="yellow" class="slider" oninput="setAndPatch(7)"/> <output id="valueY"></output></div>
-				<div class="slider-row"><label>K</label> <input type="range" id="black" class="slider" oninput="setAndPatch(8)"/> <output id="valueK"></output></div>
+				<div class="slider-row"><label>R</label> <input type="range" id="red" class="slider" oninput="setAndPatch(0);"/> <output id="valueR"></output></div>
+				<div class="slider-row"><label>G</label> <input type="range" id="green" class="slider" oninput="setAndPatch(1);"/> <output id="valueG"></output></div>
+				<div class="slider-row"><label>B</label> <input type="range" id="blue" class="slider" oninput="setAndPatch(2);"/> <output id="valueB"></output></div>
+				<div class="slider-row"><label>▨</label> <input type="range" id="gray" class="slider" oninput="setAndPatch(3);"/> <output id="valueGray"></output></div>
+				<div class="slider-row"><label>☀</label> <input type="range" id="light" class="slider" oninput="setAndPatch(4);"/> <output id="valueLight"></output></div>
+				<div class="slider-row"><label>C</label> <input type="range" id="cyan" class="slider" oninput="setAndPatch(5);"/> <output id="valueC"></output></div>
+				<div class="slider-row"><label>M</label> <input type="range" id="magenta" class="slider" oninput="setAndPatch(6);"/> <output id="valueM"></output></div>
+				<div class="slider-row"><label>Y</label> <input type="range" id="yellow" class="slider" oninput="setAndPatch(7);"/> <output id="valueY"></output></div>
+				<div class="slider-row"><label>K</label> <input type="range" id="black" class="slider" oninput="setAndPatch(8);"/> <output id="valueK"></output></div>
 			</div>
 			<div id="colorButtons">
 				<div class="button-row">
-					<button class="redButtons step" onclick="changeColor(0,-20)">-20</button>
-					<button class="redButtons step" onclick="changeColor(0,-10)">-10</button>
-					<button class="redButtons step" onclick="changeColor(0,-5)">-5</button>
-					<button class="redButtons step" onclick="changeColor(0,-2)">-2</button>
-					<button class="redButtons step" onclick="changeColor(0,-1)">-1</button>
+					<button class="redButtons step" onclick="changeColor(0,-20);">-20</button>
+					<button class="redButtons step" onclick="changeColor(0,-10);">-10</button>
+					<button class="redButtons step" onclick="changeColor(0,-5);">-5</button>
+					<button class="redButtons step" onclick="changeColor(0,-2);">-2</button>
+					<button class="redButtons step" onclick="changeColor(0,-1);">-1</button>
 					<div style="width: 2px; flex-shrink: 0;"></div>
-					<button class="redButtons step" onclick="changeColor(0, 1)">+1</button>
-					<button class="redButtons step" onclick="changeColor(0, 2)">+2</button>
-					<button class="redButtons step" onclick="changeColor(0, 5)">+5</button>
-					<button class="redButtons step" onclick="changeColor(0, 10)">+10</button>
-					<button class="redButtons step" onclick="changeColor(0, 20)">+20</button>
+					<button class="redButtons step" onclick="changeColor(0, 1);">+1</button>
+					<button class="redButtons step" onclick="changeColor(0, 2);">+2</button>
+					<button class="redButtons step" onclick="changeColor(0, 5);">+5</button>
+					<button class="redButtons step" onclick="changeColor(0, 10);">+10</button>
+					<button class="redButtons step" onclick="changeColor(0, 20);">+20</button>
 				</div>
 				<div class="button-row">
-					<button class="greenButtons step" onclick="changeColor(1,-20)">-20</button>
-					<button class="greenButtons step" onclick="changeColor(1,-10)">-10</button>
-					<button class="greenButtons step" onclick="changeColor(1,-5)">-5</button>
-					<button class="greenButtons step" onclick="changeColor(1,-2)">-2</button>
-					<button class="greenButtons step" onclick="changeColor(1,-1)">-1</button>
+					<button class="greenButtons step" onclick="changeColor(1,-20);">-20</button>
+					<button class="greenButtons step" onclick="changeColor(1,-10);">-10</button>
+					<button class="greenButtons step" onclick="changeColor(1,-5);">-5</button>
+					<button class="greenButtons step" onclick="changeColor(1,-2);">-2</button>
+					<button class="greenButtons step" onclick="changeColor(1,-1);">-1</button>
 					<div style="width: 2px; flex-shrink: 0;"></div>
-					<button class="greenButtons step" onclick="changeColor(1, 1)">+1</button>
-					<button class="greenButtons step" onclick="changeColor(1, 2)">+2</button>
-					<button class="greenButtons step" onclick="changeColor(1, 5)">+5</button>
-					<button class="greenButtons step" onclick="changeColor(1, 10)">+10</button>
-					<button class="greenButtons step" onclick="changeColor(1, 20)">+20</button>
+					<button class="greenButtons step" onclick="changeColor(1, 1);">+1</button>
+					<button class="greenButtons step" onclick="changeColor(1, 2);">+2</button>
+					<button class="greenButtons step" onclick="changeColor(1, 5);">+5</button>
+					<button class="greenButtons step" onclick="changeColor(1, 10);">+10</button>
+					<button class="greenButtons step" onclick="changeColor(1, 20);">+20</button>
 				</div>
 				<div class="button-row">
-					<button class="blueButtons step" onclick="changeColor(2,-20)">-20</button>
-					<button class="blueButtons step" onclick="changeColor(2,-10)">-10</button>
-					<button class="blueButtons step" onclick="changeColor(2,-5)">-5</button>
-					<button class="blueButtons step" onclick="changeColor(2,-2)">-2</button>
-					<button class="blueButtons step" onclick="changeColor(2,-1)">-1</button>
+					<button class="blueButtons step" onclick="changeColor(2,-20);">-20</button>
+					<button class="blueButtons step" onclick="changeColor(2,-10);">-10</button>
+					<button class="blueButtons step" onclick="changeColor(2,-5);">-5</button>
+					<button class="blueButtons step" onclick="changeColor(2,-2);">-2</button>
+					<button class="blueButtons step" onclick="changeColor(2,-1);">-1</button>
 					<div style="width: 2px; flex-shrink: 0;"></div>
-					<button class="blueButtons step" onclick="changeColor(2, 1)">+1</button>
-					<button class="blueButtons step" onclick="changeColor(2, 2)">+2</button>
-					<button class="blueButtons step" onclick="changeColor(2, 5)">+5</button>
-					<button class="blueButtons step" onclick="changeColor(2, 10)">+10</button>
-					<button class="blueButtons step" onclick="changeColor(2, 20)">+20</button>
+					<button class="blueButtons step" onclick="changeColor(2, 1);">+1</button>
+					<button class="blueButtons step" onclick="changeColor(2, 2);">+2</button>
+					<button class="blueButtons step" onclick="changeColor(2, 5);">+5</button>
+					<button class="blueButtons step" onclick="changeColor(2, 10);">+10</button>
+					<button class="blueButtons step" onclick="changeColor(2, 20);">+20</button>
 				</div>
 				<div class="button-row">
-					<button class="grayButtons step" onclick="changeGray(-20)">-20</button>
-					<button class="grayButtons step" onclick="changeGray(-10)">-10</button>
-					<button class="grayButtons step" onclick="changeGray(-5)">-5</button>
-					<button class="grayButtons step" onclick="changeGray(-2)">-2</button>
-					<button class="grayButtons step" onclick="changeGray(-1)">-1</button>
+					<button class="grayButtons step" onclick="changeGray(-20);">-20</button>
+					<button class="grayButtons step" onclick="changeGray(-10);">-10</button>
+					<button class="grayButtons step" onclick="changeGray(-5);">-5</button>
+					<button class="grayButtons step" onclick="changeGray(-2);">-2</button>
+					<button class="grayButtons step" onclick="changeGray(-1);">-1</button>
 					<div style="width: 2px; flex-shrink: 0;"></div>
-					<button class="grayButtons step" onclick="changeGray(1)">+1</button>
-					<button class="grayButtons step" onclick="changeGray(2)">+2</button>
-					<button class="grayButtons step" onclick="changeGray(5)">+5</button>
-					<button class="grayButtons step" onclick="changeGray(10)">+10</button>
-					<button class="grayButtons step" onclick="changeGray(20)">+20</button>
+					<button class="grayButtons step" onclick="changeGray(1);">+1</button>
+					<button class="grayButtons step" onclick="changeGray(2);">+2</button>
+					<button class="grayButtons step" onclick="changeGray(5);">+5</button>
+					<button class="grayButtons step" onclick="changeGray(10);">+10</button>
+					<button class="grayButtons step" onclick="changeGray(20);">+20</button>
 				</div>
 			</div>
 		</div>
-		<div class="help-overlay" id="helpOverlay" onclick="closeHelp(event)">
+		<div class="help-overlay" id="helpOverlay" onclick="closeHelp(event);">
 			<div class="help-modal">
-				<button class="help-close" onclick="toggleHelp()">✕</button>
+				<button class="help-close" onclick="toggleHelp();">✕</button>
 				<h4>Keyboard Shortcuts</h4>
 				<table class="help-table">
 					<tr><td><span class="help-key">A</span></td><td class="help-desc">Random color</td></tr>

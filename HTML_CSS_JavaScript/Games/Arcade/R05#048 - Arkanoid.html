@@ -80,11 +80,6 @@
 			.card:active{
 				transform: scale(0.98);
 			}
-			.num{
-				font-size: 13px;
-				letter-spacing: 0.2em;
-				color: #7dd3fc;
-			}
 			.card h2{
 				margin: 0;
 				font-size: 22px;
@@ -140,19 +135,16 @@
 				<p class="sub">Tre versioni del classico gioco di mattoncini. Scegline una.</p>
 				<div class="cards">
 					<button class="card" data-game="0">
-						<span class="num">VERSIONE 0</span>
 						<h2>Classico</h2>
 						<p>La versione compatta con grafica a mattoncini, potenziamenti e livelli di difficoltà crescente.</p>
 						<span class="play">GIOCA &#9654;</span>
 					</button>
 					<button class="card" data-game="1">
-						<span class="num">VERSIONE 1</span>
 						<h2>Neon</h2>
-						<p>Stile neon con potenziamenti (barra lunga, tre palline, laser, rallentamento, vita extra).</p>
+						<p>30 livelli in stile neon con potenziamenti (barra lunga, tre palline, laser, rallentamento, vita extra).</p>
 						<span class="play">GIOCA &#9654;</span>
 					</button>
 					<button class="card" data-game="2">
-						<span class="num">VERSIONE 2</span>
 						<h2>Arcade</h2>
 						<p>La più completa: 50 round, boss finale DOH, nemici, combo e tanti potenziamenti.</p>
 						<span class="play">GIOCA &#9654;</span>
@@ -1894,7 +1886,32 @@
 						["....11....", "...2222...", "..33AA33..", ".44AAAA44.", "55AAHHAA55", ".44AAAA44.", "..33AA33..", "...2222..."],
 						["1111111111", "A.222222.A", "A.33HH33.A", "X.444444.X", "A.555555.A", "X..6666..X", "...AAAA..."],
 						["..1....1..", "...1..1...", "..AAAAAA..", ".AA3AA3AA.", "HHHHHHHHHH", "H.444444.H", "H.5....5.H", "...66.66.."],
-						["HHHHHHHHHH", "A22222222A", "A3X4444X3A", "A34HHHH43A", "A3X5555X3A", "A66666666A", "XX.AAAA.XX"]
+						["HHHHHHHHHH", "A22222222A", "A3X4444X3A", "A34HHHH43A", "A3X5555X3A", "A66666666A", "XX.AAAA.XX"],
+						["1.1.1.1.1.", ".2.2.2.2.2", "3.3.3.3.3.", ".4.4.4.4.4", "5.5.5.5.5.", ".6.6.6.6.6"],
+						["AAAAAAAAAA", "1111111111", "..........", "2222222222", "3333333333", "..........", "4444444444", "5555555555"],
+						["1........1", "12......21", "123....321", "1234..4321", "1234554321", "AAAAAAAAAA"],
+						["....HH....", "...1111...", "..222222..", ".33333333.", "4444444444", ".55555555.", "..666666..", "...AAAA..."],
+						["X........X", "X.111111.X", "X.2AAAA2.X", "X.3A..A3.X", "X.4AAAA4.X", "X.555555.X", "..........", "6666666666"],
+						["11..22..33", "11..22..33", "..44..55..", "..44..55..", "66..AA..11", "66..AA..11", "..HH..HH..", "..HH..HH.."],
+						["6666666666", "5555555555", "4444444444", "3333333333", "2222222222", "1111111111", "AAAAAAAAAA", "HHHHHHHHHH"],
+						["..1....1..", ".1A1..1A1.", "1AHA11AHA1", ".1A1..1A1.", "..1....1..", "..........", "XX..XX..XX", "3333333333"],
+						["A1A1A1A1A1", "1A1A1A1A1A", "2222222222", "3H3H3H3H3H", "H3H3H3H3H3", "4444444444"],
+						["....11....", "...1221...", "..123321..", ".12344321.", "1234554321", ".12344321.", "..123321..", "...1221...", "....11...."],
+						["HHHH..HHHH", "1111..1111", "2222..2222", "XXX....XXX", "3333333333", "4444..4444", "5555..5555", "..AAAAAA.."],
+						["1.2.3.4.5.", "6.1.2.3.4.", "5.6.1.2.3.", "4.5.6.1.2.", "3.4.5.6.1.", "AAAAAAAAAA"],
+						["..AAAAAA..", ".A111111A.", "A12222221A", "A12HHHH21A", "A12222221A", ".A111111A.", "..AAAAAA..", "X...XX...X"],
+						["5555555555", "5........5", "5.444444.5", "5.4....4.5", "5.4.HH.4.5", "5.4....4.5", "5.444444.5", "5........5", "AAAA..AAAA"],
+						["1111111111", ".X.X..X.X.", "2222222222", ".X.X..X.X.", "3333333333", ".X.X..X.X.", "4444444444"],
+						["H........H", ".H......H.", "..H....H..", "...HAAH...", "...A11A...", "..A2222A..", ".A333333A.", "A44444444A"],
+						["66....66..", "666..666..", "6666666...", "..5555....", ".555555...", "44444444..", "..333333..", "...2222...", "....11...."],
+						["AAAAAAAAAA", "A1111111.A", "A2222222.A", "A3333333.A", "A4444444.A", "A5555555.A", "A........A", "XXXX..XXXX"],
+						["1.......11", "11.....111", "111...1111", "1111.11111", "AAAAAAAAAA", "2222.22222", "333...3333", "44.....444", "5.......55"],
+						["HAHAHAHAHA", "1111111111", "AHAHAHAHAH", "2222222222", "HAHAHAHAHA", "3333333333"],
+						["XX......XX", "..123321..", "..234432..", "XX345543XX", "..456654..", "..AHHHHA..", "XX......XX"],
+						["..........", "1.1.1.1.1.", "AAAAAAAAAA", ".2.2.2.2.2", "HHHHHHHHHH", "3.3.3.3.3.", "AAAAAAAAAA", ".4.4.4.4.4"],
+						["....HH....", "...HAAH...", "..HA11AH..", ".HA1221AH.", "HA123321AH", ".HA1221AH.", "..HA11AH..", "...HAAH...", "....HH...."],
+						["XAAAAAAAAX", "X12345612X", "XA......AX", "X34561234X", "XA......AX", "X56123456X", "XAAAAAAAAX", "X........X"],
+						["HHHHHHHHHH", "AAAAAAAAAA", "1111111111", "2222222222", "3333333333", "4444444444", "5555555555", "6666666666", "XX.XXXX.XX"]
 					];
 					const BRICK_STYLES = {
 						'1': {color: '#ef4444', glow: 'rgba(239, 68, 68, 0.55)', hp: 1, pts: 100},

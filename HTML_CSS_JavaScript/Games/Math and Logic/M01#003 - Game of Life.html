@@ -176,7 +176,7 @@
 	<body>
 		<div id="helpOverlay" role="dialog" aria-modal="true" onclick="if(event.target===this){closeHelp();}">
 			<div id="helpBox">
-				<button id="helpCloseBtn" onclick="closeHelp()" aria-label="Close">✕</button>
+				<button id="helpCloseBtn" onclick="closeHelp();" aria-label="Close">✕</button>
 				<h2 id="helpTitle">Keyboard Shortcuts</h2>
 				<table id="helpTable"></table>
 			</div>
@@ -184,14 +184,14 @@
 		<canvas id="universe">Aggiorna il browser</canvas>
 		<div class="controls">
 			<div class="control-row">
-				<button type="button" id="btn-reset" onclick="refreshPage()">Reset</button>
-				<button type="button" id="btn-random" onclick="randomize()">Random</button>
-				<button type="button" id="btn-next" onclick="nextGeneration()">Next</button>
-				<button type="button" id="life" onclick="live()">Start</button>
+				<button type="button" id="btn-reset" onclick="refreshPage();">Reset</button>
+				<button type="button" id="btn-random" onclick="randomize();">Random</button>
+				<button type="button" id="btn-next" onclick="nextGeneration();">Next</button>
+				<button type="button" id="life" onclick="live();">Start</button>
 			</div>
 			<div class="control-row">
-				<button class="btn-lang" id="btnLang" onclick="nextLang()" title="Switch language" aria-label="Switch language"></button>
-				<select id="patterns" onchange="loadPattern(this.value)" title="Load a pattern">
+				<button class="btn-lang" id="btnLang" onclick="nextLang();" title="Switch language" aria-label="Switch language"></button>
+				<select id="patterns" onchange="loadPattern(this.value);" title="Load a pattern">
 					<option value="" id="opt-load">-- Load schema --</option>
 					<option value="glider" id="opt-glider">Glider</option>
 					<option value="exploder" id="opt-exploder">Small Exploder</option>
@@ -200,7 +200,7 @@
 			</div>
 			<div class="control-row speed-row">
 				<span id="txt-slow" class="speed-label">Slow</span>
-				<input type="range" id="speedSlider" min="10" max="1000" value="200" step="10" oninput="updateSpeed(this.value)" title="Simulation speed" aria-label="Simulation speed">
+				<input type="range" id="speedSlider" min="10" max="1000" value="200" step="10" oninput="updateSpeed(this.value);" title="Simulation speed" aria-label="Simulation speed">
 				<span id="txt-fast" class="speed-label">Fast</span>
 			</div>
 			<div class="control-row">

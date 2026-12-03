@@ -213,22 +213,22 @@
 		<canvas id="chessboard"></canvas>
 		<form onsubmit="return false;">
 			<div class="button-group">
-				<button type="button" id="semaphore" onclick="changeFlagValue()">Semaphore on</button>
-				<button type="button" id="btnDifficulty" onclick="changeDifficulty()">Hard</button>
-				<button type="button" id="refreshBtn" onclick="refresh()">Reset</button>
+				<button type="button" id="semaphore" onclick="changeFlagValue();">Semaphore on</button>
+				<button type="button" id="btnDifficulty" onclick="changeDifficulty();">Hard</button>
+				<button type="button" id="refreshBtn" onclick="refresh();">Reset</button>
 			</div>
 			<div class="button-group">
-				<button type="button" onclick="bigger()">Size (+)</button>
-				<button type="button" onclick="smaller()">Size (-)</button>
-				<button type="button" id="btnLang" onclick="nextLang()"></button>
-				<button type="button" id="queensNumber" onclick="changeTheMaxNumberOfTheQueens()">Queens: 0/64</button>
+				<button type="button" onclick="bigger();">Size (+)</button>
+				<button type="button" onclick="smaller();">Size (-)</button>
+				<button type="button" id="btnLang" onclick="nextLang();"></button>
+				<button type="button" id="queensNumber" onclick="changeTheMaxNumberOfTheQueens();">Queens: 0/64</button>
 			</div>
-			<button type="button" id="btnShowSolutions" onclick="toggleSolutions()" style="display:none;">Show solutions</button>
+			<button type="button" id="btnShowSolutions" onclick="toggleSolutions();" style="display:none;">Show solutions</button>
 		</form>
 		<div id="solutionsContainer"></div>
-		<div class="help-overlay" id="helpOverlay" onclick="closeHelp(event)">
+		<div class="help-overlay" id="helpOverlay" onclick="closeHelp(event);">
 			<div class="help-modal">
-				<button class="help-close" onclick="toggleHelp()">✕</button>
+				<button class="help-close" onclick="toggleHelp();">✕</button>
 				<h4 id="helpTitle">Keyboard Shortcuts</h4>
 				<table class="help-table" id="helpTable"></table>
 				<div class="help-hint" id="helpHint">Press ? to close</div>
@@ -365,10 +365,10 @@
 				return TRANSLATIONS[LANG_KEYS[currentLangIndex]][key];
 			}
 
-			const SEMAPHORE_ON_SVG = `<svg width="66" height="18" viewBox="0 0 66 18" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:0 auto;pointer-events:none"><rect x="0" y="0" width="66" height="18" rx="3" fill="#111"/><circle cx="9" cy="9" r="6" fill="#880000"/><circle cx="9" cy="9" r="4" fill="#ff2200"/><circle cx="9" cy="9" r="2" fill="#ff8888" opacity="0.6"/><circle cx="21" cy="9" r="6" fill="#880000"/><circle cx="21" cy="9" r="4" fill="#ff2200"/><circle cx="21" cy="9" r="2" fill="#ff8888" opacity="0.6"/><circle cx="33" cy="9" r="6" fill="#880000"/><circle cx="33" cy="9" r="4" fill="#ff2200"/><circle cx="33" cy="9" r="2" fill="#ff8888" opacity="0.6"/><circle cx="45" cy="9" r="6" fill="#880000"/><circle cx="45" cy="9" r="4" fill="#ff2200"/><circle cx="45" cy="9" r="2" fill="#ff8888" opacity="0.6"/><circle cx="57" cy="9" r="6" fill="#880000"/><circle cx="57" cy="9" r="4" fill="#ff2200"/><circle cx="57" cy="9" r="2" fill="#ff8888" opacity="0.6"/></svg>`;
-			const SEMAPHORE_OFF_SVG = `<svg width="66" height="18" viewBox="0 0 66 18" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:0 auto;pointer-events:none"><rect x="0" y="0" width="66" height="18" rx="3" fill="#111"/><circle cx="9" cy="9" r="6" fill="#2a2a2a"/><circle cx="21" cy="9" r="6" fill="#2a2a2a"/><circle cx="33" cy="9" r="6" fill="#2a2a2a"/><circle cx="45" cy="9" r="6" fill="#2a2a2a"/><circle cx="57" cy="9" r="6" fill="#2a2a2a"/></svg>`;
-			const SIZE_PLUS_SVG = `<svg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:0 auto;pointer-events:none"><rect x="8" y="2" width="4" height="16" rx="2" fill="currentColor"/><rect x="2" y="8" width="16" height="4" rx="2" fill="currentColor"/></svg>`;
-			const SIZE_MINUS_SVG = `<svg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:0 auto;pointer-events:none"><rect x="2" y="8" width="16" height="4" rx="2" fill="currentColor"/></svg>`;
+			const SEMAPHORE_ON_SVG = `<svg width="66" height="18" viewBox="0 0 66 18" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:0 auto;pointer-events:none;"><rect x="0" y="0" width="66" height="18" rx="3" fill="#111"/><circle cx="9" cy="9" r="6" fill="#880000"/><circle cx="9" cy="9" r="4" fill="#ff2200"/><circle cx="9" cy="9" r="2" fill="#ff8888" opacity="0.6"/><circle cx="21" cy="9" r="6" fill="#880000"/><circle cx="21" cy="9" r="4" fill="#ff2200"/><circle cx="21" cy="9" r="2" fill="#ff8888" opacity="0.6"/><circle cx="33" cy="9" r="6" fill="#880000"/><circle cx="33" cy="9" r="4" fill="#ff2200"/><circle cx="33" cy="9" r="2" fill="#ff8888" opacity="0.6"/><circle cx="45" cy="9" r="6" fill="#880000"/><circle cx="45" cy="9" r="4" fill="#ff2200"/><circle cx="45" cy="9" r="2" fill="#ff8888" opacity="0.6"/><circle cx="57" cy="9" r="6" fill="#880000"/><circle cx="57" cy="9" r="4" fill="#ff2200"/><circle cx="57" cy="9" r="2" fill="#ff8888" opacity="0.6"/></svg>`;
+			const SEMAPHORE_OFF_SVG = `<svg width="66" height="18" viewBox="0 0 66 18" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:0 auto;pointer-events:none;"><rect x="0" y="0" width="66" height="18" rx="3" fill="#111"/><circle cx="9" cy="9" r="6" fill="#2a2a2a"/><circle cx="21" cy="9" r="6" fill="#2a2a2a"/><circle cx="33" cy="9" r="6" fill="#2a2a2a"/><circle cx="45" cy="9" r="6" fill="#2a2a2a"/><circle cx="57" cy="9" r="6" fill="#2a2a2a"/></svg>`;
+			const SIZE_PLUS_SVG = `<svg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:0 auto;pointer-events:none;"><rect x="8" y="2" width="4" height="16" rx="2" fill="currentColor"/><rect x="2" y="8" width="16" height="4" rx="2" fill="currentColor"/></svg>`;
+			const SIZE_MINUS_SVG = `<svg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:0 auto;pointer-events:none;"><rect x="2" y="8" width="16" height="4" rx="2" fill="currentColor"/></svg>`;
 
 			function updateUI(){
 				const lang = LANG_KEYS[currentLangIndex];

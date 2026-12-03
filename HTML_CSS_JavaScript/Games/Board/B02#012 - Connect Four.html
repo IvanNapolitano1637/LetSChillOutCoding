@@ -319,22 +319,22 @@
 				<div class="setup-section">
 					<label class="setup-heading" id="setupColorHeading">Your colour</label>
 					<div class="setup-btn-group" id="colorGroup">
-						<button class="setup-btn color-yellow selected" id="btnYellow" onclick="selectSetupColor('yellow')">
+						<button class="setup-btn color-yellow selected" id="btnYellow" onclick="selectSetupColor('yellow');">
 							<span class="disc-dot" style="background:#FFFF33;border:1px solid #aaa;"></span>
 							<span id="setupYellowLabel">Yellow</span>
 						</button>
-						<button class="setup-btn color-red" id="btnRed" onclick="selectSetupColor('red')">
+						<button class="setup-btn color-red" id="btnRed" onclick="selectSetupColor('red');">
 							<span class="disc-dot" style="background:#FF0033;border:1px solid #aaa;"></span>
 							<span id="setupRedLabel">Red</span>
 						</button>
 					</div>
 				</div>
-				<button id="setupConfirmBtn" onclick="confirmSetup()">&#9654; Play</button>
+				<button id="setupConfirmBtn" onclick="confirmSetup();">&#9654; Play</button>
 			</div>
 		</div>
 		<div id="helpOverlay" role="dialog" aria-modal="true" onclick="if(event.target===this){closeHelp();}">
 			<div id="helpBox">
-				<button id="helpCloseBtn" onclick="closeHelp()" aria-label="Close">✕</button>
+				<button id="helpCloseBtn" onclick="closeHelp();" aria-label="Close">✕</button>
 				<h2 id="helpTitle">Keyboard Shortcuts</h2>
 				<table id="helpTable"></table>
 			</div>
@@ -342,10 +342,10 @@
 		<div id="gameArea">
 			<canvas id="board">Upgrade Browser</canvas>
 			<div class="controls">
-				<button type="button" id="undoButton" onclick="undoLastMove()">Undo</button>
-				<button type="button" id="difficultyButton" onclick="cycleDifficulty()">Medium</button>
-				<button type="button" id="restartButton" onclick="refresh()">Start again!</button>
-				<button type="button" id="changeLanguageButton" onclick="cycleLanguage()">Language</button>
+				<button type="button" id="undoButton" onclick="undoLastMove();">Undo</button>
+				<button type="button" id="difficultyButton" onclick="cycleDifficulty();">Medium</button>
+				<button type="button" id="restartButton" onclick="refresh();">Start again!</button>
+				<button type="button" id="changeLanguageButton" onclick="cycleLanguage();">Language</button>
 			</div>
 		</div>
 		<script>

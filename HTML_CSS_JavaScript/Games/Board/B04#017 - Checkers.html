@@ -291,14 +291,14 @@
 	<body>
 		<div id="help-modal-overlay">
 			<div id="help-modal">
-				<button id="help-close-btn" onclick="closeHelp()">✕</button>
+				<button id="help-close-btn" onclick="closeHelp();">✕</button>
 				<h2 id="help-title">⌨ Keyboard Shortcuts</h2>
 				<div id="help-body"></div>
 			</div>
 		</div>
 		<div id="setup-menu">
-			<h1 style="margin-top:0" id="titleText">Checkers Elite</h1>
-			<p style="color: #aaa" id="subtitleText">Select a Rule Set</p>
+			<h1 style="margin-top:0;" id="titleText">Checkers Elite</h1>
+			<p style="color: #aaa;" id="subtitleText">Select a Rule Set</p>
 			<div class="variant-grid" id="variantGrid">
 				<label><input type="radio" name="v" value="int" checked><span id="v-int">International</span> <span>(10x10)</span></label>
 				<label><input type="radio" name="v" value="it"><span id="v-it">Italian</span> <span>(8x8)</span></label>
@@ -311,16 +311,16 @@
 				<label><input type="radio" name="v" value="tu"><span id="v-tu">Turkish</span> <span>(8x8)</span></label>
 			</div>
 			<div class="button-row">
-				<button class="btn btn-start" id="btnStart" onclick="startGame()">Start Game</button>
-				<button class="btn-lang" id="btnLang1" onclick="nextLang()"></button>
+				<button class="btn btn-start" id="btnStart" onclick="startGame();">Start Game</button>
+				<button class="btn-lang" id="btnLang1" onclick="nextLang();"></button>
 			</div>
 		</div>
 		<div id="game-container">
 			<div class="variant-badge" id="active-variant-name">Mode: International</div>
 			<div class="status-bar" id="status">White to move.</div>
 			<div id="board"></div>
-			<div class="button-row" style="max-width: 400px;"> <button class="btn btn-reset" id="btnExit" onclick="location.reload()">Exit to Menu</button>
-				<button class="btn-lang" id="btnLang2" onclick="nextLang()"></button>
+			<div class="button-row" style="max-width: 400px;"> <button class="btn btn-reset" id="btnExit" onclick="location.reload();">Exit to Menu</button>
+				<button class="btn-lang" id="btnLang2" onclick="nextLang();"></button>
 			</div>
 		</div>
 		<script>
@@ -907,7 +907,7 @@
 					html += row('L', lang.helpL_menu);
 					html += row('Enter', lang.helpEnter_menu);
 				}
-				html += `<div class="help-section-title" style="margin-top:16px">─</div>`;
+				html += `<div class="help-section-title" style="margin-top:16px;">─</div>`;
 				html += row('?', lang.helpQuestion);
 				document.getElementById('help-body').innerHTML = html;
 			}

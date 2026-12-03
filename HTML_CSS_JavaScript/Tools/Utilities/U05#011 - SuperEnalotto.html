@@ -225,34 +225,34 @@
 					<label for="numeroIninput">Sestina da indice numerico</label>
 					<output class="fit">Inserisci un numero da 1 a 622.614.630</output>
 					<input type="number" id="numeroIninput" value="1" min="1" max="622614630"/>
-					<button type="button" onclick="gestisciAzione('getSestinaDaNumero')">Genera Sestina</button>
+					<button type="button" onclick="gestisciAzione('getSestinaDaNumero');">Genera Sestina</button>
 				</div>
 				<div class="blocco">
 					<label for="inputTestuale">Sestina basata su testo (Seed)</label>
 					<output class="fit">Scrivi una frase per la tua sestina personalizzata</output>
 					<textarea id="inputTestuale" rows="3" placeholder="Es: Voglio vincere oggi!"></textarea>
-					<span class="reset-link" onclick="resetUserFingerprint()">Cambia la mia impronta fortunata</span>
-					<button type="button" onclick="gestisciAzione('getSestina')">Genera da testo</button>
+					<span class="reset-link" onclick="resetUserFingerprint();">Cambia la mia impronta fortunata</span>
+					<button type="button" onclick="gestisciAzione('getSestina');">Genera da testo</button>
 				</div>
 				<div class="blocco">
 					<label>Sestina completamente casuale</label>
 					<output class="fit">Lascia decidere alla fortuna</output>
-					<button type="button" onclick="gestisciAzione('getSestinaACaso')">Sestina Casuale</button>
+					<button type="button" onclick="gestisciAzione('getSestinaACaso');">Sestina Casuale</button>
 				</div>
 				<div class="blocco">
 					<label>Smorfia napoletana</label>
 					<output class="fit">Tutti i novanta numeri e i loro significati</output>
-					<button type="button" onclick="gestisciAzione('mostraSmorfiaCompleta')">Vedi i 90 numeri</button>
+					<button type="button" onclick="gestisciAzione('mostraSmorfiaCompleta');">Vedi i 90 numeri</button>
 				</div>
-				<button type="button" class="btn-pulisci" onclick="pulisciCampi()">Pulisci Tutto</button>
+				<button type="button" class="btn-pulisci" onclick="pulisciCampi();">Pulisci Tutto</button>
 			</form>
 		</div>
-		<div id="popup-overlay" onclick="chiudiPopup(event)">
+		<div id="popup-overlay" onclick="chiudiPopup(event);">
 			<div id="popup-box" role="dialog" aria-modal="true" aria-labelledby="popup-titolo">
 				<h2 id="popup-titolo" class="fit"></h2>
 				<div id="popup-sottotitolo" class="fit">Numeri e significati nella smorfia napoletana</div>
 				<div id="popup-numeri"></div>
-				<button type="button" id="popup-chiudi" onclick="chiudiPopup()">Chiudi</button>
+				<button type="button" id="popup-chiudi" onclick="chiudiPopup();">Chiudi</button>
 			</div>
 		</div>
 		<script>

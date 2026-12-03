@@ -200,11 +200,11 @@
 		</style>
 	</head>
 	<body>
-		<div id="status" style="margin-bottom:10px">Roll the dice to play</div>
+		<div id="status" style="margin-bottom:10px;">Roll the dice to play</div>
 		<div id="game-container">
 			<canvas id="board" width="660" height="540"></canvas>
 			<div class="panel">
-				<div id="dice-ui" style="font-size:3em; margin-bottom:10px">🎲</div>
+				<div id="dice-ui" style="font-size:3em; margin-bottom:10px;">🎲</div>
 				<button id="roll-btn" class="btn">ROLL THE DICE</button>
 				<button id="undo-btn" class="btn btn-undo" disabled>UNDO</button>
 				<div class="score-container">
@@ -212,13 +212,13 @@
 						⚪ <span id="txt-you">YOU</span>: <span id="w-off">0</span>/15<br/>
 						⚫ <span id="txt-ai">AI</span>: <span id="b-off">0</span>/15
 					</div>
-					<button class="btn-lang" id="btnLang" onclick="nextLang()"></button>
+					<button class="btn-lang" id="btnLang" onclick="nextLang();"></button>
 				</div>
 			</div>
 		</div>
 		<div id="helpOverlay" role="dialog" aria-modal="true" onclick="if(event.target===this){closeHelp();}">
 			<div id="helpBox">
-				<button id="helpCloseBtn" onclick="closeHelp()" aria-label="Close">✕</button>
+				<button id="helpCloseBtn" onclick="closeHelp();" aria-label="Close">✕</button>
 				<h2 id="helpTitle">Keyboard Shortcuts</h2>
 				<table id="helpTable"></table>
 			</div>

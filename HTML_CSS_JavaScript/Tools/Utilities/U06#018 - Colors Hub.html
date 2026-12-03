@@ -205,7 +205,7 @@
 	<body>
 		<div id="helpOverlay" onclick="if(event.target===this){helpClose();}">
 			<div id="helpBox">
-				<button id="helpCloseX" onclick="helpClose()">&#x2715;</button>
+				<button id="helpCloseX" onclick="helpClose();">&#x2715;</button>
 				<h2>&#9000; Keyboard Shortcuts</h2>
 				<table>
 					<thead>
@@ -240,11 +240,11 @@
 		</div>
 		<div id="selector-screen">
 			<div class="grid">
-				<div class="card" onclick="showVersion('v1')">I</div>
-				<div class="card" onclick="showVersion('v2')">II</div>
-				<div class="card" onclick="showVersion('v3')">III</div>
-				<div class="card" onclick="showVersion('v4')">IIII</div>
-				<div class="card" onclick="showVersion('v5')">IIIII</div>
+				<div class="card" onclick="showVersion('v1');">I</div>
+				<div class="card" onclick="showVersion('v2');">II</div>
+				<div class="card" onclick="showVersion('v3');">III</div>
+				<div class="card" onclick="showVersion('v4');">IIII</div>
+				<div class="card" onclick="showVersion('v5');">IIIII</div>
 			</div>
 		</div>
 		<div id="v1" class="version-container"> <!--EX IRENE-->
@@ -440,80 +440,80 @@
 			<div class="v1-body" id="v1-body">
 				<div id="v1_optionZone">
 					<div class="v1-color-header">
-						<button type="button" class="color-preset-btn bg-white" onclick="v1_setColor(255, 255, 255)"></button>
+						<button type="button" class="color-preset-btn bg-white" onclick="v1_setColor(255, 255, 255);"></button>
 						<output id="v1_valueHexCode" title="Clicca per copiare">#FFFFFF</output>
-						<button type="button" class="color-preset-btn bg-black" onclick="v1_setColor(0, 0, 0)"></button>
+						<button type="button" class="color-preset-btn bg-black" onclick="v1_setColor(0, 0, 0);"></button>
 					</div>
 					<div class="btn-group">
-						<button type="button" class="icon-btn random-btn-v1" onclick="v1_random()">🎲</button>
-						<button type="button" class="icon-btn" onclick="v1_revert()">⇄</button>
+						<button type="button" class="icon-btn random-btn-v1" onclick="v1_random();">🎲</button>
+						<button type="button" class="icon-btn" onclick="v1_revert();">⇄</button>
 						<div id="v1_colorPreviewCircle" title="Current Color Preview"></div>
-						<button id="v1_more" type="button" onclick="v1_showMore()">↓</button>
-						<button id="v1_less" type="button" onclick="v1_showLess()">↑</button>
-						<button id="refresh-btn" type="button" class="icon-btn" onclick="location.reload()">⟳</button>
+						<button id="v1_more" type="button" onclick="v1_showMore();">↓</button>
+						<button id="v1_less" type="button" onclick="v1_showLess();">↑</button>
+						<button id="refresh-btn" type="button" class="icon-btn" onclick="location.reload();">⟳</button>
 					</div>
 					<div id="sliders">
-						<div class="slider-row"><label>R</label> <input type="range" id="v1_red" class="slider" oninput="v1_setAndPatch(0)"/> <output id="v1_valueR"></output></div>
-						<div class="slider-row"><label>G</label> <input type="range" id="v1_green" class="slider" oninput="v1_setAndPatch(1)"/> <output id="v1_valueG"></output></div>
-						<div class="slider-row"><label>B</label> <input type="range" id="v1_blue" class="slider" oninput="v1_setAndPatch(2)"/> <output id="v1_valueB"></output></div>
-						<div class="slider-row"><label>▨</label> <input type="range" id="v1_gray" class="slider" oninput="v1_setAndPatch(3)"/> <output id="v1_valueGray"></output></div>
-						<div class="slider-row"><label>☀</label> <input type="range" id="v1_light" class="slider" oninput="v1_setAndPatch(4)"/> <output id="v1_valueLight"></output></div>
-						<div class="slider-row"><label>C</label> <input type="range" id="v1_cyan" class="slider" oninput="v1_setAndPatch(5)"/> <output id="v1_valueC"></output></div>
-						<div class="slider-row"><label>M</label> <input type="range" id="v1_magenta" class="slider" oninput="v1_setAndPatch(6)"/> <output id="v1_valueM"></output></div>
-						<div class="slider-row"><label>Y</label> <input type="range" id="v1_yellow" class="slider" oninput="v1_setAndPatch(7)"/> <output id="v1_valueY"></output></div>
-						<div class="slider-row"><label>K</label> <input type="range" id="v1_black" class="slider" oninput="v1_setAndPatch(8)"/> <output id="v1_valueK"></output></div>
+						<div class="slider-row"><label>R</label> <input type="range" id="v1_red" class="slider" oninput="v1_setAndPatch(0);"/> <output id="v1_valueR"></output></div>
+						<div class="slider-row"><label>G</label> <input type="range" id="v1_green" class="slider" oninput="v1_setAndPatch(1);"/> <output id="v1_valueG"></output></div>
+						<div class="slider-row"><label>B</label> <input type="range" id="v1_blue" class="slider" oninput="v1_setAndPatch(2);"/> <output id="v1_valueB"></output></div>
+						<div class="slider-row"><label>▨</label> <input type="range" id="v1_gray" class="slider" oninput="v1_setAndPatch(3);"/> <output id="v1_valueGray"></output></div>
+						<div class="slider-row"><label>☀</label> <input type="range" id="v1_light" class="slider" oninput="v1_setAndPatch(4);"/> <output id="v1_valueLight"></output></div>
+						<div class="slider-row"><label>C</label> <input type="range" id="v1_cyan" class="slider" oninput="v1_setAndPatch(5);"/> <output id="v1_valueC"></output></div>
+						<div class="slider-row"><label>M</label> <input type="range" id="v1_magenta" class="slider" oninput="v1_setAndPatch(6);"/> <output id="v1_valueM"></output></div>
+						<div class="slider-row"><label>Y</label> <input type="range" id="v1_yellow" class="slider" oninput="v1_setAndPatch(7);"/> <output id="v1_valueY"></output></div>
+						<div class="slider-row"><label>K</label> <input type="range" id="v1_black" class="slider" oninput="v1_setAndPatch(8);"/> <output id="v1_valueK"></output></div>
 					</div>
 					<div id="colorButtons" class="control-group">
 						<div class="button-row">
-							<button class="redButtons step" onclick="v1_changeColor(0,-20)">-20</button>
-							<button class="redButtons step" onclick="v1_changeColor(0,-10)">-10</button>
-							<button class="redButtons step" onclick="v1_changeColor(0,-5)">-5</button>
-							<button class="redButtons step" onclick="v1_changeColor(0,-2)">-2</button>
-							<button class="redButtons step" onclick="v1_changeColor(0,-1)">-1</button>
-							<div class="btn-separator"></div> <button class="redButtons step" onclick="v1_changeColor(0, 1)">+1</button>
-							<button class="redButtons step" onclick="v1_changeColor(0, 2)">+2</button>
-							<button class="redButtons step" onclick="v1_changeColor(0, 5)">+5</button>
-							<button class="redButtons step" onclick="v1_changeColor(0, 10)">+10</button>
-							<button class="redButtons step" onclick="v1_changeColor(0, 20)">+20</button>
+							<button class="redButtons step" onclick="v1_changeColor(0,-20);">-20</button>
+							<button class="redButtons step" onclick="v1_changeColor(0,-10);">-10</button>
+							<button class="redButtons step" onclick="v1_changeColor(0,-5);">-5</button>
+							<button class="redButtons step" onclick="v1_changeColor(0,-2);">-2</button>
+							<button class="redButtons step" onclick="v1_changeColor(0,-1);">-1</button>
+							<div class="btn-separator"></div> <button class="redButtons step" onclick="v1_changeColor(0, 1);">+1</button>
+							<button class="redButtons step" onclick="v1_changeColor(0, 2);">+2</button>
+							<button class="redButtons step" onclick="v1_changeColor(0, 5);">+5</button>
+							<button class="redButtons step" onclick="v1_changeColor(0, 10);">+10</button>
+							<button class="redButtons step" onclick="v1_changeColor(0, 20);">+20</button>
 						</div>
 						<div class="button-row">
-							<button class="greenButtons step" onclick="v1_changeColor(1,-20)">-20</button>
-							<button class="greenButtons step" onclick="v1_changeColor(1,-10)">-10</button>
-							<button class="greenButtons step" onclick="v1_changeColor(1,-5)">-5</button>
-							<button class="greenButtons step" onclick="v1_changeColor(1,-2)">-2</button>
-							<button class="greenButtons step" onclick="v1_changeColor(1,-1)">-1</button>
+							<button class="greenButtons step" onclick="v1_changeColor(1,-20);">-20</button>
+							<button class="greenButtons step" onclick="v1_changeColor(1,-10);">-10</button>
+							<button class="greenButtons step" onclick="v1_changeColor(1,-5);">-5</button>
+							<button class="greenButtons step" onclick="v1_changeColor(1,-2);">-2</button>
+							<button class="greenButtons step" onclick="v1_changeColor(1,-1);">-1</button>
 							<div class="btn-separator"></div>
-							<button class="greenButtons step" onclick="v1_changeColor(1, 1)">+1</button>
-							<button class="greenButtons step" onclick="v1_changeColor(1, 2)">+2</button>
-							<button class="greenButtons step" onclick="v1_changeColor(1, 5)">+5</button>
-							<button class="greenButtons step" onclick="v1_changeColor(1, 10)">+10</button>
-							<button class="greenButtons step" onclick="v1_changeColor(1, 20)">+20</button>
+							<button class="greenButtons step" onclick="v1_changeColor(1, 1);">+1</button>
+							<button class="greenButtons step" onclick="v1_changeColor(1, 2);">+2</button>
+							<button class="greenButtons step" onclick="v1_changeColor(1, 5);">+5</button>
+							<button class="greenButtons step" onclick="v1_changeColor(1, 10);">+10</button>
+							<button class="greenButtons step" onclick="v1_changeColor(1, 20);">+20</button>
 						</div>
 						<div class="button-row">
-							<button class="blueButtons step" onclick="v1_changeColor(2,-20)">-20</button>
-							<button class="blueButtons step" onclick="v1_changeColor(2,-10)">-10</button>
-							<button class="blueButtons step" onclick="v1_changeColor(2,-5)">-5</button>
-							<button class="blueButtons step" onclick="v1_changeColor(2,-2)">-2</button>
-							<button class="blueButtons step" onclick="v1_changeColor(2,-1)">-1</button>
+							<button class="blueButtons step" onclick="v1_changeColor(2,-20);">-20</button>
+							<button class="blueButtons step" onclick="v1_changeColor(2,-10);">-10</button>
+							<button class="blueButtons step" onclick="v1_changeColor(2,-5);">-5</button>
+							<button class="blueButtons step" onclick="v1_changeColor(2,-2);">-2</button>
+							<button class="blueButtons step" onclick="v1_changeColor(2,-1);">-1</button>
 							<div class="btn-separator"></div>
-							<button class="blueButtons step" onclick="v1_changeColor(2, 1)">+1</button>
-							<button class="blueButtons step" onclick="v1_changeColor(2, 2)">+2</button>
-							<button class="blueButtons step" onclick="v1_changeColor(2, 5)">+5</button>
-							<button class="blueButtons step" onclick="v1_changeColor(2, 10)">+10</button>
-							<button class="blueButtons step" onclick="v1_changeColor(2, 20)">+20</button>
+							<button class="blueButtons step" onclick="v1_changeColor(2, 1);">+1</button>
+							<button class="blueButtons step" onclick="v1_changeColor(2, 2);">+2</button>
+							<button class="blueButtons step" onclick="v1_changeColor(2, 5);">+5</button>
+							<button class="blueButtons step" onclick="v1_changeColor(2, 10);">+10</button>
+							<button class="blueButtons step" onclick="v1_changeColor(2, 20);">+20</button>
 						</div>
 						<div class="button-row">
-							<button class="grayButtons step" onclick="v1_changeGray(-20)">-20</button>
-							<button class="grayButtons step" onclick="v1_changeGray(-10)">-10</button>
-							<button class="grayButtons step" onclick="v1_changeGray(-5)">-5</button>
-							<button class="grayButtons step" onclick="v1_changeGray(-2)">-2</button>
-							<button class="grayButtons step" onclick="v1_changeGray(-1)">-1</button>
+							<button class="grayButtons step" onclick="v1_changeGray(-20);">-20</button>
+							<button class="grayButtons step" onclick="v1_changeGray(-10);">-10</button>
+							<button class="grayButtons step" onclick="v1_changeGray(-5);">-5</button>
+							<button class="grayButtons step" onclick="v1_changeGray(-2);">-2</button>
+							<button class="grayButtons step" onclick="v1_changeGray(-1);">-1</button>
 							<div class="btn-separator"></div>
-							<button class="grayButtons step" onclick="v1_changeGray(1)">+1</button>
-							<button class="grayButtons step" onclick="v1_changeGray(2)">+2</button>
-							<button class="grayButtons step" onclick="v1_changeGray(5)">+5</button>
-							<button class="grayButtons step" onclick="v1_changeGray(10)">+10</button>
-							<button class="grayButtons step" onclick="v1_changeGray(20)">+20</button>
+							<button class="grayButtons step" onclick="v1_changeGray(1);">+1</button>
+							<button class="grayButtons step" onclick="v1_changeGray(2);">+2</button>
+							<button class="grayButtons step" onclick="v1_changeGray(5);">+5</button>
+							<button class="grayButtons step" onclick="v1_changeGray(10);">+10</button>
+							<button class="grayButtons step" onclick="v1_changeGray(20);">+20</button>
 						</div>
 					</div>
 				</div>
@@ -592,13 +592,13 @@
 				function v1_getMin(){
 					let min = (parseInt(v1_INPUTS[0].value) <= parseInt(v1_INPUTS[1].value)) ? parseInt(v1_INPUTS[0].value) : parseInt(v1_INPUTS[1].value);
 					min = ((min <= parseInt(v1_INPUTS[2].value)) ? min : parseInt(v1_INPUTS[2].value));
-					return min
+					return min;
 				}
 
 				function v1_getMax(){
 					let max = (parseInt(v1_INPUTS[0].value) >= parseInt(v1_INPUTS[1].value)) ? parseInt(v1_INPUTS[0].value) : parseInt(v1_INPUTS[1].value);
 					max = ((max >= parseInt(v1_INPUTS[2].value)) ? max : parseInt(v1_INPUTS[2].value));
-					return max
+					return max;
 				}
 
 				function v1_getColor(){
@@ -869,19 +869,19 @@
 					<input type="radio" name="v2_Blue" value="FF" checked/>FF<br>
 				</div>
 				<div class="controls">
-					<button type="button" onclick="v2_color(0,0,0)" class="bg-black"></button>
-					<button type="button" onclick="v2_color(5,5,5)" class="bg-white"></button><br/>
-					<button type="button" onclick="v2_color(5,0,0)" class="bg-red"></button>
-					<button type="button" onclick="v2_color(0,5,0)" class="bg-green"></button>
-					<button type="button" onclick="v2_color(0,0,5)" class="bg-blue"></button><br/>
-					<button type="button" onclick="v2_color(0,5,5)" class="bg-cyan"></button>
-					<button type="button" onclick="v2_color(5,0,5)" class="bg-magenta"></button>
-					<button type="button" onclick="v2_color(5,5,0)" class="bg-yellow"></button><br/>
-					<button type="button" onclick="v2_changeBrightness(-1)">➖</button>
-					<button type="button" onclick="v2_changeBrightness(1)">➕</button><br/>
-					<button type="button" class="icon-btn" onclick="v2_random()">🎲</button>
+					<button type="button" onclick="v2_color(0,0,0);" class="bg-black"></button>
+					<button type="button" onclick="v2_color(5,5,5);" class="bg-white"></button><br/>
+					<button type="button" onclick="v2_color(5,0,0);" class="bg-red"></button>
+					<button type="button" onclick="v2_color(0,5,0);" class="bg-green"></button>
+					<button type="button" onclick="v2_color(0,0,5);" class="bg-blue"></button><br/>
+					<button type="button" onclick="v2_color(0,5,5);" class="bg-cyan"></button>
+					<button type="button" onclick="v2_color(5,0,5);" class="bg-magenta"></button>
+					<button type="button" onclick="v2_color(5,5,0);" class="bg-yellow"></button><br/>
+					<button type="button" onclick="v2_changeBrightness(-1);">➖</button>
+					<button type="button" onclick="v2_changeBrightness(1);">➕</button><br/>
+					<button type="button" class="icon-btn" onclick="v2_random();">🎲</button>
 				</div>
-				<button class="home-refresh-btn icon-btn" onclick="location.reload()">⟳</button>
+				<button class="home-refresh-btn icon-btn" onclick="location.reload();">⟳</button>
 			</div>
 			<script>
 				const v2_BASIC_COLORS = ['v2_Red', 'v2_Green', 'v2_Blue'];
@@ -1029,49 +1029,49 @@
 				<div id="v3_optionZone">
 					<h1 id="v3_valueHexCode">#FFFFFF</h1>
 					<div class="color-row color-row-red">
-						<button type="button" onclick="v3_changeColor(0,-1)">-</button>
+						<button type="button" onclick="v3_changeColor(0,-1);">-</button>
 						<script>
 							const vals = ['00','11','22','33','44','55','66','77','88','99','aa','bb','cc','dd','ee','ff'];
 							vals.forEach(v => {
 								let chk = v === 'ff' ? 'checked' : '';
-								document.write(`<span class="radio-group"><input type="radio" name="v3_Red" value="${v}" ${chk} onchange="v3_changeBackgroundColor()"><output class="output-red-bg"><b>${v.toUpperCase()}</b></output></span>`);
+								document.write(`<span class="radio-group"><input type="radio" name="v3_Red" value="${v}" ${chk} onchange="v3_changeBackgroundColor();"><output class="output-red-bg"><b>${v.toUpperCase()}</b></output></span>`);
 							});
 						</script>
-						<button type="button" onclick="v3_changeColor(0,1)">+</button>
+						<button type="button" onclick="v3_changeColor(0,1);">+</button>
 					</div>
 					<div class="color-row color-row-green">
-						<button type="button" onclick="v3_changeColor(1,-1)">-</button>
+						<button type="button" onclick="v3_changeColor(1,-1);">-</button>
 						<script>
 							vals.forEach(v => {
 								let chk = v === 'ff' ? 'checked' : '';
-								document.write(`<span class="radio-group"><input type="radio" name="v3_Green" value="${v}" ${chk} onchange="v3_changeBackgroundColor()"><output class="output-green-bg"><b>${v.toUpperCase()}</b></output></span>`);
+								document.write(`<span class="radio-group"><input type="radio" name="v3_Green" value="${v}" ${chk} onchange="v3_changeBackgroundColor();"><output class="output-green-bg"><b>${v.toUpperCase()}</b></output></span>`);
 							});
 						</script>
-						<button type="button" onclick="v3_changeColor(1,1)">+</button>
+						<button type="button" onclick="v3_changeColor(1,1);">+</button>
 					</div>
 					<div class="color-row color-row-blue">
-						<button type="button" onclick="v3_changeColor(2,-1)">-</button>
+						<button type="button" onclick="v3_changeColor(2,-1);">-</button>
 						<script>
 							vals.forEach(v => {
 								let chk = v === 'ff' ? 'checked' : '';
-								document.write(`<span class="radio-group"><input type="radio" name="v3_Blue" value="${v}" ${chk} onchange="v3_changeBackgroundColor()"><output class="output-blue-bg"><b>${v.toUpperCase()}</b></output></span>`);
+								document.write(`<span class="radio-group"><input type="radio" name="v3_Blue" value="${v}" ${chk} onchange="v3_changeBackgroundColor();"><output class="output-blue-bg"><b>${v.toUpperCase()}</b></output></span>`);
 							});
 						</script>
-						<button type="button" onclick="v3_changeColor(2,1)">+</button>
+						<button type="button" onclick="v3_changeColor(2,1);">+</button>
 					</div>
 				</div>
 				<div class="nav-buttons">
-					<button type="button" onclick="v3_color(0,0,0)" class="bg-black"></button>
-					<button type="button" onclick="v3_color(15,15,15)" class="bg-white"></button><br>
-					<button type="button" onclick="v3_color(15,0,0)" class="bg-red"></button>
-					<button type="button" onclick="v3_color(0,15,0)" class="bg-green"></button>
-					<button type="button" onclick="v3_color(0,0,15)" class="bg-blue"></button><br>
-					<button type="button" onclick="v3_color(0,15,15)" class="bg-cyan"></button>
-					<button type="button" onclick="v3_color(15,0,15)" class="bg-magenta"></button>
-					<button type="button" onclick="v3_color(15,15,0)" class="bg-yellow"></button><br>
-					<button type="button" onclick="v3_darkerAll()">➖</button>
-					<button type="button" onclick="v3_brighterAll()">➕</button><br> <button type="button" class="icon-btn" onclick="v3_random()">🎲</button><br>
-					<button id="refresh-btn" class="icon-btn refresh-btn-margin" onclick="location.reload()">⟳</button>
+					<button type="button" onclick="v3_color(0,0,0);" class="bg-black"></button>
+					<button type="button" onclick="v3_color(15,15,15);" class="bg-white"></button><br>
+					<button type="button" onclick="v3_color(15,0,0);" class="bg-red"></button>
+					<button type="button" onclick="v3_color(0,15,0);" class="bg-green"></button>
+					<button type="button" onclick="v3_color(0,0,15);" class="bg-blue"></button><br>
+					<button type="button" onclick="v3_color(0,15,15);" class="bg-cyan"></button>
+					<button type="button" onclick="v3_color(15,0,15);" class="bg-magenta"></button>
+					<button type="button" onclick="v3_color(15,15,0);" class="bg-yellow"></button><br>
+					<button type="button" onclick="v3_darkerAll();">➖</button>
+					<button type="button" onclick="v3_brighterAll();">➕</button><br> <button type="button" class="icon-btn" onclick="v3_random();">🎲</button><br>
+					<button id="refresh-btn" class="icon-btn refresh-btn-margin" onclick="location.reload();">⟳</button>
 				</div>
 			</div>
 			<script>
@@ -1584,16 +1584,16 @@
 						</div>
 					</div>
 					<div class="v5-footer">
-						<button class="v5-swatch-btn v5-sw-black" onclick="v5_set(0,0,0)"></button>
-						<button class="v5-swatch-btn v5-sw-white" onclick="v5_set(255,255,255)"></button>
-						<button class="v5-swatch-btn v5-sw-red" onclick="v5_set(255,0,0)"></button>
-						<button class="v5-swatch-btn v5-sw-green" onclick="v5_set(0,255,0)"></button>
-						<button class="v5-swatch-btn v5-sw-blue" onclick="v5_set(0,0,255)"></button>
-						<button class="v5-swatch-btn v5-sw-cyan" onclick="v5_set(0,255,255)"></button>
-						<button class="v5-swatch-btn v5-sw-magenta" onclick="v5_set(255,0,255)"></button>
-						<button class="v5-swatch-btn v5-sw-yellow" onclick="v5_set(255,255,0)"></button>
-						<button onclick="v5_random()">🎲</button>
-						<button onclick="location.reload()">⟳</button>
+						<button class="v5-swatch-btn v5-sw-black" onclick="v5_set(0,0,0);"></button>
+						<button class="v5-swatch-btn v5-sw-white" onclick="v5_set(255,255,255);"></button>
+						<button class="v5-swatch-btn v5-sw-red" onclick="v5_set(255,0,0);"></button>
+						<button class="v5-swatch-btn v5-sw-green" onclick="v5_set(0,255,0);"></button>
+						<button class="v5-swatch-btn v5-sw-blue" onclick="v5_set(0,0,255);"></button>
+						<button class="v5-swatch-btn v5-sw-cyan" onclick="v5_set(0,255,255);"></button>
+						<button class="v5-swatch-btn v5-sw-magenta" onclick="v5_set(255,0,255);"></button>
+						<button class="v5-swatch-btn v5-sw-yellow" onclick="v5_set(255,255,0);"></button>
+						<button onclick="v5_random();">🎲</button>
+						<button onclick="location.reload();">⟳</button>
 					</div>
 				</div>
 			</div>

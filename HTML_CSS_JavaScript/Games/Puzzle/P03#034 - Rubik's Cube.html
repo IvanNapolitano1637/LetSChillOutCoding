@@ -982,18 +982,18 @@
 				<div class="bg" id="desk-moves"></div>
 				<div class="pt" data-i18n="viewRot">View Rotation</div>
 				<div class="rot-grid">
-					<button class="btn" onclick="orbitCam('y',-1)">&#9664; <span data-i18n="left">Left</span></button>
-					<button class="btn" onclick="orbitCam('y', 1)"><span data-i18n="right">Right</span> &#9654;</button>
-					<button class="btn" onclick="orbitCam('x', 1)">&#9650; <span data-i18n="up">Up</span></button>
-					<button class="btn" onclick="orbitCam('x',-1)">&#9660; <span data-i18n="down">Down</span></button>
-					<button class="btn" onclick="orbitCam('z', 1)">&#8635; CW</button>
-					<button class="btn" onclick="orbitCam('z',-1)">&#8634; CCW</button>
+					<button class="btn" onclick="orbitCam('y',-1);">&#9664; <span data-i18n="left">Left</span></button>
+					<button class="btn" onclick="orbitCam('y', 1);"><span data-i18n="right">Right</span> &#9654;</button>
+					<button class="btn" onclick="orbitCam('x', 1);">&#9650; <span data-i18n="up">Up</span></button>
+					<button class="btn" onclick="orbitCam('x',-1);">&#9660; <span data-i18n="down">Down</span></button>
+					<button class="btn" onclick="orbitCam('z', 1);">&#8635; CW</button>
+					<button class="btn" onclick="orbitCam('z',-1);">&#8634; CCW</button>
 				</div>
 				<div class="pt" data-i18n="actions">Actions</div>
 				<div class="bg">
-					<button class="btn f p" id="scramble-btn-desk" onclick="scramble()">&#128256; <span data-i18n="scramble">Scramble</span></button>
-					<button class="btn f d" onclick="resetCube()">&#8634; <span data-i18n="reset">Reset</span></button>
-					<button class="btn f" id="undo-btn-desk" onclick="undo()">&#8617; <span data-i18n="undo">Undo</span></button>
+					<button class="btn f p" id="scramble-btn-desk" onclick="scramble();">&#128256; <span data-i18n="scramble">Scramble</span></button>
+					<button class="btn f d" onclick="resetCube();">&#8634; <span data-i18n="reset">Reset</span></button>
+					<button class="btn f" id="undo-btn-desk" onclick="undo();">&#8617; <span data-i18n="undo">Undo</span></button>
 				</div>
 				<div class="pt" data-i18n="history">History</div>
 				<div class="mw" id="mlog-d"></div>
@@ -1003,22 +1003,22 @@
 				</canvas>
 				<div class="hint" data-i18n="hint">Drag to rotate &middot; Scroll to zoom</div>
 				<div class="rot-overlay">
-					<button class="rot-btn rot-up" onclick="orbitCam('x', 1)">
+					<button class="rot-btn rot-up" onclick="orbitCam('x', 1);">
 						&#9650;
 					</button>
-					<button class="rot-btn rot-down" onclick="orbitCam('x',-1)">
+					<button class="rot-btn rot-down" onclick="orbitCam('x',-1);">
 						&#9660;
 					</button>
-					<button class="rot-btn rot-left" onclick="orbitCam('y',-1)">
+					<button class="rot-btn rot-left" onclick="orbitCam('y',-1);">
 						&#9664;
 					</button>
-					<button class="rot-btn rot-right" onclick="orbitCam('y', 1)">
+					<button class="rot-btn rot-right" onclick="orbitCam('y', 1);">
 						&#9654;
 					</button>
-					<button class="rot-btn rot-cw" onclick="orbitCam('z', 1)">
+					<button class="rot-btn rot-cw" onclick="orbitCam('z', 1);">
 						&#8635;
 					</button>
-					<button class="rot-btn rot-ccw" onclick="orbitCam('z',-1)">
+					<button class="rot-btn rot-ccw" onclick="orbitCam('z',-1);">
 						&#8634;
 					</button>
 				</div>
@@ -1048,21 +1048,21 @@
 		</main>
 		<div class="bottom">
 			<div class="quick-row">
-				<button class="qbtn p" id="scramble-btn-mobile" onclick="scramble()">&#128256; <span data-i18n="scramble">Scramble</span></button>
-				<button class="qbtn" id="undo-btn-mobile" onclick="undo()">&#8617; <span data-i18n="undo">Undo</span></button>
-				<button class="qbtn d" onclick="resetCube()">&#8634; <span data-i18n="reset">Reset</span></button>
+				<button class="qbtn p" id="scramble-btn-mobile" onclick="scramble();">&#128256; <span data-i18n="scramble">Scramble</span></button>
+				<button class="qbtn" id="undo-btn-mobile" onclick="undo();">&#8617; <span data-i18n="undo">Undo</span></button>
+				<button class="qbtn d" onclick="resetCube();">&#8634; <span data-i18n="reset">Reset</span></button>
 			</div>
 			<div class="moves-scroll" id="moves-scroll">
 			</div>
 			<div class="mlog-wrapper">
 				<div class="mlog-row mlog-flex" id="mlog">
 				</div>
-				<button class="qbtn open-drawer-btn" onclick="openDrawer()">
+				<button class="qbtn open-drawer-btn" onclick="openDrawer();">
 					&#9776;
 				</button>
 			</div>
 		</div>
-		<div class="drawer-overlay" id="drawer-overlay" onclick="closeDrawer()">
+		<div class="drawer-overlay" id="drawer-overlay" onclick="closeDrawer();">
 		</div>
 		<div class="drawer" id="drawer">
 			<div class="drawer-handle"></div>
@@ -1081,7 +1081,7 @@
 		<div class="banner" id="ban">
 			<h2 data-i18n="solved">&#127881; Solved!</h2>
 			<p id="banmsg"></p>
-			<button class="bbtn" onclick="document.getElementById('ban').classList.remove('show');scramble()" data-i18n="newChallenge">New Challenge</button>
+			<button class="bbtn" onclick="document.getElementById('ban').classList.remove('show');scramble();" data-i18n="newChallenge">New Challenge</button>
 		</div>
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js">
 		</script>

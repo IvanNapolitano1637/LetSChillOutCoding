@@ -598,9 +598,9 @@
 									$('msg').textContent = '';
 									$('tm').textContent = '00:00';
 									t0 = Date.now();
-									timer = setInterval(() => {const s = (Date.now() - t0)/1000|0; $('tm').textContent = String(s/60|0).padStart(2, '0') + ':' + String(s%60).padStart(2, '0')}, 1000);
+									timer = setInterval(() => {const s = (Date.now() - t0)/1000|0; $('tm').textContent = String(s/60|0).padStart(2, '0') + ':' + String(s%60).padStart(2, '0');}, 1000);
 									render();
-								}, 30)
+								}, 30);
 							}
 
 							function push(){
@@ -737,13 +737,13 @@
 							$('nt').onclick = () => {
 								noteMode = !noteMode;
 								$('nt').textContent = 'Note: ' + (noteMode ? 'SI' : 'NO');
-								$('nt').className = noteMode ? 'on' : ''
+								$('nt').className = noteMode ? 'on' : '';
 							};
 
 							$('un').onclick = () => {
 								if(hist.length && !done){
 									[val, nts] = hist.pop();
-									render()
+									render();
 								}
 							};
 
@@ -798,7 +798,7 @@
 									}
 								}
 								$('msg').textContent = n ? n + (n > 1 ? ' numeri sbagliati' : ' numero sbagliato') : 'Nessun errore finora!';
-								setTimeout(() => {$('msg').textContent = done ? $('msg').textContent : ''; render()}, 1800);
+								setTimeout(() => {$('msg').textContent = done ? $('msg').textContent : ''; render();}, 1800);
 							};
 
 							addEventListener('keydown', e => {
@@ -1510,7 +1510,7 @@
 									d.innerHTML = '<div class="cg"></div><b class="sm"></b><div class="v"></div>';
 									d.onclick = () => {
 										sel = i;
-										render()
+										render();
 									};
 									bd.appendChild(d);
 									cells.push(d);
@@ -1552,7 +1552,7 @@
 									const diff = j => co[j] !== k ? '1.5px' : '0';
 									cg.style.borderTopWidth = r > 0 ? diff(i - N) : '1.5px'; cg.style.borderBottomWidth = r < N - 1 ? diff(i + N) : '1.5px';
 									cg.style.borderLeftWidth = c > 0 ? diff(i - 1) : '1.5px'; cg.style.borderRightWidth = c < N - 1 ? diff(i + 1) : '1.5px';
-									d.children[1].textContent = Math.min(...q.cells) === i ? q.sum : ''
+									d.children[1].textContent = Math.min(...q.cells) === i ? q.sum : '';
 								}
 							}
 
@@ -1583,7 +1583,7 @@
 									t0 = Date.now();
 									timer = setInterval(() => {
 										const s = (Date.now() - t0)/1000|0;
-										$('tm').textContent = String(s/60|0).padStart(2, '0') + ':' + String(s%60).padStart(2, '0')}, 1000);
+										$('tm').textContent = String(s/60|0).padStart(2, '0') + ':' + String(s%60).padStart(2, '0');}, 1000);
 									render();
 								}, 30);
 							}
@@ -1761,7 +1761,7 @@
 							$('nt').onclick = () => {
 								noteMode = !noteMode;
 								$('nt').textContent = 'Note: ' + (noteMode ? 'SI' : 'NO');
-								$('nt').className = noteMode ? 'on' : ''
+								$('nt').className = noteMode ? 'on' : '';
 							};
 
 							$('un').onclick = () => {

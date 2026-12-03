@@ -187,13 +187,13 @@
 			<svg id="face" viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg"></svg>
 			<div class="suspect-name" id="suspectName">SOSPETTO #0000</div>
 			<div class="buttons">
-				<button onclick="randomize()">🎲 CASUALE</button>
-				<button onclick="resetAll()">↺ RESET</button>
-				<button onclick="newName()">🔀 NOME</button>
+				<button onclick="randomize();">🎲 CASUALE</button>
+				<button onclick="resetAll();">↺ RESET</button>
+				<button onclick="newName();">🔀 NOME</button>
 			</div>
 			<div class="buttons">
-				<button class="primary" onclick="exportPNG()">💾 SALVA PNG</button>
-				<button class="primary" onclick="exportSVG()">💾 SALVA SVG</button>
+				<button class="primary" onclick="exportPNG();">💾 SALVA PNG</button>
+				<button class="primary" onclick="exportSVG();">💾 SALVA SVG</button>
 			</div>
 		</div>
 		<div class="controls">
@@ -201,7 +201,7 @@
 				<h3>VISO</h3>
 				<div class="control-row">
 					<label>Forma</label>
-					<select id="faceShape" onchange="update()">
+					<select id="faceShape" onchange="update();">
 						<option value="0">Ovale</option>
 						<option value="1">Tondo</option>
 						<option value="2">Squadrato</option>
@@ -214,26 +214,26 @@
 				</div>
 				<div class="control-row">
 					<label>Larghezza</label>
-					<input type="range" id="faceWidth" min="70" max="130" value="100" oninput="update()">
+					<input type="range" id="faceWidth" min="70" max="130" value="100" oninput="update();">
 					<span class="val" id="faceWidthV">100</span>
 				</div>
 				<div class="control-row">
 					<label>Altezza</label>
-					<input type="range" id="faceHeight" min="80" max="125" value="100" oninput="update()">
+					<input type="range" id="faceHeight" min="80" max="125" value="100" oninput="update();">
 					<span class="val" id="faceHeightV">100</span>
 				</div>
 				<div class="control-row">
 					<label>Colore pelle</label>
-					<input type="color" id="skinColor" value="#e8b890" oninput="update()">
+					<input type="color" id="skinColor" value="#e8b890" oninput="update();">
 				</div>
 				<div class="control-row">
 					<label>Età</label>
-					<input type="range" id="age" min="18" max="85" value="35" oninput="update()">
+					<input type="range" id="age" min="18" max="85" value="35" oninput="update();">
 					<span class="val" id="ageV">35</span>
 				</div>
 				<div class="control-row">
 					<label>Magro/Grasso</label>
-					<input type="range" id="chubbiness" min="-30" max="30" value="0" oninput="update()">
+					<input type="range" id="chubbiness" min="-30" max="30" value="0" oninput="update();">
 					<span class="val" id="chubbinessV">0</span>
 				</div>
 			</div>
@@ -241,7 +241,7 @@
 				<h3>OCCHI</h3>
 				<div class="control-row">
 					<label>Forma</label>
-					<select id="eyeShape" onchange="update()">
+					<select id="eyeShape" onchange="update();">
 						<option value="0">Standard</option>
 						<option value="1">A mandorla</option>
 						<option value="2">Cadenti</option>
@@ -251,61 +251,61 @@
 				</div>
 				<div class="control-row">
 					<label>Distanza</label>
-					<input type="range" id="eyeDist" min="70" max="130" value="100" oninput="update()">
+					<input type="range" id="eyeDist" min="70" max="130" value="100" oninput="update();">
 					<span class="val" id="eyeDistV">100</span>
 				</div>
 				<div class="control-row">
 					<label>Dimensione</label>
-					<input type="range" id="eyeSize" min="70" max="130" value="100" oninput="update()">
+					<input type="range" id="eyeSize" min="70" max="130" value="100" oninput="update();">
 					<span class="val" id="eyeSizeV">100</span>
 				</div>
 				<div class="control-row">
 					<label>Altezza</label>
-					<input type="range" id="eyeHeight" min="85" max="115" value="100" oninput="update()">
+					<input type="range" id="eyeHeight" min="85" max="115" value="100" oninput="update();">
 					<span class="val" id="eyeHeightV">100</span>
 				</div>
 				<div class="control-row">
 					<label>Pupilla</label>
-					<input type="range" id="pupilSize" min="50" max="150" value="100" oninput="update()">
+					<input type="range" id="pupilSize" min="50" max="150" value="100" oninput="update();">
 					<span class="val" id="pupilSizeV">100</span>
 				</div>
 				<div class="control-row">
 					<label>Colore occhi</label>
-					<input type="color" id="eyeColor" value="#6b4423" oninput="update()">
+					<input type="color" id="eyeColor" value="#6b4423" oninput="update();">
 				</div>
 			</div>
 			<div class="section">
 				<h3>SOPRACCIGLIA</h3>
 				<div class="control-row">
 					<label>Spessore</label>
-					<input type="range" id="browThick" min="1" max="10" value="4" oninput="update()">
+					<input type="range" id="browThick" min="1" max="10" value="4" oninput="update();">
 					<span class="val" id="browThickV">4</span>
 				</div>
 				<div class="control-row">
 					<label>Inclinazione</label>
-					<input type="range" id="browAngle" min="-25" max="25" value="0" oninput="update()">
+					<input type="range" id="browAngle" min="-25" max="25" value="0" oninput="update();">
 					<span class="val" id="browAngleV">0</span>
 				</div>
 				<div class="control-row">
 					<label>Colore</label>
-					<input type="color" id="browColor" value="#3a2820" oninput="update()">
+					<input type="color" id="browColor" value="#3a2820" oninput="update();">
 				</div>
 			</div>
 			<div class="section">
 				<h3>NASO</h3>
 				<div class="control-row">
 					<label>Lunghezza</label>
-					<input type="range" id="noseLen" min="75" max="130" value="100" oninput="update()">
+					<input type="range" id="noseLen" min="75" max="130" value="100" oninput="update();">
 					<span class="val" id="noseLenV">100</span>
 				</div>
 				<div class="control-row">
 					<label>Larghezza</label>
-					<input type="range" id="noseWidth" min="70" max="140" value="100" oninput="update()">
+					<input type="range" id="noseWidth" min="70" max="140" value="100" oninput="update();">
 					<span class="val" id="noseWidthV">100</span>
 				</div>
 				<div class="control-row">
 					<label>Stile</label>
-					<select id="noseStyle" onchange="update()">
+					<select id="noseStyle" onchange="update();">
 						<option value="0">Dritto</option>
 						<option value="1">Aquilino</option>
 						<option value="2">A bottoncino</option>
@@ -318,29 +318,29 @@
 				<h3>BOCCA</h3>
 				<div class="control-row">
 					<label>Larghezza</label>
-					<input type="range" id="mouthWidth" min="60" max="140" value="100" oninput="update()">
+					<input type="range" id="mouthWidth" min="60" max="140" value="100" oninput="update();">
 					<span class="val" id="mouthWidthV">100</span>
 				</div>
 				<div class="control-row">
 					<label>Sorriso</label>
-					<input type="range" id="smile" min="-100" max="100" value="0" oninput="update()">
+					<input type="range" id="smile" min="-100" max="100" value="0" oninput="update();">
 					<span class="val" id="smileV">0</span>
 				</div>
 				<div class="control-row">
 					<label>Labbra</label>
-					<input type="range" id="lipSize" min="50" max="160" value="100" oninput="update()">
+					<input type="range" id="lipSize" min="50" max="160" value="100" oninput="update();">
 					<span class="val" id="lipSizeV">100</span>
 				</div>
 				<div class="control-row">
 					<label>Colore labbra</label>
-					<input type="color" id="lipColor" value="#b86858" oninput="update()">
+					<input type="color" id="lipColor" value="#b86858" oninput="update();">
 				</div>
 			</div>
 			<div class="section">
 				<h3>CAPELLI</h3>
 				<div class="control-row">
 					<label>Stile</label>
-					<select id="hairStyle" onchange="update()">
+					<select id="hairStyle" onchange="update();">
 						<option value="0">Calvo</option>
 						<option value="1" selected>Corti</option>
 						<option value="2">Medi</option>
@@ -356,11 +356,11 @@
 				</div>
 				<div class="control-row">
 					<label>Colore</label>
-					<input type="color" id="hairColor" value="#3a2820" oninput="update()">
+					<input type="color" id="hairColor" value="#3a2820" oninput="update();">
 				</div>
 				<div class="control-row">
 					<label>Entrate</label>
-					<input type="range" id="baldness" min="0" max="100" value="0" oninput="update()">
+					<input type="range" id="baldness" min="0" max="100" value="0" oninput="update();">
 					<span class="val" id="baldnessV">0</span>
 				</div>
 			</div>
@@ -368,7 +368,7 @@
 				<h3>BARBA / PELI</h3>
 				<div class="control-row">
 					<label>Stile</label>
-					<select id="beardStyle" onchange="update()">
+					<select id="beardStyle" onchange="update();">
 						<option value="0">Nessuna</option>
 						<option value="1">Pizzetto</option>
 						<option value="2">Corta (3 giorni)</option>
@@ -382,34 +382,34 @@
 				</div>
 				<div class="control-row">
 					<label>Colore</label>
-					<input type="color" id="beardColor" value="#3a2820" oninput="update()">
+					<input type="color" id="beardColor" value="#3a2820" oninput="update();">
 				</div>
 			</div>
 			<div class="section">
 				<h3>DETTAGLI</h3>
 				<div class="control-row">
 					<label>Orecchie</label>
-					<input type="range" id="earSize" min="70" max="140" value="100" oninput="update()">
+					<input type="range" id="earSize" min="70" max="140" value="100" oninput="update();">
 					<span class="val" id="earSizeV">100</span>
 				</div>
 				<div class="control-row">
 					<label>Nei</label>
-					<input type="range" id="moles" min="0" max="5" value="0" step="1" oninput="update()">
+					<input type="range" id="moles" min="0" max="5" value="0" step="1" oninput="update();">
 					<span class="val" id="molesV">0</span>
 				</div>
 				<div class="control-row">
 					<label>Rughe</label>
-					<input type="range" id="wrinkles" min="0" max="100" value="0" oninput="update()">
+					<input type="range" id="wrinkles" min="0" max="100" value="0" oninput="update();">
 					<span class="val" id="wrinklesV">0</span>
 				</div>
 				<div class="control-row">
 					<label>Lentiggini</label>
-					<input type="range" id="freckles" min="0" max="100" value="0" oninput="update()">
+					<input type="range" id="freckles" min="0" max="100" value="0" oninput="update();">
 					<span class="val" id="frecklesV">0</span>
 				</div>
 				<div class="control-row">
 					<label>Cicatrice</label>
-					<select id="scar" onchange="update()">
+					<select id="scar" onchange="update();">
 						<option value="0">Nessuna</option>
 						<option value="1">Guancia sinistra</option>
 						<option value="2">Guancia destra</option>
@@ -420,7 +420,7 @@
 				</div>
 				<div class="control-row">
 					<label>Occhiali</label>
-					<select id="glasses" onchange="update()">
+					<select id="glasses" onchange="update();">
 						<option value="0">Nessuno</option>
 						<option value="1">Tondi</option>
 						<option value="2">Quadrati</option>

@@ -561,7 +561,7 @@
 			</div>
 		</div>
 		<div id="menubar">
-			<div class="menu-item" onclick="newGame()">Partita</div>
+			<div class="menu-item" onclick="newGame();">Partita</div>
 			<div class="menu-item">?</div>
 		</div>
 		<div id="scorebar">
@@ -573,8 +573,8 @@
 				<span class="score-label">Tempo:</span>
 				<span class="score-value" id="timeDisplay">0</span>
 			</div>
-			<button id="undoBtn" onclick="undoMove()" title="Annulla ultima mossa">↩ Annulla</button>
-			<button id="dealBtn" onclick="newGame()">Nuova partita</button>
+			<button id="undoBtn" onclick="undoMove();" title="Annulla ultima mossa">↩ Annulla</button>
+			<button id="dealBtn" onclick="newGame();">Nuova partita</button>
 		</div>
 		<div id="gameArea">
 			<div id="topRow">
@@ -601,17 +601,17 @@
 			<h2>🃏 Klondike</h2>
 			<p>Scegli come pescare dal mazzo:</p>
 			<div class="mode-options">
-				<button class="mode-btn" onclick="startWithMode('draw3-any')">
+				<button class="mode-btn" onclick="startWithMode('draw3-any');">
 					<span class="mode-icon">🂠🂠🂠</span>
 					<strong>3 carte — libere</strong>
 					<small>Vengono girate 3 carte; tutte e tre sono subito disponibili in qualsiasi ordine.</small>
 				</button>
-				<button class="mode-btn" onclick="startWithMode('draw3-seq')">
+				<button class="mode-btn" onclick="startWithMode('draw3-seq');">
 					<span class="mode-icon">🂠🂠→🃟</span>
 					<strong>3 carte — in ordine</strong>
 					<small>Vengono girate 3 carte; devono essere giocate nell'ordine in cui sono uscite.</small>
 				</button>
-				<button class="mode-btn" onclick="startWithMode('draw1')">
+				<button class="mode-btn" onclick="startWithMode('draw1');">
 					<span class="mode-icon">🂠</span>
 					<strong>1 carta</strong>
 					<small>Viene girata una carta alla volta.</small>
@@ -623,7 +623,7 @@
 			<div id="winBox">
 				<h2>🎉 Hai vinto!</h2>
 				<p id="winMsg">Punteggio: 0 — Tempo: 0s</p>
-				<button onclick="newGame()">Nuova partita</button>
+				<button onclick="newGame();">Nuova partita</button>
 			</div>
 		</div>
 		<script>

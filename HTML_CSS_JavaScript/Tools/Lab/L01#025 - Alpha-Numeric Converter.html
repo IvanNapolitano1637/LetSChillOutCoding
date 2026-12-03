@@ -314,54 +314,54 @@
 	</head>
 	<body>
 		<div class="container">
-			<h2 id="mainTitle">Alpha-Numeric Converter <span class="theme-switch" onclick="toggleTheme()" title="Change Theme">🌓</span></h2>
+			<h2 id="mainTitle">Alpha-Numeric Converter <span class="theme-switch" onclick="toggleTheme();" title="Change Theme">🌓</span></h2>
 			<div class="radio-group">
 				<label class="radio-label-text" data-key="keep">Keep </label>
 				<label class="radio-option" data-key="string">
-					<input type="radio" name="keepPreference" value="alpha" onchange="resetAndRecalculate()"> String
+					<input type="radio" name="keepPreference" value="alpha" onchange="resetAndRecalculate();"> String
 				</label>
 				<label class="radio-option" data-key="number">
-					<input type="radio" name="keepPreference" value="num" checked onchange="resetAndRecalculate()"> Number
+					<input type="radio" name="keepPreference" value="num" checked onchange="resetAndRecalculate();"> Number
 				</label>
 			</div>
 			<div class="radio-group">
 				<label class="radio-label-text" data-key="letters">Letters </label>
 				<label class="radio-option">
-					<input type="radio" name="alphabet" value="26" onclick="resetAndRecalculate()"> 26
+					<input type="radio" name="alphabet" value="26" onclick="resetAndRecalculate();"> 26
 				</label>
 				<label class="radio-option">
-					<input type="radio" name="alphabet" value="23" onclick="resetAndRecalculate()"> 23
+					<input type="radio" name="alphabet" value="23" onclick="resetAndRecalculate();"> 23
 				</label>
 				<label class="radio-option">
-					<input type="radio" name="alphabet" value="21" checked onclick="resetAndRecalculate()"> 21
+					<input type="radio" name="alphabet" value="21" checked onclick="resetAndRecalculate();"> 21
 				</label>
 			</div>
 			<div class="group">
 				<label class="input-label" for="alphaInput" id="labelAlpha">Alphabetic String</label>
-				<input type="text" id="alphaInput" oninput="convertToNumber()">
+				<input type="text" id="alphaInput" oninput="convertToNumber();">
 				<div style="display: flex; justify-content: flex-end; align-items: center; gap: 5px; margin-top: 8px;">
 					<label data-key="shift" style="font-size: 0.75rem; font-weight: 600; color: #666;">Shift:</label>
 					<input type="number" id="shiftValue" value="3" style="width: 45px; padding: 2px 5px; font-size: 0.75rem; border: 1px solid var(--border-color); border-radius: 4px; height: 24px; background: var(--input-bg);">
-					<button type="button" id="btnEncPlus" class="copy-btn" onclick="caesarShift(true)">Enc +</button>
-					<button type="button" id="btnDecMinus" class="copy-btn" onclick="caesarShift(false)">Dec -</button>
-					<button type="button" class="copy-btn" data-copy onclick="copyValue(event, 'alphaInput')">Copy</button>
+					<button type="button" id="btnEncPlus" class="copy-btn" onclick="caesarShift(true);">Enc +</button>
+					<button type="button" id="btnDecMinus" class="copy-btn" onclick="caesarShift(false);">Dec -</button>
+					<button type="button" class="copy-btn" data-copy onclick="copyValue(event, 'alphaInput');">Copy</button>
 				</div>
 			</div>
 			<div class="group">
 				<label class="input-label" for="numInput" id="labelNum">Decimal</label>
-				<input type="text" id="numInput" min="1" oninput="convertToAlpha()">
-				<button type="button" class="copy-btn" data-copy onclick="copyValue(event, 'numInput')">Copy</button>
-				<button type="button" id="btnFactorize" class="copy-btn" style="margin-right: 8px;" onclick="factorize()">Factorize</button>
+				<input type="text" id="numInput" min="1" oninput="convertToAlpha();">
+				<button type="button" class="copy-btn" data-copy onclick="copyValue(event, 'numInput');">Copy</button>
+				<button type="button" id="btnFactorize" class="copy-btn" style="margin-right: 8px;" onclick="factorize();">Factorize</button>
 			</div>
 			<div class="group">
 				<label class="input-label" for="binInput" id="labelBin">Binary</label>
-				<input type="text" id="binInput" oninput="convertFromBase(2, 'binInput')">
-				<button type="button" class="copy-btn" data-copy onclick="copyValue(event, 'binInput')">Copy</button>
+				<input type="text" id="binInput" oninput="convertFromBase(2, 'binInput');">
+				<button type="button" class="copy-btn" data-copy onclick="copyValue(event, 'binInput');">Copy</button>
 			</div>
 			<div class="group">
 				<label class="input-label" for="hexInput" id="labelHex">Hexadecimal</label>
-				<input type="text" id="hexInput" oninput="convertFromBase(16, 'hexInput')">
-				<button type="button" class="copy-btn" data-copy onclick="copyValue(event, 'hexInput')">Copy</button>
+				<input type="text" id="hexInput" oninput="convertFromBase(16, 'hexInput');">
+				<button type="button" class="copy-btn" data-copy onclick="copyValue(event, 'hexInput');">Copy</button>
 			</div>
 			<div id="factorResult"></div>
 			<div class="info" id="alphabetDisplay">
@@ -369,9 +369,9 @@
 			</div>
 			<div class="lang-bar" id="langBar"></div>
 		</div>
-		<div class="help-overlay" id="helpOverlay" onclick="closeHelp(event)">
+		<div class="help-overlay" id="helpOverlay" onclick="closeHelp(event);">
 			<div class="help-modal" id="helpModal">
-				<button class="help-close" onclick="toggleHelp()" title="Close">✕</button>
+				<button class="help-close" onclick="toggleHelp();" title="Close">✕</button>
 				<h4 id="helpTitle">Keyboard Shortcuts</h4>
 				<table class="help-table" id="helpTable"></table>
 				<div class="help-hint" id="helpHint">Press ? to close</div>

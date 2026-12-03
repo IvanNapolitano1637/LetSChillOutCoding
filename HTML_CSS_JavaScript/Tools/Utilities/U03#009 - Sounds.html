@@ -301,7 +301,7 @@
 	<body>
 		<div id="helpOverlay" onclick="if(event.target===this){helpClose();}">
 			<div id="helpBox">
-				<button id="helpCloseX" onclick="helpClose()">&#x2715;</button>
+				<button id="helpCloseX" onclick="helpClose();">&#x2715;</button>
 				<h2 id="helpH2"></h2>
 				<table>
 					<thead>
@@ -326,24 +326,24 @@
 			</div>
 		</div>
 		<div id="HarmonicList" class="row hidden">
-			<div id="Harmonic_2" class="slider-container"><span class="slider-label"><span data-i18n="label_h2">2nd Harmonic:</span><output id="h2_val">0.00</output></span><input id="h2" type="range" class="full-width-slider" min="0" max="1" step="0.01" value="0" oninput="updateHarmonics()"></div>
-			<div id="Harmonic_3" class="slider-container"><span class="slider-label"><span data-i18n="label_h3">3rd Harmonic:</span><output id="h3_val">0.00</output></span><input id="h3" type="range" class="full-width-slider" min="0" max="1" step="0.01" value="0" oninput="updateHarmonics()"></div>
-			<div id="Harmonic_4" class="slider-container"><span class="slider-label"><span data-i18n="label_h4">4th Harmonic:</span><output id="h4_val">0.00</output></span><input id="h4" type="range" class="full-width-slider" min="0" max="1" step="0.01" value="0" oninput="updateHarmonics()"></div>
+			<div id="Harmonic_2" class="slider-container"><span class="slider-label"><span data-i18n="label_h2">2nd Harmonic:</span><output id="h2_val">0.00</output></span><input id="h2" type="range" class="full-width-slider" min="0" max="1" step="0.01" value="0" oninput="updateHarmonics();"></div>
+			<div id="Harmonic_3" class="slider-container"><span class="slider-label"><span data-i18n="label_h3">3rd Harmonic:</span><output id="h3_val">0.00</output></span><input id="h3" type="range" class="full-width-slider" min="0" max="1" step="0.01" value="0" oninput="updateHarmonics();"></div>
+			<div id="Harmonic_4" class="slider-container"><span class="slider-label"><span data-i18n="label_h4">4th Harmonic:</span><output id="h4_val">0.00</output></span><input id="h4" type="range" class="full-width-slider" min="0" max="1" step="0.01" value="0" oninput="updateHarmonics();"></div>
 		</div>
 		<div id="LowPassFilter" class="section-title hidden" data-i18n="section_lpf">LOW PASS FILTER (VCF)</div>
 		<div class="row">
 			<div id="Cutoff" class="slider-container hidden">
 				<span class="slider-label"><span data-i18n="label_cutoff">Cutoff(Freq):</span><output id="cutoff_val">20000 Hz</output></span>
-				<input id="cutoff" type="range" class="full-width-slider" min="20" max="20000" step="1" value="20000" oninput="updateFilter()">			
+				<input id="cutoff" type="range" class="full-width-slider" min="20" max="20000" step="1" value="20000" oninput="updateFilter();">			
 			</div>
 			<div id="Resonance" class="slider-container hidden">
 				<span class="slider-label"><span data-i18n="label_resonance">Resonance(Q):</span><output id="resonance_val">1.0</output></span>
-				<input id="resonance" type="range" class="full-width-slider" min="0" max="20" step="0.1" value="1" oninput="updateFilter()">
+				<input id="resonance" type="range" class="full-width-slider" min="0" max="20" step="0.1" value="1" oninput="updateFilter();">
 			</div>
 		</div>
 		<div class="slider-container">
 			<span class="slider-label" data-i18n="label_frequency">Frequency</span>
-			<input type="range" id="frequencyRange" class="full-width-slider" name="frequency" oninput="setFrequency()">
+			<input type="range" id="frequencyRange" class="full-width-slider" name="frequency" oninput="setFrequency();">
 			<div style="display: flex; justify-content: space-between; font-size: 0.8em; font-weight: bold; color: #444; margin-top: -2px;">
 				<span><span data-i18n="label_freq_min">Min:</span> <output id="FREQUENCY_MIN_VALUE" style="background:transparent; padding:0;">0 Hz</output></span>
 				<span><span data-i18n="label_freq_cur">Current:</span> <output id="FREQUENCY_VALUE" style="background:transparent; padding:0;">440 Hz</output></span>
@@ -351,61 +351,61 @@
 			</div>
 		</div>
 		<div class="flex-row">
-			<button id="play_and_stop_button" onclick="play_and_stop()">▶</button>
-			<button onclick="multiplyFREQUENCY_VALUE(0.5)">f/2</button>
-			<button onclick="multiplyFREQUENCY_VALUE(2)">f×2</button>
-			<button id="showingButton" onclick="toggleShowing()" data-i18n="btn_pro">Pro</button>
+			<button id="play_and_stop_button" onclick="play_and_stop();">▶</button>
+			<button onclick="multiplyFREQUENCY_VALUE(0.5);">f/2</button>
+			<button onclick="multiplyFREQUENCY_VALUE(2);">f×2</button>
+			<button id="showingButton" onclick="toggleShowing();" data-i18n="btn_pro">Pro</button>
 			<button onclick="window.location.reload();" data-i18n="btn_page">&#x27F3; Page</button>
-			<button id="translateBtn" onclick="nextLanguage()"><span id="flagIcon"></span></button>
+			<button id="translateBtn" onclick="nextLanguage();"><span id="flagIcon"></span></button>
 		</div>
 		<div class="flex-row" style="align-items: flex-start;">
 			<div class="row" style="min-width: 100px;">
 				<b data-i18n="label_max_freq">Max freq:</b><br>
-				<button onclick="halveMax()" data-i18n="btn_smaller_max">Smaller Max</button><br>
-				<input type="radio" name="maxFrequency" value="50" onchange="setMaxFrequency()" disabled>50<br>
-				<input type="radio" name="maxFrequency" value="100" onchange="setMaxFrequency()" disabled>100<br>
-				<input type="radio" name="maxFrequency" value="200" onchange="setMaxFrequency()" disabled>200<br>
-				<input type="radio" name="maxFrequency" value="500" onchange="setMaxFrequency()">500<br>
-				<input type="radio" name="maxFrequency" value="1000" onchange="setMaxFrequency()" checked>1000<br>
-				<input type="radio" name="maxFrequency" value="2000" onchange="setMaxFrequency()">2000<br>
-				<input type="radio" name="maxFrequency" value="4000" onchange="setMaxFrequency()">4000<br>
-				<input type="radio" name="maxFrequency" value="8000" onchange="setMaxFrequency()">8000<br>
-				<input type="radio" name="maxFrequency" value="16000" onchange="setMaxFrequency()">16000<br>
-				<input type="radio" name="maxFrequency" value="24000" onchange="setMaxFrequency()">24000<br>
-				<button onclick="doubleMax()" data-i18n="btn_bigger_max">Bigger Max</button>
+				<button onclick="halveMax();" data-i18n="btn_smaller_max">Smaller Max</button><br>
+				<input type="radio" name="maxFrequency" value="50" onchange="setMaxFrequency();" disabled>50<br>
+				<input type="radio" name="maxFrequency" value="100" onchange="setMaxFrequency();" disabled>100<br>
+				<input type="radio" name="maxFrequency" value="200" onchange="setMaxFrequency();" disabled>200<br>
+				<input type="radio" name="maxFrequency" value="500" onchange="setMaxFrequency();">500<br>
+				<input type="radio" name="maxFrequency" value="1000" onchange="setMaxFrequency();" checked>1000<br>
+				<input type="radio" name="maxFrequency" value="2000" onchange="setMaxFrequency();">2000<br>
+				<input type="radio" name="maxFrequency" value="4000" onchange="setMaxFrequency();">4000<br>
+				<input type="radio" name="maxFrequency" value="8000" onchange="setMaxFrequency();">8000<br>
+				<input type="radio" name="maxFrequency" value="16000" onchange="setMaxFrequency();">16000<br>
+				<input type="radio" name="maxFrequency" value="24000" onchange="setMaxFrequency();">24000<br>
+				<button onclick="doubleMax();" data-i18n="btn_bigger_max">Bigger Max</button>
 			</div>
 			<div id="ADSR" class="row hidden" style="flex-grow: 1;">
 				<b data-i18n="label_adsr">ADSR &amp; Master Vol:</b>
-				<div class="slider-container"><span class="slider-label"><span data-i18n="label_attack">Attack:</span><output id="attack_val">10</output></span><input id="attack" type="range" class="full-width-slider" min="0" max="2000" value="10" oninput="updateAdsLabel()"></div>
-				<div class="slider-container"><span class="slider-label"><span data-i18n="label_decay">Decay:</span><output id="decay_val">100</output></span><input id="decay" type="range" class="full-width-slider" min="0" max="2000" value="100" oninput="updateAdsLabel()"></div>
-				<div class="slider-container"><span class="slider-label"><span data-i18n="label_sustain">Sustain:</span><output id="sustain_val">0.80</output></span><input id="sustain" type="range" class="full-width-slider" min="0" max="1" step="0.01" value="0.8" oninput="updateAdsLabel()"></div>
-				<div class="slider-container"><span class="slider-label"><span data-i18n="label_release">Release:</span><output id="release_val">150</output></span><input id="release" type="range" class="full-width-slider" min="0" max="3000" value="150" oninput="updateAdsLabel()"></div>
-				<div class="slider-container"><span class="slider-label"><span data-i18n="label_master_vol">Master Vol:</span><output id="masterVol_val">0.60</output></span><input id="masterVol" type="range" class="full-width-slider" min="0" max="1" step="0.01" value="0.6" oninput="setMasterVol()"></div>
+				<div class="slider-container"><span class="slider-label"><span data-i18n="label_attack">Attack:</span><output id="attack_val">10</output></span><input id="attack" type="range" class="full-width-slider" min="0" max="2000" value="10" oninput="updateAdsLabel();"></div>
+				<div class="slider-container"><span class="slider-label"><span data-i18n="label_decay">Decay:</span><output id="decay_val">100</output></span><input id="decay" type="range" class="full-width-slider" min="0" max="2000" value="100" oninput="updateAdsLabel();"></div>
+				<div class="slider-container"><span class="slider-label"><span data-i18n="label_sustain">Sustain:</span><output id="sustain_val">0.80</output></span><input id="sustain" type="range" class="full-width-slider" min="0" max="1" step="0.01" value="0.8" oninput="updateAdsLabel();"></div>
+				<div class="slider-container"><span class="slider-label"><span data-i18n="label_release">Release:</span><output id="release_val">150</output></span><input id="release" type="range" class="full-width-slider" min="0" max="3000" value="150" oninput="updateAdsLabel();"></div>
+				<div class="slider-container"><span class="slider-label"><span data-i18n="label_master_vol">Master Vol:</span><output id="masterVol_val">0.60</output></span><input id="masterVol" type="range" class="full-width-slider" min="0" max="1" step="0.01" value="0.6" oninput="setMasterVol();"></div>
 			</div>
 		</div>
 		<div class="section-title" data-i18n="section_sirens">SIRENS</div>
 		<div class="flex-column">
 			<b data-i18n="label_siren_type">Siren type:</b>
 			<div>
-				<input type="radio" id="s0" name="sirenType" onchange="changeSirenType(800,1200,300)" checked><output>I</output>
-				<input type="radio" id="s1" name="sirenType" onchange="changeSirenType(300,600,500)"><output>II</output>
-				<input type="radio" id="s2" name="sirenType" onchange="changeSirenType(1900,2300,50)"><output>III</output>
-				<input type="radio" id="s3" name="sirenType" onchange="changeSirenType(466,622,750)"><output>IV</output>
-				<input type="radio" id="s4" name="sirenType" onchange="changeSirenType(466,622,550)"><output>V</output>
-				<input type="radio" id="s5" name="sirenType" onchange="changeSirenType(1200,1600,500)"><output>VI</output>
+				<input type="radio" id="s0" name="sirenType" onchange="changeSirenType(800,1200,300);" checked><output>I</output>
+				<input type="radio" id="s1" name="sirenType" onchange="changeSirenType(300,600,500);"><output>II</output>
+				<input type="radio" id="s2" name="sirenType" onchange="changeSirenType(1900,2300,50);"><output>III</output>
+				<input type="radio" id="s3" name="sirenType" onchange="changeSirenType(466,622,750);"><output>IV</output>
+				<input type="radio" id="s4" name="sirenType" onchange="changeSirenType(466,622,550);"><output>V</output>
+				<input type="radio" id="s5" name="sirenType" onchange="changeSirenType(1200,1600,500);"><output>VI</output>
 			</div>
 		</div>
 		<div class="flex-column">
 			<b data-i18n="label_siren_wave">Siren Wave:</b>
 			<div class="radio-grid">
-				<div class="radio-option"><input type="radio" name="sirenWave" value="sine" checked onchange="updateSirenWave()"><output><span data-i18n="wave_sine">sine</span></output></div>
-				<div class="radio-option"><input type="radio" name="sirenWave" value="sawtooth" onchange="updateSirenWave()"><output><span data-i18n="wave_sawtooth">sawtooth</span></output></div>
-				<div class="radio-option"><input type="radio" name="sirenWave" value="square" onchange="updateSirenWave()"><output><span data-i18n="wave_square">square</span></output></div>
-				<div class="radio-option"><input type="radio" name="sirenWave" value="triangle" onchange="updateSirenWave()"><output><span data-i18n="wave_triangle">triangle</span></output></div>
+				<div class="radio-option"><input type="radio" name="sirenWave" value="sine" checked onchange="updateSirenWave();"><output><span data-i18n="wave_sine">sine</span></output></div>
+				<div class="radio-option"><input type="radio" name="sirenWave" value="sawtooth" onchange="updateSirenWave();"><output><span data-i18n="wave_sawtooth">sawtooth</span></output></div>
+				<div class="radio-option"><input type="radio" name="sirenWave" value="square" onchange="updateSirenWave();"><output><span data-i18n="wave_square">square</span></output></div>
+				<div class="radio-option"><input type="radio" name="sirenWave" value="triangle" onchange="updateSirenWave();"><output><span data-i18n="wave_triangle">triangle</span></output></div>
 			</div>
 		</div>
 		<div class="flex-row">
-			<button id="sirenButton" onclick="sirenOnOff()" data-i18n="btn_siren_on">Siren On</button>
+			<button id="sirenButton" onclick="sirenOnOff();" data-i18n="btn_siren_on">Siren On</button>
 		</div>
 		<div id="keyboard">
 			<button class="white" id="C4">C4</button>

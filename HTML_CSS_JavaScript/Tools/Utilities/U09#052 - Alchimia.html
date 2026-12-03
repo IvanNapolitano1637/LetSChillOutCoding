@@ -252,14 +252,14 @@
 	<body>
 		<header>
 			<h1>⚗️ Alchimia interattiva</h1>
-			<div style = "opacity:.7">Simboli, nozioni di base, corrispondenze, dizionario alchemico e quiz — funziona offline</div>
+			<div style = "opacity:.7;">Simboli, nozioni di base, corrispondenze, dizionario alchemico e quiz — funziona offline</div>
 		</header>
 		<nav id = nav></nav>
 		<main>
 			<section id = s0>
 				<input type = text id = q placeholder = "Cerca simbolo (nome o significato)…">
 				<div class = lg id = lg></div>
-				<p style = "opacity:.7;margin:6px 0">Tocca un simbolo per vedere il significato e le corrispondenze.</p>
+				<p style = "opacity:.7;margin:6px 0;">Tocca un simbolo per vedere il significato e le corrispondenze.</p>
 				<div id = gr></div>
 			</section>
 			<section id = s1 hidden></section>
@@ -273,7 +273,7 @@
 				<div class = card>
 					<h3>Dizionario: nome alchemico → nome moderno</h3>
 					<input type = text id = dq placeholder = "Cerca (es. vetriolo, acqua forte…)">
-					<div style = "overflow-x:auto;margin-top:8px"><table class = k id = dt></table></div>
+					<div style = "overflow-x:auto;margin-top:8px;"><table class = k id = dt></table></div>
 				</div>
 			</section>
 			<section id = s3 hidden>
@@ -745,7 +745,7 @@
 
 			function show(i){
 				const s = S[i];
-				$('det').innerHTML = `<div class = big>${s[2]}<\/div><h3>${s[1]}<\/h3><div style = "opacity:.7">${CN[s[0]]} · ${s[3]}<\/div><p>${s[4]}<\/p><button class = btn onclick = "closeD()">Chiudi<\/button>`;
+				$('det').innerHTML = `<div class = big>${s[2]}<\/div><h3>${s[1]}<\/h3><div style = "opacity:.7;">${CN[s[0]]} · ${s[3]}<\/div><p>${s[4]}<\/p><button class = btn onclick = "closeD();">Chiudi<\/button>`;
 				$('ov').hidden = false;
 			}
 
@@ -796,7 +796,7 @@
 			function newQ(){
 				qn++;
 				if(qn > 10){
-					$('qz').innerHTML = `<h3>Punteggio: ${qs}/10<\/h3><button class = btn onclick = "startQuiz()">Rigioca<\/button>`;
+					$('qz').innerHTML = `<h3>Punteggio: ${qs}/10<\/h3><button class = btn onclick = "startQuiz();">Rigioca<\/button>`;
 					return;
 				}
 				let t, q, ok, pool, key, guard = 0;
@@ -846,7 +846,7 @@
 				}
 				o.sort(() => Math.random() - 0.5);
 				qa = 0;
-				$('qz').innerHTML = `<div style = "opacity:.6">Domanda ${qn}/10 · punti ${qs}<\/div><h3>${q}<\/h3>` + o.map(x => `<button class = btn data-v = "${x.replace(/"/g, '&quot;')}">${x}<\/button>`).join('') + '<div id = fb><\/div>';
+				$('qz').innerHTML = `<div style = "opacity:.6;">Domanda ${qn}/10 · punti ${qs}<\/div><h3>${q}<\/h3>` + o.map(x => `<button class = btn data-v = "${x.replace(/"/g, '&quot;')}">${x}<\/button>`).join('') + '<div id = fb><\/div>';
 				document.querySelectorAll('#qz button[data-v]').forEach(b => b.onclick = () => {
 					if(qa){
 						return;
@@ -860,7 +860,7 @@
 					if(!r){
 						[...document.querySelectorAll('#qz button[data-v]')].find(x => x.dataset.v == ok).classList.add('ok');
 					}
-					$('fb').innerHTML = '<button class = btn style = "margin-top:8px" onclick = "newQ()">Avanti ➜<\/button>';
+					$('fb').innerHTML = '<button class = btn style = "margin-top:8px;" onclick = "newQ();">Avanti ➜<\/button>';
 				});
 			}
 

@@ -361,7 +361,7 @@
 					<label for="pVal" id="labelP">P = </label>
 					<input type="number" id="pVal" value="37" min="3" max="101">
 					<button id="btnUpdateP" class="btn-primary">Update P</button>
-					<button id="btnLang" title="btnLang" onclick="nextLang()"></button>
+					<button id="btnLang" title="btnLang" onclick="nextLang();"></button>
 				</div>
 				<div class="row-bottom">
 					<div class="primes-group">
@@ -386,7 +386,7 @@
 		</div>
 		<div id="helpOverlay" role="dialog" aria-modal="true" onclick="if(event.target===this){closeHelp();}">
 			<div id="helpBox">
-				<button id="helpCloseBtn" onclick="closeHelp()" aria-label="Close">✕</button>
+				<button id="helpCloseBtn" onclick="closeHelp();" aria-label="Close">✕</button>
 				<h2 id="helpTitle">Keyboard Shortcuts</h2>
 				<table id="helpTable"></table>
 			</div>

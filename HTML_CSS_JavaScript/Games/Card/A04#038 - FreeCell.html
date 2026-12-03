@@ -454,9 +454,9 @@
 			<h1>FreeCell</h1>
 			<div class="header-controls">
 			<div class="stat-pill" id="movesDisplay">Moves: 0</div>
-			<button class="btn" onclick="newGame()">New</button>
-			<button class="btn" onclick="undoMove()">Undo</button>
-			<button class="btn" onclick="openHelp()">?</button>
+			<button class="btn" onclick="newGame();">New</button>
+			<button class="btn" onclick="undoMove();">Undo</button>
+			<button class="btn" onclick="openHelp();">?</button>
 			</div>
 		</header>
 		<div id="game">
@@ -467,13 +467,13 @@
 			<div id="winBox">
 			<h2>Victory!</h2>
 			<p id="winMsg"></p>
-			<button class="btn" onclick="newGame()">Play Again</button>
+			<button class="btn" onclick="newGame();">Play Again</button>
 			</div>
 		</div>
 		<div id="toast"></div>
 		<div id="helpOverlay" onclick="if(event.target===this){closeHelp();}">
 			<div id="helpBox">
-			<button id="helpClose" onclick="closeHelp()">✕</button>
+			<button id="helpClose" onclick="closeHelp();">✕</button>
 			<h2>How to Play</h2>
 			<table>
 				<tr><td colspan="2" class="help-td-intro">Build the four foundations up from Ace to King by suit. Use the free cells as temporary holding spots.</td></tr>

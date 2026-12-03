@@ -426,7 +426,7 @@
 					d = item.d,
 					vera = !f;
 				qz.innerHTML = "<div class='c'><div class='t'>" + d[0] + "</div>" +
-					"<div class='m big' style='color:var(--tx)'>«" + esc(d[1]) + "»</div>" +
+					"<div class='m big' style='color:var(--tx);'>«" + esc(d[1]) + "»</div>" +
 					"<p class='sub'>Vera o falsa?</p>" +
 					"<button id='y'>Vera</button><button id='k'>Falsa</button></div>" + score();
 				function ans(v){
@@ -437,8 +437,8 @@
 					}
 					var btnLabel = qn >= MAX_Q ? "Vedi risultato" : "Prossima";
 					qz.innerHTML = "<div class='c'><div class='t'>" + d[0] + "</div>" +
-						"<div class='m' style='color:var(--tx)'>«" + esc(d[1]) + "»</div>" +
-						"<p class='r'><b style='color:var(--" + (ok ? "ok" : "ko") + ")'>" + (ok ? "✓ Esatto!" : "✗ Sbagliato.") + "</b> " +
+						"<div class='m' style='color:var(--tx);'>«" + esc(d[1]) + "»</div>" +
+						"<p class='r'><b style='color:var(--" + (ok ? "ok" : "ko") + ");'>" + (ok ? "✓ Esatto!" : "✗ Sbagliato.") + "</b> " +
 						"Era " + (vera ? "vera" : "falsa") + ". " + (f ? "In realtà: " : "") + esc(d[2]) + "</p>" +
 						"<button id='nx'>" + btnLabel + "</button></div>" +
 						"<p class='sub'>Risposte esatte: " + qs + " su " + qn + "</p>";

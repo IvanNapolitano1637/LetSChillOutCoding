@@ -564,7 +564,7 @@
 			}
 
 			q.addEventListener('input', filt);
-			document.querySelectorAll('#mode button').forEach(b => b.onclick = () => {base = b.dataset.m === '1'; document.querySelectorAll('#mode button').forEach(x => x.classList.toggle('on', x === b)); filt()});
+			document.querySelectorAll('#mode button').forEach(b => b.onclick = () => {base = b.dataset.m === '1'; document.querySelectorAll('#mode button').forEach(x => x.classList.toggle('on', x === b)); filt();});
 
 			const MU = {f: 1e-15, p: 1e-12, n: 1e-9, u: 1e-6, m: 1e-3, k: 1e3, M: 1e6, G: 1e9}, PF = ['f', 'p', 'n', 'µ', 'm', '', 'k', 'M', 'G'];
 			const PN = s => {s = String(s).trim().replace(',', '.').replace('µ', 'u');
@@ -596,22 +596,22 @@
 						}
 						if(!N(V) && !N(I)){
 							R = V/I;
-							P = V*I
+							P = V*I;
 						}else if(!N(V) && !N(R)){
 							I = V/R;
-							P = V*V/R
+							P = V*V/R;
 						}else if(!N(I) && !N(R)){
 							V = I*R;
-							P = I*I*R
+							P = I*I*R;
 						}else if(!N(V) && !N(P)){
 							I = P/V;
-							R = V*V/P
+							R = V*V/P;
 						}else if(!N(I) && !N(P)){
 							V = P/I;
-							R = P/(I*I)
+							R = P/(I*I);
 						}else{
 							V = Math.sqrt(P*R);
-							I = Math.sqrt(P/R)
+							I = Math.sqrt(P/R);
 						}
 						return [['Tensione', V, 'V'], ['Corrente', I, 'A'], ['Resistenza', R, 'Ω'], ['Potenza', P, 'W']];
 					}
@@ -628,9 +628,9 @@
 				},
 				{t: '➗ Partitore di tensione', d: 'Due resistenze in serie alimentate da Vin.', i: [['V', 'Vin', '12', 'V'], ['A', 'R1', '10k', 'Ω'], ['B', 'R2', '4.7k', 'Ω']], f: v => [['Vout', v.V*v.B/(v.A + v.B), 'V'], ['Corrente', v.V/(v.A + v.B), 'A'], ['Potenza totale', v.V*v.V/(v.A + v.B), 'W'], ['Rapporto', v.B/(v.A + v.B), '!']]},
 				{t: '🧲 Legge di Coulomb', d: 'Due cariche puntiformi nel vuoto.', i: [['a', 'Carica q1', '1u', 'C'], ['b', 'Carica q2', '-2u', 'C'], ['r', 'Distanza', '0.1', 'm']], f: v => [['Forza (' + (v.a*v.b > 0 ? 'repulsiva' : 'attrattiva') + ')', K*Math.abs(v.a*v.b)/(v.r*v.r), 'N'], ['Campo di q1 a r', K*Math.abs(v.a)/(v.r*v.r), 'V/m'], ['Potenziale di q1 a r', K*v.a/v.r, 'V'], ['Energia potenziale', K*v.a*v.b/v.r, 'J']]},
-				{t: '🔋 Condensatore piano', d: 'Capacità, carica ed energia immagazzinata.', i: [['A', 'Area', '0.01', 'm²'], ['d', 'Distanza', '1m', 'm'], ['e', 'εr', '1', ''], ['V', 'Tensione', '5', 'V']], f: v => {const C = E0*v.e*v.A/v.d; return [['Capacità', C, 'F'], ['Carica', C*v.V, 'C'], ['Energia', C*v.V*v.V/2, 'J'], ['Campo E', v.V/v.d, 'V/m']]}},
-				{t: '⏱️ Circuito RC', d: 'Costante di tempo e frequenza di taglio.', i: [['R', 'R', '10k', 'Ω'], ['C', 'C', '100n', 'F']], f: v => {const t = v.R*v.C; return [['τ = RC', t, 's'], ['Taglio fc', 1/(2*Math.PI*t), 'Hz'], ['Carica al 99%', 4.6*t, 's'], ['Salita 10–90%', 2.2*t, 's']]}},
-				{t: '📻 Risonanza RLC serie', d: 'Frequenza di risonanza e selettività.', i: [['R', 'R', '10', 'Ω'], ['L', 'L', '10m', 'H'], ['C', 'C', '1u', 'F']], f: v => {const w = 1/Math.sqrt(v.L*v.C), Q = w*v.L/v.R; return [['f0', w/(2*Math.PI), 'Hz'], ['ω0', w, 'rad/s'], ['Fattore Q', Q, '!'], ['Banda f0/Q', w/(2*Math.PI)/Q, 'Hz'], ['Smorzamento α = R/2L', v.R/(2*v.L), 's⁻¹']]}},
+				{t: '🔋 Condensatore piano', d: 'Capacità, carica ed energia immagazzinata.', i: [['A', 'Area', '0.01', 'm²'], ['d', 'Distanza', '1m', 'm'], ['e', 'εr', '1', ''], ['V', 'Tensione', '5', 'V']], f: v => {const C = E0*v.e*v.A/v.d; return [['Capacità', C, 'F'], ['Carica', C*v.V, 'C'], ['Energia', C*v.V*v.V/2, 'J'], ['Campo E', v.V/v.d, 'V/m']];}},
+				{t: '⏱️ Circuito RC', d: 'Costante di tempo e frequenza di taglio.', i: [['R', 'R', '10k', 'Ω'], ['C', 'C', '100n', 'F']], f: v => {const t = v.R*v.C; return [['τ = RC', t, 's'], ['Taglio fc', 1/(2*Math.PI*t), 'Hz'], ['Carica al 99%', 4.6*t, 's'], ['Salita 10–90%', 2.2*t, 's']];}},
+				{t: '📻 Risonanza RLC serie', d: 'Frequenza di risonanza e selettività.', i: [['R', 'R', '10', 'Ω'], ['L', 'L', '10m', 'H'], ['C', 'C', '1u', 'F']], f: v => {const w = 1/Math.sqrt(v.L*v.C), Q = w*v.L/v.R; return [['f0', w/(2*Math.PI), 'Hz'], ['ω0', w, 'rad/s'], ['Fattore Q', Q, '!'], ['Banda f0/Q', w/(2*Math.PI)/Q, 'Hz'], ['Smorzamento α = R/2L', v.R/(2*v.L), 's⁻¹']];}},
 				{
 					t: '〰️ Impedenza in alternata', d: 'RLC serie: lascia vuoti L o C se assenti.', i: [['f', 'Frequenza', '50', 'Hz'], ['R', 'R', '100', 'Ω'], ['L', 'L', '0.5', 'H'], ['C', 'C', '10u', 'F'], ['V', 'V eff.', '230', 'V']], f: v => {
 						const L = N(v.L) ? 0 : v.L, w = 2*Math.PI*v.f, XL = w*L, XC = (N(v.C) || v.C <= 0) ? 0 : 1/(w*v.C), X = XL - XC, Z = Math.hypot(v.R, X), I = v.V/Z;
@@ -638,17 +638,17 @@
 					}
 				},
 				{t: '🔌 Trasformatore ideale', d: 'Rapporto spire, tensioni e correnti.', i: [['V', 'V primario', '230', 'V'], ['a', 'Spire N1', '1000', ''], ['b', 'Spire N2', '100', ''], ['I', 'I secondaria', '1', 'A']], f: v => [['V secondaria', v.V*v.b/v.a, 'V'], ['I primaria', v.I*v.b/v.a, 'A'], ['Potenza', v.V*v.b/v.a*v.I, 'W'], ['Rapporto N1/N2', v.a/v.b, '!']]},
-				{t: '💶 Consumo e costo', d: 'Quanto costa far funzionare un apparecchio.', i: [['P', 'Potenza', '2000', 'W'], ['h', 'Ore al giorno', '3', 'h'], ['c', 'Costo', '0.30', '€/kWh']], f: v => {const k = v.P/1000*v.h; return [['Energia al giorno', k, '!kWh'], ['Costo al giorno', k*v.c, '!€'], ['Costo al mese', k*v.c*30, '!€'], ['Costo all\'anno', k*v.c*365, '!€']]}},
-				{t: '🌀 Solenoide e induttanza', d: 'Campo magnetico, induttanza ed energia.', i: [['N', 'Spire N', '500', ''], ['l', 'Lunghezza', '0.2', 'm'], ['I', 'Corrente', '2', 'A'], ['A', 'Sezione', '1e-4', 'm²'], ['u', 'μr', '1', '']], f: v => {const L = MU0*v.u*v.N*v.N*v.A/v.l, B = MU0*v.u*v.N*v.I/v.l; return [['Campo B', B, 'T'], ['Induttanza L', L, 'H'], ['Energia ½LI²', L*v.I*v.I/2, 'J'], ['Flusso totale NΦ', L*v.I, 'Wb']]}},
-				{t: '🔁 Thevenin e massimo trasferimento', d: 'Generatore equivalente collegato a un carico RL.', i: [['V', 'V Thevenin', '12', 'V'], ['R', 'R Thevenin', '50', 'Ω'], ['L', 'Carico RL', '100', 'Ω']], f: v => {const I = v.V/(v.R + v.L); return [['Corrente', I, 'A'], ['Tensione sul carico', I*v.L, 'V'], ['Potenza sul carico', I*I*v.L, 'W'], ['Rendimento', v.L/(v.R + v.L)*100, '!%'], ['RL ottimo', v.R, 'Ω'], ['Pmax = V²/4R', v.V*v.V/(4*v.R), 'W']]}},
-				{t: '🏭 Sistema trifase', d: 'Potenze e grandezze di fase da valori di linea.', i: [['V', 'V di linea', '400', 'V'], ['I', 'I di linea', '10', 'A'], ['c', 'cos φ', '0.85', '']], f: v => {const S = Math.sqrt(3)*v.V*v.I; return [['P attiva', S*v.c, 'W'], ['Q reattiva', S*Math.sqrt(1 - v.c*v.c), 'VAr'], ['S apparente', S, 'VA'], ['V di fase (stella)', v.V/Math.sqrt(3), 'V'], ['I di fase (triangolo)', v.I/Math.sqrt(3), 'A']]}},
-				{t: '📉 Filtro RC passa-basso / passa-alto', d: 'Risposta alla frequenza scelta.', i: [['R', 'R', '1k', 'Ω'], ['C', 'C', '100n', 'F'], ['f', 'Frequenza', '1k', 'Hz']], f: v => {const fc = 1/(2*Math.PI*v.R*v.C), x = v.f/fc, lp = 1/Math.sqrt(1 + x*x), hp = x*lp; return [['Taglio fc', fc, 'Hz'], ['Passa-basso |H|', lp, '!'], ['Passa-basso', 20*Math.log10(lp), '!dB'], ['Passa-alto |H|', hp, '!'], ['Passa-alto', 20*Math.log10(hp), '!dB'], ['Fase passa-basso', -Math.atan(x)*180/Math.PI, '!°']]}},
-				{t: '📐 Rifasamento', d: 'Condensatore per portare cos φ al valore desiderato.', i: [['P', 'Potenza attiva', '5000', 'W'], ['V', 'V eff.', '230', 'V'], ['f', 'Frequenza', '50', 'Hz'], ['a', 'cos φ attuale', '0.7', ''], ['b', 'cos φ voluto', '0.95', '']], f: v => {const t1 = Math.tan(Math.acos(v.a)), t2 = Math.tan(Math.acos(v.b)), Q = v.P*(t1 - t2); return [['Capacità C', Q/(2*Math.PI*v.f*v.V*v.V), 'F'], ['Reattiva compensata', Q, 'VAr'], ['Corrente prima', v.P/(v.V*v.a), 'A'], ['Corrente dopo', v.P/(v.V*v.b), 'A']]}},
-				{t: '🔺 Stella ⇄ triangolo', d: 'Inserisci tre resistenze: sono lette come triangolo (R12, R23, R31) e come stella (R1, R2, R3).', i: [['a', 'Ra', '30', 'Ω'], ['b', 'Rb', '60', 'Ω'], ['c', 'Rc', '90', 'Ω']], f: v => {const S = v.a + v.b + v.c, P = v.a*v.b + v.b*v.c + v.c*v.a; return [['Triangolo→stella R1', v.a*v.c/S, 'Ω'], ['Triangolo→stella R2', v.a*v.b/S, 'Ω'], ['Triangolo→stella R3', v.b*v.c/S, 'Ω'], ['Stella→triangolo Rab', P/v.c, 'Ω'], ['Stella→triangolo Rbc', P/v.a, 'Ω'], ['Stella→triangolo Rca', P/v.b, 'Ω']]}},
-				{t: '🧭 Carica in campo magnetico', d: 'Raggio e frequenza di ciclotrone (default: protone).', i: [['q', 'Carica', '1.602e-19', 'C'], ['m', 'Massa', '1.673e-27', 'kg'], ['v', 'Velocità', '1e6', 'm/s'], ['B', 'Campo B', '0.1', 'T']], f: v => {const w = v.q*v.B/v.m; return [['Raggio r = mv/qB', v.m*v.v/(v.q*v.B), 'm'], ['ω ciclotrone', w, 'rad/s'], ['Frequenza', w/(2*Math.PI), 'Hz'], ['Periodo', 2*Math.PI/w, 's'], ['Energia cinetica', v.m*v.v*v.v/2, 'J']]}},
+				{t: '💶 Consumo e costo', d: 'Quanto costa far funzionare un apparecchio.', i: [['P', 'Potenza', '2000', 'W'], ['h', 'Ore al giorno', '3', 'h'], ['c', 'Costo', '0.30', '€/kWh']], f: v => {const k = v.P/1000*v.h; return [['Energia al giorno', k, '!kWh'], ['Costo al giorno', k*v.c, '!€'], ['Costo al mese', k*v.c*30, '!€'], ['Costo all\'anno', k*v.c*365, '!€']];}},
+				{t: '🌀 Solenoide e induttanza', d: 'Campo magnetico, induttanza ed energia.', i: [['N', 'Spire N', '500', ''], ['l', 'Lunghezza', '0.2', 'm'], ['I', 'Corrente', '2', 'A'], ['A', 'Sezione', '1e-4', 'm²'], ['u', 'μr', '1', '']], f: v => {const L = MU0*v.u*v.N*v.N*v.A/v.l, B = MU0*v.u*v.N*v.I/v.l; return [['Campo B', B, 'T'], ['Induttanza L', L, 'H'], ['Energia ½LI²', L*v.I*v.I/2, 'J'], ['Flusso totale NΦ', L*v.I, 'Wb']];}},
+				{t: '🔁 Thevenin e massimo trasferimento', d: 'Generatore equivalente collegato a un carico RL.', i: [['V', 'V Thevenin', '12', 'V'], ['R', 'R Thevenin', '50', 'Ω'], ['L', 'Carico RL', '100', 'Ω']], f: v => {const I = v.V/(v.R + v.L); return [['Corrente', I, 'A'], ['Tensione sul carico', I*v.L, 'V'], ['Potenza sul carico', I*I*v.L, 'W'], ['Rendimento', v.L/(v.R + v.L)*100, '!%'], ['RL ottimo', v.R, 'Ω'], ['Pmax = V²/4R', v.V*v.V/(4*v.R), 'W']];}},
+				{t: '🏭 Sistema trifase', d: 'Potenze e grandezze di fase da valori di linea.', i: [['V', 'V di linea', '400', 'V'], ['I', 'I di linea', '10', 'A'], ['c', 'cos φ', '0.85', '']], f: v => {const S = Math.sqrt(3)*v.V*v.I; return [['P attiva', S*v.c, 'W'], ['Q reattiva', S*Math.sqrt(1 - v.c*v.c), 'VAr'], ['S apparente', S, 'VA'], ['V di fase (stella)', v.V/Math.sqrt(3), 'V'], ['I di fase (triangolo)', v.I/Math.sqrt(3), 'A']];}},
+				{t: '📉 Filtro RC passa-basso / passa-alto', d: 'Risposta alla frequenza scelta.', i: [['R', 'R', '1k', 'Ω'], ['C', 'C', '100n', 'F'], ['f', 'Frequenza', '1k', 'Hz']], f: v => {const fc = 1/(2*Math.PI*v.R*v.C), x = v.f/fc, lp = 1/Math.sqrt(1 + x*x), hp = x*lp; return [['Taglio fc', fc, 'Hz'], ['Passa-basso |H|', lp, '!'], ['Passa-basso', 20*Math.log10(lp), '!dB'], ['Passa-alto |H|', hp, '!'], ['Passa-alto', 20*Math.log10(hp), '!dB'], ['Fase passa-basso', -Math.atan(x)*180/Math.PI, '!°']];}},
+				{t: '📐 Rifasamento', d: 'Condensatore per portare cos φ al valore desiderato.', i: [['P', 'Potenza attiva', '5000', 'W'], ['V', 'V eff.', '230', 'V'], ['f', 'Frequenza', '50', 'Hz'], ['a', 'cos φ attuale', '0.7', ''], ['b', 'cos φ voluto', '0.95', '']], f: v => {const t1 = Math.tan(Math.acos(v.a)), t2 = Math.tan(Math.acos(v.b)), Q = v.P*(t1 - t2); return [['Capacità C', Q/(2*Math.PI*v.f*v.V*v.V), 'F'], ['Reattiva compensata', Q, 'VAr'], ['Corrente prima', v.P/(v.V*v.a), 'A'], ['Corrente dopo', v.P/(v.V*v.b), 'A']];}},
+				{t: '🔺 Stella ⇄ triangolo', d: 'Inserisci tre resistenze: sono lette come triangolo (R12, R23, R31) e come stella (R1, R2, R3).', i: [['a', 'Ra', '30', 'Ω'], ['b', 'Rb', '60', 'Ω'], ['c', 'Rc', '90', 'Ω']], f: v => {const S = v.a + v.b + v.c, P = v.a*v.b + v.b*v.c + v.c*v.a; return [['Triangolo→stella R1', v.a*v.c/S, 'Ω'], ['Triangolo→stella R2', v.a*v.b/S, 'Ω'], ['Triangolo→stella R3', v.b*v.c/S, 'Ω'], ['Stella→triangolo Rab', P/v.c, 'Ω'], ['Stella→triangolo Rbc', P/v.a, 'Ω'], ['Stella→triangolo Rca', P/v.b, 'Ω']];}},
+				{t: '🧭 Carica in campo magnetico', d: 'Raggio e frequenza di ciclotrone (default: protone).', i: [['q', 'Carica', '1.602e-19', 'C'], ['m', 'Massa', '1.673e-27', 'kg'], ['v', 'Velocità', '1e6', 'm/s'], ['B', 'Campo B', '0.1', 'T']], f: v => {const w = v.q*v.B/v.m; return [['Raggio r = mv/qB', v.m*v.v/(v.q*v.B), 'm'], ['ω ciclotrone', w, 'rad/s'], ['Frequenza', w/(2*Math.PI), 'Hz'], ['Periodo', 2*Math.PI/w, 's'], ['Energia cinetica', v.m*v.v*v.v/2, 'J']];}},
 				{t: '🔊 Amplificatore operazionale', d: 'Configurazioni invertente e non invertente ideali.', i: [['a', 'R1', '1k', 'Ω'], ['b', 'R2', '10k', 'Ω'], ['V', 'Vin', '0.5', 'V']], f: v => [['Guadagno invertente', -v.b/v.a, '!'], ['Vout invertente', -v.V*v.b/v.a, 'V'], ['Guadagno non inv.', 1 + v.b/v.a, '!'], ['Vout non inv.', v.V*(1 + v.b/v.a), 'V']]},
-				{t: '💡 Resistenza per LED', d: 'Resistore di limitazione per un LED.', i: [['V', 'Alimentazione', '5', 'V'], ['f', 'Vf del LED', '2', 'V'], ['I', 'Corrente', '20m', 'A']], f: v => {const R = (v.V - v.f)/v.I; return [['R necessaria', R, 'Ω'], ['Potenza su R', R*v.I*v.I, 'W'], ['Potenza totale', v.V*v.I, 'W']]}},
-				{t: '⚖️ Ponte di Wheatstone e generatore AC', d: 'Rx all\'equilibrio e fem di un generatore (N, B, A, f).', i: [['a', 'R1', '1k', 'Ω'], ['b', 'R2', '2.2k', 'Ω'], ['c', 'R3', '470', 'Ω'], ['N', 'Spire N', '100', ''], ['B', 'Campo B', '0.5', 'T'], ['A', 'Area', '0.01', 'm²'], ['f', 'Frequenza', '50', 'Hz']], f: v => {const E = v.N*v.B*v.A*2*Math.PI*v.f; return [['R4 = R2R3/R1', v.b*v.c/v.a, 'Ω'], ['fem massima', E, 'V'], ['fem efficace', E/Math.SQRT2, 'V']]}}];
+				{t: '💡 Resistenza per LED', d: 'Resistore di limitazione per un LED.', i: [['V', 'Alimentazione', '5', 'V'], ['f', 'Vf del LED', '2', 'V'], ['I', 'Corrente', '20m', 'A']], f: v => {const R = (v.V - v.f)/v.I; return [['R necessaria', R, 'Ω'], ['Potenza su R', R*v.I*v.I, 'W'], ['Potenza totale', v.V*v.I, 'W']];}},
+				{t: '⚖️ Ponte di Wheatstone e generatore AC', d: 'Rx all\'equilibrio e fem di un generatore (N, B, A, f).', i: [['a', 'R1', '1k', 'Ω'], ['b', 'R2', '2.2k', 'Ω'], ['c', 'R3', '470', 'Ω'], ['N', 'Spire N', '100', ''], ['B', 'Campo B', '0.5', 'T'], ['A', 'Area', '0.01', 'm²'], ['f', 'Frequenza', '50', 'Hz']], f: v => {const E = v.N*v.B*v.A*2*Math.PI*v.f; return [['R4 = R2R3/R1', v.b*v.c/v.a, 'Ω'], ['fem massima', E, 'V'], ['fem efficace', E/Math.SQRT2, 'V']];}}];
 			const cx = document.getElementById('calcs');
 
 			CA.forEach(c => {
@@ -678,7 +678,7 @@
 			opts.forEach((o, k) => {
 				const e = document.createElement('select');
 				e.innerHTML = o.map((x, i) => '<option value="' + i + '">' + x[0] + '</option>').join('');
-				sl.appendChild(e)
+				sl.appendChild(e);
 			});
 
 			const se = sl.querySelectorAll('select');

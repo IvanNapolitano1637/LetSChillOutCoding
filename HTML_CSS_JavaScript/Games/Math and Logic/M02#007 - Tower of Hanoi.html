@@ -223,27 +223,27 @@
 	</head>
 	<body>
 		<div class="top-bar">
-			<select id="disksNumber" onchange="changeDiskCount()"></select>
+			<select id="disksNumber" onchange="changeDiskCount();"></select>
 			<div class="stats"><span id="movesLabel">Moves:</span> <span id="moveCounter">0</span></div>
 		</div>
 		<div id="helpOverlay" role="dialog" aria-modal="true" onclick="if(event.target===this){closeHelp();}">
 			<div id="helpBox">
-				<button id="helpCloseBtn" onclick="closeHelp()" aria-label="Close">✕</button>
+				<button id="helpCloseBtn" onclick="closeHelp();" aria-label="Close">✕</button>
 				<h2 id="helpTitle">Keyboard Shortcuts</h2>
 				<table id="helpTable"></table>
 			</div>
 		</div>
 		<canvas id="universe"></canvas>
 		<div class="controls">
-			<button type="button" id="restartBtn" onclick="resetGame()">⟳</button>
-			<button type="button" id="demoBtn" onclick="animatedSolving()">Solve</button>
-			<button type="button" id="saveBtn" onclick="openSaveModal()">💾</button>
-			<button type="button" id="loadBtn" onclick="openLoadModal()">📂</button>
-			<button type="button" id="langBtn" onclick="nextLanguage()"></button>
+			<button type="button" id="restartBtn" onclick="resetGame();">⟳</button>
+			<button type="button" id="demoBtn" onclick="animatedSolving();">Solve</button>
+			<button type="button" id="saveBtn" onclick="openSaveModal();">💾</button>
+			<button type="button" id="loadBtn" onclick="openLoadModal();">📂</button>
+			<button type="button" id="langBtn" onclick="nextLanguage();"></button>
 		</div>
 		<div id="saveModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:2000;justify-content:center;align-items:center;" onclick="if(event.target===this){closeSaveModal();}">
 			<div style="background:#fff;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,0.35);padding:24px 28px;max-width:420px;width:90%;position:relative;">
-				<button onclick="closeSaveModal()" style="position:absolute;top:10px;right:14px;background:none;border:none;font-size:1.4em;cursor:pointer;color:#555;padding:2px 6px;">✕</button>
+				<button onclick="closeSaveModal();" style="position:absolute;top:10px;right:14px;background:none;border:none;font-size:1.4em;cursor:pointer;color:#555;padding:2px 6px;">✕</button>
 				<h2 id="modalTitle" style="margin:0 0 16px;font-size:1.2em;text-align:center;color:#4a90e2;"></h2>
 				<div id="slotsContainer" style="display:flex;flex-direction:column;gap:10px;"></div>
 				<p id="noSavesMsg" style="text-align:center;color:#999;display:none;"></p>

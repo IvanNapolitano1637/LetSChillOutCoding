@@ -177,38 +177,38 @@
 	</head>
 	<body>
 		<div id="firstDiv">
-			<div id="clockDial" class="clock" onclick="changeClockDirection()">
+			<div id="clockDial" class="clock" onclick="changeClockDirection();">
 				<div class="hand hour" data-hour-hand></div>
 				<div class="hand minute" data-minute-hand></div>
 				<div class="hand second" data-second-hand></div>
 			</div>
 			<form id="controlsForm">
-				<button type="button" id="btnSettings" class="btn-icon" onclick="toggleSettings()" title="Impostazioni">
+				<button type="button" id="btnSettings" class="btn-icon" onclick="toggleSettings();" title="Impostazioni">
 					<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
 						<path d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.92c.04-.34.07-.69.07-1.08s-.03-.74-.07-1.08l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 10.92c-.04.34-.07.69-.07 1.08s.03.74.07 1.08L2.46 14.71c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.58 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.63z"/>
 					</svg>
 				</button>
 				<br><br>
-				<div id="extraButtons" style="display:none">
-					<button type="button" id="btnClockDirection" class="btn-icon" onclick="changeClockDirection()" title="Senso di rotazione">
+				<div id="extraButtons" style="display:none;">
+					<button type="button" id="btnClockDirection" class="btn-icon" onclick="changeClockDirection();" title="Senso di rotazione">
 						<svg id="iconDirection" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
 							<path d="M12 5V2L8 6l4 4V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/>
 						</svg>
 					</button><br><br>
-					<button type="button" id="btnColors" class="btn-icon" onclick="changeColorsRules()" title="Regola colori">
+					<button type="button" id="btnColors" class="btn-icon" onclick="changeColorsRules();" title="Regola colori">
 						<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-							<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z" style="display:none"/>
+							<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z" style="display:none;"/>
 							<path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
 						</svg>
 						<span id="colorRuleLabel" style="font-size:1rem; font-family:'Gotham Rounded',sans-serif; margin-left:5px; vertical-align:middle; letter-spacing:0.5px;"></span>
 					</button>
-					<button type="button" id="btnChangeBackgroundColor" class="btn-icon" onclick="changeBackgroundColor()" title="Colore casuale" style="display:none">
+					<button type="button" id="btnChangeBackgroundColor" class="btn-icon" onclick="changeBackgroundColor();" title="Colore casuale" style="display:none;">
 						<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
 							<path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
 						</svg>
 					</button><br><br>
-					<button type="button" id="btnNumeralStyle" class="btn-flag" onclick="changeNumeralStyle()" title="Stile numerazione">
-						<svg id="flagArabic" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" style="display:inline-block">
+					<button type="button" id="btnNumeralStyle" class="btn-flag" onclick="changeNumeralStyle();" title="Stile numerazione">
+						<svg id="flagArabic" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" style="display:inline-block;">
 							<rect width="30" height="20" fill="#006C35"/>
 							<rect x="3" y="5" width="24" height="5" rx="1" fill="white" opacity="0.9"/>
 							<rect x="4" y="6" width="22" height="3" rx="0.5" fill="#006C35"/>
@@ -221,7 +221,7 @@
 							<polygon points="22,13 24,13.6 22,14.2" fill="white"/>
 						</svg>
 						<span style="color:white; font-size:0.9rem; vertical-align:middle; margin: 0 4px;">⇄</span>
-						<svg id="flagRoman" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" style="display:inline-block">
+						<svg id="flagRoman" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" style="display:inline-block;">
 							<rect width="30" height="20" fill="#8B0000"/>
 							<rect x="1" y="1" width="28" height="18" fill="none" stroke="#FFD700" stroke-width="1"/>
 							<ellipse cx="15" cy="12" rx="2.5" ry="3.5" fill="#FFD700"/>

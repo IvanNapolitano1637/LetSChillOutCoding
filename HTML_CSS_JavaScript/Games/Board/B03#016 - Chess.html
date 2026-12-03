@@ -755,7 +755,7 @@
 	<body>
 		<div id="help-modal-overlay">
 			<div id="help-modal">
-				<button id="help-close-btn" onclick="closeHelp()" title="Close">✕</button>
+				<button id="help-close-btn" onclick="closeHelp();" title="Close">✕</button>
 				<h2 id="help-title">⌨ Keyboard Shortcuts</h2>
 				<div id="help-body"></div>
 			</div>
@@ -764,11 +764,11 @@
 			<h2 id="colorOverlayTitle">♟ Choose Your Color ♟</h2>
 			<div class="overlay-section">
 				<div class="color-choices">
-					<button class="color-choice-btn" id="btn-white" onclick="selectColor('W')" title="White">
+					<button class="color-choice-btn" id="btn-white" onclick="selectColor('W');" title="White">
 						<span class="piece-icon">♔</span>
 						<span id="lbl-white">White</span>
 					</button>
-					<button class="color-choice-btn" id="btn-black" onclick="selectColor('B')" title="Black">
+					<button class="color-choice-btn" id="btn-black" onclick="selectColor('B');" title="Black">
 						<span class="piece-icon">♚</span>
 						<span id="lbl-black">Black</span>
 					</button>
@@ -778,10 +778,10 @@
 			<div class="overlay-section">
 				<h3 id="lbl-difficulty">Difficulty</h3>
 				<div class="diff-choices">
-					<button class="diff-choice-btn odiff-0" id="odiff-0" onclick="selectOverlayDiff(0)" title="Easy"></button>
-					<button class="diff-choice-btn odiff-1" id="odiff-1" onclick="selectOverlayDiff(1)" title="Medium"></button>
-					<button class="diff-choice-btn odiff-2" id="odiff-2" onclick="selectOverlayDiff(2)" title="Hard"></button>
-					<button class="diff-choice-btn odiff-3" id="odiff-3" onclick="selectOverlayDiff(3)" title="Expert"></button>
+					<button class="diff-choice-btn odiff-0" id="odiff-0" onclick="selectOverlayDiff(0);" title="Easy"></button>
+					<button class="diff-choice-btn odiff-1" id="odiff-1" onclick="selectOverlayDiff(1);" title="Medium"></button>
+					<button class="diff-choice-btn odiff-2" id="odiff-2" onclick="selectOverlayDiff(2);" title="Hard"></button>
+					<button class="diff-choice-btn odiff-3" id="odiff-3" onclick="selectOverlayDiff(3);" title="Expert"></button>
 				</div>
 			</div>
 			<hr class="overlay-divider">
@@ -793,8 +793,8 @@
 			<div class="overlay-section timer-section">
 				<h3 id="lbl-timermode">⏱ Timer</h3>
 				<div class="timer-mode-choices">
-					<button class="timer-mode-btn selected-timer" id="otimer-0" onclick="selectTimerMode(0)" title="Timer Off"></button>
-					<button class="timer-mode-btn" id="otimer-1" onclick="selectTimerMode(1)" title="Timer On"></button>
+					<button class="timer-mode-btn selected-timer" id="otimer-0" onclick="selectTimerMode(0);" title="Timer Off"></button>
+					<button class="timer-mode-btn" id="otimer-1" onclick="selectTimerMode(1);" title="Timer On"></button>
 				</div>
 				<div id="timer-info-line" class="timer-info-line"></div>
 			</div>
@@ -802,14 +802,14 @@
 			<div class="overlay-section" id="overlay-load-section">
 				<h3 id="lbl-load-game"></h3>
 				<div class="save-grid overlay-load-grid">
-					<div class="slot-wrapper"><button id="oslot-0" class="save-slot-btn slot-empty" onclick="overlayLoadSlot(0)" title="Slot 1"></button></div>
-					<div class="slot-wrapper"><button id="oslot-1" class="save-slot-btn slot-empty" onclick="overlayLoadSlot(1)" title="Slot 2"></button></div>
-					<div class="slot-wrapper"><button id="oslot-2" class="save-slot-btn slot-empty" onclick="overlayLoadSlot(2)" title="Slot 3"></button></div>
+					<div class="slot-wrapper"><button id="oslot-0" class="save-slot-btn slot-empty" onclick="overlayLoadSlot(0);" title="Slot 1"></button></div>
+					<div class="slot-wrapper"><button id="oslot-1" class="save-slot-btn slot-empty" onclick="overlayLoadSlot(1);" title="Slot 2"></button></div>
+					<div class="slot-wrapper"><button id="oslot-2" class="save-slot-btn slot-empty" onclick="overlayLoadSlot(2);" title="Slot 3"></button></div>
 				</div>
 			</div>
 			<hr class="overlay-divider">
 			<p id="start-hint"></p>
-			<button id="startBtn" onclick="startGame()" title="Start">START</button>
+			<button id="startBtn" onclick="startGame();" title="Start">START</button>
 			<div class="spacer-10"></div>
 		</div>
 		<div id="clocksBar" class="clocks-bar">
@@ -829,10 +829,10 @@
 			<div id="board" class="board">
 				<div id="promotion-overlay">
 					<div class="promotion-box">
-						<button class="promo-choice" onclick="selectPromotion('Q')" title="Queen">♕</button>
-						<button class="promo-choice" onclick="selectPromotion('R')" title="Rook">♖</button>
-						<button class="promo-choice" onclick="selectPromotion('B')" title="Bishop">♗</button>
-						<button class="promo-choice" onclick="selectPromotion('N')" title="Knight">♘</button>
+						<button class="promo-choice" onclick="selectPromotion('Q');" title="Queen">♕</button>
+						<button class="promo-choice" onclick="selectPromotion('R');" title="Rook">♖</button>
+						<button class="promo-choice" onclick="selectPromotion('B');" title="Bishop">♗</button>
+						<button class="promo-choice" onclick="selectPromotion('N');" title="Knight">♘</button>
 					</div>
 				</div>
 			</div>
@@ -844,14 +844,14 @@
 		<div class="controls">
 			<div class="row-1">
 				<button id="statusBtn" class="no-click" title="Status">White to move</button>
-				<button id="diffBtn" onclick="cycleDifficulty()" title="Difficulty">Level: Hard</button>
-				<button id="btnLang" onclick="nextLang()" title="Language"></button>
+				<button id="diffBtn" onclick="cycleDifficulty();" title="Difficulty">Level: Hard</button>
+				<button id="btnLang" onclick="nextLang();" title="Language"></button>
 			</div>
 			<div class="row-2">
-				<button id="toggleLogBtn" onclick="toggleLog()">Show Log</button>
-				<button id="undoBtn" onclick="undoMove()">Undo</button>
-				<button id="resetBtn" onclick="restartSame()">Restart</button>
-				<button id="restartBtn" onclick="resetGame()" title="New Game">⟳</button>
+				<button id="toggleLogBtn" onclick="toggleLog();">Show Log</button>
+				<button id="undoBtn" onclick="undoMove();">Undo</button>
+				<button id="resetBtn" onclick="restartSame();">Restart</button>
+				<button id="restartBtn" onclick="resetGame();" title="New Game">⟳</button>
 			</div>
 			<div class="save-section">
 				<div class="save-label">
@@ -859,16 +859,16 @@
 				</div>
 				<div class="save-grid">
 					<div class="slot-wrapper">
-						<button id="slot-0" class="save-slot-btn slot-empty" onclick="handleSlot(0)" title="Slot 1">Slot 1<br><span class="slot-date">Empty</span></button>
-						<button id="del-0" class="del-btn" onclick="deleteSlot(0)" title="Delete slot 1">✖</button>
+						<button id="slot-0" class="save-slot-btn slot-empty" onclick="handleSlot(0);" title="Slot 1">Slot 1<br><span class="slot-date">Empty</span></button>
+						<button id="del-0" class="del-btn" onclick="deleteSlot(0);" title="Delete slot 1">✖</button>
 					</div>
 					<div class="slot-wrapper">
-						<button id="slot-1" class="save-slot-btn slot-empty" onclick="handleSlot(1)" title="Slot 2">Slot 2<br><span class="slot-date">Empty</span></button>
-						<button id="del-1" class="del-btn" onclick="deleteSlot(1)" title="Delete slot 2">✖</button>
+						<button id="slot-1" class="save-slot-btn slot-empty" onclick="handleSlot(1);" title="Slot 2">Slot 2<br><span class="slot-date">Empty</span></button>
+						<button id="del-1" class="del-btn" onclick="deleteSlot(1);" title="Delete slot 2">✖</button>
 					</div>
 					<div class="slot-wrapper">
-						<button id="slot-2" class="save-slot-btn slot-empty" onclick="handleSlot(2)" title="Slot 3">Slot 3<br><span class="slot-date">Empty</span></button>
-						<button id="del-2" class="del-btn" onclick="deleteSlot(2)" title="Delete slot 3">✖</button>
+						<button id="slot-2" class="save-slot-btn slot-empty" onclick="handleSlot(2);" title="Slot 3">Slot 3<br><span class="slot-date">Empty</span></button>
+						<button id="del-2" class="del-btn" onclick="deleteSlot(2);" title="Delete slot 3">✖</button>
 					</div>
 				</div>
 			</div>

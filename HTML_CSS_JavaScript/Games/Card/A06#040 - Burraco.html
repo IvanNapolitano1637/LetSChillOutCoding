@@ -659,8 +659,8 @@
 					<div class="sv" id="score-opp">0</div>
 					<div class="sl">Avv.</div>
 				</div>
-				<button class="btn btn-ghost btn-sm" onclick="toggleRules()">Regole</button>
-				<button class="btn btn-ghost btn-sm" onclick="newGame()">Nuova</button>
+				<button class="btn btn-ghost btn-sm" onclick="toggleRules();">Regole</button>
+				<button class="btn btn-ghost btn-sm" onclick="newGame();">Nuova</button>
 			</div>
 		</div>
 		<div id="game">
@@ -679,12 +679,12 @@
 				<div class="piles-col">
 					<div class="pile-area">
 						<div class="pile-label">Mazzo</div>
-						<div class="draw-pile" id="draw-pile" onclick="drawFromDeck()">🂠<span class="cnt" id="deck-count">0</span>
+						<div class="draw-pile" id="draw-pile" onclick="drawFromDeck();">🂠<span class="cnt" id="deck-count">0</span>
 						</div>
 					</div>
 					<div class="pile-area pile-area-mt">
 						<div class="pile-label">Scarti</div>
-						<div id="discard-pile" onclick="drawFromDiscard()"></div>
+						<div id="discard-pile" onclick="drawFromDiscard();"></div>
 					</div>
 					<div class="pozzo-box my-pozzo-mt" id="my-pozzo" title="Tuo pozzetto">
 						<div class="pc" id="my-pozzo-icon">11</div>
@@ -704,16 +704,16 @@
 				<div id="player-hand-scroll"></div>
 			</div>
 			<div id="actions">
-				<button class="btn btn-g" onclick="layMeld()" id="btn-meld">Gioca meld</button>
-				<button class="btn btn-blue" onclick="addToMeld()" id="btn-add">Aggiungi</button>
-				<button class="btn btn-r" onclick="discard()" id="btn-disc">Scarta</button>
-				<button class="btn btn-gold btn-pozzo-hidden" onclick="pickPozzo()" id="btn-pozzo">Prendi Pozzetto!</button>
+				<button class="btn btn-g" onclick="layMeld();" id="btn-meld">Gioca meld</button>
+				<button class="btn btn-blue" onclick="addToMeld();" id="btn-add">Aggiungi</button>
+				<button class="btn btn-r" onclick="discard();" id="btn-disc">Scarta</button>
+				<button class="btn btn-gold btn-pozzo-hidden" onclick="pickPozzo();" id="btn-pozzo">Prendi Pozzetto!</button>
 			</div>
 		</div>
 		<div id="rules-panel">
 			<div class="rules-inner">
 				<h2>📖 Regole del Burraco</h2>
-				<button class="btn btn-ghost btn-rules-close" onclick="toggleRules()">✕ Chiudi</button>
+				<button class="btn btn-ghost btn-rules-close" onclick="toggleRules();">✕ Chiudi</button>
 				<h3>Obiettivo</h3>
 				<p>Segnare più punti dell'avversario calando carte sul tavolo e chiudendo la mano.</p>
 				<h3>Il Mazzo</h3>
@@ -763,8 +763,8 @@
 				<h2 id="ov-title">Burraco!</h2>
 				<p id="ov-desc"></p>
 				<div class="modal-btns">
-					<button class="btn btn-g" id="ov-btn1" onclick="newGame()">Nuova Partita</button>
-					<button class="btn btn-ghost" id="ov-btn2" onclick="closeOverlay()">Continua</button>
+					<button class="btn btn-g" id="ov-btn1" onclick="newGame();">Nuova Partita</button>
+					<button class="btn btn-ghost" id="ov-btn2" onclick="closeOverlay();">Continua</button>
 				</div>
 			</div>
 		</div>
@@ -815,14 +815,14 @@
 				if(cards.length < 3){
 					return{
 						valid: false, msg: 'Minimo 3 carte'
-					}
+					};
 				};
 				let wilds = cards.filter(isWild);
 				let reals = cards.filter(c => !isWild(c));
 				if(wilds.length > cards.length - 1){
 					return{
 						valid: false, msg: 'Troppe matte'
-					}
+					};
 				};
 				if(reals.length > 0){
 					let val = reals [0].r;
@@ -830,7 +830,7 @@
 						if(wilds.length <= 1){
 							return{
 								valid: true, type: 'group'
-							}
+							};
 						};
 					}
 				}
@@ -841,18 +841,18 @@
 				let reals = cards.filter(c => !isWild(c));
 				let wilds = cards.filter(isWild);
 				if(reals.length === 0){
-					return{valid: false, msg: 'Solo matte'}
+					return{valid: false, msg: 'Solo matte'};
 				};
 				let suits = [...new Set(reals.map(c => c.s))];
 				if(suits.length > 1){
-					return{valid: false, msg: 'Semi diversi in sequenza'}
+					return{valid: false, msg: 'Semi diversi in sequenza'};
 				};
 				let rv = reals.map(c => RANK_VAL [c.r]).sort((a, b) => a - b);
 				let gaps = 0;
 				for(let i = 1; i < rv.length; i++){
 					let diff = rv [i] - rv [i - 1];
 					if(diff === 0){
-						return{valid: false, msg: 'Carta duplicata'}
+						return{valid: false, msg: 'Carta duplicata'};
 					};
 					gaps += diff - 1;
 				}
@@ -860,7 +860,7 @@
 				if(span > 13){
 					return{
 						valid: false, msg: 'Sequenza troppo lunga'
-					}
+					};
 				};
 				if(wilds.length >= gaps && wilds.length <=(span - reals.length)){
 					return{valid: true, type: 'seq'};
@@ -969,7 +969,7 @@
 				let cls = 'card' +(isRed(c) ? ' red-c': '') +(joker ? ' joker-c': '') +(isTwo ? ' wild-two': '') +(selected ? ' selected': '');
 				let rank = joker ? '🃏': c.r;
 				let suit = joker ? '': c.s;
-				return `<div class="${cls}" data-idx="${idx}" onclick="toggleCard(${idx})">
+				return `<div class="${cls}" data-idx="${idx}" onclick="toggleCard(${idx});">
 						<span class="cr">${rank}</span>
 						<span class="cs">${joker ? '🃏' : suit}</span>
 						<span class="crb">${rank}</span>
@@ -1036,7 +1036,7 @@
 								<span class="cs">${c.joker ? '🃏' : c.s}</span>
 							</div>`;
 					}).join('');
-					my += `<div class="meld-row ${sel}" onclick="selectMeld(${mi})">${tag}${cards}</div>`;
+					my += `<div class="meld-row ${sel}" onclick="selectMeld(${mi});">${tag}${cards}</div>`;
 				});
 				G.oppMelds.forEach((meld, mi) => {
 					let tag = '';

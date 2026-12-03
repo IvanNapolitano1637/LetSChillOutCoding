@@ -174,8 +174,8 @@
 			</header>
 			<div class="sonnet" id="poem-container"></div>
 			<div class="controls">
-				<button class="main-btn" onclick="randomize()">Casuale</button>
-				<button class="main-btn" onclick="resetPoem()">Reset</button>
+				<button class="main-btn" onclick="randomize();">Casuale</button>
+				<button class="main-btn" onclick="resetPoem();">Reset</button>
 			</div>
 			<div class="counter" id="counter"></div>
 			<footer>
@@ -220,8 +220,8 @@
 								<span class="line-num">${lineIdx + 1}</span>
 								<span class="verse">${verses[lineIdx][currentIndices[lineIdx]]}</span>
 								<span class="arrows">
-									<button class="arrow-btn" onclick="event.stopPropagation(); changeVerse(${lineIdx}, -1)">▲</button>
-									<button class="arrow-btn" onclick="event.stopPropagation(); changeVerse(${lineIdx}, 1)">▼</button>
+									<button class="arrow-btn" onclick="event.stopPropagation(); changeVerse(${lineIdx}, -1);">▲</button>
+									<button class="arrow-btn" onclick="event.stopPropagation(); changeVerse(${lineIdx}, 1);">▼</button>
 								</span>
 							`;
 						stanzaDiv.appendChild(wrap);

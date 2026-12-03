@@ -807,20 +807,20 @@
 					const miniSvg = SUIT_MINI[s] || '';
 					let centerHtml = '';
 					if(v >= 8){
-						centerHtml = `<div style="position:absolute;inset:0;z-index:2;pointer-events:none">${svgFigura(s, v)}</div>`;
+						centerHtml = `<div style="position:absolute;inset:0;z-index:2;pointer-events:none;">${svgFigura(s, v)}</div>`;
 					}else{
 						const positions = getPositions(v, s);
 						const [sw, sh] = symSize(v, s);
 						const symFn = {D: svgDenaro, C: svgCoppa, S: svgSpada, B: svgBastone}[s];
 						const symbols = positions.map(({x, y}) => {
-							return `<div class="sym" style="position:absolute;left:${x}%;top:${y}%;width:${(sw/85*100).toFixed(2)}%;height:${(sh/78.4*100).toFixed(2)}%;transform:translate(-50%,-50%);line-height:0">${symFn(sw, sh)}</div>`;
+							return `<div class="sym" style="position:absolute;left:${x}%;top:${y}%;width:${(sw/85*100).toFixed(2)}%;height:${(sh/78.4*100).toFixed(2)}%;transform:translate(-50%,-50%);line-height:0;">${symFn(sw, sh)}</div>`;
 						}).join('');
-						centerHtml = `<div style="position:absolute;inset:22% 0 22%;z-index:2;pointer-events:none;overflow:hidden">${symbols}</div>`;
+						centerHtml = `<div style="position:absolute;inset:22% 0 22%;z-index:2;pointer-events:none;overflow:hidden;">${symbols}</div>`;
 					}
 					card.innerHTML = `
-						<div class="card-val v-tl" style="color:${color}"><span class="num">${numLabel}</span>${miniSvg}</div>
+						<div class="card-val v-tl" style="color:${color};"><span class="num">${numLabel}</span>${miniSvg}</div>
 						${centerHtml}
-						<div class="card-val v-br" style="color:${color}"><span class="num">${numLabel}</span>${miniSvg}</div>
+						<div class="card-val v-br" style="color:${color};"><span class="num">${numLabel}</span>${miniSvg}</div>
 					`;
 					card.classList.remove('back');
 					card.dataset.faceUp = "true";
