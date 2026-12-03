@@ -130,7 +130,7 @@
 				const R = Math.random, TAU = Math.PI*2, PI = Math.PI;
 				const rnd = (a, b) => a + R()*(b - a);
 				const coarse = matchMedia('(pointer:coarse)').matches || 'ontouchstart' in window;
-				let W, H, S, DPR;
+				let W, H, S, DPR, stars = [];
 
 				function rs(){
 					DPR = Math.min(devicePixelRatio || 1, 2);
@@ -139,6 +139,10 @@
 					cv.width = W*DPR;
 					cv.height = H*DPR;
 					S = Math.max(.65, Math.min(1.5, Math.min(W, H)/600));
+					stars = [];
+					for(let i = 0; i < Math.round(W*H/5000); i++){
+						stars.push([R()*W, R()*H, R()*1.2 + .4, R()*TAU]);
+					}
 				}
 
 				addEventListener('resize', rs);
@@ -158,7 +162,7 @@
 					return dx*dx + dy*dy;
 				}
 
-				let AC = null, master, noiseBuf, thG, mute = false;
+				let AC = null, master, noiseBuf, thG, mute = false, shake = 0;
 
 				function ainit(){
 					if(AC){
@@ -170,7 +174,7 @@
 					try{
 						AC = new (window.AudioContext || window.webkitAudioContext)();
 						master = AC.createGain();
-						master.gain.value = .5;
+						master.gain.value = mute ? 0 : .5;
 						master.connect(AC.destination);
 						noiseBuf = AC.createBuffer(1, AC.sampleRate, AC.sampleRate);
 						const d = noiseBuf.getChannelData(0);
@@ -240,6 +244,7 @@
 
 				try{
 					hi = +localStorage.getItem('ast_hi') || 0;
+					mute = localStorage.getItem('ast_mute') === '1';
 				}catch(e){
 				}
 
@@ -345,6 +350,7 @@
 					}
 					boom(o.sz);
 					dots(o.x, o.y, 5 + o.sz*4, o.vx, o.vy);
+					parts.push({t: 'r', x: o.x, y: o.y, vx: o.vx*.3, vy: o.vy*.3, r0: o.r*.6, l: .4, m: .4});
 					if(o.sz > 1){
 						for(let k = 0; k < 2; k++){
 							const a = R()*TAU, c = o.sz - 1, s = (c === 2 ? 62 : 105)*S*rnd(.8, 1.3)*(1 + Math.min(wave, 10)*.04);
@@ -359,6 +365,8 @@
 					s.t = 2.2;
 					lives--;
 					boom(3);
+					shake = .6;
+					parts.push({t: 'r', x: s.x, y: s.y, vx: 0, vy: 0, r0: 14*S, l: .7, m: .7});
 					[[14, 0, -10, -9], [-10, -9, -5, 0], [-5, 0, -10, 9], [-10, 9, 14, 0]].forEach(l => {
 						const mx = (l[0] + l[2])/2, my = (l[1] + l[3])/2, c = Math.cos(s.a), sn = Math.sin(s.a);
 						const wx = (mx*c - my*sn)*S, wy = (mx*sn + my*c)*S;
@@ -416,6 +424,10 @@
 						if(K.t){
 							sh.vx += Math.cos(sh.a)*330*S*dt;
 							sh.vy += Math.sin(sh.a)*330*S*dt;
+							if(R() < .7){
+								const ba = sh.a + PI + rnd(-.35, .35), bs = rnd(70, 150)*S;
+								parts.push({t: 'd', x: sh.x - Math.cos(sh.a)*8*S, y: sh.y - Math.sin(sh.a)*8*S, vx: sh.vx + Math.cos(ba)*bs, vy: sh.vy + Math.sin(ba)*bs, l: rnd(.12, .3), m: .3, c: R() < .5 ? '#ffb040' : '#ff6a20'});
+							}
 						}
 						const k = Math.exp(-.5*dt);
 						sh.vx *= k;
@@ -638,6 +650,16 @@
 					g.fillStyle = '#000';
 					g.fillRect(0, 0, W, H);
 					lw = Math.max(1.8, 2*S);
+					g.shadowBlur = 0;
+					for(const s of stars){
+						g.globalAlpha = .25 + .2*Math.sin(tm*1.5 + s[3]);
+						g.fillStyle = '#cfe0ff';
+						g.fillRect(s[0], s[1], s[2], s[2]);
+					}
+					g.globalAlpha = 1;
+					if(shake > 0){
+						g.translate(rnd(-1, 1)*shake*14*S, rnd(-1, 1)*shake*14*S);
+					}
 					g.strokeStyle = '#fff';
 					g.fillStyle = '#fff';
 					g.lineJoin = 'round';
@@ -681,8 +703,15 @@
 					}
 					for(const p of parts){
 						g.globalAlpha = Math.max(0, p.l/p.m);
-						if (p.t === 'd'){
+						if(p.t === 'd'){
+							g.fillStyle = p.c || '#fff';
 							g.fillRect(p.x - 1.2, p.y - 1.2, 2.4, 2.4);
+							g.fillStyle = '#fff';
+						}else if(p.t === 'r'){
+							g.lineWidth = lw*.8;
+							g.beginPath();
+							g.arc(p.x, p.y, p.r0*(1 + (1 - p.l/p.m)*2.2), 0, TAU);
+							g.stroke();
 						}else{
 							const dx = Math.cos(p.a)*p.len/2, dy = Math.sin(p.a)*p.len/2;
 							g.lineWidth = lw;
@@ -732,6 +761,7 @@
 					const dt = Math.min(.033, (t - last)/1000||0);
 					last = t;
 					tm += dt;
+					shake = Math.max(0, shake - dt);
 					if(!paused){
 						drift(dt);
 						if(st === 'play'){
@@ -758,6 +788,10 @@
 				function toggleMute(){
 					mute = !mute;
 					muB.textContent = mute ? '\uD83D\uDD07' : '\uD83D\uDD0A';
+					try{
+						localStorage.setItem('ast_mute', mute ? '1' : '0');
+					}catch(e){
+					}
 					if(master){
 						master.gain.value = mute ? 0 : .5;
 					}
@@ -836,6 +870,8 @@
 				document.addEventListener('contextmenu', e => e.preventDefault());
 
 				document.addEventListener('touchmove', e => e.preventDefault(), {passive: false});
+
+				muB.textContent = mute ? '\uD83D\uDD07' : '\uD83D\uDD0A';
 
 				for(let i = 0; i < 7; i++){
 					const a = R()*TAU, s = rnd(25, 60)*S;

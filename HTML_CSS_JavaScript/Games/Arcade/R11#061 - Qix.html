@@ -188,7 +188,7 @@
 					<p>Muovilo lungo i bordi; tieni premuto VELOCE (Spazio / Z) o LENTO (X / Maiusc) e spostati nel campo per tracciare una linea (Stix). Chiudila su un bordo per conquistare l'area.</p>
 					<p>Le aree tracciate in modo LENTO valgono il doppio dei punti (rosse), quelle VELOCI sono blu.</p>
 					<p>Il Qix, il fascio di linee colorate, uccide se tocca la tua linea aperta. Le Sparx corrono lungo i bordi e ti uccidono se ti toccano.</p>
-					<p>Se ti fermi nel campo si accende una miccia che brucia lungo la linea verso di te: continua a muoverti!</p>
+					<p>Se ti fermi nel campo si accende una miccia che brucia lungo la linea verso di te: continua a muoverti! Non perdere tempo: quando la barra in alto si riempie compare una Sparx in pi&ugrave;.</p>
 					<p>Frecce / WASD per muoverti &middot; P pausa &middot; M audio.</p>
 					<p><b>Tocca o premi Invio per iniziare</b></p>
 				</div>
@@ -1038,6 +1038,14 @@
 						die();
 					}
 				}
+				var SPX = 1500;
+				function addSparx(){
+					var s = nearBorder(W >> 1, 0);
+					sparx.push({x: s[0], y: s[1], pxx: s[0] - 1, pyy: s[1], acc: 0});
+					popups.push({x: s[0]*C, y: 30, t: "SPARX!", l: 80});
+					snd(880, .1, "square", .05, 440);
+					snd(880, .1, "square", .05, 440, .14);
+				}
 				function spawnSparx(){
 					var s = nearBorder(W >> 1, 0);
 					for(var i = 0; i < 2; i++){
@@ -1124,6 +1132,9 @@
 					if(tick === 120){
 						spawnSparx();
 					}
+					if(tick > 120 && tick%SPX === 0 && sparx.length < 6){
+						addSparx();
+					}
 					for(var i = 0; i < qixes.length && state === "play"; i++){
 						stepQix(qixes[i]);
 					}
@@ -1183,17 +1194,27 @@
 						ctx.arc(fx, fy, 1.6, 0, 7);
 						ctx.fill();
 					}
+					ctx.save();
+					ctx.globalCompositeOperation = "lighter";
+					ctx.shadowBlur = 6;
 					for(i = 0; i < qixes.length; i++){
 						var q = qixes[i];
 						ctx.lineWidth = 1.6;
 						for(k = q.hist.length - 1; k >= 0; k--){
 							var hh = q.hist[k];
 							ctx.strokeStyle = "hsla(" + ((q.h + k*26 + now/12)%360) + ",100%," + (70 - k*3) + "%," + (1 - k/11) + ")";
+							ctx.shadowColor = ctx.strokeStyle;
 							ctx.beginPath();
 							ctx.moveTo(hh[0]*C, hh[1]*C);
 							ctx.lineTo(hh[2]*C, hh[3]*C);
 							ctx.stroke();
 						}
+					}
+					ctx.restore();
+					if(tick > 120 && sparx.length < 6 && state === "play"){
+						var tf = (tick%SPX)/SPX;
+						ctx.fillStyle = tf > .85 && (now >> 7)%2 ? "rgba(255,80,80,.9)" : "rgba(255,210,80,.55)";
+						ctx.fillRect(0, 0, 480*tf, 2);
 					}
 					for(i = 0; i < sparx.length; i++){
 						var sx = sparx[i].x*C + C/2, sy = sparx[i].y*C + C/2, sh = (now/4 + i*180)%360;
@@ -1221,6 +1242,8 @@
 					if(state !== "dead" || (now >> 7)%2){
 						ctx.save();
 						ctx.translate(px*C + C/2, py*C + C/2);
+						ctx.shadowColor = drawing ? (slowM ? "#ff6a3a" : "#3ab5ff") : "#f33";
+						ctx.shadowBlur = 8;
 						ctx.fillStyle = "#fff";
 						ctx.strokeStyle = "#f33"; ctx.lineWidth = 1.5;
 						ctx.beginPath();

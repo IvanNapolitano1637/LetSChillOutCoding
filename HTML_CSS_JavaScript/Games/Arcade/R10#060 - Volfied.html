@@ -292,6 +292,7 @@
 					13: [["CAPITOLO IV &mdash; IL CUORE DEL PIANETA", "Il suolo diventa carne pulsante. Il segnale SOS \u00e8 sempre pi\u00f9 vicino, ma lo sciame lo sa: l'ultima difesa \u00e8 la regina."]],
 					16: [["CAPITOLO FINALE &mdash; L'ALVEARE", "Ultima zona. Dietro la regina c'\u00e8 il rifugio pi\u00f9 profondo e il segnale che ti ha guidato fin qui. Non resta nulla tra te e Volfied."]]
 				};
+				var shakeT = 0, hurtA = 0;
 				var deadT = 0, banner = 0, flashA = 0, shownAt = 0, hi = 0, muted = false, popups = [], parts = [], AC = null, onOk = null;
 				var flashC = document.createElement("canvas"); flashC.width = W; flashC.height = H;
 				var flashX = flashC.getContext("2d"), flashI = flashX.createImageData(W, H);
@@ -491,6 +492,7 @@
 				function damageBoss(b){
 					b.hp--;
 					b.hurt = 12;
+					shakeT = Math.max(shakeT, 6);
 					burst(b.x*C, b.y*C);
 					snd(300, .15, "square", .06, 120);
 					if(b.hp <= 0){
@@ -1268,6 +1270,8 @@
 					hud();
 					snd(320, .55, "sawtooth", .07, 40);
 					burst(px*C + C/2, py*C + C/2);
+					shakeT = 20;
+					hurtA = 1;
 					for(var i = 0; i < trail.length; i++){
 						grid[trail[i]] = 0;
 					}
@@ -2001,6 +2005,27 @@
 					ctx.fillText("?", bx0 + bw/2, by0 + bh/2 + Math.min(bw, bh)*.2);
 				}
 				function render(){
+					ctx.save();
+					if(shakeT > 0){
+						ctx.translate((Math.random() - .5)*shakeT*.6, (Math.random() - .5)*shakeT*.6);
+						if(state !== "pause"){
+							shakeT--;
+						}
+					}
+					renderField();
+					ctx.restore();
+					if(hurtA > 0){
+						var hg = ctx.createRadialGradient(240, 180, 90, 240, 180, 300);
+						hg.addColorStop(0, "rgba(255,0,0,0)");
+						hg.addColorStop(1, "rgba(255,30,30," + hurtA*.55 + ")");
+						ctx.fillStyle = hg;
+						ctx.fillRect(0, 0, 480, 360);
+						if(state !== "pause"){
+							hurtA = Math.max(0, hurtA - .03);
+						}
+					}
+				}
+				function renderField(){
 					tmpX.globalCompositeOperation = "source-over";
 					tmpX.clearRect(0, 0, 480, 360);
 					tmpX.imageSmoothingEnabled = false;

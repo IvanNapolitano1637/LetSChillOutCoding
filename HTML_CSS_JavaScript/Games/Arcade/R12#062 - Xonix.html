@@ -745,6 +745,8 @@
 					return kind === 0 ? (v === 1 || v < 0) : (v !== 1);
 				}
 				function ballStep(b, kind){
+					b.px = b.x;
+					b.py = b.y;
 					var nx = b.x + b.dx, ny = b.y + b.dy;
 					if(kind === 0 && (cell(nx, b.y) === 2 || cell(b.x, ny) === 2 || cell(nx, ny) === 2)){
 						die();
@@ -811,9 +813,22 @@
 					var i, now = Date.now();
 					ctx.drawImage(seaC, 0, 0);
 					ctx.drawImage(landC, 0, 0);
-					ctx.fillStyle = "#ffe14a";
+					ctx.save();
+					ctx.shadowColor = "#ffb020";
+					ctx.shadowBlur = 6;
 					for(i = 0; i < trail.length; i++){
+						ctx.fillStyle = "hsl(" + (48 + Math.sin(now/120 - i*.3)*8) + ",100%," + (60 + Math.sin(now/90 - i*.4)*8) + "%)";
 						ctx.fillRect((trail[i]%W)*C, ((trail[i]/W)|0)*C, C, C);
+					}
+					ctx.restore();
+					for(i = 0; i < seaBalls.length; i++){
+						var sb = seaBalls[i];
+						if(sb.px !== undefined){
+							ctx.fillStyle = "rgba(200,225,255,.25)";
+							ctx.beginPath();
+							ctx.arc(sb.px*C + C/2, sb.py*C + C/2, C*.8, 0, 7);
+							ctx.fill();
+						}
 					}
 					for(i = 0; i < seaBalls.length; i++){
 						ball(seaBalls[i].x*C + C/2, seaBalls[i].y*C + C/2, C*1.15, "#ffffff", "#7aa0d0", "#cfe4ff");
@@ -825,9 +840,20 @@
 						ctx.fillRect(lx - 3, ly - 1.5, 2, 3);
 						ctx.fillRect(lx + 1, ly - 1.5, 2, 3);
 					}
+					var pb = Math.min(1, pct/TARGET), bw = 480 - 24;
+					ctx.fillStyle = "rgba(0,0,30,.55)";
+					ctx.fillRect(12, 350, bw, 6);
+					ctx.fillStyle = pb >= 1 ? "#5aff6a" : "#ffd34d";
+					ctx.fillRect(12, 350, bw*pb, 6);
+					ctx.fillStyle = "rgba(255,255,255,.35)";
+					ctx.fillRect(12, 350, bw*pb, 2);
 					if(state !== "dead" || (now >> 7)%2){
+						ctx.save();
+						ctx.shadowColor = inSea ? "#ffe14a" : "#ff4040";
+						ctx.shadowBlur = 6 + Math.sin(now/150)*3;
 						ctx.fillStyle = "#fff";
 						ctx.fillRect(px*C - 1, py*C - 1, C + 2, C + 2);
+						ctx.restore();
 						ctx.fillStyle = "#e22";
 						ctx.fillRect(px*C + 1, py*C + 1, C - 2, C - 2);
 					}

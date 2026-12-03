@@ -52,12 +52,33 @@
 		<div class="b" data-k="ArrowRight" style="left:96px;">▶</div>
 		<div class="b" data-k="ArrowDown" style="right:96px;">■</div>
 		<div class="b" data-k="ArrowUp" style="right:14px;">▲</div>
+		<div class="b" data-k="pause" style="right:14px;top:calc(14px + env(safe-area-inset-top, 0px));bottom:auto;width:48px;height:48px;font-size:16px;">II</div>
 		<script>
 			const c = document.getElementById('c'), g = c.getContext('2d'), W = 320, H = 240, HZ = 100, SEG = 12;
 			c.width = W;
 			c.height = H;
 			const K = {}, R = Math.random, CC = ['#25f', '#fd0', '#fff', '#0c6', '#f80', '#c3f'];
-			let crash = 0, crSide = 1, inv = 0, TK = 0, mOn = false, mStep = 0, mNext = 0, mTimer = 0, mute = false, MG, NB, cdn = 0, AC, OS, st = 0, pos = 0, sp = 0, px = 0, tm = 0, sc = 0, stg = 1, cars = [], bg = 0, msg = '', mt = 0, shake = 0, nextCp = 0, hi = 0;
+			let crash = 0, crSide = 1, inv = 0, TK = 0, mOn = false, mStep = 0, mNext = 0, mTimer = 0, mute = false, MG, NB, cdn = 0, AC, OS, st = 0, pos = 0, sp = 0, px = 0, tm = 0, sc = 0, stg = 1, cars = [], bg = 0, msg = '', mt = 0, shake = 0, nextCp = 0, hi = 0, pz = false;
+			const SKY = [['#1c3fa8', '#ffb36b', '#ff5d8f', '#5a2e7a'], ['#3a7ad8', '#bfe4ff', '#fff3b0', '#4a6a9a'], ['#2a1450', '#ff7a3a', '#ffcc40', '#3a1a3a'], ['#05071a', '#28305a', '#e8ecff', '#141830']];
+			try{
+				hi = +localStorage.getItem('outrun_hi') || 0;
+			}catch(e){
+			}
+
+			function setPause(v){
+				if(st != 1){
+					return;
+				}
+				pz = v;
+				if(pz){
+					mStop();
+					if(OS){
+						OS.frequency.value = 0;
+					}
+				}else{
+					mStart();
+				}
+			}
 			const cv = p => Math.sin(p/1700)*1.1 + Math.sin(p/650)*.6 + Math.sin(p/310)*.15;
 			const nc = p => ({p: p + R()*100, x: [-.6, 0, .6][R()*3|0], v: 50 + R()*70, c: CC[R()*6|0]});
 			const TR = [
@@ -223,6 +244,16 @@
 
 			onkeydown = e => {
 				const k = e.key;
+				if((k === 'p' || k === 'P' || k === 'Escape') && st == 1){
+					setPause(!pz);
+					e.preventDefault();
+					return;
+				}
+				if(pz){
+					setPause(false);
+					e.preventDefault();
+					return;
+				}
 				K[k] = 1;
 				if(k === 'm' || k === 'M'){
 					mute = !mute;
@@ -248,7 +279,17 @@
 
 			document.querySelectorAll('.b').forEach(b => {
 				const k = b.dataset.k;
+				if(k === 'pause'){
+					b.onpointerdown = e => {
+						e.stopPropagation();
+						setPause(!pz);
+					};
+					return;
+				}
 				b.onpointerdown = e => {
+					if(pz){
+						setPause(false);
+					}
 					K[k] = 1;
 					e.stopPropagation();
 					if(st != 1){
@@ -264,7 +305,26 @@
 				['onpointerup', 'onpointerleave', 'onpointercancel'].forEach(n => b[n] = () => K[k] = 0);
 			});
 
-			document.body.onpointerdown = () => {if(st != 1){go();}};
+			document.body.onpointerdown = () => {
+				if(pz){
+					setPause(false);
+				}else if(st != 1){
+					go();
+				}
+			};
+
+			onblur = () => {
+				for(const k in K){
+					K[k] = 0;
+				}
+				setPause(true);
+			};
+
+			document.addEventListener('visibilitychange', () => {
+				if(document.hidden){
+					setPause(true);
+				}
+			});
 
 			function crashNow(side, k){
 				crash = 2.4;
@@ -394,6 +454,10 @@
 					tm = 0;
 					st = 2;
 					hi = Math.max(hi, sc | 0);
+					try{
+						localStorage.setItem('outrun_hi', hi);
+					}catch(e){
+					}
 					mStop();
 				}
 			}
@@ -425,16 +489,36 @@
 				if(shake > 0){
 					g.translate((R() - .5)*shake*14, (R() - .5)*shake*8);
 				}
+				const sk = SKY[(stg - 1)%SKY.length], night = (stg - 1)%SKY.length === 3;
 				let gr = g.createLinearGradient(0, 0, 0, HZ);
-				gr.addColorStop(0, '#1c3fa8');
-				gr.addColorStop(1, '#ffb36b');
+				gr.addColorStop(0, sk[0]);
+				gr.addColorStop(1, sk[1]);
 				g.fillStyle = gr;
 				g.fillRect(-10, -10, W + 20, HZ + 11);
-				g.fillStyle = '#ff5d8f';
+				if(night){
+					g.fillStyle = '#ffffffb0';
+					for(let i = 0; i < 40; i++){
+						g.fillRect((i*73 - bg*.2 + W*9)%W, (i*29)%(HZ - 20), 1, 1);
+					}
+				}
+				const sg = g.createRadialGradient(W/2, HZ - 4, 4, W/2, HZ - 4, 60);
+				sg.addColorStop(0, sk[2] + '90');
+				sg.addColorStop(1, sk[2] + '00');
+				g.fillStyle = sg;
+				g.fillRect(W/2 - 60, HZ - 64, 120, 64);
+				g.fillStyle = sk[2];
 				g.beginPath();
-				g.arc(W/2, HZ - 4, 28, Math.PI, 0);
+				g.arc(W/2, HZ - 4, night ? 14 : 28, Math.PI, 0);
 				g.fill();
-				g.fillStyle = '#5a2e7a';
+				g.fillStyle = night ? '#ffffff18' : '#ffffffb8';
+				for(let i = 0; i < 5; i++){
+					const cx2 = ((i*83 - bg*.6)%(W + 80) + W + 80)%(W + 80) - 40, cy2 = 18 + (i*23)%44;
+					g.beginPath();
+					g.ellipse(cx2, cy2, 18, 4, 0, 0, 7);
+					g.ellipse(cx2 + 9, cy2 - 3, 10, 4, 0, 0, 7);
+					g.fill();
+				}
+				g.fillStyle = sk[3];
 				g.beginPath();
 				g.moveTo(0, HZ);
 				for(let x = 0; x <= W; x += 8){
@@ -541,6 +625,14 @@
 				const v = (sp | 0) + ' km/h';
 				g.strokeText(v, W - g.measureText(v).width - 8, H - 8);
 				g.fillText(v, W - g.measureText(v).width - 8, H - 8);
+				g.fillStyle = '#0008';
+				g.fillRect(W - 92, H - 34, 84, 6);
+				for(let i = 0; i < 14; i++){
+					if(sp/290 > i/14){
+						g.fillStyle = i < 8 ? '#4be04b' : i < 11 ? '#ffe033' : '#ff3030';
+						g.fillRect(W - 91 + i*6, H - 33, 5, 4);
+					}
+				}
 				if(cdn > 0){
 					g.font = 'bold 60px sans-serif';
 					g.textAlign = 'center';
@@ -558,6 +650,18 @@
 					g.fillText(msg, W/2, 60);
 					g.textAlign = 'left';
 				}
+				if(pz){
+					g.fillStyle = '#000a';
+					g.fillRect(0, 0, W, H);
+					g.textAlign = 'center';
+					g.font = 'italic bold 36px sans-serif';
+					g.fillStyle = '#ffe033';
+					g.fillText('PAUSA', W/2, 110);
+					g.font = '12px monospace';
+					g.fillStyle = '#fff';
+					g.fillText('Premi un tasto o tocca per riprendere', W/2, 140);
+					g.textAlign = 'left';
+				}
 				if(st != 1){
 					g.fillStyle = '#000a';
 					g.fillRect(0, 0, W, H);
@@ -569,6 +673,7 @@
 						g.font = '12px monospace';
 						g.fillStyle = '#fff';
 						g.fillText('◀ ▶ sterza   ▲ / Spazio acceleratore   ■ / ↓ freno', W/2, 140);
+						g.fillText('P pausa   Record ' + hi, W/2, 155);
 						g.fillStyle = '#ffe033';
 						g.fillText('Premi un tasto o tocca lo schermo per partire', W/2, 170);
 					}else{
@@ -588,7 +693,7 @@
 				}
 			}
 			let last = performance.now();
-			(function loop(n){const dt = Math.min(.05, (n - last)/1000); last = n; if(st == 1){upd(dt); eng();}else if(OS){OS.frequency.value = 0;} draw(); requestAnimationFrame(loop);})(last);
+			(function loop(n){const dt = Math.min(.05, (n - last)/1000); last = n; if(st == 1 && !pz){upd(dt); eng();}else if(OS){OS.frequency.value = 0;} draw(); requestAnimationFrame(loop);})(last);
 		</script>
 	</body>
 </html>

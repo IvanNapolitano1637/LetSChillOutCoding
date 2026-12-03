@@ -132,6 +132,53 @@
 			const grp = n => n >= 1 && n <= 7 ? 's' : n >= 9 ? 'r' : 'e';
 			const $ = id => document.getElementById(id);
 			let balls, turn, groups, mode = 1, phase, msg, shot, ang = Math.PI, mx = 300, my = 200, cpuWait = false, winner = -1, pend = null;
+			let AC = null, hitV = 0, railV = 0, sinks = [];
+
+			function ac(){
+				if(!AC){
+					try{
+						AC = new (window.AudioContext || window.webkitAudioContext)();
+					}catch(e){
+						AC = false;
+					}
+				}
+				if(AC && AC.state === 'suspended'){
+					AC.resume();
+				}
+				return AC;
+			}
+
+			function tone(f, d, type, v, f2){
+				if(!AC){
+					return;
+				}
+				const o = AC.createOscillator(), gn = AC.createGain(), t = AC.currentTime;
+				o.type = type;
+				o.frequency.setValueAtTime(f, t);
+				if(f2){
+					o.frequency.exponentialRampToValueAtTime(f2, t + d);
+				}
+				gn.gain.setValueAtTime(v, t);
+				gn.gain.exponentialRampToValueAtTime(.0001, t + d);
+				o.connect(gn);
+				gn.connect(AC.destination);
+				o.start(t);
+				o.stop(t + d + .02);
+			}
+
+			function clack(v){
+				tone(2400 + Math.random()*400, .05, 'sine', Math.min(.35, .03 + v*.05));
+				tone(1100, .03, 'triangle', Math.min(.15, v*.02));
+			}
+
+			function thud(v){
+				tone(160, .1, 'sine', Math.min(.3, v*.04), 90);
+			}
+
+			function plop(){
+				tone(300, .16, 'sine', .25, 90);
+				setTimeout(() => tone(120, .2, 'triangle', .18, 60), 70);
+			}
 
 			function newGame(){
 				const nums = [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15].sort(() => Math.random() - .5);
@@ -148,6 +195,7 @@
 				phase = 'aim';
 				winner = -1;
 				shot = null;
+				sinks = [];
 				ang = Math.PI;
 				msg = 'Inizia il Giocatore 1';
 				info();
@@ -183,6 +231,7 @@
 				c.vx = Math.cos(a)*v;
 				c.vy = Math.sin(a)*v;
 				shot = {pot: [], first: null, cue: false, clear: groups[turn] && mine(turn) === 0};
+				tone(700, .05, 'triangle', .12 + p*.002, 300);
 				phase = 'move';
 			}
 
@@ -213,6 +262,7 @@
 								b.y += ny*o/2;
 								const dv = (a.vx - b.vx)*nx + (a.vy - b.vy)*ny;
 								if(dv > 0){
+									hitV = Math.max(hitV, dv);
 									const im = dv*.97;
 									a.vx -= im*nx;
 									a.vy -= im*ny;
@@ -230,6 +280,8 @@
 						}
 						for(const p of PK){
 							if(Math.hypot(a.x - p[0], a.y - p[1]) < p[2]){
+								sinks.push({n: a.n, x: a.x, y: a.y, px: p[0], py: p[1], t: 0});
+								plop();
 								a.in = true;
 								a.vx = a.vy = 0;
 								if(a.n === 0){
@@ -245,22 +297,33 @@
 						}
 						if(a.x < L + R){
 							a.x = L + R;
+							railV = Math.max(railV, Math.abs(a.vx));
 							a.vx = Math.abs(a.vx)*.8;
 						}
 						if(a.x > RT - R){
 							a.x = RT - R;
+							railV = Math.max(railV, Math.abs(a.vx));
 							a.vx = -Math.abs(a.vx)*.8;
 						}
 						if(a.y < T + R){
 							a.y = T + R;
+							railV = Math.max(railV, Math.abs(a.vy));
 							a.vy = Math.abs(a.vy)*.8;
 						}
 						if(a.y > B - R){
 							a.y = B - R;
+							railV = Math.max(railV, Math.abs(a.vy));
 							a.vy = -Math.abs(a.vy)*.8;
 						}
 					}
 				}
+				if(hitV > .25){
+					clack(hitV);
+				}
+				if(railV > .4){
+					thud(railV);
+				}
+				hitV = railV = 0;
 				let mv = false;
 				for(const b of balls){
 					if(!b.in){
@@ -578,6 +641,19 @@
 
 			function draw(){
 				ctx.drawImage(bg, 0, 0, W, H);
+				for(let i = sinks.length - 1; i >= 0; i--){
+					const s = sinks[i], k = ++s.t/14;
+					if(k >= 1){
+						sinks.splice(i, 1);
+						continue;
+					}
+					ctx.save();
+					ctx.translate(s.x + (s.px - s.x)*k, s.y + (s.py - s.y)*k);
+					ctx.scale(1 - k*.6, 1 - k*.6);
+					ctx.globalAlpha = 1 - k*.8;
+					ball(s, 0, 0);
+					ctx.restore();
+				}
 				for(const b of balls){
 					if(!b.in){
 						ball(b, b.x, b.y);
@@ -687,7 +763,14 @@
 				}
 			}
 
-			cv.addEventListener('pointerdown', setAim);
+			cv.addEventListener('pointerdown', e => {
+				ac();
+				setAim(e);
+			});
+			cv.addEventListener('wheel', e => {
+				e.preventDefault();
+				$('pw').value = +$('pw').value + (e.deltaY < 0 ? 3 : -3);
+			}, {passive: false});
 			cv.addEventListener('pointermove', setAim);
 			cv.addEventListener('pointerup', e => {
 				if(phase === 'place' && human()){
@@ -705,6 +788,7 @@
 			});
 
 			function go(){
+				ac();
 				if(phase === 'aim' && human() && !balls[0].in){
 					shoot(ang, +$('pw').value);
 				}
@@ -723,10 +807,11 @@
 			$('m1').onclick = () => setMode(1);
 			$('m2').onclick = () => setMode(2);
 			addEventListener('keydown', e => {
+				ac();
 				if(e.key === 'ArrowLeft'){
-					ang -= .01;
+					ang -= e.shiftKey ? .0015 : .01;
 				}else if(e.key === 'ArrowRight'){
-					ang += .01;
+					ang += e.shiftKey ? .0015 : .01;
 				}else if(e.key === 'ArrowUp'){
 					$('pw').value = +$('pw').value + 5;
 				}else if(e.key === 'ArrowDown'){
@@ -736,6 +821,9 @@
 					go();
 				}
 			});
+			for(const id of ['m1', 'm2', 'ng']){
+				$(id).addEventListener('click', ac);
+			}
 			setMode(1);
 			(function loop(){
 				if(phase === 'move'){
