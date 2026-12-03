@@ -296,6 +296,30 @@
 			#helpCloseX:hover{
 				color:#000;
 			}
+			.freq-list{
+				display: grid;
+				grid-template-columns: repeat(2, auto);
+				gap: 4px;
+				margin: 6px 0;
+			}
+			.freq-chip{
+				display: flex;
+				align-items: center;
+				gap: 4px;
+				padding: 3px 8px;
+				border-radius: 6px;
+				background: rgba(255,255,255,0.45);
+				cursor: pointer;
+				font-variant-numeric: tabular-nums;
+			}
+			.freq-chip:has(input:checked){
+				background: #ffb6c1;
+				font-weight: bold;
+			}
+			.freq-chip:has(input:disabled){
+				opacity: 0.4;
+				cursor: default;
+			}
 		</style>
 	</head>
 	<body>
@@ -361,17 +385,19 @@
 		<div class="flex-row" style="align-items: flex-start;">
 			<div class="row" style="min-width: 100px;">
 				<b data-i18n="label_max_freq">Max freq:</b><br>
-				<button onclick="halveMax();" data-i18n="btn_smaller_max">Smaller Max</button><br>
-				<input type="radio" name="maxFrequency" value="50" onchange="setMaxFrequency();" disabled>50<br>
-				<input type="radio" name="maxFrequency" value="100" onchange="setMaxFrequency();" disabled>100<br>
-				<input type="radio" name="maxFrequency" value="200" onchange="setMaxFrequency();" disabled>200<br>
-				<input type="radio" name="maxFrequency" value="500" onchange="setMaxFrequency();">500<br>
-				<input type="radio" name="maxFrequency" value="1000" onchange="setMaxFrequency();" checked>1000<br>
-				<input type="radio" name="maxFrequency" value="2000" onchange="setMaxFrequency();">2000<br>
-				<input type="radio" name="maxFrequency" value="4000" onchange="setMaxFrequency();">4000<br>
-				<input type="radio" name="maxFrequency" value="8000" onchange="setMaxFrequency();">8000<br>
-				<input type="radio" name="maxFrequency" value="16000" onchange="setMaxFrequency();">16000<br>
-				<input type="radio" name="maxFrequency" value="24000" onchange="setMaxFrequency();">24000<br>
+				<button onclick="halveMax();" data-i18n="btn_smaller_max">Smaller Max</button>
+				<div class="freq-list">
+					<label class="freq-chip"><input type="radio" name="maxFrequency" value="50" onchange="setMaxFrequency();" disabled><span>50</span></label>
+					<label class="freq-chip"><input type="radio" name="maxFrequency" value="100" onchange="setMaxFrequency();" disabled><span>100</span></label>
+					<label class="freq-chip"><input type="radio" name="maxFrequency" value="200" onchange="setMaxFrequency();" disabled><span>200</span></label>
+					<label class="freq-chip"><input type="radio" name="maxFrequency" value="500" onchange="setMaxFrequency();"><span>500</span></label>
+					<label class="freq-chip"><input type="radio" name="maxFrequency" value="1000" onchange="setMaxFrequency();" checked><span>1000</span></label>
+					<label class="freq-chip"><input type="radio" name="maxFrequency" value="2000" onchange="setMaxFrequency();"><span>2000</span></label>
+					<label class="freq-chip"><input type="radio" name="maxFrequency" value="4000" onchange="setMaxFrequency();"><span>4000</span></label>
+					<label class="freq-chip"><input type="radio" name="maxFrequency" value="8000" onchange="setMaxFrequency();"><span>8000</span></label>
+					<label class="freq-chip"><input type="radio" name="maxFrequency" value="16000" onchange="setMaxFrequency();"><span>16000</span></label>
+					<label class="freq-chip"><input type="radio" name="maxFrequency" value="24000" onchange="setMaxFrequency();"><span>24000</span></label>
+				</div>
 				<button onclick="doubleMax();" data-i18n="btn_bigger_max">Bigger Max</button>
 			</div>
 			<div id="ADSR" class="row hidden" style="flex-grow: 1;">

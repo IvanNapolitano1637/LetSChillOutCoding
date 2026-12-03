@@ -66244,14 +66244,17 @@ document.addEventListener('click', function(e){
 					SIZE = Math.max(360, Math.min(900, Math.floor(Math.min(window.innerWidth, window.innerHeight) - 32)));
 					DOT_RADIUS = SIZE*0.075;
 				}else{
-					SIZE = DESKTOP ? 640 : 320;
-					DOT_RADIUS = DESKTOP ? 48 : 24;
+					SIZE = Math.max(260, Math.min(DESKTOP ? 640 : 420, Math.floor(Math.min(window.innerWidth, window.innerHeight) - 24)));
+					DOT_RADIUS = SIZE*0.075;
 				}
 				RADIUS = SIZE*0.40;
 			}
 
 			computeSizes();
-			window.addEventListener('resize', computeSizes);
+			window.addEventListener('resize', () => {
+				computeSizes();
+				updateTime();
+			});
 
 			function drawClockFace(){
 				const svg = document.getElementById("panel");
@@ -66261,14 +66264,45 @@ document.addEventListener('click', function(e){
 				svg.innerHTML = "";
 				const center = SIZE/2;
 				const currentDate = new Date();
-				const currentHourIdx = (currentDate.getHours() + 11)%12;
+				const hourPos = currentDate.getHours()%12;
+				const monthPos = (currentDate.getMonth() + 1)%12;
+				const sec = currentDate.getSeconds() + currentDate.getMilliseconds()/1000;
+				const ring = document.createElementNS(svgns, "circle");
+				const rr = RADIUS + DOT_RADIUS*1.22, len = 2*Math.PI*rr;
+				ring.setAttribute("cx", center);
+				ring.setAttribute("cy", center);
+				ring.setAttribute("r", rr);
+				ring.setAttribute("fill", "none");
+				ring.setAttribute("stroke", "rgba(255,255,255,.55)");
+				ring.setAttribute("stroke-width", Math.max(2, SIZE*0.006));
+				ring.setAttribute("stroke-linecap", "round");
+				ring.setAttribute("stroke-dasharray", (len*sec/60) + " " + len);
+				ring.setAttribute("transform", "rotate(-90 " + center + " " + center + ")");
+				svg.appendChild(ring);
 				for(let i = 0; i < COLORS.length; i++){
 					let circle = document.createElementNS(svgns, "circle");
-					circle.setAttribute("cx", center + RADIUS*Math.cos((i*30 - 90)*(Math.PI/180)));
-					circle.setAttribute("cy", center + RADIUS*Math.sin((i*30 - 90)*(Math.PI/180)));
-					circle.setAttribute("r", DOT_RADIUS);
+					const cx = center + RADIUS*Math.cos((i*30 - 90)*(Math.PI/180)), cy = center + RADIUS*Math.sin((i*30 - 90)*(Math.PI/180));
+					circle.setAttribute("cx", cx);
+					circle.setAttribute("cy", cy);
+					circle.setAttribute("r", DOT_RADIUS*(i === hourPos ? 1.18 : 1));
 					circle.style.fill = COLORS[(i - 1 + COLORS.length)%(COLORS.length)];
+					if(i === hourPos){
+						circle.style.filter = "drop-shadow(0 0 " + (SIZE*0.025) + "px " + circle.style.fill + ")";
+						circle.setAttribute("stroke", "#fff");
+						circle.setAttribute("stroke-width", Math.max(2, SIZE*0.008));
+					}
 					svg.appendChild(circle);
+					if(i === monthPos){
+						let mr = document.createElementNS(svgns, "circle");
+						mr.setAttribute("cx", cx);
+						mr.setAttribute("cy", cy);
+						mr.setAttribute("r", DOT_RADIUS*(i === hourPos ? 1.42 : 1.25));
+						mr.setAttribute("fill", "none");
+						mr.setAttribute("stroke", "#fff");
+						mr.setAttribute("stroke-width", Math.max(1.5, SIZE*0.005));
+						mr.setAttribute("stroke-dasharray", (SIZE*0.012) + " " + (SIZE*0.01));
+						svg.appendChild(mr);
+					}
 				}
 			}
 
@@ -66279,11 +66313,12 @@ document.addEventListener('click', function(e){
 				const hourColor = COLORS[(date.getHours() + 11)%12];
 				const day = date.getDate();
 				const minutes = date.getMinutes().toString().padStart(2, '0');
-				const fontSize = IS_TABLET ? (SIZE/20) + "px" : (DESKTOP ? "32px" : "16px");
+				//const fontSize = IS_TABLET ? (SIZE/20) + "px" : (DESKTOP ? "32px" : "16px");
+				const fontSize = (SIZE/20) + "px";
 				counter.style.fontSize = fontSize;
 				counter.innerHTML = \`
 					<div style="color: \${monthColor}; display: inline-block; font-size: 3em; font-weight: bold;">\${day}</div>
-					<div class="pi-separator" style=" font-size: 3.5em; background: "#fff"; -webkit-background-clip: text; -webkit-text-fill-color: transparent;">π</div>
+					<div class="pi-separator" style="font-size: 3.5em; color: #fff;">π</div>
 					<div style="color: \${hourColor}; display: inline-block; font-size: 3em; font-weight: bold;">\${minutes}</div>
 				\`;
 				drawClockFace();
@@ -69106,7 +69141,7 @@ document.addEventListener('click', function(e){
 						<path d="M20 78 Q50 30 100 65" fill="none" stroke="#3a3a45" stroke-width="1.5" stroke-dasharray="3,2"/>
 						<path id="tonguePath" d="M15 110 Q40 100 65 95 Q85 92 100 95 Q105 110 95 115 Q60 118 20 115 Z" fill="#c4956a" fill-opacity="0.4" stroke="#c4956a" stroke-width="1.5" style="transition: d 0.4s ease;"/>
 						<ellipse id="lipsEllipse" cx="60" cy="25" rx="14" ry="7" fill="none" stroke="#e8856a" stroke-width="2" style="transition: rx 0.4s ease, ry 0.4s ease;"/>
-						<text x="60" y="138" text-anchor="middle" fill="#7a7870" font-size="8" font-family="Inconsolata">cavità orale</text>
+						<text x="60" y="138" text-anchor="middle" fill="#7a7870" font-size="8" font-family="Inconsolata, Consolas, monospace">cavità orale</text>
 					</svg>
 				</div>
 				<div class="diagram-right">
@@ -70446,6 +70481,47 @@ document.addEventListener('click', function(e){
 			*{
 				-webkit-tap-highlight-color: transparent;
 			}
+			#timeline{
+				position: relative;
+				display: flex;
+				height: 14px;
+				border-radius: 7px;
+				overflow: hidden;
+				background: #eee;
+				margin: -10px 0 16px;
+			}
+			#timeline .on{
+				background: linear-gradient(90deg, #e91e63, #ff5722);
+			}
+			#timeline .off{
+				background: #e4e4e4;
+			}
+			#playhead{
+				position: absolute;
+				top: 0;
+				bottom: 0;
+				width: 3px;
+				background: #222;
+				left: 0;
+				display: none;
+			}
+			#support{
+				font-size: 0.75rem;
+				color: #777;
+				text-align: center;
+				margin: 4px 0 12px;
+			}
+			.sound-row{
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				font-size: 0.85rem;
+				color: #555;
+				margin-bottom: 1rem;
+			}
+			.sound-row input{
+				width: auto;
+			}
 		</style>
 	</head>
 	<body>
@@ -70454,7 +70530,9 @@ document.addEventListener('click', function(e){
 			<div id="visualizer-box">
 				<div id="vibe-bar"></div>
 			</div>
+			<div id="timeline"><div id="playhead"></div></div>
 			<div id="status"></div>
+			<div id="support"></div>
 			<div class="group">
 				<label>Quick Presets</label>
 				<div class="presets">
@@ -70472,6 +70550,7 @@ document.addEventListener('click', function(e){
 				<label>Loop Interval (ms)</label>
 				<input title="LoopInterval" type="number" id="interval" value="1200">
 			</div>
+			<label class="sound-row"><input type="checkbox" id="sound"> 🔊 Sound preview (buzz while vibrating)</label>
 			<div class="main-actions">
 				<button class="primary btn-play" onclick="startLoop();">START LOOP</button>
 				<button class="primary btn-stop" onclick="stopEverything();">STOP</button>
@@ -70482,6 +70561,65 @@ document.addEventListener('click', function(e){
 			let animationRefs = [];
 			const box = document.getElementById('visualizer-box');
 			const status = document.getElementById('status');
+			const CAN_VIBRATE = typeof navigator.vibrate === 'function';
+			let AC = null, playStart = 0, playTotal = 0, rafId = 0;
+			document.getElementById('support').textContent = CAN_VIBRATE ? '✅ This device supports vibration.' : '⚠️ This device cannot vibrate (e.g. iPhone or computer): you will see and hear a preview.';
+			document.getElementById('sound').checked = !CAN_VIBRATE;
+
+			function parsePattern(){
+				return document.getElementById('pattern').value.split(',').map(v => parseInt(v.trim())).filter(v => !isNaN(v) && v >= 0);
+			}
+
+			function drawTimeline(pattern){
+				const tl = document.getElementById('timeline'), ph = document.getElementById('playhead');
+				tl.innerHTML = '';
+				const total = pattern.reduce((a, b) => a + b, 0) || 1;
+				pattern.forEach((v, i) => {
+					const d = document.createElement('div');
+					d.className = i%2 === 0 ? 'on' : 'off';
+					d.style.width = (v/total*100) + '%';
+					d.title = (i%2 === 0 ? 'vibrate ' : 'pause ') + v + ' ms';
+					tl.appendChild(d);
+				});
+				tl.appendChild(ph);
+			}
+
+			function buzz(ms, at){
+				if(!document.getElementById('sound').checked){
+					return;
+				}
+				try{
+					AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+					if(AC.state === 'suspended'){
+						AC.resume();
+					}
+					const t = AC.currentTime + at/1000, o = AC.createOscillator(), g = AC.createGain();
+					o.type = 'sawtooth';
+					o.frequency.setValueAtTime(140, t);
+					g.gain.setValueAtTime(0.0001, t);
+					g.gain.exponentialRampToValueAtTime(0.12, t + 0.01);
+					g.gain.setValueAtTime(0.12, t + Math.max(0.01, ms/1000 - 0.01));
+					g.gain.exponentialRampToValueAtTime(0.0001, t + ms/1000);
+					o.connect(g);
+					g.connect(AC.destination);
+					o.start(t);
+					o.stop(t + ms/1000 + 0.02);
+				}catch(e){
+				}
+			}
+
+			function movePlayhead(){
+				const ph = document.getElementById('playhead'), k = (performance.now() - playStart)/playTotal;
+				if(k >= 1){
+					ph.style.display = 'none';
+					return;
+				}
+				ph.style.display = 'block';
+				ph.style.left = (k*100) + '%';
+				rafId = requestAnimationFrame(movePlayhead);
+			}
+
+			document.getElementById('pattern').addEventListener('input', () => drawTimeline(parsePattern()));
 
 			function loadPreset(name, pattern, interval){
 				document.getElementById('pattern').value = pattern.join(', ');
@@ -70494,8 +70632,13 @@ document.addEventListener('click', function(e){
 				animationRefs.forEach(clearTimeout);
 				animationRefs = [];
 				let offset = 0;
+				playStart = performance.now();
+				playTotal = pattern.reduce((a, b) => a + b, 0) || 1;
+				cancelAnimationFrame(rafId);
+				movePlayhead();
 				pattern.forEach((time, index) =>{
 					if(index%2 === 0){
+						buzz(time, offset);
 						let start = setTimeout(() => box.classList.add('vibrating'), offset);
 						let end = setTimeout(() => box.classList.remove('vibrating'), offset + time);
 						animationRefs.push(start, end);
@@ -70506,11 +70649,18 @@ document.addEventListener('click', function(e){
 
 			function startLoop(){
 				stopEverything();
-				const raw = document.getElementById('pattern').value;
-				const pattern = raw.split(',').map(v => parseInt(v.trim())).filter(v => !isNaN(v));
-				const interval = parseInt(document.getElementById('interval').value);
+				const pattern = parsePattern();
+				let interval = parseInt(document.getElementById('interval').value);
 				if(!pattern.length){
 					return;
+				}
+				drawTimeline(pattern);
+				const total = pattern.reduce((a, b) => a + b, 0);
+				let note = '';
+				if(isNaN(interval) || interval < total + 100){
+					interval = total + 100;
+					document.getElementById('interval').value = interval;
+					note = ' (interval raised to fit the pattern)';
 				}
 				const run = () => {
 					if(navigator.vibrate){
@@ -70520,18 +70670,25 @@ document.addEventListener('click', function(e){
 				};
 				run();
 				loopRef = setInterval(run, interval);
-				status.innerText = "Looping Pattern...";
+				status.innerText = "Looping Pattern..." + note;
 			}
 
 			function stopEverything(){
 				clearInterval(loopRef);
 				animationRefs.forEach(clearTimeout);
+				cancelAnimationFrame(rafId);
+				document.getElementById('playhead').style.display = 'none';
+				if(AC){
+					AC.close();
+					AC = null;
+				}
 				if(navigator.vibrate){
 					navigator.vibrate(0);
 				}
 				box.classList.remove('vibrating');
 				status.innerText = "System Idle";
 			}
+			drawTimeline(parsePattern());
 		<\/script>
 	<script>
 document.addEventListener('keydown', function(e){
@@ -72539,16 +72696,16 @@ document.addEventListener('click', function(e){
 				{number: "006", code: "U02", name_1: "Claudia", name_2: "Some Maths.html", size: "48", rows: "1236"},
 				{number: "007", code: "M02", name_1: "Luca", name_2: "Tower of Hanoi.html", size: "35", rows: "873"},
 				{number: "008", code: "C03", name_1: "Nicola", name_2: "Orbit Clock.html", size: "8", rows: "255"},
-				{number: "009", code: "U03", name_1: "Fabio", name_2: "Sounds.html", size: "59", rows: "1544"},
-				{number: "010", code: "U04", name_1: "Roberto", name_2: "Days.html", size: "34", rows: "1003"},
+				{number: "009", code: "U03", name_1: "Fabio", name_2: "Sounds.html", size: "58", rows: "1570"},
+				{number: "010", code: "U04", name_1: "Roberto", name_2: "Days.html", size: "32", rows: "1013"},
 				{number: "011", code: "U05", name_1: "Gennaro", name_2: "SuperEnalotto.html", size: "23", rows: "472"},
 				{number: "012", code: "B02", name_1: "Carmela", name_2: "Connect Four.html", size: "44", rows: "1286"},
 				{number: "013", code: "M03", name_1: "Federico", name_2: "Modular Matching.html", size: "41", rows: "1001"},
 				{number: "014", code: "P01", name_1: "Serena", name_2: "Fifteen.html", size: "32", rows: "880"},
-				{number: "015", code: "C04", name_1: "Paolo", name_2: "Strange Clock.html", size: "4", rows: "120"},
+				{number: "015", code: "C04", name_1: "Paolo", name_2: "Strange Clock.html", size: "5", rows: "155"},
 				{number: "016", code: "B03", name_1: "Filippo", name_2: "Chess.html", size: "99", rows: "3098"},
 				{number: "017", code: "B04", name_1: "Mara", name_2: "Checkers.html", size: "39", rows: "1142"},
-				{number: "018", code: "U06", name_1: "Giada", name_2: "Colors Hub.html", size: "64", rows: "1984"},
+				{number: "018", code: "U06", name_1: "Giada", name_2: "Colors Hub.html", size: "62", rows: "1997"},
 				{number: "019", code: "B05", name_1: "Samuele", name_2: "Backgammon.html", size: "33", rows: "995"},
 				{number: "020", code: "A01", name_1: "Armando", name_2: "Solitario carte napoletane.html", size: "3878", rows: "1582"},
 				{number: "021", code: "C05", name_1: "Angela", name_2: "World Time Zones.html", size: "29", rows: "733"},
@@ -72556,11 +72713,11 @@ document.addEventListener('click', function(e){
 				{number: "023", code: "C07", name_1: "Simone", name_2: "Analog Clock.html", size: "6", rows: "218"},
 				{number: "024", code: "C08", name_1: "Eduardo", name_2: "Seven-Segment Digital Clock.html", size: "6", rows: "231"},
 				{number: "025", code: "L01", name_1: "Sophia", name_2: "Alpha-Numeric Converter.html", size: "31", rows: "707"},
-				{number: "026", code: "L02", name_1: "Valeria", name_2: "Sintetizzatore Fonetico Vocali Italiane.html", size: "46", rows: "1506"},
+				{number: "026", code: "L02", name_1: "Valeria", name_2: "Sintetizzatore Fonetico Vocali Italiane.html", size: "45", rows: "1506"},
 				{number: "027", code: "B06", name_1: "Michele", name_2: "Go.html", size: "40", rows: "1124"},
 				{number: "028", code: "L03", name_1: "Ciro", name_2: "Animated Radial Menu.html", size: "5", rows: "194"},
 				{number: "029", code: "L04", name_1: "Giulio", name_2: "Sensore Impronta Digitale.html", size: "120", rows: "188"},
-				{number: "030", code: "L05", name_1: "Teresa", name_2: "Vibrations Explorer.html", size: "6", rows: "224"},
+				{number: "030", code: "L05", name_1: "Teresa", name_2: "Vibrations Explorer.html", size: "9", rows: "346"},
 				{number: "031", code: "L06", name_1: "Marcella", name_2: "Image Editor.html", size: "20", rows: "482"},
 				{number: "032", code: "L07", name_1: "Rosa", name_2: "Centomila miliardi di poesie.html", size: "12", rows: "261"},
 				{number: "033", code: "P02", name_1: "Lucio", name_2: "Puzzle.html", size: "111", rows: "3092"},
@@ -72574,7 +72731,7 @@ document.addEventListener('click', function(e){
 				{number: "041", code: "A07", name_1: "Susanna", name_2: "Scala 40.html", size: "41", rows: "1467"},
 				{number: "042", code: "L08", name_1: "Salvatore", name_2: "Identikit Forense.html", size: "61", rows: "1062"},
 				{number: "043", code: "R01", name_1: "Mauro", name_2: "Snake.html", size: "15", rows: "559"},
-				{number: "044", code: "U07", name_1: "Silvio", name_2: "QR_code.html", size: "17", rows: "576"},
+				{number: "044", code: "U07", name_1: "Silvio", name_2: "QR_code.html", size: "18", rows: "610"},
 				{number: "045", code: "R02", name_1: "Vincenzo", name_2: "Pac-Man.html", size: "22", rows: "880"},
 				{number: "046", code: "R03", name_1: "Rocco", name_2: "Space Invaders.html", size: "20", rows: "741"},
 				{number: "047", code: "R04", name_1: "Stefano", name_2: "Asteroids.html", size: "23", rows: "849"},
@@ -77119,6 +77276,30 @@ document.addEventListener('click', function(e){
 			#helpCloseX:hover{
 				color:#000;
 			}
+			.freq-list{
+				display: grid;
+				grid-template-columns: repeat(2, auto);
+				gap: 4px;
+				margin: 6px 0;
+			}
+			.freq-chip{
+				display: flex;
+				align-items: center;
+				gap: 4px;
+				padding: 3px 8px;
+				border-radius: 6px;
+				background: rgba(255,255,255,0.45);
+				cursor: pointer;
+				font-variant-numeric: tabular-nums;
+			}
+			.freq-chip:has(input:checked){
+				background: #ffb6c1;
+				font-weight: bold;
+			}
+			.freq-chip:has(input:disabled){
+				opacity: 0.4;
+				cursor: default;
+			}
 		</style>
 	</head>
 	<body>
@@ -77184,17 +77365,19 @@ document.addEventListener('click', function(e){
 		<div class="flex-row" style="align-items: flex-start;">
 			<div class="row" style="min-width: 100px;">
 				<b data-i18n="label_max_freq">Max freq:</b><br>
-				<button onclick="halveMax();" data-i18n="btn_smaller_max">Smaller Max</button><br>
-				<input type="radio" name="maxFrequency" value="50" onchange="setMaxFrequency();" disabled>50<br>
-				<input type="radio" name="maxFrequency" value="100" onchange="setMaxFrequency();" disabled>100<br>
-				<input type="radio" name="maxFrequency" value="200" onchange="setMaxFrequency();" disabled>200<br>
-				<input type="radio" name="maxFrequency" value="500" onchange="setMaxFrequency();">500<br>
-				<input type="radio" name="maxFrequency" value="1000" onchange="setMaxFrequency();" checked>1000<br>
-				<input type="radio" name="maxFrequency" value="2000" onchange="setMaxFrequency();">2000<br>
-				<input type="radio" name="maxFrequency" value="4000" onchange="setMaxFrequency();">4000<br>
-				<input type="radio" name="maxFrequency" value="8000" onchange="setMaxFrequency();">8000<br>
-				<input type="radio" name="maxFrequency" value="16000" onchange="setMaxFrequency();">16000<br>
-				<input type="radio" name="maxFrequency" value="24000" onchange="setMaxFrequency();">24000<br>
+				<button onclick="halveMax();" data-i18n="btn_smaller_max">Smaller Max</button>
+				<div class="freq-list">
+					<label class="freq-chip"><input type="radio" name="maxFrequency" value="50" onchange="setMaxFrequency();" disabled><span>50</span></label>
+					<label class="freq-chip"><input type="radio" name="maxFrequency" value="100" onchange="setMaxFrequency();" disabled><span>100</span></label>
+					<label class="freq-chip"><input type="radio" name="maxFrequency" value="200" onchange="setMaxFrequency();" disabled><span>200</span></label>
+					<label class="freq-chip"><input type="radio" name="maxFrequency" value="500" onchange="setMaxFrequency();"><span>500</span></label>
+					<label class="freq-chip"><input type="radio" name="maxFrequency" value="1000" onchange="setMaxFrequency();" checked><span>1000</span></label>
+					<label class="freq-chip"><input type="radio" name="maxFrequency" value="2000" onchange="setMaxFrequency();"><span>2000</span></label>
+					<label class="freq-chip"><input type="radio" name="maxFrequency" value="4000" onchange="setMaxFrequency();"><span>4000</span></label>
+					<label class="freq-chip"><input type="radio" name="maxFrequency" value="8000" onchange="setMaxFrequency();"><span>8000</span></label>
+					<label class="freq-chip"><input type="radio" name="maxFrequency" value="16000" onchange="setMaxFrequency();"><span>16000</span></label>
+					<label class="freq-chip"><input type="radio" name="maxFrequency" value="24000" onchange="setMaxFrequency();"><span>24000</span></label>
+				</div>
 				<button onclick="doubleMax();" data-i18n="btn_bigger_max">Bigger Max</button>
 			</div>
 			<div id="ADSR" class="row hidden" style="flex-grow: 1;">
@@ -79365,6 +79548,16 @@ document.addEventListener('click', function(e){
 			}
 
 			document.addEventListener("keydown", e => {
+				if(e.target.tagName === "INPUT"){
+					if(e.key === "Enter"){
+						if(e.target.id === "firstDate"){
+							getDayOfTheWeek(true);
+						}else if(e.target.id === "secondDate" || e.target.id === "thirdDate"){
+							getDaysOfDifference(true);
+						}
+					}
+					return;
+				}
 				if(e.key === "?"){
 					toggleHelp();
 				}else if(e.key.toLowerCase() === "s"){
@@ -79949,6 +80142,12 @@ document.addEventListener('click', function(e){
 				text-align: center;
 				transition: transform 0.2s;
 			}
+			.card small{
+				display: block;
+				margin-top: 8px;
+				font-size: 0.7em;
+				color: #777;
+			}
 			.card:hover{
 				transform: scale(1.05);
 				border-color: #007bff;
@@ -80121,6 +80320,7 @@ document.addEventListener('click', function(e){
 						<tr><td>2</td><td>Switch to version II — go to radio buttons view (white)</td></tr>
 						<tr><td>3</td><td>Switch to version III — go to hex radio grid view (white)</td></tr>
 						<tr><td>4</td><td>Switch to version IV — go to 5-level buttons view (white)</td></tr>
+						<tr><td>5</td><td>Switch to version V — go to color wheel view (white)</td></tr>
 						<tr><td>W</td><td>Set color to <b>White</b> (#FFFFFF) in all versions</td></tr>
 						<tr><td>K</td><td>Set color to <b>Black</b> (#000000) in all versions</td></tr>
 						<tr><td>R</td><td>Set color to <b>Red</b> (#FF0000) in all versions</td></tr>
@@ -80142,11 +80342,11 @@ document.addEventListener('click', function(e){
 		</div>
 		<div id="selector-screen">
 			<div class="grid">
-				<div class="card" onclick="showVersion('v1');">I</div>
-				<div class="card" onclick="showVersion('v2');">II</div>
-				<div class="card" onclick="showVersion('v3');">III</div>
-				<div class="card" onclick="showVersion('v4');">IIII</div>
-				<div class="card" onclick="showVersion('v5');">IIIII</div>
+				<div class="card" onclick="showVersion('v1');">I<small>RGB · CMYK sliders</small></div>
+				<div class="card" onclick="showVersion('v2');">II<small>Web-safe radio buttons</small></div>
+				<div class="card" onclick="showVersion('v3');">III<small>16-level hex grid</small></div>
+				<div class="card" onclick="showVersion('v4');">IIII<small>5-level buttons</small></div>
+				<div class="card" onclick="showVersion('v5');">IIIII<small>Color wheel · HSL</small></div>
 			</div>
 		</div>
 		<div id="v1" class="version-container"> <!--EX IRENE-->
@@ -81617,6 +81817,10 @@ document.addEventListener('click', function(e){
 						v5_apply(r, g, b, '');
 					};
 
+					window.v5_shift = function(d){
+						v5_apply(+document.getElementById('v5_r').value + d, +document.getElementById('v5_g').value + d, +document.getElementById('v5_b').value + d, '');
+					};
+
 					window.v5_random = function(){
 						v5_apply(Math.random()*255, Math.random()*255, Math.random()*255, '');
 					};
@@ -81859,12 +82063,14 @@ document.addEventListener('click', function(e){
 						v2_changeBrightness(1);
 						v3_brighterAll();
 						v4_brighter();
+						v5_shift(1);
 						break;
 					case 'arrowleft':
 						v1_changeGray(-1);
 						v2_changeBrightness(-1);
 						v3_darkerAll();
 						v4_darker();
+						v5_shift(-1);
 						break;
 					case '?':
 						var ov = document.getElementById('helpOverlay');
@@ -82019,8 +82225,12 @@ document.addEventListener('click', function(e){
 				width: min(100%, 320px);
 				height: auto;
 			}
-			#dl{
+			.dl-row{
 				margin-top: 14px;
+				display: flex;
+				gap: 8px;
+				justify-content: center;
+				flex-wrap: wrap;
 			}
 		</style>
 	</head>
@@ -82036,7 +82246,10 @@ document.addEventListener('click', function(e){
 			<p id="err" role="alert"></p>
 			<div id="box" hidden>
 				<div id="out"></div>
-				<button id="dl" class="sec" type="button">Scarica SVG</button>
+				<div class="dl-row">
+					<button id="dl" class="sec" type="button">Scarica SVG</button>
+					<button id="dlpng" class="sec" type="button">Scarica PNG</button>
+				</div>
 			</div>
 		</main>
 		<script>
@@ -82473,6 +82686,33 @@ document.addEventListener('click', function(e){
 					a.download = 'qrcode.svg';
 					a.click();
 					setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+				});
+
+				document.getElementById('dlpng').addEventListener('click', () => {
+					if(!svg){
+						return;
+					}
+					const img = new Image();
+					const src = URL.createObjectURL(new Blob([svg], {type: 'image/svg+xml'}));
+					img.onload = () => {
+						const size = 1024;
+						const canvas = document.createElement('canvas');
+						canvas.width = canvas.height = size;
+						const ctx = canvas.getContext('2d');
+						ctx.imageSmoothingEnabled = false;
+						ctx.fillStyle = '#ffffff';
+						ctx.fillRect(0, 0, size, size);
+						ctx.drawImage(img, 0, 0, size, size);
+						URL.revokeObjectURL(src);
+						canvas.toBlob(blob => {
+							const a = document.createElement('a');
+							a.href = URL.createObjectURL(blob);
+							a.download = 'qrcode.png';
+							a.click();
+							setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+						}, 'image/png');
+					};
+					img.src = src;
 				});
 
 				input.focus();

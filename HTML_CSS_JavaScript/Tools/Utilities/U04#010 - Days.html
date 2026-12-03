@@ -978,6 +978,16 @@
 			}
 
 			document.addEventListener("keydown", e => {
+				if(e.target.tagName === "INPUT"){
+					if(e.key === "Enter"){
+						if(e.target.id === "firstDate"){
+							getDayOfTheWeek(true);
+						}else if(e.target.id === "secondDate" || e.target.id === "thirdDate"){
+							getDaysOfDifference(true);
+						}
+					}
+					return;
+				}
 				if(e.key === "?"){
 					toggleHelp();
 				}else if(e.key.toLowerCase() === "s"){

@@ -68,14 +68,17 @@
 					SIZE = Math.max(360, Math.min(900, Math.floor(Math.min(window.innerWidth, window.innerHeight) - 32)));
 					DOT_RADIUS = SIZE*0.075;
 				}else{
-					SIZE = DESKTOP ? 640 : 320;
-					DOT_RADIUS = DESKTOP ? 48 : 24;
+					SIZE = Math.max(260, Math.min(DESKTOP ? 640 : 420, Math.floor(Math.min(window.innerWidth, window.innerHeight) - 24)));
+					DOT_RADIUS = SIZE*0.075;
 				}
 				RADIUS = SIZE*0.40;
 			}
 
 			computeSizes();
-			window.addEventListener('resize', computeSizes);
+			window.addEventListener('resize', () => {
+				computeSizes();
+				updateTime();
+			});
 
 			function drawClockFace(){
 				const svg = document.getElementById("panel");
@@ -85,14 +88,45 @@
 				svg.innerHTML = "";
 				const center = SIZE/2;
 				const currentDate = new Date();
-				const currentHourIdx = (currentDate.getHours() + 11)%12;
+				const hourPos = currentDate.getHours()%12;
+				const monthPos = (currentDate.getMonth() + 1)%12;
+				const sec = currentDate.getSeconds() + currentDate.getMilliseconds()/1000;
+				const ring = document.createElementNS(svgns, "circle");
+				const rr = RADIUS + DOT_RADIUS*1.22, len = 2*Math.PI*rr;
+				ring.setAttribute("cx", center);
+				ring.setAttribute("cy", center);
+				ring.setAttribute("r", rr);
+				ring.setAttribute("fill", "none");
+				ring.setAttribute("stroke", "rgba(255,255,255,.55)");
+				ring.setAttribute("stroke-width", Math.max(2, SIZE*0.006));
+				ring.setAttribute("stroke-linecap", "round");
+				ring.setAttribute("stroke-dasharray", (len*sec/60) + " " + len);
+				ring.setAttribute("transform", "rotate(-90 " + center + " " + center + ")");
+				svg.appendChild(ring);
 				for(let i = 0; i < COLORS.length; i++){
 					let circle = document.createElementNS(svgns, "circle");
-					circle.setAttribute("cx", center + RADIUS*Math.cos((i*30 - 90)*(Math.PI/180)));
-					circle.setAttribute("cy", center + RADIUS*Math.sin((i*30 - 90)*(Math.PI/180)));
-					circle.setAttribute("r", DOT_RADIUS);
+					const cx = center + RADIUS*Math.cos((i*30 - 90)*(Math.PI/180)), cy = center + RADIUS*Math.sin((i*30 - 90)*(Math.PI/180));
+					circle.setAttribute("cx", cx);
+					circle.setAttribute("cy", cy);
+					circle.setAttribute("r", DOT_RADIUS*(i === hourPos ? 1.18 : 1));
 					circle.style.fill = COLORS[(i - 1 + COLORS.length)%(COLORS.length)];
+					if(i === hourPos){
+						circle.style.filter = "drop-shadow(0 0 " + (SIZE*0.025) + "px " + circle.style.fill + ")";
+						circle.setAttribute("stroke", "#fff");
+						circle.setAttribute("stroke-width", Math.max(2, SIZE*0.008));
+					}
 					svg.appendChild(circle);
+					if(i === monthPos){
+						let mr = document.createElementNS(svgns, "circle");
+						mr.setAttribute("cx", cx);
+						mr.setAttribute("cy", cy);
+						mr.setAttribute("r", DOT_RADIUS*(i === hourPos ? 1.42 : 1.25));
+						mr.setAttribute("fill", "none");
+						mr.setAttribute("stroke", "#fff");
+						mr.setAttribute("stroke-width", Math.max(1.5, SIZE*0.005));
+						mr.setAttribute("stroke-dasharray", (SIZE*0.012) + " " + (SIZE*0.01));
+						svg.appendChild(mr);
+					}
 				}
 			}
 
@@ -103,11 +137,12 @@
 				const hourColor = COLORS[(date.getHours() + 11)%12];
 				const day = date.getDate();
 				const minutes = date.getMinutes().toString().padStart(2, '0');
-				const fontSize = IS_TABLET ? (SIZE/20) + "px" : (DESKTOP ? "32px" : "16px");
+				//const fontSize = IS_TABLET ? (SIZE/20) + "px" : (DESKTOP ? "32px" : "16px");
+				const fontSize = (SIZE/20) + "px";
 				counter.style.fontSize = fontSize;
 				counter.innerHTML = `
 					<div style="color: ${monthColor}; display: inline-block; font-size: 3em; font-weight: bold;">${day}</div>
-					<div class="pi-separator" style=" font-size: 3.5em; background: "#fff"; -webkit-background-clip: text; -webkit-text-fill-color: transparent;">π</div>
+					<div class="pi-separator" style="font-size: 3.5em; color: #fff;">π</div>
 					<div style="color: ${hourColor}; display: inline-block; font-size: 3em; font-weight: bold;">${minutes}</div>
 				`;
 				drawClockFace();
