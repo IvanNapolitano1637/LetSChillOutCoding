@@ -5373,11 +5373,11 @@ document.addEventListener('click', function(e){
 						<h1 class="game-title">ARKANOID</h1>
 						<p class="overlay-subtitle">Distruggi tutti i mattoni al neon, raccogli i potenziamenti e supera ogni settore.</p>
 						<div class="legend-grid">
-							<div class="legend-item"><span class="badge" style="background:#38bdf8;">L</span> Allunga la barra</div>
-							<div class="legend-item"><span class="badge" style="background:#f472b6;">M</span> Tre palline</div>
-							<div class="legend-item"><span class="badge" style="background:#ef4444;">S</span> Laser</div>
-							<div class="legend-item"><span class="badge" style="background:#a3e635;">R</span> Pallina lenta</div>
-							<div class="legend-item"><span class="badge" style="background:#fbbf24;">+1</span> Vita extra</div>
+							<div class="legend-item"><span class="badge" style="background:#38bdf8;">E</span> Allunga la barra</div>
+							<div class="legend-item"><span class="badge" style="background:#22d3ee;">D</span> Tre palline</div>
+							<div class="legend-item"><span class="badge" style="background:#ef4444;">L</span> Laser</div>
+							<div class="legend-item"><span class="badge" style="background:#fb923c;">S</span> Pallina lenta</div>
+							<div class="legend-item"><span class="badge" style="background:#cbd5e1;">P</span> Vita extra</div>
 							<div class="legend-item"><span class="badge" style="background:#94a3b8;">#</span> Corazzato / indistruttibile</div>
 						</div>
 						<button id="btn-play" class="arcade-btn">GIOCA</button>
@@ -5586,11 +5586,11 @@ document.addEventListener('click', function(e){
 						'X': {color: '#f59e0b', glow: 'rgba(245, 158, 11, 0.45)', hp: Infinity, pts: 0}
 					};
 					const POWERUP_TYPES = [
-						{type: 'EXPAND', label: 'L', color: '#38bdf8', weight: 26},
-						{type: 'MULTI',  label: 'M', color: '#f472b6', weight: 22},
-						{type: 'LASER',  label: 'S', color: '#ef4444', weight: 22},
-						{type: 'SLOW',   label: 'R', color: '#a3e635', weight: 20},
-						{type: 'LIFE',   label: '+1', color: '#fbbf24', weight: 10}
+						{type: 'EXPAND', label: 'E', color: '#38bdf8', weight: 26},
+						{type: 'MULTI',  label: 'D', color: '#22d3ee', weight: 22},
+						{type: 'LASER',  label: 'L', color: '#ef4444', weight: 22},
+						{type: 'SLOW',   label: 'S', color: '#fb923c', weight: 20},
+						{type: 'LIFE',   label: 'P', color: '#cbd5e1', weight: 10}
 					];
 					let gameState = 'START';
 					let score = 0;
@@ -6814,7 +6814,7 @@ document.addEventListener('click', function(e){
 					<canvas id="game-canvas"></canvas>
 					<div id="overlay-start" class="overlay">
 						<h1 class="game-title">ARKANOID</h1>
-						<p class="overlay-subtitle">Pilota la navicella Vaus attraverso <strong id="rounds-count">51 round</strong> + boss finale contro <strong>DOH</strong>. Nuovi power-up: Fireball, Mega Ball e Shield. Difficoltà progressiva e combo!</p>
+						<p class="overlay-subtitle">Pilota la navicella Vaus attraverso <strong id="rounds-count">50 round</strong> + boss finale contro <strong>DOH</strong>. Nuovi power-up: Fireball, Mega Ball e Shield. Difficoltà progressiva e combo!</p>
 						<div class="legend-grid">
 							<div class="legend-item"><span class="capsule-badge" style="background:#2563eb;">E</span> Expand (Allarga Vaus)</div>
 							<div class="legend-item"><span class="capsule-badge" style="background:#dc2626;">L</span> Laser (Cannoni)</div>
@@ -7932,6 +7932,11 @@ document.addEventListener('click', function(e){
 						if(paddle.hasShield){
 							paddle.hasShield = false;
 							paddle.shieldTimer = 0;
+							bossProjectiles = [];
+							if(balls.length === 0){
+								const baseSpeed = Math.min(440 + (currentLevel - 1)*12, 640);
+								balls = [{x: paddle.x + paddle.width/2, y: paddle.y - 8, radius: 7.5, baseRadius: 7.5, vx: 0, vy: 0, speed: baseSpeed, stuck: true, stickOffset: 0, trail: [], piercing: false, pierceTimer: 0, mega: false}];
+							}
 							sfx.powerUp();
 							triggerShake(4, 0.15);
 							addFloatingText(paddle.x + paddle.width/2, paddle.y - 28, 'SHIELD BROKEN!', '#14b8a6');
@@ -72734,7 +72739,7 @@ document.addEventListener('click', function(e){
 				{number: "045", code: "R02", name_1: "Vincenzo", name_2: "Pac-Man.html", size: "21571", rows: "880"},
 				{number: "046", code: "R03", name_1: "Rocco", name_2: "Space Invaders.html", size: "20802", rows: "741"},
 				{number: "047", code: "R04", name_1: "Stefano", name_2: "Asteroids.html", size: "24573", rows: "849"},
-				{number: "048", code: "R05", name_1: "Lorenzo", name_2: "Arkanoid.html", size: "179768", rows: "5391"},
+				{number: "048", code: "R05", name_1: "Lorenzo", name_2: "Arkanoid.html", size: "180120", rows: "5396"},
 				{number: "049", code: "R06", name_1: "Alfredo", name_2: "Tetris.html", size: "26593", rows: "950"},
 				{number: "050", code: "U08", name_1: "Amedeo", name_2: "Chimica.html", size: "53104", rows: "1439"},
 				{number: "051", code: "L09", name_1: "Gaia", name_2: "Nomi pagine e poco altro.html", size: "12134", rows: "256"},
