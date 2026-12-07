@@ -411,7 +411,7 @@
 						["r...r...r..", ".y.y.y.y.y.", "..g...g...g", ".c.c.c.c.c.", "b...b...b..", ".m.m.m.m.m.", "..w...w...w", ".o.o.o.o.o.", "r...r...r.."],
 						["GSSSSSSSSSG", "GrrrrrrrrrG", "GyyyyyyyyyG", "GgggggggggG", "GcccccccccG", "GbbbbbbbbbG", "GmmmmmmmmmG", "GwwwwwwwwwG", "G.........G"]
 					];
-					const TYPES = {L: ['#e83030', 'LASER'], E: ['#3060f0', 'ALLUNGA'], C: ['#30d050', 'CATTURA'], S: ['#f08020', 'LENTO'], D: ['#20c8e8', 'TRIPLA'], P: ['#dddddd', 'VITA']};
+					const TYPES = {L: ['#e02424', 'LASER'], E: ['#1f3fe0', 'ALLUNGA'], C: ['#1fb83a', 'CATTURA'], S: ['#ff8a00', 'LENTO'], D: ['#22d8f0', 'TRIPLA'], P: ['#808a99', 'VITA']};
 					const K = {l: 0, r: 0, f: 0};
 					let st = 'title', paused = false, score = 0, hi = 0, lives = 3, level = 1, nextLife = 20000;
 					let bricks = [], remain = 0, balls = [], caps = [], bul = [], parts = [];
@@ -838,6 +838,17 @@
 						g.globalAlpha = 1;
 					}
 
+					function ltr(s, x, y, sz){
+						g.font = 'bold ' + sz + 'px "Courier New",Courier,monospace';
+						g.textAlign = 'center';
+						g.lineWidth = 3;
+						g.lineJoin = 'round';
+						g.strokeStyle = 'rgba(0,0,0,.75)';
+						g.strokeText(s, x, y);
+						g.fillStyle = '#fff';
+						g.fillText(s, x, y);
+					}
+
 					function drawBrick(k){
 						const x = k.x + 1, y = k.y + 1, w = BW - 2, h = BH - 2;
 						g.fillStyle = k.ch === 'S' ? '#a8a8b4' : k.ch === 'G' ? '#c8a020' : COL[k.ch][0];
@@ -934,7 +945,7 @@
 							g.strokeStyle = '#fff';
 							g.lineWidth = 1.5;
 							g.stroke();
-							txt(c.t, c.x, c.y + 4.5, 12, 'center', '#fff');
+							ltr(c.t, c.x, c.y + 4.5, 12);
 						}
 						g.fillStyle = '#ff8';
 						for(const b of bul){
@@ -972,13 +983,13 @@
 							}
 							txt('LIV ' + level, GW - 16, GH - 14, 16, 'right', '#9cf');
 							if(pw.slow > 0){
-								txt('LENTO ' + Math.ceil(pw.slow), GW/2, GH - 14, 14, 'center', '#f08020');
+								txt('LENTO ' + Math.ceil(pw.slow), GW/2, GH - 14, 14, 'center', '#ff8a00');
 							}
 							if(pw.laser){
-								txt('LASER', GW/2, GH - 14, 14, 'center', '#e83030');
+								txt('LASER', GW/2, GH - 14, 14, 'center', '#e02424');
 							}
 							if(pw.catch){
-								txt('CATTURA', GW/2, GH - 14, 14, 'center', '#30d050');
+								txt('CATTURA', GW/2, GH - 14, 14, 'center', '#1fb83a');
 							}
 						}
 						if(st === 'play'){
@@ -1013,7 +1024,7 @@
 								g.fillStyle = TYPES[p[0]][0];
 								rr(x - 17, y - 8, 34, 16, 8);
 								g.fill();
-								txt(p[0], x, y + 4.5, 12, 'center', '#fff');
+								ltr(p[0], x, y + 4.5, 12);
 								txt(p[1], x + 26, y + 5, 14, 'left', '#fff', .8);
 							});
 						}
@@ -1540,7 +1551,8 @@
 					border-radius: 4px;
 					font-size: 10px;
 					font-weight: 900;
-					color: #05070e;
+					color: #ffffff;
+					text-shadow: 0 0 2px #000, 0 1px 2px #000;
 					flex-shrink: 0;
 				}
 				.arcade-btn{
@@ -1712,11 +1724,11 @@
 						<h1 class="game-title">ARKANOID</h1>
 						<p class="overlay-subtitle">Distruggi tutti i mattoni al neon, raccogli i potenziamenti e supera ogni settore.</p>
 						<div class="legend-grid">
-							<div class="legend-item"><span class="badge" style="background:#38bdf8;">E</span> Allunga la barra</div>
-							<div class="legend-item"><span class="badge" style="background:#22d3ee;">D</span> Tre palline</div>
-							<div class="legend-item"><span class="badge" style="background:#ef4444;">L</span> Laser</div>
-							<div class="legend-item"><span class="badge" style="background:#fb923c;">S</span> Pallina lenta</div>
-							<div class="legend-item"><span class="badge" style="background:#cbd5e1;">P</span> Vita extra</div>
+							<div class="legend-item"><span class="badge" style="background:#1f3fe0;">E</span> Allunga la barra</div>
+							<div class="legend-item"><span class="badge" style="background:#22d8f0;">D</span> Tre palline</div>
+							<div class="legend-item"><span class="badge" style="background:#e02424;">L</span> Laser</div>
+							<div class="legend-item"><span class="badge" style="background:#ff8a00;">S</span> Pallina lenta</div>
+							<div class="legend-item"><span class="badge" style="background:#808a99;">P</span> Vita extra</div>
 							<div class="legend-item"><span class="badge" style="background:#94a3b8;">#</span> Corazzato / indistruttibile</div>
 						</div>
 						<button id="btn-play" class="arcade-btn">GIOCA</button>
@@ -1925,11 +1937,11 @@
 						'X': {color: '#f59e0b', glow: 'rgba(245, 158, 11, 0.45)', hp: Infinity, pts: 0}
 					};
 					const POWERUP_TYPES = [
-						{type: 'EXPAND', label: 'E', color: '#38bdf8', weight: 26},
-						{type: 'MULTI',  label: 'D', color: '#22d3ee', weight: 22},
-						{type: 'LASER',  label: 'L', color: '#ef4444', weight: 22},
-						{type: 'SLOW',   label: 'S', color: '#fb923c', weight: 20},
-						{type: 'LIFE',   label: 'P', color: '#cbd5e1', weight: 10}
+						{type: 'EXPAND', label: 'E', color: '#1f3fe0', weight: 26},
+						{type: 'MULTI',  label: 'D', color: '#22d8f0', weight: 22},
+						{type: 'LASER',  label: 'L', color: '#e02424', weight: 22},
+						{type: 'SLOW',   label: 'S', color: '#ff8a00', weight: 20},
+						{type: 'LIFE',   label: 'P', color: '#808a99', weight: 10}
 					];
 					let gameState = 'START';
 					let score = 0;
@@ -2613,10 +2625,15 @@
 							drawRoundedRect(pu.x, pu.y, pu.w, pu.h, 9);
 							ctx.fillStyle = pu.color;
 							ctx.fill();
-							ctx.fillStyle = '#05070e';
+							ctx.shadowBlur = 0;
 							ctx.font = '900 12px sans-serif';
 							ctx.textAlign = 'center';
 							ctx.textBaseline = 'middle';
+							ctx.lineWidth = 3;
+							ctx.lineJoin = 'round';
+							ctx.strokeStyle = 'rgba(0, 0, 0, 0.75)';
+							ctx.strokeText(pu.label, pu.x + pu.w/2, pu.y + pu.h/2 + 1);
+							ctx.fillStyle = '#ffffff';
 							ctx.fillText(pu.label, pu.x + pu.w/2, pu.y + pu.h/2 + 1);
 							ctx.restore();
 						}
@@ -3155,16 +3172,16 @@
 						<h1 class="game-title">ARKANOID</h1>
 						<p class="overlay-subtitle">Pilota la navicella Vaus attraverso <strong id="rounds-count">50 round</strong> + boss finale contro <strong>DOH</strong>. Nuovi power-up: Fireball, Mega Ball e Shield. Difficoltà progressiva e combo!</p>
 						<div class="legend-grid">
-							<div class="legend-item"><span class="capsule-badge" style="background:#2563eb;">E</span> Expand (Allarga Vaus)</div>
-							<div class="legend-item"><span class="capsule-badge" style="background:#dc2626;">L</span> Laser (Cannoni)</div>
-							<div class="legend-item"><span class="capsule-badge" style="background:#16a34a;">C</span> Catch (Magnete)</div>
-							<div class="legend-item"><span class="capsule-badge" style="background:#0891b2;">D</span> Disruption (3 Sfere)</div>
-							<div class="legend-item"><span class="capsule-badge" style="background:#ea580c;">S</span> Slow (Rallenta)</div>
-							<div class="legend-item"><span class="capsule-badge" style="background:#c026d3;">B</span> Break (Varco Warp)</div>
-							<div class="legend-item"><span class="capsule-badge" style="background:#64748b;">P</span> Extra Vaus (+1 Vita)</div>
-							<div class="legend-item"><span class="capsule-badge" style="background:#f97316;">F</span> Fireball (Perfora)</div>
-							<div class="legend-item"><span class="capsule-badge" style="background:#a855f7;">M</span> Mega Ball (Sfera Grande)</div>
-							<div class="legend-item"><span class="capsule-badge" style="background:#14b8a6;">H</span> Shield (Scudo 1 colpo)</div>
+							<div class="legend-item"><span class="capsule-badge" style="background:#1f3fe0;">E</span> Expand (Allarga Vaus)</div>
+							<div class="legend-item"><span class="capsule-badge" style="background:#e02424;">L</span> Laser (Cannoni)</div>
+							<div class="legend-item"><span class="capsule-badge" style="background:#1fb83a;">C</span> Catch (Magnete)</div>
+							<div class="legend-item"><span class="capsule-badge" style="background:#22d8f0;">D</span> Disruption (3 Sfere)</div>
+							<div class="legend-item"><span class="capsule-badge" style="background:#ff8a00;">S</span> Slow (Rallenta)</div>
+							<div class="legend-item"><span class="capsule-badge" style="background:#ff3ca8;">B</span> Break (Varco Warp)</div>
+							<div class="legend-item"><span class="capsule-badge" style="background:#808a99;">P</span> Extra Vaus (+1 Vita)</div>
+							<div class="legend-item"><span class="capsule-badge" style="background:#f5d90a;">F</span> Fireball (Perfora)</div>
+							<div class="legend-item"><span class="capsule-badge" style="background:#8e2de2;">M</span> Mega Ball (Sfera Grande)</div>
+							<div class="legend-item"><span class="capsule-badge" style="background:#8b5a2b;">H</span> Shield (Scudo 1 colpo)</div>
 							<div class="legend-item"><span class="capsule-badge" style="background:#b45309; border: 1px solid #f59e0b;">X</span> Oro Indistruttibile</div>
 						</div>
 						<div class="round-picker">
@@ -3592,16 +3609,16 @@
 						'X': {color: '#b45309', dark: '#451a03', light: '#f59e0b', hp: Infinity, pts: 0, isGold: true}
 					};
 					const CAPSULE_TYPES = [
-						{type: 'EXPAND',  label: 'E', color: '#2563eb', light: '#60a5fa', weight: 20},
-						{type: 'LASER',   label: 'L', color: '#dc2626', light: '#f87171', weight: 18},
-						{type: 'CATCH',   label: 'C', color: '#16a34a', light: '#4ade80', weight: 16},
-						{type: 'DISRUPT', label: 'D', color: '#0891b2', light: '#22d3ee', weight: 14},
-						{type: 'SLOW',    label: 'S', color: '#ea580c', light: '#fb923c', weight: 10},
-						{type: 'FIRE',    label: 'F', color: '#f97316', light: '#fdba74', weight: 9},
-						{type: 'MEGA',    label: 'M', color: '#a855f7', light: '#d8b4fe', weight: 8},
-						{type: 'SHIELD',  label: 'H', color: '#14b8a6', light: '#5eead4', weight: 6},
-						{type: 'BREAK',   label: 'B', color: '#c026d3', light: '#e879f9', weight: 4},
-						{type: 'PLAYER',  label: 'P', color: '#64748b', light: '#cbd5e1', weight: 3}
+						{type: 'EXPAND',  label: 'E', color: '#1f3fe0', light: '#6a86ff', weight: 20},
+						{type: 'LASER',   label: 'L', color: '#e02424', light: '#ff8080', weight: 18},
+						{type: 'CATCH',   label: 'C', color: '#1fb83a', light: '#6ee88a', weight: 16},
+						{type: 'DISRUPT', label: 'D', color: '#22d8f0', light: '#a0f4ff', weight: 14},
+						{type: 'SLOW',    label: 'S', color: '#ff8a00', light: '#ffc060', weight: 10},
+						{type: 'FIRE',    label: 'F', color: '#f5d90a', light: '#fff07a', weight: 9},
+						{type: 'MEGA',    label: 'M', color: '#8e2de2', light: '#c48cf5', weight: 8},
+						{type: 'SHIELD',  label: 'H', color: '#8b5a2b', light: '#c08850', weight: 6},
+						{type: 'BREAK',   label: 'B', color: '#ff3ca8', light: '#ff9ad0', weight: 4},
+						{type: 'PLAYER',  label: 'P', color: '#808a99', light: '#c4cad4', weight: 3}
 					];
 					const BG_THEMES = [
 						{base: '#060c24', line: '#102359', accent: '#1d4ed8'},
@@ -5121,10 +5138,14 @@
 							ctx.strokeStyle = '#ffffff';
 							ctx.lineWidth = 1;
 							ctx.stroke();
-							ctx.fillStyle = '#ffffff';
 							ctx.font = '900 12px monospace';
 							ctx.textAlign = 'center';
 							ctx.textBaseline = 'middle';
+							ctx.lineWidth = 3;
+							ctx.lineJoin = 'round';
+							ctx.strokeStyle = 'rgba(0, 0, 0, 0.75)';
+							ctx.strokeText(cap.label, cap.x + cap.w/2, cap.y + cap.h/2 + 0.5);
+							ctx.fillStyle = '#ffffff';
 							ctx.fillText(cap.label, cap.x + cap.w/2, cap.y + cap.h/2 + 0.5);
 							ctx.restore();
 						}
