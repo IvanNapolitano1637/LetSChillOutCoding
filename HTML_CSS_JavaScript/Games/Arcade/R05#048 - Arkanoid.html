@@ -411,7 +411,7 @@
 						["r...r...r..", ".y.y.y.y.y.", "..g...g...g", ".c.c.c.c.c.", "b...b...b..", ".m.m.m.m.m.", "..w...w...w", ".o.o.o.o.o.", "r...r...r.."],
 						["GSSSSSSSSSG", "GrrrrrrrrrG", "GyyyyyyyyyG", "GgggggggggG", "GcccccccccG", "GbbbbbbbbbG", "GmmmmmmmmmG", "GwwwwwwwwwG", "G.........G"]
 					];
-					const TYPES = {L: ['#e02424', 'LASER'], E: ['#1f3fe0', 'ALLUNGA'], C: ['#1fb83a', 'CATTURA'], S: ['#ff8a00', 'LENTO'], D: ['#22d8f0', 'TRIPLA'], P: ['#808a99', 'VITA']};
+					const TYPES = {L: ['#e02424', 'LASER'], E: ['#1f3fe0', 'ALLUNGA'], C: ['#1fb83a', 'CATTURA'], S: ['#f5d90a', 'LENTO'], D: ['#22d8f0', 'TRIPLA'], P: ['#808a99', 'VITA']};
 					const K = {l: 0, r: 0, f: 0};
 					let st = 'title', paused = false, score = 0, hi = 0, lives = 3, level = 1, nextLife = 20000;
 					let bricks = [], remain = 0, balls = [], caps = [], bul = [], parts = [];
@@ -983,7 +983,7 @@
 							}
 							txt('LIV ' + level, GW - 16, GH - 14, 16, 'right', '#9cf');
 							if(pw.slow > 0){
-								txt('LENTO ' + Math.ceil(pw.slow), GW/2, GH - 14, 14, 'center', '#ff8a00');
+								txt('LENTO ' + Math.ceil(pw.slow), GW/2, GH - 14, 14, 'center', '#f5d90a');
 							}
 							if(pw.laser){
 								txt('LASER', GW/2, GH - 14, 14, 'center', '#e02424');
@@ -1727,7 +1727,7 @@
 							<div class="legend-item"><span class="badge" style="background:#1f3fe0;">E</span> Allunga la barra</div>
 							<div class="legend-item"><span class="badge" style="background:#22d8f0;">D</span> Tre palline</div>
 							<div class="legend-item"><span class="badge" style="background:#e02424;">L</span> Laser</div>
-							<div class="legend-item"><span class="badge" style="background:#ff8a00;">S</span> Pallina lenta</div>
+							<div class="legend-item"><span class="badge" style="background:#f5d90a;">S</span> Pallina lenta</div>
 							<div class="legend-item"><span class="badge" style="background:#808a99;">P</span> Vita extra</div>
 							<div class="legend-item"><span class="badge" style="background:#94a3b8;">#</span> Corazzato / indistruttibile</div>
 						</div>
@@ -1940,7 +1940,7 @@
 						{type: 'EXPAND', label: 'E', color: '#1f3fe0', weight: 26},
 						{type: 'MULTI',  label: 'D', color: '#22d8f0', weight: 22},
 						{type: 'LASER',  label: 'L', color: '#e02424', weight: 22},
-						{type: 'SLOW',   label: 'S', color: '#ff8a00', weight: 20},
+						{type: 'SLOW',   label: 'S', color: '#f5d90a', weight: 20},
 						{type: 'LIFE',   label: 'P', color: '#808a99', weight: 10}
 					];
 					let gameState = 'START';
@@ -3176,10 +3176,10 @@
 							<div class="legend-item"><span class="capsule-badge" style="background:#e02424;">L</span> Laser (Cannoni)</div>
 							<div class="legend-item"><span class="capsule-badge" style="background:#1fb83a;">C</span> Catch (Magnete)</div>
 							<div class="legend-item"><span class="capsule-badge" style="background:#22d8f0;">D</span> Disruption (3 Sfere)</div>
-							<div class="legend-item"><span class="capsule-badge" style="background:#ff8a00;">S</span> Slow (Rallenta)</div>
+							<div class="legend-item"><span class="capsule-badge" style="background:#f5d90a;">S</span> Slow (Rallenta)</div>
 							<div class="legend-item"><span class="capsule-badge" style="background:#ff3ca8;">B</span> Break (Varco Warp)</div>
 							<div class="legend-item"><span class="capsule-badge" style="background:#808a99;">P</span> Extra Vaus (+1 Vita)</div>
-							<div class="legend-item"><span class="capsule-badge" style="background:#f5d90a;">F</span> Fireball (Perfora)</div>
+							<div class="legend-item"><span class="capsule-badge" style="background:#ff8a00;">F</span> Fireball (Perfora)</div>
 							<div class="legend-item"><span class="capsule-badge" style="background:#8e2de2;">M</span> Mega Ball (Sfera Grande)</div>
 							<div class="legend-item"><span class="capsule-badge" style="background:#8b5a2b;">H</span> Shield (Scudo 1 colpo)</div>
 							<div class="legend-item"><span class="capsule-badge" style="background:#b45309; border: 1px solid #f59e0b;">X</span> Oro Indistruttibile</div>
@@ -3613,8 +3613,8 @@
 						{type: 'LASER',   label: 'L', color: '#e02424', light: '#ff8080', weight: 18},
 						{type: 'CATCH',   label: 'C', color: '#1fb83a', light: '#6ee88a', weight: 16},
 						{type: 'DISRUPT', label: 'D', color: '#22d8f0', light: '#a0f4ff', weight: 14},
-						{type: 'SLOW',    label: 'S', color: '#ff8a00', light: '#ffc060', weight: 10},
-						{type: 'FIRE',    label: 'F', color: '#f5d90a', light: '#fff07a', weight: 9},
+						{type: 'SLOW',    label: 'S', color: '#f5d90a', light: '#fff07a', weight: 10},
+						{type: 'FIRE',    label: 'F', color: '#ff8a00', light: '#ffc060', weight: 9},
 						{type: 'MEGA',    label: 'M', color: '#8e2de2', light: '#c48cf5', weight: 8},
 						{type: 'SHIELD',  label: 'H', color: '#8b5a2b', light: '#c08850', weight: 6},
 						{type: 'BREAK',   label: 'B', color: '#ff3ca8', light: '#ff9ad0', weight: 4},
