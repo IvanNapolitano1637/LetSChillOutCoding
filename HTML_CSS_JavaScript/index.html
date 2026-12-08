@@ -3787,6 +3787,197 @@ document.addEventListener('click', function(e){
 				display: block;
 				background: #000;
 			}
+			.guide-btn{
+				display: block;
+				margin: 20px auto 0;
+				padding: 12px 26px;
+				border: 1px solid #2b3570;
+				border-radius: 12px;
+				background: rgba(20, 26, 66, 0.7);
+				color: #fde68a;
+				font: inherit;
+				font-weight: 700;
+				letter-spacing: 0.06em;
+				cursor: pointer;
+				transition: border-color .15s, background .15s;
+			}
+			.guide-btn:hover, .guide-btn:focus-visible{
+				border-color: #7dd3fc;
+				background: rgba(32, 42, 100, 0.85);
+				outline: none;
+			}
+			#guide{
+				position: fixed;
+				inset: 0;
+				z-index: 20;
+				overflow-y: auto;
+				-webkit-overflow-scrolling: touch;
+				background: radial-gradient(ellipse at 50% 0%, #1a2150 0%, #05060f 70%);
+				background-attachment: fixed;
+				padding: 0 calc(14px + env(safe-area-inset-right, 0px)) calc(28px + env(safe-area-inset-bottom, 0px)) calc(14px + env(safe-area-inset-left, 0px));
+			}
+			#guide.hidden{
+				display: none;
+			}
+			.g-inner{
+				width: 100%;
+				max-width: 900px;
+				margin: 0 auto;
+				color: #d6dcf5;
+				font-size: 15px;
+				line-height: 1.55;
+			}
+			.g-top{
+				position: sticky;
+				top: 0;
+				z-index: 2;
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				justify-content: space-between;
+				gap: 8px 12px;
+				padding: calc(10px + env(safe-area-inset-top, 0px)) 0 10px;
+				background: rgba(8, 10, 28, 0.94);
+				border-bottom: 1px solid #2b3570;
+				backdrop-filter: blur(6px);
+				-webkit-backdrop-filter: blur(6px);
+			}
+			.g-top h1{
+				margin: 0;
+				font-size: clamp(20px, 5vw, 28px);
+				letter-spacing: 0.1em;
+			}
+			.g-close{
+				padding: 8px 14px;
+				border: 1px solid #475299;
+				border-radius: 9px;
+				background: rgba(32, 42, 100, 0.85);
+				color: #fff;
+				font: inherit;
+				font-weight: 700;
+				cursor: pointer;
+			}
+			.g-close:hover, .g-close:focus-visible{
+				border-color: #7dd3fc;
+				outline: none;
+			}
+			.g-nav{
+				display: flex;
+				flex-wrap: wrap;
+				gap: 6px;
+				width: 100%;
+			}
+			.g-nav button{
+				padding: 5px 11px;
+				border: 1px solid #2b3570;
+				border-radius: 999px;
+				background: rgba(20, 26, 66, 0.8);
+				color: #b4bee8;
+				font: inherit;
+				font-size: 13px;
+				cursor: pointer;
+			}
+			.g-nav button:hover, .g-nav button:focus-visible{
+				border-color: #7dd3fc;
+				color: #fff;
+				outline: none;
+			}
+			.g-inner h2{
+				margin: 30px 0 10px;
+				padding-bottom: 6px;
+				border-bottom: 1px solid #2b3570;
+				color: #7dd3fc;
+				font-size: 22px;
+				scroll-margin-top: 120px;
+			}
+			.g-inner h3{
+				margin: 18px 0 6px;
+				color: #fde68a;
+				font-size: 16px;
+			}
+			.g-inner p{
+				margin: 8px 0;
+			}
+			.g-inner ul{
+				margin: 8px 0;
+				padding-left: 22px;
+			}
+			.g-inner li{
+				margin: 3px 0;
+			}
+			.g-inner strong{
+				color: #fff;
+			}
+			.tw{
+				overflow-x: auto;
+				-webkit-overflow-scrolling: touch;
+				margin: 10px 0;
+				border: 1px solid #2b3570;
+				border-radius: 10px;
+			}
+			.tw table{
+				width: 100%;
+				border-collapse: collapse;
+				font-size: 14px;
+			}
+			.tw th, .tw td{
+				padding: 7px 10px;
+				border-bottom: 1px solid #222a5c;
+				text-align: left;
+				vertical-align: top;
+			}
+			.tw th{
+				background: rgba(32, 42, 100, 0.9);
+				color: #fff;
+				white-space: nowrap;
+			}
+			.tw tr:nth-child(even) td{
+				background: rgba(20, 26, 66, 0.45);
+			}
+			.tw tr:last-child td{
+				border-bottom: 0;
+			}
+			.tw.wide table{
+				min-width: 640px;
+			}
+			.cap{
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				min-width: 30px;
+				height: 17px;
+				padding: 0 4px;
+				margin-right: 4px;
+				border: 1px solid #fff;
+				border-radius: 9px;
+				color: #fff;
+				font: bold 11px "Courier New", Courier, monospace;
+				text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+				vertical-align: middle;
+			}
+			.sw{
+				display: inline-block;
+				width: 12px;
+				height: 12px;
+				margin-right: 5px;
+				border-radius: 3px;
+				vertical-align: -1px;
+			}
+			.g-foot{
+				margin-top: 30px;
+				text-align: center;
+			}
+			@media (max-width: 520px){
+				.g-inner{
+					font-size: 14px;
+				}
+				.tw table{
+					font-size: 13px;
+				}
+				.tw th, .tw td{
+					padding: 6px 8px;
+				}
+			}
 		</style>
 	</head>
 	<body>
@@ -3811,6 +4002,7 @@ document.addEventListener('click', function(e){
 						<span class="play">GIOCA &#9654;</span>
 					</button>
 				</div>
+				<button class="guide-btn" id="guideBtn">&#9432; GUIDA ALLE TRE VERSIONI</button>
 				<p class="hint">
 					PC: mouse o frecce &bull; spazio per lanciare &bull; P / Esc pausa<br>
 					Smartphone e tablet: trascina il dito per muovere, tocca per lanciare<br>
@@ -3819,6 +4011,167 @@ document.addEventListener('click', function(e){
 			</div>
 		</div>
 		<div id="stage" class="hidden"></div>
+		<div id="guide" class="hidden" role="dialog" aria-modal="true" aria-labelledby="g-title">
+			<div class="g-inner">
+				<div class="g-top">
+					<h1 id="g-title">GUIDA</h1>
+					<button class="g-close" id="guideClose">&#10005; Chiudi</button>
+					<nav class="g-nav">
+						<button data-go="g-panoramica">Panoramica</button>
+						<button data-go="g-classico">Classico</button>
+						<button data-go="g-neon">Neon</button>
+						<button data-go="g-arcade">Arcade</button>
+						<button data-go="g-differenze">Differenze</button>
+					</nav>
+				</div>
+
+				<h2 id="g-panoramica">Panoramica</h2>
+				<p>Il menu apre tre giochi indipendenti: Classico, Neon e Arcade. Ognuno ha regole, aiuti e record propri. In tutti si muove una barra in basso per far rimbalzare la pallina e distruggere i mattoncini; quando l'ultima pallina cade si perde una vita. Il pulsante con le tre righe (&#9776;), dentro ogni gioco, riporta al menu.</p>
+				<p>Le capsule degli aiuti usano <strong>le stesse lettere e gli stessi colori in tutte e tre le versioni</strong>:</p>
+				<div class="tw">
+					<table>
+						<tr><th>Lettera</th><th>Aiuto</th><th>Colore</th><th>Presente in</th></tr>
+						<tr><td><span class="cap" style="background:#1f3fe0;">E</span></td><td>Allunga la barra</td><td><span class="sw" style="background:#1f3fe0;"></span>blu</td><td>tutte</td></tr>
+						<tr><td><span class="cap" style="background:#e02424;">L</span></td><td>Laser</td><td><span class="sw" style="background:#e02424;"></span>rosso</td><td>tutte</td></tr>
+						<tr><td><span class="cap" style="background:#1fb83a;">C</span></td><td>Cattura</td><td><span class="sw" style="background:#1fb83a;"></span>verde</td><td>Classico, Arcade</td></tr>
+						<tr><td><span class="cap" style="background:#22d8f0;">D</span></td><td>Tre palline</td><td><span class="sw" style="background:#22d8f0;"></span>azzurro</td><td>tutte</td></tr>
+						<tr><td><span class="cap" style="background:#f5d90a;">S</span></td><td>Rallenta la pallina</td><td><span class="sw" style="background:#f5d90a;"></span>giallo</td><td>tutte</td></tr>
+						<tr><td><span class="cap" style="background:#808a99;">P</span></td><td>Vita extra</td><td><span class="sw" style="background:#808a99;"></span>grigio</td><td>tutte</td></tr>
+						<tr><td><span class="cap" style="background:#ff8a00;">F</span></td><td>Fireball</td><td><span class="sw" style="background:#ff8a00;"></span>arancio</td><td>Arcade</td></tr>
+						<tr><td><span class="cap" style="background:#8e2de2;">M</span></td><td>Mega Ball</td><td><span class="sw" style="background:#8e2de2;"></span>viola</td><td>Arcade</td></tr>
+						<tr><td><span class="cap" style="background:#8b5a2b;">H</span></td><td>Shield</td><td><span class="sw" style="background:#8b5a2b;"></span>marrone</td><td>Arcade</td></tr>
+						<tr><td><span class="cap" style="background:#ff3ca8;">B</span></td><td>Break (varco)</td><td><span class="sw" style="background:#ff3ca8;"></span>rosa</td><td>Arcade</td></tr>
+					</table>
+				</div>
+				<p>La lettera sulla capsula è bianca con un bordo scuro, così resta leggibile anche sui colori chiari (azzurro, giallo, grigio).</p>
+				<h3>Comandi</h3>
+				<ul>
+					<li>PC: mouse o frecce per muovere; spazio o click per lanciare la pallina e sparare col laser; P o Esc per la pausa.</li>
+					<li>Smartphone e tablet, Classico: slider in basso per la barra e pulsante per lanciare e sparare.</li>
+					<li>Smartphone e tablet, Neon e Arcade: trascini il dito sullo schermo e tocchi per lanciare e sparare.</li>
+				</ul>
+
+				<h2 id="g-classico">Classico</h2>
+				<p>La versione compatta in stile anni '80: 33 livelli, 6 aiuti, e quasi tutti durano fino alla perdita della vita.</p>
+				<ul>
+					<li><strong>Livelli:</strong> 33 schemi; dopo il 33° ricominciano dal primo, più veloci e con l'argento più resistente.</li>
+					<li><strong>Mattoni:</strong> colorati (1 colpo, da 50 a 120 punti); d'argento (2 colpi, uno in più ogni 8 livelli, valgono 50 × il livello); d'oro (indistruttibili, non servono per finire il livello).</li>
+					<li><strong>Velocità:</strong> la pallina parte più veloce a ogni livello e accelera man mano che colpisci mattoni.</li>
+					<li><strong>Vite:</strong> 3 all'inizio, massimo 9; una in più a 20.000 punti, a 60.000 e poi ogni 60.000.</li>
+				</ul>
+				<p><strong>Aiuti.</strong> Ogni mattone distrutto ha il 17% di probabilità di lasciare una capsula; prenderla vale 100 punti. Possono cadere più capsule insieme.</p>
+				<div class="tw wide">
+					<table>
+						<tr><th>Capsula</th><th>Effetto</th><th>Durata</th><th>Probabilità</th></tr>
+						<tr><td><span class="cap" style="background:#1f3fe0;">E</span> Allunga</td><td>barra da 80 a 120</td><td>fino alla perdita della vita o alla fine del livello</td><td>20%</td></tr>
+						<tr><td><span class="cap" style="background:#e02424;">L</span> Laser</td><td>due cannoni; tenendo premuto spara circa 3,5 colpi al secondo, massimo 8 in volo</td><td>fino alla perdita della vita o alla fine del livello</td><td>20%</td></tr>
+						<tr><td><span class="cap" style="background:#1fb83a;">C</span> Cattura</td><td>la pallina si attacca alla barra e la rilanci quando vuoi; l'angolo dipende da dove l'hai presa</td><td>fino alla perdita della vita o alla fine del livello</td><td>20%</td></tr>
+						<tr><td><span class="cap" style="background:#22d8f0;">D</span> Tre palline</td><td>due palline in più, inclinate di circa 23°; massimo circa 7</td><td>finché restano in campo</td><td>20%</td></tr>
+						<tr><td><span class="cap" style="background:#f5d90a;">S</span> Lento</td><td>pallina al 72% della velocità, con conto alla rovescia</td><td>12 secondi (una nuova capsula riparte da 12, non si somma)</td><td>10%</td></tr>
+						<tr><td><span class="cap" style="background:#808a99;">P</span> Vita</td><td>+1 vita</td><td>immediata</td><td>10%</td></tr>
+					</table>
+				</div>
+				<h3>Come interagiscono</h3>
+				<ul>
+					<li>Laser e Cattura si escludono: prendere l'uno toglie l'altro.</li>
+					<li>Laser e Allunga si escludono: il laser riporta la barra a 80, l'allunga spegne il laser.</li>
+					<li>L'Allunga toglie la Cattura; se invece prendi la Cattura dopo l'Allunga, li tieni tutti e due.</li>
+					<li>Lento, Tre palline e Vita si sommano a tutto e non tolgono niente.</li>
+					<li>Con la Cattura attiva anche le palline extra si attaccano alla barra.</li>
+					<li>Perdendo una vita o finendo il livello tutti gli aiuti si azzerano e le capsule in caduta spariscono.</li>
+				</ul>
+
+				<h2 id="g-neon">Neon</h2>
+				<p>La versione in stile neon: 30 livelli, 5 aiuti che si sommano tutti fra loro, e barra lunga e laser che durano a tempo.</p>
+				<ul>
+					<li><strong>Livelli:</strong> 30 schemi; dopo il 30° ricominciano e ogni giro aggiunge un colpo a tutti i mattoni distruttibili.</li>
+					<li><strong>Mattoni:</strong> colorati (6 colori, 1 colpo, da 50 a 100 punti); corazzati (2 colpi, 180 punti); pesanti (3 colpi, 300 punti); indistruttibili.</li>
+					<li><strong>Velocità:</strong> la pallina parte più veloce a ogni livello e accelera un po' a ogni rimbalzo sulla barra.</li>
+					<li><strong>Vite:</strong> 3 all'inizio, massimo 5; non se ne guadagnano col punteggio.</li>
+					<li><strong>Fine livello:</strong> bonus di 500 × il numero del livello.</li>
+				</ul>
+				<p><strong>Aiuti.</strong> Ogni mattone distrutto ha il 26% di probabilità di lasciare una capsula; prenderla vale 150 punti. Possono cadere più capsule insieme.</p>
+				<div class="tw wide">
+					<table>
+						<tr><th>Capsula</th><th>Effetto</th><th>Durata</th><th>Probabilità</th></tr>
+						<tr><td><span class="cap" style="background:#1f3fe0;">E</span> Allunga</td><td>barra da 104 a 156</td><td>14 secondi (una nuova capsula riparte da 14)</td><td>26%</td></tr>
+						<tr><td><span class="cap" style="background:#22d8f0;">D</span> Tre palline</td><td>due palline in più, inclinate di circa 26°; massimo circa 9</td><td>finché restano in campo</td><td>22%</td></tr>
+						<tr><td><span class="cap" style="background:#e02424;">L</span> Laser</td><td>spara da solo due colpi ogni 0,34 secondi, senza premere niente, quando la pallina è in movimento</td><td>11 secondi</td><td>22%</td></tr>
+						<tr><td><span class="cap" style="background:#f5d90a;">S</span> Lento</td><td>ogni pallina rallenta del 22% (minimo 330)</td><td>finché la pallina riprende velocità rimbalzando sulla barra, o fino alla perdita della vita</td><td>20%</td></tr>
+						<tr><td><span class="cap" style="background:#808a99;">P</span> Vita</td><td>+1 vita</td><td>immediata</td><td>10%</td></tr>
+					</table>
+				</div>
+				<h3>Come interagiscono</h3>
+				<ul>
+					<li>Nessun aiuto ne cancella un altro: barra lunga, laser, palline multiple e rallentamento si sommano liberamente.</li>
+					<li>Il laser spara dai bordi della barra anche quando è allungata.</li>
+					<li>Non esiste la Cattura.</li>
+					<li>Perdendo una vita si annullano barra lunga, laser e rallentamento; le capsule già in caduta restano prendibili.</li>
+				</ul>
+
+				<h2 id="g-arcade">Arcade</h2>
+				<p>La versione più completa: 50 round con un nome, il boss finale DOH, nemici, combo e 10 aiuti.</p>
+				<ul>
+					<li><strong>Round:</strong> 50 schemi con un nome (The Wall, Pyramid, Invader…) più il round 51 contro DOH. Dal menu si sceglie il round di partenza; battuto DOH compare la schermata di vittoria.</li>
+					<li><strong>Mattoni:</strong> colorati (1 colpo, da 50 a 120 punti); d'argento (2 colpi, uno in più ogni 5 round fino a +3, valgono 50 × il round); d'oro (indistruttibili).</li>
+					<li><strong>Velocità:</strong> la pallina parte più veloce a ogni round e accelera a ogni rimbalzo sulla barra.</li>
+					<li><strong>Vite:</strong> 3 all'inizio, massimo 6; una in più a 20.000 punti e poi ogni 40.000.</li>
+					<li><strong>Fine round:</strong> bonus di 1.000 × il numero del round.</li>
+					<li><strong>Nemici:</strong> escono da due botole in alto ogni 3–8 secondi, massimo 3 (4 dal round 12). Non tolgono vite; si distruggono con la pallina (che viene deviata a caso), col laser o toccandoli con la barra, e valgono 100 punti.</li>
+					<li><strong>Combo:</strong> mattoni distrutti a meno di 1,6 secondi l'uno dall'altro valgono 25 punti in più a ogni passo, fino a +200; dalla quarta compare la scritta COMBO.</li>
+					<li><strong>DOH:</strong> 28 punti di energia, ogni colpo di pallina ne toglie 1 (+500 punti). Spara palle di fuoco mirate alla barra ogni 2,15 secondi; sotto metà energia ne spara tre a ventaglio ogni 1,55 secondi. Se una ti colpisce perdi una vita. Distruggerlo vale 50.000 punti. In questo round non cadono capsule.</li>
+				</ul>
+				<p><strong>Aiuti.</strong> Ogni mattone distrutto ha il 24% di probabilità di lasciare una capsula, ma ne cade una sola alla volta. Prenderla vale 1.000 punti.</p>
+				<div class="tw wide">
+					<table>
+						<tr><th>Capsula</th><th>Effetto</th><th>Durata</th><th>Probabilità</th></tr>
+						<tr><td><span class="cap" style="background:#1f3fe0;">E</span> Expand</td><td>barra da 94 a 142</td><td>fino alla perdita della vita o alla fine del round</td><td>18,5%</td></tr>
+						<tr><td><span class="cap" style="background:#e02424;">L</span> Laser</td><td>due cannoni; tenendo premuto spara un colpo ogni 0,28 secondi; colpisce mattoni e nemici, non DOH</td><td>fino alla perdita della vita o alla fine del round</td><td>16,7%</td></tr>
+						<tr><td><span class="cap" style="background:#1fb83a;">C</span> Catch</td><td>la pallina si attacca alla barra e la rilanci quando vuoi</td><td>fino alla perdita della vita o alla fine del round</td><td>14,8%</td></tr>
+						<tr><td><span class="cap" style="background:#22d8f0;">D</span> Disruption</td><td>la pallina si divide in tre (massimo 6)</td><td>finché restano in campo</td><td>13%</td></tr>
+						<tr><td><span class="cap" style="background:#f5d90a;">S</span> Slow</td><td>ogni pallina rallenta del 24% (minimo 330)</td><td>finché la pallina riprende velocità rimbalzando sulla barra</td><td>9,3%</td></tr>
+						<tr><td><span class="cap" style="background:#ff8a00;">F</span> Fireball</td><td>la pallina attraversa i mattoni distruggendoli; rimbalza solo sull'oro</td><td>9 secondi</td><td>8,3%</td></tr>
+						<tr><td><span class="cap" style="background:#8e2de2;">M</span> Mega Ball</td><td>pallina più grande (raggio da 7,5 a 12), più facile da prendere</td><td>fino alla perdita della vita</td><td>7,4%</td></tr>
+						<tr><td><span class="cap" style="background:#8b5a2b;">H</span> Shield</td><td>para una perdita di vita: se cadono tutte le palline arriva una pallina nuova sulla barra; se ti colpisce un proiettile di DOH il colpo viene assorbito. In entrambi i casi gli altri aiuti restano</td><td>12 secondi, oppure fino al primo colpo parato</td><td>5,6%</td></tr>
+						<tr><td><span class="cap" style="background:#ff3ca8;">B</span> Break</td><td>apre un varco nella parete destra: se ci entri con la barra finisci subito il round con 10.000 punti</td><td>fino alla fine del round, anche se perdi una vita</td><td>3,7%</td></tr>
+						<tr><td><span class="cap" style="background:#808a99;">P</span> Extra Vaus</td><td>+1 vita</td><td>immediata</td><td>2,8%</td></tr>
+					</table>
+				</div>
+				<h3>Come interagiscono</h3>
+				<ul>
+					<li>Expand, Laser, Catch e Disruption si escludono a vicenda, come nell'originale: ognuno toglie gli altri tre e riporta la barra alla misura normale (solo Expand la allunga).</li>
+					<li>Expand, Laser e Disruption sganciano le palline attaccate dal Catch.</li>
+					<li>Slow, Fireball, Mega Ball, Shield e Break si sommano a tutto.</li>
+					<li>Le palline create dalla Disruption ereditano Fireball e Mega Ball: una Mega Ball infuocata che si divide dà tre Mega Ball infuocate.</li>
+					<li>Fireball e Mega Ball valgono solo per le palline in campo nel momento in cui prendi la capsula.</li>
+					<li>Perdendo una vita si azzerano barra lunga, laser, catch e scudo; la nuova pallina è normale, le capsule in caduta spariscono e la combo si azzera. Il varco del Break resta aperto.</li>
+				</ul>
+
+				<h2 id="g-differenze">Differenze fra le tre versioni</h2>
+				<p>Il Classico è il più semplice, il Neon il più permissivo (nessun aiuto ne toglie un altro), l'Arcade il più ricco e il più fedele all'originale.</p>
+				<div class="tw wide">
+					<table>
+						<tr><th></th><th>Classico</th><th>Neon</th><th>Arcade</th></tr>
+						<tr><td><strong>Livelli</strong></td><td>33, poi ripete</td><td>30, poi ripete (più resistenti)</td><td>50 + boss DOH, round di partenza a scelta</td></tr>
+						<tr><td><strong>Tipi di aiuti</strong></td><td>6</td><td>5</td><td>10</td></tr>
+						<tr><td><strong>Durata degli aiuti</strong></td><td>quasi tutti fino alla perdita della vita; Lento 12 s</td><td>Allunga 14 s, Laser 11 s</td><td>quasi tutti fino alla perdita della vita; Fireball 9 s, Shield 12 s</td></tr>
+						<tr><td><strong>Aiuti che si escludono</strong></td><td>Laser e Cattura, Laser e Allunga; Allunga toglie Cattura</td><td>nessuno</td><td>Expand, Laser, Catch e Disruption fra loro</td></tr>
+						<tr><td><strong>Laser</strong></td><td>a comando, tenendo premuto</td><td>automatico</td><td>a comando, tenendo premuto</td></tr>
+						<tr><td><strong>Cattura</strong></td><td>sì</td><td>no</td><td>sì</td></tr>
+						<tr><td><strong>Capsule in caduta</strong></td><td>anche più di una</td><td>anche più di una</td><td>una alla volta</td></tr>
+						<tr><td><strong>Punti per capsula</strong></td><td>100</td><td>150</td><td>1.000</td></tr>
+						<tr><td><strong>Vite massime</strong></td><td>9</td><td>5</td><td>6</td></tr>
+						<tr><td><strong>Vite col punteggio</strong></td><td>20.000, 60.000, poi ogni 60.000</td><td>no</td><td>20.000, poi ogni 40.000</td></tr>
+						<tr><td><strong>Extra</strong></td><td>—</td><td>bonus di fine livello</td><td>bonus di fine round, nemici, combo, varco warp, boss finale</td></tr>
+						<tr><td><strong>Grafica</strong></td><td>mattoncini in stile anni '80</td><td>neon luminoso con stelle</td><td>cornice metallica, navicella Vaus, sfondi a esagoni</td></tr>
+						<tr><td><strong>Smartphone</strong></td><td>slider in basso e pulsante</td><td>trascini sullo schermo</td><td>trascini sullo schermo</td></tr>
+					</table>
+				</div>
+				<div class="g-foot">
+					<button class="g-close" id="guideBack">&#9664; Torna al menu</button>
+				</div>
+			</div>
+		</div>
 		<template id="t0">
 			<style>
 				html, body{
@@ -9051,6 +9404,40 @@ document.addEventListener('click', function(e){
 					stage.classList.add('hidden');
 					menu.classList.remove('hidden');
 				}
+
+				const guide = document.getElementById('guide');
+
+				function openGuide(){
+					guide.classList.remove('hidden');
+					guide.scrollTop = 0;
+					document.getElementById('guideClose').focus();
+				}
+
+				function closeGuide(){
+					guide.classList.add('hidden');
+					document.getElementById('guideBtn').focus();
+				}
+
+				document.getElementById('guideBtn').addEventListener('click', openGuide);
+
+				document.getElementById('guideClose').addEventListener('click', closeGuide);
+
+				document.getElementById('guideBack').addEventListener('click', closeGuide);
+
+				guide.querySelectorAll('[data-go]').forEach(function(b){
+					b.addEventListener('click', function(){
+						const t = document.getElementById(b.dataset.go);
+						if(t){
+							t.scrollIntoView({behavior: 'smooth', block: 'start'});
+						}
+					});
+				});
+
+				document.addEventListener('keydown', function(e){
+					if(e.key === 'Escape' && !guide.classList.contains('hidden')){
+						closeGuide();
+					}
+				});
 
 				document.querySelectorAll('.card').forEach(function(card){
 					card.addEventListener('click', function(){
@@ -81659,7 +82046,7 @@ document.addEventListener('click', function(e){
 				{number: "045", code: "R02", name_1: "Vincenzo", name_2: "Pac-Man.html", size: "21571", rows: "880"},
 				{number: "046", code: "R03", name_1: "Rocco", name_2: "Space Invaders.html", size: "20802", rows: "741"},
 				{number: "047", code: "R04", name_1: "Stefano", name_2: "Asteroids.html", size: "24573", rows: "849"},
-				{number: "048", code: "R05", name_1: "Lorenzo", name_2: "Arkanoid.html", size: "180824", rows: "5417"},
+				{number: "048", code: "R05", name_1: "Lorenzo", name_2: "Arkanoid.html", size: "202481", rows: "5804"},
 				{number: "049", code: "R06", name_1: "Alfredo", name_2: "Tetris.html", size: "26593", rows: "950"},
 				{number: "050", code: "U08", name_1: "Amedeo", name_2: "Chimica.html", size: "53104", rows: "1439"},
 				{number: "051", code: "L09", name_1: "Gaia", name_2: "Nomi pagine e poco altro.html", size: "12473", rows: "259"},
@@ -99306,7 +99693,7 @@ document.addEventListener('click', function(e){
 					<span class="badge badge-it">Italiano</span>
 					<strong>Games, Arcade</strong>
 					<div class="page-body">
-						<p>Famosissimo ed amatissimo gioco di vecchia data che non richiederebbe spiegazioni. Bisogna distruggere tutti i mattoni colpendoli con la palla che rimbalza ed usando piccoli eventuali aiuti. Ne ho inserite tre diverse versioni. Le uniche spiegazioni utili, come i comandi del gioco e gli aiuti presenti, sono presenti nella schermata iniziale di ciascuna delle versioni del gioco. Di recente l'ho migliorato e probabilmente farò altre modifiche e darò anche più dettagli qui nella spiegazione.</p>
+						<p>Famosissimo ed amatissimo gioco di vecchia data che non richiederebbe spiegazioni. Bisogna distruggere tutti i mattoni colpendoli con la palla che rimbalza ed usando piccoli eventuali aiuti. Ne ho inserite tre diverse versioni. Le uniche spiegazioni utili, come i comandi del gioco e gli aiuti presenti, sono presenti nella schermata iniziale di ciascuna delle versioni del gioco. Una spiegazione del gioco e delle differenze tra le tre versioni è stata inserita nel gioco stesso.</p>
 					</div>
 				</div>
 				<div class="page-entry" id="pag-48">
