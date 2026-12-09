@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="it"><!--U14#075 - Umberto - Come risolvere il cubo di Rubik-->
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+		<title>Cubo di Rubik – Guida a strati</title>
+		<style>
+			:root{
+				--sfondo: #f4f1ea;
+				--carta: #fffdf8;
+				--inchiostro: #23211d;
+				--tenue: #6b665c;
+				--bordo: #ded8cb;
+				--accento: #b8321f;
+				--accento-chiaro: #f6e3dc;
+				--blu: #1f4fa3;
+				--nota: #eef3fb;
+				--larghezza-menu: 250px;
+			}
+			*{
+				box-sizing: border-box;
+			}
+			html, body{
+				margin: 0;
+				padding: 0;
+			}
+			body{
+				background: var(--sfondo);
+				color: var(--inchiostro);
+				font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+				font-size: 16px;
+				line-height: 1.55;
+				-webkit-text-size-adjust: 100%;
+			}
+			header{
+				position: sticky;
+				top: 0;
+				z-index: 20;
+				background: var(--inchiostro);
+				color: #fff;
+				display: flex;
+				align-items: center;
+				gap: 12px;
+				padding: 10px 16px;
+				padding-top: max(10px, env(safe-area-inset-top));
+			}
+			header h1{
+				font-size: 1.05rem;
+				margin: 0;
+				font-weight: 600;
+				flex: 1;
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+			}
+			header h1 span{
+				color: #f2b134;
+			}
+			header button{
+				background: #f2b134;
+				color: var(--inchiostro);
+				border: 0;
+				border-radius: 6px;
+				padding: 7px 12px;
+				font: inherit;
+				font-size: 0.9rem;
+				font-weight: 600;
+				cursor: pointer;
+				white-space: nowrap;
+			}
+			.notazione{
+				display: flex;
+				border: 1px solid #5d584e;
+				border-radius: 6px;
+				overflow: hidden;
+			}
+			header .notazione button{
+				background: transparent;
+				color: #d9d4c8;
+				border-radius: 0;
+				padding: 6px 9px;
+				font-family: Consolas, "Courier New", monospace;
+				font-size: 0.82rem;
+				letter-spacing: 0.04em;
+			}
+			header .notazione button.attivo{
+				background: #fff;
+				color: var(--inchiostro);
+			}
+			header .corto{
+				display: none;
+			}
+			#impianto{
+				display: grid;
+				grid-template-columns: var(--larghezza-menu) 1fr;
+				max-width: 1200px;
+				margin: 0 auto;
+			}
+			nav#menu{
+				position: sticky;
+				top: 52px;
+				align-self: start;
+				max-height: calc(100vh - 52px);
+				overflow-y: auto;
+				padding: 18px 10px 30px 16px;
+			}
+			nav#menu .gruppo{
+				font-size: 0.72rem;
+				text-transform: uppercase;
+				letter-spacing: 0.08em;
+				color: var(--tenue);
+				margin: 16px 0 6px 8px;
+			}
+			nav#menu .gruppo:first-child{
+				margin-top: 0;
+			}
+			nav#menu a{
+				display: block;
+				padding: 6px 10px;
+				border-radius: 6px;
+				color: var(--inchiostro);
+				text-decoration: none;
+				font-size: 0.95rem;
+			}
+			nav#menu a:hover{
+				background: #e9e3d6;
+			}
+			nav#menu a.attivo{
+				background: var(--accento);
+				color: #fff;
+			}
+			nav#menu a .n{
+				display: inline-block;
+				min-width: 2.1em;
+				color: var(--tenue);
+				font-variant-numeric: tabular-nums;
+			}
+			nav#menu a.attivo .n{
+				color: #ffd9cf;
+			}
+			main{
+				padding: 22px 22px 60px 22px;
+				min-width: 0;
+			}
+			.foglio{
+				background: var(--carta);
+				border: 1px solid var(--bordo);
+				border-radius: 10px;
+				padding: 22px 26px 26px 26px;
+			}
+			.foglio > h2{
+				margin: 0 0 4px 0;
+				font-size: 1.55rem;
+				line-height: 1.25;
+			}
+			.sopratitolo{
+				font-size: 0.78rem;
+				text-transform: uppercase;
+				letter-spacing: 0.08em;
+				color: var(--accento);
+				font-weight: 600;
+			}
+			h3{
+				font-size: 1.2rem;
+				margin: 22px 0 8px 0;
+			}
+			p{
+				margin: 0 0 12px 0;
+			}
+			ul{
+				margin: 0 0 12px 0;
+				padding-left: 22px;
+			}
+			.avviso{
+				border-left: 4px solid var(--accento);
+				background: var(--accento-chiaro);
+				padding: 10px 14px;
+				border-radius: 0 8px 8px 0;
+				margin: 14px 0;
+			}
+			.avviso strong:first-child{
+				color: var(--accento);
+			}
+			.nota{
+				border-left: 4px solid var(--blu);
+				background: var(--nota);
+				padding: 10px 14px;
+				border-radius: 0 8px 8px 0;
+				margin: 14px 0;
+				font-size: 0.95rem;
+			}
+			.nota .etichetta{
+				display: block;
+				font-size: 0.72rem;
+				text-transform: uppercase;
+				letter-spacing: 0.08em;
+				color: var(--blu);
+				font-weight: 700;
+				margin-bottom: 2px;
+			}
+			.figura{
+				display: flex;
+				flex-wrap: wrap;
+				gap: 18px;
+				justify-content: center;
+				margin: 14px 0;
+			}
+			figure{
+				margin: 0;
+				text-align: center;
+			}
+			figcaption{
+				font-size: 0.88rem;
+				color: var(--tenue);
+				margin-top: 4px;
+			}
+			svg{
+				display: block;
+				margin: 0 auto;
+			}
+			.coppia{
+				display: flex;
+				gap: 6px;
+				align-items: center;
+				justify-content: center;
+			}
+			.selettore{
+				display: flex;
+				gap: 8px;
+				overflow-x: auto;
+				padding: 4px 2px 10px 2px;
+				margin: 10px 0 4px 0;
+				scrollbar-width: thin;
+			}
+			.selettore button, .miniatura{
+				flex: 0 0 auto;
+				background: #fff;
+				border: 2px solid var(--bordo);
+				border-radius: 10px;
+				padding: 6px 6px 4px 6px;
+				cursor: pointer;
+				font: inherit;
+				font-size: 0.82rem;
+				color: var(--inchiostro);
+				text-align: center;
+				transition: border-color 0.15s, transform 0.15s;
+			}
+			.selettore button:hover, .miniatura:hover{
+				border-color: #b9ae98;
+			}
+			.selettore button.attivo{
+				border-color: var(--accento);
+				background: var(--accento-chiaro);
+			}
+			.selettore button span, .miniatura span{
+				display: block;
+				margin-top: 2px;
+				font-weight: 600;
+			}
+			.caso{
+				border-top: 1px solid var(--bordo);
+				margin-top: 8px;
+				padding-top: 14px;
+			}
+			.caso h3{
+				margin-top: 0;
+			}
+			.tavola{
+				display: grid;
+				grid-template-columns: auto 1fr auto;
+				gap: 14px;
+				align-items: center;
+				border: 1px solid var(--bordo);
+				border-radius: 10px;
+				padding: 14px;
+				margin: 12px 0;
+				background: #fff;
+			}
+			.tavola .centro{
+				text-align: center;
+			}
+			.segmento{
+				margin: 6px 0 10px 0;
+			}
+			.segmento .titolo{
+				font-weight: 700;
+				font-size: 0.92rem;
+				margin-bottom: 4px;
+			}
+			.mosse{
+				display: flex;
+				flex-wrap: wrap;
+				gap: 4px;
+				justify-content: center;
+			}
+			.mossa{
+				background: #faf8f3;
+				border: 1px solid var(--bordo);
+				border-radius: 8px;
+				padding: 3px 3px 1px 3px;
+				cursor: pointer;
+				font: inherit;
+				color: var(--inchiostro);
+				line-height: 1.1;
+			}
+			.mossa b{
+				display: block;
+				font-size: 0.92rem;
+				padding-bottom: 2px;
+			}
+			.mossa.fatta{
+				background: #e7efe1;
+				border-color: #a9c39a;
+			}
+			.mossa.corrente{
+				background: #f2b134;
+				border-color: #c98a12;
+			}
+			.rotazione b{
+				font-size: 0.78rem;
+			}
+			.freccia{
+				font-size: 1.8rem;
+				color: var(--tenue);
+			}
+			.riproduttore{
+				border: 1px dashed #c9bfa9;
+				border-radius: 10px;
+				padding: 12px;
+				margin: 12px 0;
+				background: #fbfaf6;
+			}
+			.riproduttore .intestazione{
+				font-weight: 700;
+				margin-bottom: 6px;
+			}
+			.riproduttore .vista{
+				display: flex;
+				gap: 10px;
+				justify-content: center;
+				align-items: center;
+				flex-wrap: wrap;
+			}
+			.comandi{
+				display: flex;
+				gap: 6px;
+				justify-content: center;
+				flex-wrap: wrap;
+				margin-top: 8px;
+			}
+			.comandi button, .navigazione button, .bottone{
+				background: var(--inchiostro);
+				color: #fff;
+				border: 0;
+				border-radius: 6px;
+				padding: 8px 14px;
+				font: inherit;
+				font-size: 0.92rem;
+				cursor: pointer;
+				min-width: 44px;
+			}
+			.comandi button:disabled{
+				opacity: 0.35;
+				cursor: default;
+			}
+			.passo{
+				text-align: center;
+				font-size: 0.95rem;
+				margin-top: 6px;
+				min-height: 1.5em;
+			}
+			.navigazione{
+				display: flex;
+				justify-content: space-between;
+				gap: 10px;
+				margin-top: 26px;
+				flex-wrap: wrap;
+			}
+			.navigazione button{
+				background: #fff;
+				color: var(--inchiostro);
+				border: 1px solid var(--bordo);
+			}
+			.navigazione button:hover{
+				border-color: var(--accento);
+			}
+			.bottone{
+				background: var(--accento);
+				display: inline-block;
+				margin-top: 4px;
+			}
+			.griglia{
+				display: flex;
+				flex-wrap: wrap;
+				gap: 10px;
+				margin: 8px 0 18px 0;
+			}
+			.miniatura{
+				width: 118px;
+			}
+			.miniatura small{
+				display: block;
+				font-weight: 400;
+				color: var(--tenue);
+				font-size: 0.75rem;
+				line-height: 1.2;
+			}
+			table.mosse12{
+				border-collapse: collapse;
+				margin: 10px auto;
+			}
+			table.mosse12 td{
+				border: 1px solid var(--bordo);
+				text-align: center;
+				padding: 6px 10px;
+				font-size: 0.88rem;
+				background: #fff;
+			}
+			table.mosse12 td b{
+				font-size: 1.05rem;
+			}
+			.commento{
+				border-bottom: 1px solid var(--bordo);
+				padding: 10px 0;
+			}
+			.piede{
+				text-align: center;
+				color: var(--tenue);
+				font-size: 0.85rem;
+				margin-top: 18px;
+				overflow-wrap: anywhere;
+			}
+			.piede a, .nota a{
+				color: var(--blu);
+				overflow-wrap: anywhere;
+			}
+			@media (max-width: 900px){
+				#impianto{
+					display: block;
+				}
+				nav#menu{
+					position: sticky;
+					top: 49px;
+					z-index: 15;
+					max-height: none;
+					display: flex;
+					gap: 4px;
+					overflow-x: auto;
+					padding: 8px 10px;
+					background: var(--sfondo);
+					border-bottom: 1px solid var(--bordo);
+					scrollbar-width: none;
+				}
+				nav#menu::-webkit-scrollbar{
+					display: none;
+				}
+				nav#menu .gruppo{
+					display: none;
+				}
+				nav#menu a{
+					flex: 0 0 auto;
+					background: #fff;
+					border: 1px solid var(--bordo);
+					font-size: 0.88rem;
+					padding: 6px 10px;
+				}
+				nav#menu a .n{
+					display: none;
+				}
+				main{
+					padding: 14px 10px 50px 10px;
+				}
+				.foglio{
+					padding: 16px 14px 20px 14px;
+				}
+			}
+			@media (max-width: 620px){
+				.tavola{
+					grid-template-columns: 1fr;
+				}
+				.tavola .freccia{
+					transform: rotate(90deg);
+				}
+				.foglio > h2{
+					font-size: 1.3rem;
+				}
+				header h1{
+					font-size: 0.95rem;
+				}
+				header{
+					gap: 8px;
+					padding-left: 10px;
+					padding-right: 10px;
+				}
+				header .lungo{
+					display: none;
+				}
+				header .corto{
+					display: inline;
+				}
+				header .notazione button{
+					padding: 6px 6px;
+					font-size: 0.74rem;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<header>
+			<h1>Cubo di Rubik <span>·</span> guida a strati</h1>
+			<div class="notazione" role="group" aria-label="Notazione delle mosse">
+				<button type="button" data-notazione="it" title="Notazione della guida: A B S D F R">ABSDFR</button>
+				<button type="button" data-notazione="en" title="Notazione inglese: U D L R F B">UDLRFB</button>
+			</div>
+			<button type="button" data-vai="trova"><span class="lungo">Trova il tuo caso</span><span class="corto">Trova</span></button>
+		</header>
+		<div id="impianto">
+			<nav id="menu" aria-label="Sezioni"></nav>
+			<main id="contenuto"></main>
+		</div>
+		<script>
+			(function(){
+				'use strict';
+				const ASSI = {U: [0, 1, 0], D: [0, -1, 0], R: [1, 0, 0], L: [-1, 0, 0], F: [0, 0, 1], B: [0, 0, -1]};
+				const COLORE_FACCIA = {U: 'Y', D: 'W', F: 'Bl', B: 'G', R: 'Rd', L: 'O'};
+				const IT_EN = {A: 'U', B: 'D', S: 'L', D: 'R', F: 'F', R: 'B'};
+				const RGB = {Y: '#ffd500', W: '#ffffff', Bl: '#0051ba', G: '#009e60', Rd: '#c41e3a', O: '#ff5800', X: '#9c9c9c'};
+				const NOME_FACCIA = {A: 'alto', B: 'basso', S: 'sinistra', D: 'destra', F: 'fronte', R: 'retro'};
+				const NOME_INGLESE = {A: 'Up', B: 'Down', S: 'Left', D: 'Right', F: 'Front', R: 'Back'};
+				let notazione = 'it';
+
+				try{
+					if(localStorage.getItem('cuboRubikNotazione') === 'en'){
+						notazione = 'en';
+					}
+				}catch(e){
+				}
+
+				function m(g){
+					if(notazione === 'en' && IT_EN[g[0]] && g[0] !== 'y'){
+						return IT_EN[g[0]] + g.slice(1);
+					}
+					return g;
+				}
+
+				function scritta(str){
+					return gettoni(str).map(m).join(' ');
+				}
+
+				function nomeFaccia(lettera){
+					return notazione === 'en' ? NOME_INGLESE[lettera] + ' (' + NOME_FACCIA[lettera] + ')' : NOME_FACCIA[lettera];
+				}
+
+				function convertiTesto(html){
+					return html.replace(/\{([ABSDFR]'?)\}/g, (x, g) => '<b>' + m(g) + '</b>');
+				}
+
+				function vettoriale(a, b){
+					return [a[1]*b[2] - a[2]*b[1], a[2]*b[0] - a[0]*b[2], a[0]*b[1] - a[1]*b[0]];
+				}
+
+				function scalare(a, b){
+					return a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+				}
+
+				function ruota(v, a){
+					const c = vettoriale(a, v);
+					const d = scalare(a, v);
+					return [-c[0] + a[0]*d, -c[1] + a[1]*d, -c[2] + a[2]*d];
+				}
+
+				function cuboRisolto(){
+					const s = [];
+					for(const f in ASSI){
+						const n = ASSI[f];
+						for(let i = -1; i <= 1; i++){
+							for(let j = -1; j <= 1; j++){
+								let p;
+								if(n[0]){
+									p = [n[0], i, j];
+								}else if(n[1]){
+									p = [i, n[1], j];
+								}else{
+									p = [i, j, n[2]];
+								}
+								s.push({p: p, n: n.slice(), c: COLORE_FACCIA[f], h: p.slice()});
+							}
+						}
+					}
+					return s;
+				}
+
+				function copia(s){
+					return s.map(t => ({p: t.p.slice(), n: t.n.slice(), c: t.c, h: t.h.slice()}));
+				}
+
+				function giraFaccia(s, f){
+					const a = ASSI[f];
+					for(const t of s){
+						if(scalare(t.p, a) === 1){
+							t.p = ruota(t.p, a);
+							t.n = ruota(t.n, a);
+						}
+					}
+				}
+
+				function ruotaCubo(s, k){
+					k = ((k%4) + 4)%4;
+					for(let i = 0; i < k; i++){
+						for(const t of s){
+							t.p = ruota(t.p, ASSI.U);
+							t.n = ruota(t.n, ASSI.U);
+						}
+					}
+				}
+
+				function gettoni(str){
+					return str.replace(/\|/g, ' ').trim().split(/\s+/).filter(x => x.length > 0);
+				}
+
+				function applicaGettone(s, g){
+					if(g[0] === 'y'){
+						ruotaCubo(s, g === 'y' ? 1 : g === "y'" ? 3 : 2);
+						return;
+					}
+					const f = IT_EN[g[0]];
+					const q = g.endsWith("'") ? 3 : 1;
+					for(let i = 0; i < q; i++){
+						giraFaccia(s, f);
+					}
+				}
+
+				function applica(s, str){
+					for(const g of gettoni(str)){
+						applicaGettone(s, g);
+					}
+					return s;
+				}
+
+				function inverso(str){
+					return gettoni(str).reverse().map(g => {
+						if(g === 'y2'){
+							return g;
+						}
+						return g.endsWith("'") ? g.slice(0, -1) : g + "'";
+					}).join(' ');
+				}
+
+				function partenza(sequenza, risultato){
+					return applica(copia(risultato || cuboRisolto()), inverso(sequenza));
+				}
+
+				const ALG = {
+					A: "A D A' D' A' F' A F",
+					simA: "A' S' A S A F A' F'",
+					B: "D' A' F' A F D",
+					C: "D A D' A D A A D'",
+					simC: "S' A' S A' S' A' A' S",
+					D: "D' F D' R R D F' D' R R D D",
+					simD: "S F' S R' R' S' F S R' R' S' S'"
+				};
+
+				const NOME_ALG = {A: 'A', simA: 'sim(A)', B: 'B', C: 'C', simC: 'sim(C)', D: 'D', simD: 'sim(D)'};
+
+				function tipoPezzo(t){
+					return Math.abs(t.h[0]) + Math.abs(t.h[1]) + Math.abs(t.h[2]);
+				}
+
+				const MASCHERE = {
+					tutto: t => t.c,
+					strato1croce: t => (tipoPezzo(t) === 1 || (t.h[1] === -1 && tipoPezzo(t) === 2) ? t.c : 'X'),
+					strato1: t => (tipoPezzo(t) === 1 || t.h[1] === -1 ? t.c : 'X'),
+					strato2: t => (t.h[1] <= 0 ? t.c : 'X'),
+					croce: t => {
+						if(t.h[1] < 1 || tipoPezzo(t) === 1){
+							return t.c;
+						}
+						return tipoPezzo(t) === 2 && t.c === 'Y' ? 'Y' : 'X';
+					},
+					pavimento: t => (t.h[1] < 1 || t.c === 'Y' ? t.c : 'X'),
+					angoli: t => {
+						if(t.h[1] < 1 || tipoPezzo(t) !== 2){
+							return t.c;
+						}
+						return t.c === 'Y' ? 'Y' : 'X';
+					}
+				};
+
+				function maschera(nome, extra){
+					if(nome === 'secondo'){
+						return t => (t.h[1] <= 0 || (extra || []).includes(t.h.join(',')) ? t.c : 'X');
+					}
+					return MASCHERE[nome] || MASCHERE.tutto;
+				}
+
+				const IMBARDATA = (-28*Math.PI)/180;
+				const BECCHEGGIO = (22*Math.PI)/180;
+				const SA = Math.sin(IMBARDATA);
+				const CA = Math.cos(IMBARDATA);
+				const SB = Math.sin(BECCHEGGIO);
+				const CB = Math.cos(BECCHEGGIO);
+				const VERSO_OSSERVATORE = [-SA*CB, SB, CA*CB];
+
+				function proietta(p){
+					const x = p[0]*CA + p[2]*SA;
+					const z = -p[0]*SA + p[2]*CA;
+					const y = p[1]*CB - z*SB;
+					return [x, -y];
+				}
+
+				function num(x){
+					return (Math.round(x*1000)/1000).toString();
+				}
+
+				function poligono(punti, riempimento, extra){
+					const pt = punti.map(p => proietta(p)).map(q => num(q[0]) + ',' + num(q[1])).join(' ');
+					return '<polygon points="' + pt + '" fill="' + riempimento + '"' + (extra || '') + '/>';
+				}
+
+				function assiFaccia(n){
+					if(n[0]){
+						return [
+							[0, 1, 0],
+							[0, 0, 1]
+						];
+					}
+					if(n[1]){
+						return [
+							[1, 0, 0],
+							[0, 0, 1]
+						];
+					}
+					return [
+						[1, 0, 0],
+						[0, 1, 0]
+					];
+				}
+
+				function quadrato(c, n, mezzo){
+					const [u, w] = assiFaccia(n);
+					const v = [];
+					for(const [a, b] of [
+						[1, 1],
+						[1, -1],
+						[-1, -1],
+						[-1, 1]
+					]){
+						v.push([c[0] + (u[0]*a + w[0]*b)*mezzo, c[1] + (u[1]*a + w[1]*b)*mezzo, c[2] + (u[2]*a + w[2]*b)*mezzo]);
+					}
+					return v;
+				}
+
+				const VISIBILI = ['0,1,0', '0,0,1', '1,0,0'];
+
+				function trasforma(t, capovolto){
+					if(!capovolto){
+						return t;
+					}
+					return {p: [-t.p[0], -t.p[1], t.p[2]], n: [-t.n[0], -t.n[1], t.n[2]], c: t.c, h: t.h};
+				}
+
+				function svgIso(stato, o){
+					o = o || {};
+					const colore = o.colore || maschera(o.maschera, o.extra);
+					const lato = o.lato || 150;
+					let out = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3.2 -3.2 6.4 6.4" width="' + lato + '" height="' + lato + '" role="img"' + (o.titolo ? ' aria-label="' + o.titolo + '"' : '') + '>';
+					for(const n of [
+						[0, 1, 0],
+						[0, 0, 1],
+						[1, 0, 0]
+					]){
+						out += poligono(quadrato([n[0]*1.5, n[1]*1.5, n[2]*1.5], n, 1.5), '#1d1b18', ' stroke="#1d1b18" stroke-width="0.12" stroke-linejoin="round"');
+					}
+					const pallini = [];
+					for(const t0 of stato){
+						const t = trasforma(t0, o.capovolto);
+						const fill = RGB[colore(t0)] || colore(t0);
+						if(VISIBILI.includes(t.n.join(','))){
+							const c = [t.p[0] + t.n[0]*0.5, t.p[1] + t.n[1]*0.5, t.p[2] + t.n[2]*0.5];
+							out += poligono(quadrato(c, t.n, 0.43), fill);
+						}else if(o.pallini && t.p[1] === 1 && colore(t0) === 'Y' && (t.n[0] === -1 || t.n[2] === -1)){
+							const q = t.n[0] === -1 ? [-1.95, 1.5, t.p[2]] : [t.p[0], 1.5, -1.95];
+							pallini.push(proietta(q));
+						}
+					}
+					for(const q of pallini){
+						out += '<circle cx="' + num(q[0]) + '" cy="' + num(q[1]) + '" r="0.24" fill="' + RGB.Y + '" stroke="#1d1b18" stroke-width="0.07"/>';
+					}
+					if(o.aggiunta){
+						out += o.aggiunta;
+					}
+					return out + '</svg>';
+				}
+
+				function svgAlto(stato, o){
+					o = o || {};
+					const colore = o.colore || maschera(o.maschera, o.extra);
+					const lato = o.lato || 120;
+					const s = 0.7;
+					const sp = 0.55;
+					const totale = 3 + 2*s;
+					let out = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-0.08 -0.08 ' + num(totale + 0.16) + ' ' + num(totale + 0.16) + '" width="' + lato + '" height="' + lato + '" role="img" aria-label="vista dall\'alto">';
+					out += '<rect x="' + num(s - 0.06) + '" y="' + num(s - 0.06) + '" width="3.12" height="3.12" rx="0.08" fill="#1d1b18"/>';
+					const r = (x, y, w, h, f) => '<rect x="' + num(x) + '" y="' + num(y) + '" width="' + num(w) + '" height="' + num(h) + '" rx="0.07" fill="' + f + '" stroke="#1d1b18" stroke-width="0.05"/>';
+					for(const t of stato){
+						if(t.p[1] !== 1){
+							continue;
+						}
+						const f = RGB[colore(t)];
+						const col = t.p[0] + 1;
+						const riga = t.p[2] + 1;
+						const n = t.n.join(',');
+						if(n === '0,1,0'){
+							out += r(s + col + 0.05, s + riga + 0.05, 0.9, 0.9, f);
+						}else if(n === '0,0,1'){
+							out += r(s + col + 0.05, s + 3 + 0.1, 0.9, sp, f);
+						}else if(n === '0,0,-1'){
+							out += r(s + col + 0.05, s - 0.1 - sp, 0.9, sp, f);
+						}else if(n === '1,0,0'){
+							out += r(s + 3 + 0.1, s + riga + 0.05, sp, 0.9, f);
+						}else if(n === '-1,0,0'){
+							out += r(s - 0.1 - sp, s + riga + 0.05, sp, 0.9, f);
+						}
+					}
+					return out + '</svg>';
+				}
+
+				function svgFreccia(asse, livello, raggio, orario, colore){
+					let u;
+					if(asse[0]){
+						u = [0, 1, 0];
+					}else if(asse[1]){
+						u = [0, 0, 1];
+					}else{
+						u = [0, 1, 0];
+					}
+					const w = vettoriale(asse, u);
+					const V = VERSO_OSSERVATORE;
+					const t0 = Math.atan2(scalare(V, w), scalare(V, u));
+					const ampiezza = 1.3;
+					const da = orario ? t0 + ampiezza : t0 - ampiezza;
+					const a = orario ? t0 - ampiezza : t0 + ampiezza;
+					const punto = th => proietta([asse[0]*livello + raggio*(Math.cos(th)*u[0] + Math.sin(th)*w[0]), asse[1]*livello + raggio*(Math.cos(th)*u[1] + Math.sin(th)*w[1]), asse[2]*livello + raggio*(Math.cos(th)*u[2] + Math.sin(th)*w[2])]);
+					const passi = 28;
+					const pts = [];
+					for(let i = 0; i <= passi; i++){
+						pts.push(punto(da + ((a - da)*i)/passi));
+					}
+					const fine = pts[pts.length - 1];
+					const prima = pts[pts.length - 3];
+					let dx = fine[0] - prima[0];
+					let dy = fine[1] - prima[1];
+					const l = Math.hypot(dx, dy) || 1;
+					dx /= l;
+					dy /= l;
+					const punta = [fine[0] + dx*0.7, fine[1] + dy*0.7];
+					const b1 = [fine[0] - dy*0.42, fine[1] + dx*0.42];
+					const b2 = [fine[0] + dy*0.42, fine[1] - dx*0.42];
+					const d = 'M' + pts.map(q => num(q[0]) + ' ' + num(q[1])).join(' L');
+					const testa = num(punta[0]) + ',' + num(punta[1]) + ' ' + num(b1[0]) + ',' + num(b1[1]) + ' ' + num(b2[0]) + ',' + num(b2[1]);
+					return '<path d="' + d + '" fill="none" stroke="#fff" stroke-width="0.55" stroke-linecap="round"/>' + '<polygon points="' + testa + '" fill="#fff" stroke="#fff" stroke-width="0.25" stroke-linejoin="round"/>' + '<path d="' + d + '" fill="none" stroke="' + colore + '" stroke-width="0.3" stroke-linecap="round"/>' + '<polygon points="' + testa + '" fill="' + colore + '"/>';
+				}
+
+				const cacheIcone = {};
+
+				function svgMossa(g, lato){
+					lato = lato || 62;
+					const chiave = g + '@' + lato;
+					if(cacheIcone[chiave]){
+						return cacheIcone[chiave];
+					}
+					const base = cuboRisolto();
+					let svg;
+					if(g[0] === 'y'){
+						const orario = g !== "y'";
+						svg = svgIso(base, {
+							lato: lato,
+							colore: () => '#e4e0d6',
+							aggiunta: svgFreccia(ASSI.U, 0, 2.55, orario, '#1f4fa3') + (g === 'y2' ? '<text x="0" y="0.6" font-size="2" font-weight="700" text-anchor="middle" fill="#1f4fa3" font-family="Arial">2</text>' : '')
+						});
+					}else{
+						const a = ASSI[IT_EN[g[0]]];
+						svg = svgIso(base, {
+							lato: lato,
+							colore: t => (scalare(t.p, a) === 1 ? '#f2b134' : '#e4e0d6'),
+							aggiunta: svgFreccia(a, 1, 2.35, !g.endsWith("'"), '#b8321f')
+						});
+					}
+					cacheIcone[chiave] = svg;
+					return svg;
+				}
+
+				function descriviGettone(g){
+					if(g === 'y'){
+						return 'ruotate tutto il cubo di 90° in senso orario (asse verticale)';
+					}
+					if(g === "y'"){
+						return 'ruotate tutto il cubo di 90° in senso antiorario (asse verticale)';
+					}
+					if(g === 'y2'){
+						return 'ruotate tutto il cubo di 180° sul suo asse verticale';
+					}
+					return m(g) + ' = ' + nomeFaccia(g[0]) + ', ' + (g.endsWith("'") ? 'antiorario' : 'orario');
+				}
+
+				function etichettaGettone(g){
+					if(g === 'y'){
+						return 'cubo 90°↻';
+					}
+					if(g === "y'"){
+						return 'cubo 90°↺';
+					}
+					if(g === 'y2'){
+						return 'cubo 180°';
+					}
+					return m(g);
+				}
+
+				const RISOLTO = cuboRisolto();
+
+				function sequenzaCompleta(caso){
+					return caso.passi.map(x => x.mosse).join(' ');
+				}
+
+				function seg(titolo, mosse){
+					return {titolo: titolo, mosse: mosse};
+				}
+
+				function alg(nome){
+					return seg('Algoritmo ' + NOME_ALG[nome], ALG[nome]);
+				}
+
+				function giro(g){
+					return seg(descriviGettone(g).replace(/^r/, 'R'), g);
+				}
+
+				const CASI = {};
+
+				CASI.strato2 = [
+					{
+						titolo: '1° caso',
+						breve: 'spigolo da inserire a destra',
+						testo: '<p>Lo spigolo da sistemare è nello strato in alto, sopra la faccia di fronte, e deve andare tra la faccia di fronte e quella di destra.</p>',
+						passi: [alg('A')],
+						maschera: 'secondo',
+						extra: ['1,0,1']
+					},
+					{
+						titolo: '2° caso',
+						breve: 'spigolo da inserire a sinistra',
+						testo: '<p>È come il 1° caso visto allo specchio: lo spigolo deve andare tra la faccia di fronte e quella di sinistra.</p>',
+						passi: [alg('simA')],
+						maschera: 'secondo',
+						extra: ['-1,0,1']
+					}
+				];
+
+				for(const c of CASI.strato2){
+					c.inizio = partenza(sequenzaCompleta(c));
+				}
+
+				{
+					const caso3 = partenza(ALG.B);
+					const tmp = copia(caso3);
+					ruotaCubo(tmp, 2);
+					const c2 = partenza(ALG.B, tmp);
+					ruotaCubo(c2, 2);
+					const c1 = partenza(ALG.B, c2);
+					CASI.croce = [
+						{
+							titolo: '1° caso',
+							breve: 'solo il centro giallo',
+							testo: "<p>In alto è giallo solo il centro. Tenendo il cubo come descritto, applicate l'algoritmo B: questo trasformerà il 1° caso nel 2° caso.</p>",
+							passi: [alg('B')],
+							inizio: c1,
+							poi: {caso: 2, testo: 'Ora siete nel 2° caso.'}
+						},
+						{
+							titolo: '2° caso',
+							breve: 'linea gialla orizzontale',
+							testo: "<p>In alto c'è una linea gialla che va da sinistra a destra. Applicate l'algoritmo B: questo trasformerà il 2° caso nel 3° caso.</p><p><strong>Importante.</strong> Per avere esattamente il 3° caso, dopo aver applicato l'algoritmo, dovete ruotare il cubo di 180° sul suo asse verticale.</p>",
+							passi: [alg('B'), giro('y2')],
+							inizio: c2,
+							poi: {caso: 3, testo: 'Ora siete nel 3° caso.'}
+						},
+						{
+							titolo: '3° caso',
+							breve: '“L” gialla in fondo a sinistra',
+							testo: "<p>In alto c'è una “L” gialla formata dal centro e dagli spigoli di retro e di sinistra. Applicate l'algoritmo B: questo trasformerà il 3° caso nel risultato finale.</p>",
+							passi: [alg('B')],
+							inizio: caso3
+						}
+					];
+				}
+
+				CASI.pavimento = [
+					{
+						titolo: '1° caso',
+						breve: '3 angoli, giallo in alto solo davanti a sinistra',
+						testo: '<p>Un solo angolo ha il giallo in alto (davanti a sinistra); gli altri tre angoli sono da mettere a posto.</p>',
+						passi: [alg('C')]
+					},
+					{
+						titolo: '2° caso',
+						breve: '3 angoli, giallo in alto solo davanti a destra',
+						testo: '<p>È come il 1° caso visto allo specchio. Un solo angolo ha il giallo in alto (davanti a destra).</p>',
+						passi: [alg('simC')]
+					},
+					{
+						titolo: '3° caso',
+						breve: '2 angoli: “fari” davanti',
+						testo: '<p>I due angoli di retro hanno il giallo in alto; i due angoli davanti hanno il giallo rivolto verso di voi.</p>',
+						passi: [alg('C'), giro('y2'), alg('simC')]
+					},
+					{
+						titolo: '4° caso',
+						breve: '2 angoli: “T”, gialli in alto a destra',
+						testo: '<p>I due angoli di destra hanno il giallo in alto; i due angoli di sinistra hanno il giallo rivolto uno verso di voi e uno verso il retro.</p>',
+						passi: [alg('C'), alg('simC')]
+					},
+					{
+						titolo: '5° caso',
+						breve: '2 angoli in diagonale',
+						testo: '<p>Due angoli opposti (davanti a destra e retro a sinistra) hanno il giallo in alto.</p>',
+						passi: [alg('C'), giro("y'"), alg('simC')]
+					},
+					{
+						titolo: '6° caso',
+						breve: '4 angoli: gialli ai lati',
+						testo: '<p>Nessun angolo ha il giallo in alto: i due angoli di sinistra lo hanno rivolto a sinistra, i due di destra a destra.</p>',
+						passi: [alg('C'), alg('C')]
+					},
+					{
+						titolo: '7° caso',
+						breve: '4 angoli: “fari” sul retro',
+						testo: '<p>Nessun angolo ha il giallo in alto: i due angoli di retro lo hanno rivolto verso il retro, quello davanti a destra verso destra e quello davanti a sinistra verso sinistra.</p>',
+						passi: [alg('C'), giro('y'), alg('C')]
+					}
+				];
+
+				for(const c of CASI.pavimento){
+					c.inizio = partenza(sequenzaCompleta(c));
+				}
+
+				{
+					const a1 = partenza(ALG.D);
+					CASI.angoli = [
+						{
+							titolo: '1° caso',
+							breve: '3 angoli da scambiare in senso orario',
+							testo: "<p>L'angolo davanti a sinistra è già al suo posto; gli altri tre devono girare in senso orario.</p>",
+							passi: [alg('D')],
+							inizio: a1
+						},
+						{
+							titolo: '2° caso',
+							breve: '3 angoli da scambiare in senso antiorario',
+							testo: "<p>È come il 1° caso visto allo specchio. L'angolo davanti a destra è già al suo posto; gli altri tre devono girare in senso antiorario.</p>",
+							passi: [alg('simD')],
+							inizio: partenza(ALG.simD)
+						},
+						{
+							titolo: '3° caso',
+							breve: '2 angoli da scambiare sulla stessa faccia',
+							testo: "<p>Due angoli vicini (qui quelli della faccia di sinistra) sono scambiati tra loro. Eseguite il movimento {A'}. Se necessario, eseguitelo 2 o 3 volte.</p><p>Risultato: uno dei due casi precedenti. Se necessario, ruotate il cubo lungo l'asse verticale ed eventualmente ripetete il movimento {A'}.</p>",
+							passi: [seg("Movimento {A'}", "A'")],
+							inizio: applica(copia(a1), 'A'),
+							poi: {caso: 1, testo: 'Ora siete nel 1° caso.'}
+						},
+						{
+							titolo: '4° caso',
+							breve: '2 angoli opposti da scambiare',
+							testo: '<p>Nessun angolo è al suo posto: davanti ci sono i due angoli che vanno sul retro, e sul retro i due che vanno davanti.</p>',
+							passi: [alg('D'), seg('Poi il movimento {A}', 'A')],
+							nota: "Nella guida originale questo caso è intitolato “Algoritmo sim(D)”, ma le mosse disegnate sono quelle dell'algoritmo D seguite dal movimento {A}. Sono queste le mosse giuste: le ho verificate.",
+							inizio: partenza(ALG.D + ' A')
+						}
+					];
+				}
+
+				{
+					const P1 = [alg('C'), giro('y'), alg('simC')];
+					const P2 = [alg('simC'), giro("y'"), alg('C')];
+					const fine1 = copia(RISOLTO);
+					ruotaCubo(fine1, 1);
+					const fine2 = copia(RISOLTO);
+					ruotaCubo(fine2, 3);
+					const quattro = applica(cuboRisolto(), ALG.C + ' y ' + ALG.simC + ' y ' + ALG.simC + " y' " + ALG.C + " y'");
+					CASI.spigoli = [
+						{
+							titolo: '1° caso',
+							breve: '3 spigoli da ruotare in senso orario',
+							testo: "<p>Lo spigolo di retro è al suo posto; gli altri tre devono girare in senso orario. Dovete:</p><ul><li>prima applicare l'algoritmo C (già visto prima);</li><li>poi ruotare il cubo di 90° sul suo asse verticale in senso orario;</li><li>infine applicare l'algoritmo sim(C).</li></ul>",
+							passi: P1,
+							inizio: partenza(P1.map(x => x.mosse).join(' '), fine1)
+						},
+						{
+							titolo: '2° caso',
+							breve: '3 spigoli da ruotare in senso antiorario',
+							testo: "<p>Lo spigolo di retro è al suo posto; gli altri tre devono girare in senso antiorario. Dovete:</p><ul><li>prima applicare l'algoritmo sim(C);</li><li>poi ruotare il cubo di 90° sul suo asse verticale in senso antiorario;</li><li>infine applicare l'algoritmo C.</li></ul>",
+							nota: 'Nella guida originale anche questo caso è intitolato “1° caso”: è un refuso, si tratta del 2° caso.',
+							passi: P2,
+							inizio: partenza(P2.map(x => x.mosse).join(' '), fine2)
+						},
+						{
+							titolo: '3° caso',
+							breve: '4 spigoli fuori posto',
+							testo: '<p>Nessuno spigolo è al suo posto. Applicate la sequenza del 1° caso (C, rotazione del cubo, sim(C)) e ricadrete in uno dei due casi precedenti.</p>',
+							nota: "La guida originale scrive “applicate l'algoritmo C + sim(C)”: si intende la sequenza completa del 1° caso, con la rotazione del cubo in mezzo. Ho verificato che, comunque teniate il cubo, dopo questa sequenza uno spigolo è al suo posto.",
+							passi: P1,
+							inizio: quattro,
+							poi: {caso: 0, testo: ''}
+						}
+					];
+				}
+
+				const MASCHERA_SEZIONE = {strato2: 'secondo', croce: 'croce', pavimento: 'pavimento', angoli: 'angoli', spigoli: 'tutto'};
+				const ULTIMO_STRATO = ['croce', 'pavimento', 'angoli', 'spigoli'];
+
+				function coloreCentro(s, n){
+					return s.find(t => t.p.join(',') === n.join(',') && t.n.join(',') === n.join(',')).c;
+				}
+
+				function spigoliAPosto(s){
+					let k = 0;
+					for(const n of [
+						[0, 0, 1],
+						[1, 0, 0],
+						[0, 0, -1],
+						[-1, 0, 0]
+					]){
+						const p = [n[0], 1, n[2]];
+						const t = s.find(x => x.p.join(',') === p.join(',') && x.n.join(',') === n.join(','));
+						if(t.c === coloreCentro(s, n)){
+							k++;
+						}
+					}
+					return k;
+				}
+
+				{
+					const c = CASI.spigoli[2];
+					const s = applica(copia(c.inizio), sequenzaCompleta(c));
+					let trovato = 1;
+					for(let r = 0; r < 4; r++){
+						const x = copia(s);
+						ruotaCubo(x, r);
+						applica(x, sequenzaCompleta(CASI.spigoli[1]));
+						if(spigoliAPosto(x) === 4){
+							trovato = 2;
+						}
+					}
+					c.poi = {caso: trovato, testo: 'Ora uno spigolo è al suo posto: ruotate il cubo finché è sul retro e siete nel ' + trovato + '° caso.'};
+				}
+
+				function figura(svg, didascalia){
+					return '<figure>' + svg + (didascalia ? '<figcaption>' + didascalia + '</figcaption>' : '') + '</figure>';
+				}
+
+				function figuraCaso(stato, sezione, lato, didascalia, caso){
+					const m = MASCHERA_SEZIONE[sezione];
+					const extra = caso ? caso.extra : null;
+					let svg = svgIso(stato, {maschera: m, extra: extra, pallini: ULTIMO_STRATO.includes(sezione), lato: lato});
+					if(ULTIMO_STRATO.includes(sezione)){
+						svg = '<div class="coppia">' + svg + svgAlto(stato, {maschera: m, lato: Math.round(lato*0.8)}) + '</div>';
+					}
+					return figura(svg, didascalia);
+				}
+
+				function etichettaSvg(x, y, testo, dimensione, colore){
+					return '<text x="' + x + '" y="' + y + '" font-size="' + (dimensione || 0.9) + '" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="' + (colore || '#23211d') + '" font-family="Arial, sans-serif">' + testo + '</text>';
+				}
+
+				function svgNomenclatura(){
+					const lettera = (p, l, colore) => {
+						const q = proietta(p);
+						return etichettaSvg(num(q[0]), num(q[1]), l, 0.85, colore);
+					};
+					let extra = lettera([0, 1.5, 0], m('A'), '#23211d') + lettera([0, 0, 1.5], m('F'), '#fff') + lettera([1.5, 0, 0], m('D'), '#fff');
+					extra += lettera([-3.0, 0, 0.8], m('S'), '#b8321f') + lettera([1.6, 1.0, -3.2], m('R'), '#b8321f') + lettera([0, -3.0, 0.8], m('B'), '#b8321f');
+					return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3.6 -3.0 7.2 6.8" width="230" height="217">' + svgIso(RISOLTO, {lato: 1, colore: t => t.c}).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '') + extra + '</svg>';
+				}
+
+				function svgStrati(){
+					const tinte = {1: '#8fb3e6', 0: '#9fd49a', '-1': '#f3b98a'};
+					let extra = '';
+					const nomi = {1: 'strato in alto', 0: 'strato in mezzo', '-1': 'strato in basso'};
+					for(const y of [1, 0, -1]){
+						const q = proietta([1.5, y, -1.5]);
+						extra += '<text x="' + num(q[0] + 0.35) + '" y="' + num(q[1] + 0.35) + '" font-size="0.5" fill="#23211d" font-family="Arial">' + nomi[y] + '</text>';
+					}
+					return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2.4 -2.6 8.6 5.0" width="360" height="209">' + svgIso(RISOLTO, {lato: 1, colore: t => tinte[t.p[1]]}).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '') + extra + '</svg>';
+				}
+
+				function svgPezzi(){
+					const evidenziato = t => {
+						const k = t.p.join(',');
+						if(k === '0,0,1' && t.n.join(',') === '0,0,1'){
+							return '#0051ba';
+						}
+						if(k === '0,1,1'){
+							return t.n[1] ? '#ffd500' : '#0051ba';
+						}
+						if(k === '1,1,1'){
+							return t.n[1] ? '#ffd500' : t.n[0] ? '#c41e3a' : '#0051ba';
+						}
+						return '#e4e0d6';
+					};
+					const freccia = (da, a, testo) => {
+						const p = proietta(da);
+						const q = proietta(a);
+						return '<line x1="' + num(p[0]) + '" y1="' + num(p[1]) + '" x2="' + num(q[0]) + '" y2="' + num(q[1]) + '" stroke="#23211d" stroke-width="0.06"/>' + '<text x="' + num(q[0]) + '" y="' + num(q[1] + (q[1] > p[1] ? 0.55 : -0.25)) + '" font-size="0.62" text-anchor="middle" fill="#23211d" font-family="Arial" font-weight="700">' + testo + '</text>';
+					};
+					let extra = freccia([0, 0, 1.5], [-0.6, -2.2, 2.2], 'centro');
+					extra += freccia([0, 1.5, 1.2], [-2.4, 2.0, 0.6], 'spigolo');
+					extra += freccia([1.3, 1.5, 1.3], [3.3, 2.6, 0.2], 'angolo');
+					return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3.8 -3.6 7.6 7.0" width="270" height="249">' + svgIso(RISOLTO, {lato: 1, colore: evidenziato}).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '') + extra + '</svg>';
+				}
+
+				function svgColori(){
+					const facce = [
+						['U', 1, 0, 'alto'],
+						['S', 0, 1, 'sinistra'],
+						['F', 1, 1, 'fronte'],
+						['D', 2, 1, 'destra'],
+						['R', 3, 1, 'retro'],
+						['B', 1, 2, 'basso']
+					];
+					const colori = {U: 'Y', S: 'O', F: 'Bl', D: 'Rd', R: 'G', B: 'W'};
+					let out = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-0.2 -0.2 12.9 9.9" width="330" height="253">';
+					for(const [f, cx, cy, nome] of facce){
+						const x0 = cx*3.2;
+						const y0 = cy*3.2;
+						out += '<rect x="' + x0 + '" y="' + y0 + '" width="3.1" height="3.1" rx="0.12" fill="#1d1b18"/>';
+						for(let i = 0; i < 3; i++){
+							for(let j = 0; j < 3; j++){
+								out += '<rect x="' + num(x0 + 0.08 + i*1) + '" y="' + num(y0 + 0.08 + j*1) + '" width="0.94" height="0.94" rx="0.08" fill="' + RGB[colori[f]] + '"/>';
+							}
+						}
+						const chiaro = colori[f] === 'Y' || colori[f] === 'W';
+						out += '<text x="' + num(x0 + 1.55) + '" y="' + num(y0 + 1.72) + '" font-size="0.55" text-anchor="middle" fill="' + (chiaro ? '#23211d' : '#fff') + '" font-family="Arial" font-weight="700">' + nome + '</text>';
+					}
+					return out + '</svg>';
+				}
+
+				function tabellaMosse(){
+					const righe = [
+						['S', "S'", 'D', "D'"],
+						['A', "A'", 'B', "B'"],
+						['F', "F'", 'R', "R'"]
+					];
+					let h = '<table class="mosse12"><tbody>';
+					for(const r of righe){
+						h += '<tr>';
+						for(const g of r){
+							h += '<td>' + svgMossa(g, 80) + '<b>' + m(g) + '</b><br>' + nomeFaccia(g[0]) + '<br>' + (g.endsWith("'") ? 'antiorario' : 'orario') + '</td>';
+						}
+						h += '</tr>';
+					}
+					return h + '</tbody></table>';
+				}
+
+				function htmlMosse(mosse, indiceIniziale, conPlayer){
+					let h = '<div class="mosse">';
+					let i = indiceIniziale || 0;
+					for(const g of gettoni(mosse)){
+						const classe = 'mossa' + (g[0] === 'y' ? ' rotazione' : '');
+						h += '<button type="button" class="' + classe + '"' + (conPlayer ? ' data-passo="' + (i + 1) + '"' : '') + ' title="' + descriviGettone(g) + '">' + svgMossa(g) + '<b>' + etichettaGettone(g) + '</b></button>';
+						i++;
+					}
+					return h + '</div>';
+				}
+
+				function htmlAlgoritmo(nome){
+					return '<div class="segmento"><div class="titolo">Algoritmo ' + NOME_ALG[nome] + ' <span style="font-weight:400;color:var(--tenue)">(' + gettoni(ALG[nome]).length + ' mosse: ' + scritta(ALG[nome]) + ')</span></div>' + htmlMosse(ALG[nome]) + '</div>';
+				}
+
+				const FONTE = 'https://utenti.quipo.it/base5/cuborubik/cuborubik.htm';
+
+				function htmlFasi(){
+					const fasi = ['croce', 'pavimento', 'angoli', 'spigoli'];
+					const nomi = ['La croce gialla', 'Il pavimento giallo', 'Mettere a posto gli angoli', 'Mettere a posto gli spigoli'];
+					return fasi.map((f, i) => {
+						const st = i === 2 ? CASI.angoli[0].inizio : RISOLTO;
+						return '<button type="button" class="miniatura" data-vai="' + f + '">' + svgAlto(st, {maschera: MASCHERA_SEZIONE[f], lato: 90}) + '<span>' + (i + 1) + '. ' + nomi[i] + '</span></button>';
+					}).join('');
+				}
+
+				const SEZIONI = [
+					{id: 'trova', gruppo: 'Guida', titolo: 'Trova il tuo caso', corpo: paginaTrova},
+					{
+						id: 'intro',
+						gruppo: 'Guida',
+						titolo: 'Introduzione',
+						corpo: () => `
+								<ul>
+									<li>Sapete risolvere uno strato del cubo di Rubik?</li>
+									<li>A volte riuscite a risolvere anche un secondo strato?</li>
+									<li>Avete qualche difficoltà a risolvere il terzo strato e quindi completare il cubo?</li>
+								</ul>
+								<p>Se in casa vostra c'è un cubo di Rubik che attende ormai da troppo tempo di essere risolto, questa guida fa al caso vostro. Con un po' di pazienza, potrete finalmente rimettere a posto tutti i pezzi. Sarà una soddisfazione enorme!</p>
+								<p>L'autore della guida, Gianfranco Bo, ringrazia in particolare <strong>Giovanni R.</strong>, un suo alunno che ha presentato una tesina sul cubo di Rubik all'esame di terza media: è stata l'occasione per descrivere un metodo risolutivo molto semplice, anche se non è il più breve possibile.</p>
+								<p>Il metodo usato è il <strong>metodo a strati</strong> ideato da <strong>David Singmaster</strong> e pubblicato per la prima volta nel libro “<em>Notes on Rubik's Magic Cube</em>” del 1980.</p>
+								<div class="nota"><span class="etichetta">Fonte</span>Questa pagina è tratta dalla “Guida per risolvere il cubo di Rubik” di Gianfranco Bo (BASE Cinque – Appunti di Matematica ricreativa): <a href="${FONTE}" target="_blank" rel="noopener">${FONTE}</a></div>
+								<div class="nota"><span class="etichetta">Come usare questa pagina</span>Usate il menu per spostarvi tra le fasi. I pulsanti in alto a destra scelgono la notazione delle mosse: quella della guida (A B S D F R) o quella classica inglese (U D L R F B). Nelle fasi con più casi, cliccate sulla miniatura del caso che vedete sul vostro cubo: ogni caso ha la sua situazione iniziale, l'algoritmo, il risultato e un riproduttore “passo passo” che mostra il cubo dopo ogni mossa. Il pulsante <strong>Trova il tuo caso</strong> mostra tutti i casi insieme.</div>
+								<div class="nota"><span class="etichetta">Le figure</span>Tutte le figure del cubo sono ridisegnate a partire da un simulatore: ogni situazione iniziale è ottenuta applicando al contrario l'algoritmo della guida, quindi è garantito che l'algoritmo porti al risultato mostrato.</div>`
+					},
+					{
+						id: 'nomenclatura',
+						gruppo: 'Guida',
+						titolo: 'Nomenclatura',
+						corpo: () => `
+								<p>Prendiamo un cubo di Rubik e guardiamolo, tenendolo come illustrato nella figura seguente.</p>
+								<div class="figura">${figura(svgNomenclatura())}</div>
+								<p>Esso ha 6 facce identificate così:</p>
+								<ul>
+									${['A', 'B', 'S', 'D', 'F', 'R'].map(l => '<li><strong>' + m(l) + '</strong> = faccia ' + {A: 'in ALTO', B: 'in BASSO', S: 'a SINISTRA', D: 'a DESTRA', F: 'di FRONTE', R: 'di RETRO'}[l] + (notazione === 'en' ? ' (' + NOME_INGLESE[l] + ')' : '') + '</li>').join('')}
+								</ul>
+								<p>Le lettere ${['A', 'B', 'S', 'D', 'F', 'R'].map(m).join(', ')} possono essere utilizzate per descrivere le mosse da fare sul cubo.</p>
+								<div class="nota"><span class="etichetta">Due notazioni</span>Con i pulsanti in alto potete scegliere la notazione della guida (A, B, S, D, F, R) o quella classica di origine inglese (U, D, L, R, F, B): tutte le mosse della pagina cambiano di conseguenza.</div>
+								<p>Sempre guardando il cubo come detto sopra, notiamo che ha 3 strati.</p>
+								<div class="figura">${figura(svgStrati())}</div>
+								<p>Inoltre, dopo averci giocato un po', ci rendiamo conto che è utile identificare i centri, gli spigoli e gli angoli.</p>
+								<div class="figura">${figura(svgPezzi())}</div>
+								<ul>
+									<li>I <strong>6 centri</strong> hanno <strong>un solo colore</strong> e identificano i colori delle facce. Non possono essere spostati da una faccia all'altra. Sono i punti di riferimento fissi del cubo.</li>
+									<li>I <strong>12 spigoli</strong> possono andare a finire su qualunque coppia di facce adiacenti. Hanno <strong>due colori</strong>. Non potranno mai andare su un vertice. Il loro destino di spigoli non cambierà mai.</li>
+									<li>Gli <strong>8 angoli</strong> possono andare a finire su qualunque terna di facce adiacenti. Hanno <strong>tre colori</strong>. Non potranno mai andare su uno spigolo. Rimarranno vertici per tutta la vita.</li>
+								</ul>`
+					},
+					{
+						id: 'colori',
+						gruppo: 'Guida',
+						titolo: 'I colori del cubo',
+						corpo: () => `
+								<p>Il cubo di Rubik usato per questa guida ha i seguenti colori (con il giallo in alto e il blu di fronte, come negli esempi del secondo e del terzo strato).</p>
+								<div class="figura">${figura(svgColori(), 'Lo sviluppo delle sei facce')}</div>
+								<p>Il bianco è opposto al giallo, il blu al verde, il rosso all'arancione.</p>`
+					},
+					{
+						id: 'mosse',
+						gruppo: 'Guida',
+						titolo: 'Le mosse',
+						corpo: () => `
+								<p>Guardiamo il cubo in faccia. Anzi, in una delle sue facce. Ogni faccia del cubo può ruotare attorno al proprio centro, in senso orario o antiorario.</p>
+								<p><strong>Definizione.</strong> Si definisce <strong>mossa</strong> la rotazione di una faccia del cubo di 1/4 di giro, ovvero di 90°.</p>
+								${notazione === 'en' ? '<div class="nota"><span class="etichetta">Notazione inglese</span>State usando la notazione classica inglese: U = Up (alto), D = Down (basso), L = Left (sinistra), R = Right (destra), F = Front (fronte), B = Back (retro). I nomi degli algoritmi (A, sim(A), B, C, sim(C), D, sim(D)) restano quelli della guida: sono nomi di sequenze, non mosse.</div>' : ''}
+								<p>Le <strong>possibili mosse distinte</strong> sono quelle indicate nella tabella seguente. Sono rappresentate per mezzo di disegni simbolici o lettere dell'alfabeto con o senza un apostrofo.</p>
+								<ul>
+									<li>Le <strong>lettere senza apostrofo</strong>, ad es. {S}, {D}, indicano la rotazione di una faccia di 90° in senso <strong>orario</strong>.</li>
+									<li>Le <strong>lettere con apostrofo</strong>, ad es. {S'}, {D'}, indicano la rotazione di una faccia di 90° in senso <strong>antiorario</strong>.</li>
+								</ul>
+								${tabellaMosse()}
+								<div class="nota"><span class="etichetta">Orario e antiorario</span>Il senso di rotazione si intende guardando la faccia che gira dal suo esterno: per esempio, per {S} si guarda il cubo dal lato sinistro. Nei disegni lo strato che gira è evidenziato e la freccia ne indica il verso.</div>
+								<p><strong>Teorema.</strong> Il cubo di Rubik si può risolvere con una sequenza finita di mosse eseguite in un ordine preciso.</p>`
+					},
+					{
+						id: 'strato1',
+						gruppo: 'Soluzione',
+						titolo: 'Il primo strato',
+						corpo: () => `
+								<p>Il primo strato potete risolverlo “a naso”.</p>
+								<p>Tanto per metterci d'accordo, stabiliamo di <strong>cominciare dallo strato di colore bianco</strong>.</p>
+								<p>Come consiglio posso dirvi di fare dapprima una croce con il centro e i 4 spigoli, come vedete qui sotto.</p>
+								<div class="avviso"><strong>Nota.</strong> D'ora in avanti i quadratini del cubo colorati di grigio possono essere di qualunque colore. Il loro colore è ininfluente rispetto alle mosse proposte.</div>
+								<div class="figura">${figura(svgIso(RISOLTO, {maschera: 'strato1croce', capovolto: true, lato: 170}), "La croce bianca: ogni spigolo ha l'altro colore uguale al centro della faccia laterale")}</div>
+								<p>Poi completate la faccia mettendo a posto gli angoli.</p>
+								<div class="figura">${figura(svgIso(RISOLTO, {maschera: 'strato1', capovolto: true, lato: 170}), '<strong>Situazione finale con il primo strato completato.</strong>')}</div>`
+					},
+					{
+						id: 'strato2',
+						gruppo: 'Soluzione',
+						titolo: 'Il secondo strato',
+						casi: true,
+						corpo: () => `
+								<p>Dopo aver completato il primo strato, conviene dimenticarselo e capovolgere il cubo, così.</p>
+								<div class="figura">${figura(svgIso(RISOLTO, {maschera: 'strato1', lato: 150}), 'Il cubo capovolto: il bianco ora è in basso')}</div>
+								<p>Attenzione, però: d'ora in avanti tutte le sequenze di mosse che faremo <strong>non dovranno mai modificare il primo strato</strong>!</p>
+								<p><strong>Definizione.</strong> Si definisce <strong>algoritmo</strong> una sequenza ordinata di mosse che serve ad ottenere un determinato risultato finale.</p>
+								<p>Bastano due <strong>algoritmi</strong> per risolvere completamente il secondo strato: tutti i problemi relativi al secondo strato si possono ricondurre ai due casi qui sotto. In pratica dovete ruotare la faccia superiore fino a trovarvi in uno dei due casi, poi applicate l'algoritmo adatto. Ripetete l'operazione al più 4 volte, rigirando opportunamente il cubo, perché gli spigoli da mettere a posto sono al più 4.</p>
+								<div class="avviso"><strong>Importante!</strong> <em>Durante l'esecuzione di un qualsiasi algoritmo dovete ruotare le facce del cubo ma NON DOVETE MAI cambiare l'orientamento del cubo rispetto al vostro punto di vista.</em> Per esempio se la faccia di fronte a voi è quella BLU e la faccia in alto è quella GIALLA, esse devono rimanere tali durante tutta l'esecuzione dell'algoritmo. Negli esempi la faccia BLU è di fronte e quella ROSSA a destra, ma naturalmente vi troverete anche in situazioni diverse.</div>`,
+						dopo: () => `
+								<h3>Piccolo ma importante problema</h3>
+								<p>I due algoritmi assumono che lo spigolo da mettere a posto si trovi in qualche punto dello strato in alto (che è il 3° strato). Se qualche spigolo si trova nel 2° strato ma in posizione sbagliata, la strategia è questa:</p>
+								<ul>
+									<li>partite sistemando tutti gli spigoli che si trovano nel 3° strato;</li>
+									<li>se ora qualche spigolo si trova nel 2° strato ma in una posizione sbagliata (ad es. con le facce invertite oppure sul lato sbagliato), dovete spostarlo nel 3° strato, ricadendo così in uno dei due casi precedenti;</li>
+									<li>come si fa? Usate uno dei due algoritmi A o sim(A) per inserire uno spigolo qualunque del 3° strato al posto di quello che si trova in posizione sbagliata nel 2° strato. Lo spigolo “sbagliato” sarà scalzato dalla sua posizione dal nuovo blocchetto e verrà cacciato nell'ultimo strato, pronto per essere spostato nella posizione giusta.</li>
+								</ul>
+								<div class="figura">${figura(svgIso(RISOLTO, {maschera: 'strato2', lato: 150}), '<strong>Situazione finale con il secondo strato completato.</strong>')}</div>`
+					},
+					{
+						id: 'terzo',
+						gruppo: 'Soluzione',
+						titolo: 'Il terzo strato',
+						corpo: () => `
+								<p>E qui viene il difficile, perché tutti gli algoritmi applicati dovranno modificare soltanto il terzo strato, lasciando invariati i primi due. Se abbiamo cominciato dalla faccia bianca, dobbiamo terminare con la faccia gialla.</p>
+								<p>Lo scopo si raggiunge in 4 fasi:</p>
+								<div class="griglia">
+									${htmlFasi()}
+								</div>
+								<p>Coraggio!</p>
+								<div class="nota"><span class="etichetta">Le figure del terzo strato</span>Per ogni caso trovate due disegni: il cubo in prospettiva (come nella guida) e la <strong>vista dall'alto</strong>, con intorno alla faccia gialla la fila superiore delle quattro facce laterali (sotto = fronte, a destra = destra, sopra = retro, a sinistra = sinistra). Nella prospettiva, i <strong>bollini gialli</strong> indicano caselle gialle non visibili nella figura.</div>`
+					},
+					{
+						id: 'croce',
+						gruppo: 'Terzo strato',
+						titolo: 'La croce gialla',
+						casi: true,
+						corpo: () => `
+								<p>Guardate bene il vostro cubo. Guardate solo le caselle gialle. I bollini gialli indicano caselle gialle non visibili nella figura. I primi due strati non devono influenzarvi: possono essere anche di altri colori, a seconda di come rigirate il cubo.</p>
+								<p>Rigirate il cubo finché non trovate una delle tre configurazioni descritte come 1°, 2° e 3° caso. <strong>L'importante è che ci siano 5 caselle gialle dove indicato. La posizione delle altre 4 caselle gialle è ininfluente</strong> (gli angoli qui sono disegnati in grigio).</p>
+								<p><strong>Attenzione</strong>: naturalmente se il vostro cubo è già nella configurazione finale, potete passare alla fase successiva.</p>
+								<div class="avviso"><strong>Ricordate sempre!</strong> <em>Durante l'esecuzione di un qualsiasi algoritmo dovete ruotare le facce del cubo ma NON DOVETE MAI cambiare l'orientamento del cubo rispetto al vostro punto di vista.</em></div>`,
+						dopo: () => `<div class="figura">${figuraCaso(RISOLTO, 'croce', 150, '<strong>La croce gialla completata.</strong>')}</div>`
+					},
+					{
+						id: 'pavimento',
+						gruppo: 'Terzo strato',
+						titolo: 'Il pavimento giallo',
+						casi: true,
+						corpo: () => `
+								<p>L'obiettivo di questa fase è fare un pavimento giallo sul terzo strato. Ci sono 7 casi riconducibili a 2. Con la croce abbiamo rivolto verso l'alto la faccia gialla degli spigoli: ora lavoreremo sugli angoli. Osservate bene dove si trovano TUTTE le facce gialle.</p>
+								<p><strong>1° e 2° caso: 3 angoli da mettere a posto.</strong> Se siete fortunati vi troverete in una di queste due situazioni: applicate l'algoritmo C oppure il sim(C) e avete terminato questa fase.</p>
+								<p><strong>Dal 3° al 7° caso: 2 o 4 angoli da mettere a posto.</strong> Applicate l'algoritmo C, che vi farà ricadere in uno dei primi due casi; poi applicate nuovamente l'algoritmo C o il sim(C) a seconda del caso in cui siete ricaduti (3°, 4°, 5° caso: C + sim(C); 6° e 7° caso: C + C).</p>
+								<div class="nota"><span class="etichetta">Aggiunta</span>La guida originale non dice come tenere il cubo prima del primo C né come girarlo prima del secondo algoritmo. Qui ogni caso è disegnato nella posizione giusta per il primo C, e nella sequenza è indicata anche la rotazione del cubo che porta esattamente al 1° o al 2° caso. L'ordine dei casi dal 3° al 7° può essere diverso da quello delle figure originali.</div>`,
+						dopo: () => `<div class="figura">${figuraCaso(RISOLTO, 'pavimento', 150, '<strong>Il pavimento giallo completato.</strong>')}</div>`
+					},
+					{
+						id: 'angoli',
+						gruppo: 'Terzo strato',
+						titolo: 'Mettere a posto gli angoli',
+						casi: true,
+						corpo: () => `
+								<p>Con il pavimento avete messo a posto soltanto la faccia gialla dei cubetti dell'ultimo strato. Le altre facce potrebbero non essere a posto. Dovete quindi rimescolare i cubetti, sistemando opportunamente gli spigoli e gli angoli. Cominciate con gli angoli: un angolo è “a posto” quando i suoi colori laterali sono uguali ai centri delle due facce su cui si trova (gli spigoli, per ora, non contano e sono disegnati in grigio).</p>
+								<div class="avviso"><strong>Importante!</strong> <em>Queste ultime due fasi richiedono di osservare attentamente il cubo e di ruotarlo attorno all'asse verticale fino a quando si osserva una delle situazioni proposte.</em></div>`,
+						dopo: () => `
+								<div class="nota"><span class="etichetta">Aggiunta: se non trovate il vostro caso</span>
+									<ul style="margin:4px 0 0 0">
+										<li>Se ruotando soltanto la faccia {A} tutti e quattro gli angoli tornano al loro posto, girate {A} e passate agli spigoli.</li>
+										<li>Se, comunque ruotiate il cubo e la faccia A, non riconoscete nessuno dei quattro casi (per esempio due angoli opposti scambiati e gli altri due già a posto), applicate una volta l'algoritmo D da qualunque posizione, poi girate {A} finché un solo angolo è al suo posto: siete nel 1° o nel 2° caso.</li>
+									</ul>
+								</div>
+								<div class="figura">${figuraCaso(RISOLTO, 'angoli', 150, '<strong>Gli angoli messi a posto.</strong>')}</div>`
+					},
+					{
+						id: 'spigoli',
+						gruppo: 'Terzo strato',
+						titolo: 'Mettere a posto gli spigoli',
+						casi: true,
+						corpo: () => `
+								<p>Ultima fase: gli angoli sono a posto, restano da spostare gli spigoli dell'ultimo strato. Uno spigolo è a posto quando il suo colore laterale è uguale al centro della faccia su cui si trova.</p>
+								<div class="avviso"><strong>Importante.</strong> Se avete 4 spigoli fuori posto, guardate il 3° caso: ricadrete in uno dei due casi precedenti.</div>`,
+						dopo: () => `
+								<div class="figura">${figura(svgIso(RISOLTO, {lato: 180}), '<strong>Il cubo finito!</strong>')}</div>
+								<p>Se siete arrivati fin qui e la guida vi è stata utile, l'autore originale invitava a scrivergli le vostre osservazioni: trovate la guida originale su <a href="${FONTE}" target="_blank" rel="noopener">BASE Cinque</a>.</p>`
+					},
+					{
+						id: 'algoritmi',
+						gruppo: 'Riferimento',
+						titolo: 'Riepilogo algoritmi',
+						corpo: () => `
+								<p>Tutti gli algoritmi della guida, con il cubo tenuto fermo (giallo in alto). Cliccate su una fase per tornare ai suoi casi.</p>
+								<h3><a href="#strato2">Secondo strato</a></h3>
+								${htmlAlgoritmo('A')}${htmlAlgoritmo('simA')}
+								<h3><a href="#croce">Croce gialla</a></h3>
+								${htmlAlgoritmo('B')}
+								<h3><a href="#pavimento">Pavimento giallo</a> e <a href="#spigoli">spigoli</a></h3>
+								${htmlAlgoritmo('C')}${htmlAlgoritmo('simC')}
+								<h3><a href="#angoli">Angoli</a></h3>
+								${htmlAlgoritmo('D')}${htmlAlgoritmo('simD')}`
+					}
+				];
+
+				function paginaTrova(){
+					const gruppi = [
+						['strato2', 'Secondo strato'],
+						['croce', 'La croce gialla'],
+						['pavimento', 'Il pavimento giallo'],
+						['angoli', 'Mettere a posto gli angoli'],
+						['spigoli', 'Mettere a posto gli spigoli']
+					];
+					let h = "<p>Tenete il cubo con il bianco in basso e il giallo in alto, guardate l'ultimo strato e cliccate sul disegno che gli somiglia. Per le fasi del terzo strato le miniature sono viste dall'alto (sotto = la faccia di fronte a voi).</p>";
+					for(const [id, nome] of gruppi){
+						h += '<h3><a href="#' + id + '">' + nome + '</a></h3><div class="griglia">';
+						CASI[id].forEach((c, i) => {
+							const svg = ULTIMO_STRATO.includes(id) ? svgAlto(c.inizio, {maschera: MASCHERA_SEZIONE[id], lato: 96}) : svgIso(c.inizio, {maschera: 'secondo', extra: c.extra, lato: 100});
+							h += '<button type="button" class="miniatura" data-vai="' + id + '/' + (i + 1) + '">' + svg + '<span>' + c.titolo + '</span><small>' + c.breve + '</small></button>';
+						});
+						h += '</div>';
+					}
+					return h;
+				}
+
+				let riproduttore = null;
+
+				function htmlCaso(idSezione, indice){
+					const c = CASI[idSezione][indice];
+					const fine = applica(copia(c.inizio), sequenzaCompleta(c));
+					let segmenti = '';
+					let k = 0;
+					for(const s of c.passi){
+						segmenti += '<div class="segmento"><div class="titolo">' + s.titolo + '</div>' + htmlMosse(s.mosse, k, true) + '</div>';
+						k += gettoni(s.mosse).length;
+					}
+					let didascaliaFine = 'Risultato finale';
+					if(c.poi){
+						didascaliaFine = c.poi.testo;
+					}
+					let h = '<div class="caso"><h3>' + c.titolo + ': ' + c.breve + '</h3>' + c.testo;
+					h += '<div class="tavola">';
+					h += figuraCaso(c.inizio, idSezione, 140, '<strong>' + c.titolo + '</strong>', c);
+					h += '<div class="centro"><div class="freccia">➜</div>' + segmenti + '</div>';
+					h += figuraCaso(fine, idSezione, 140, didascaliaFine, c);
+					h += '</div>';
+					if(c.poi && c.poi.caso){
+						h += '<p style="text-align:center"><button type="button" class="bottone" data-vai="' + idSezione + '/' + c.poi.caso + '">Vai al ' + c.poi.caso + '° caso ➜</button></p>';
+					}
+					if(c.nota){
+						h += '<div class="nota"><span class="etichetta">Nota</span>' + c.nota + '</div>';
+					}
+					h += '<div class="riproduttore"><div class="intestazione">Passo passo</div><div class="vista" id="vista-passo"></div><div class="passo" id="testo-passo"></div>';
+					h += '<div class="comandi"><button type="button" data-cmd="inizio" title="Dall\'inizio">⏮</button><button type="button" data-cmd="indietro" title="Mossa precedente">◀</button><button type="button" data-cmd="avvia" title="Esegui tutto">▶ Esegui</button><button type="button" data-cmd="avanti" title="Mossa successiva">▶</button><button type="button" data-cmd="fine" title="Alla fine">⏭</button></div>';
+					h += '</div></div>';
+					const gt = gettoni(sequenzaCompleta(c));
+					const stati = [copia(c.inizio)];
+					for(const g of gt){
+						const s = copia(stati[stati.length - 1]);
+						applicaGettone(s, g);
+						stati.push(s);
+					}
+					riproduttore = {sezione: idSezione, caso: c, gettoni: gt, stati: stati, passo: 0, timer: null};
+					return h;
+				}
+
+				function aggiornaRiproduttore(){
+					const r = riproduttore;
+					const vista = document.getElementById('vista-passo');
+					if(!r || !vista){
+						return;
+					}
+					const s = r.stati[r.passo];
+					const m = MASCHERA_SEZIONE[r.sezione];
+					let h = svgIso(s, {maschera: m, extra: r.caso.extra, pallini: ULTIMO_STRATO.includes(r.sezione), lato: 190});
+					if(ULTIMO_STRATO.includes(r.sezione)){
+						h += svgAlto(s, {maschera: m, lato: 150});
+					}
+					vista.innerHTML = h;
+					const testo = document.getElementById('testo-passo');
+					if(r.passo === 0){
+						testo.textContent = 'Situazione iniziale · ' + r.gettoni.length + ' passi';
+					}else{
+						testo.textContent = 'Passo ' + r.passo + ' di ' + r.gettoni.length + ': ' + descriviGettone(r.gettoni[r.passo - 1]);
+					}
+					document.querySelectorAll('.caso .mossa[data-passo]').forEach(b => {
+						const i = +b.dataset.passo;
+						b.classList.toggle('fatta', i < r.passo);
+						b.classList.toggle('corrente', i === r.passo);
+					});
+					document.querySelectorAll('.comandi button').forEach(b => {
+						const c = b.dataset.cmd;
+						b.disabled = c === 'inizio' || c === 'indietro' ? r.passo === 0 : c === 'avanti' || c === 'fine' ? r.passo === r.gettoni.length : false;
+						if(c === 'avvia'){
+							b.textContent = r.timer ? '⏸ Pausa' : '▶ Esegui';
+						}
+					});
+				}
+
+				function fermaRiproduzione(){
+					if(riproduttore && riproduttore.timer){
+						clearInterval(riproduttore.timer);
+						riproduttore.timer = null;
+					}
+				}
+
+				function comando(c){
+					const r = riproduttore;
+					if(!r){
+						return;
+					}
+					if(c === 'avvia'){
+						if(r.timer){
+							fermaRiproduzione();
+						}else{
+							if(r.passo === r.gettoni.length){
+								r.passo = 0;
+							}
+							r.timer = setInterval(() => {
+								if(r.passo >= r.gettoni.length){
+									fermaRiproduzione();
+								}else{
+									r.passo++;
+								}
+								aggiornaRiproduttore();
+								}, 750);
+						}
+					}else{
+						fermaRiproduzione();
+						if(c === 'inizio'){
+							r.passo = 0;
+						}else if(c === 'fine'){
+							r.passo = r.gettoni.length;
+						}else if(c === 'avanti'){
+							r.passo = Math.min(r.gettoni.length, r.passo + 1);
+						}else if(c === 'indietro'){
+							r.passo = Math.max(0, r.passo - 1);
+						}
+					}
+					aggiornaRiproduttore();
+				}
+
+				function costruisciMenu(){
+					let h = '';
+					let gruppo = '';
+					let n = 0;
+					for(const s of SEZIONI){
+						if(s.gruppo !== gruppo){
+							gruppo = s.gruppo;
+							h += '<div class="gruppo">' + gruppo + '</div>';
+						}
+						const numero = s.id === 'trova' ? '★' : ++n + '.';
+						h += '<a href="#' + s.id + '" data-sezione="' + s.id + '"><span class="n">' + numero + '</span>' + s.titolo + '</a>';
+					}
+					document.getElementById('menu').innerHTML = h;
+				}
+
+				function mostra(){
+					fermaRiproduzione();
+					riproduttore = null;
+					const parti = decodeURIComponent(location.hash.replace(/^#/, '')).split('/');
+					let i = SEZIONI.findIndex(s => s.id === parti[0]);
+					if(i < 0){
+						i = 1;
+					}
+					const s = SEZIONI[i];
+					let h = '<article class="foglio"><div class="sopratitolo">' + s.gruppo + '</div><h2>' + s.titolo + '</h2>' + s.corpo();
+					if(s.casi){
+						const elenco = CASI[s.id];
+						let k = parseInt(parti[1], 10) || 1;
+						k = Math.max(1, Math.min(elenco.length, k));
+						h += '<h3>Scegli il caso</h3><div class="selettore" role="tablist">';
+						elenco.forEach((c, j) => {
+							const svg = ULTIMO_STRATO.includes(s.id) ? svgAlto(c.inizio, {maschera: MASCHERA_SEZIONE[s.id], lato: 78}) : svgIso(c.inizio, {maschera: 'secondo', extra: c.extra, lato: 84});
+							h += '<button type="button" role="tab" class="' + (j + 1 === k ? 'attivo' : '') + '" data-vai="' + s.id + '/' + (j + 1) + '">' + svg + '<span>' + c.titolo + '</span></button>';
+						});
+						h += '</div>' + htmlCaso(s.id, k - 1);
+						if(s.dopo){
+							h += s.dopo();
+						}
+					}
+					const prec = SEZIONI[i - 1];
+					const succ = SEZIONI[i + 1];
+					h += '<div class="navigazione">' + (prec ? '<button type="button" data-vai="' + prec.id + '">◀ ' + prec.titolo + '</button>' : '<span></span>') + (succ ? '<button type="button" data-vai="' + succ.id + '">' + succ.titolo + ' ▶</button>' : '') + '</div></article>' + '<p class="piede">Fonte: “Guida per risolvere il cubo di Rubik” di Gianfranco Bo, BASE Cinque – Appunti di Matematica ricreativa (2008, aggiornata nel 2012)<br><a href="' + FONTE + '" target="_blank" rel="noopener">' + FONTE + '</a></p>';
+					document.getElementById('contenuto').innerHTML = convertiTesto(h);
+					aggiornaRiproduttore();
+					document.querySelectorAll('#menu a').forEach(a => {
+						const attivo = a.dataset.sezione === s.id;
+						a.classList.toggle('attivo', attivo);
+						if(attivo && window.innerWidth <= 900){
+							centraOrizzontale(document.getElementById('menu'), a);
+						}
+					});
+					const sel = document.querySelector('.selettore .attivo');
+					if(sel){
+						centraOrizzontale(sel.parentElement, sel);
+					}
+					if(s.id !== ultimaSezione){
+						window.scrollTo(0, 0);
+						ultimaSezione = s.id;
+					}
+				}
+
+				let ultimaSezione = '';
+
+				function centraOrizzontale(contenitore, elemento){
+					contenitore.scrollLeft = elemento.offsetLeft - contenitore.offsetLeft - (contenitore.clientWidth - elemento.offsetWidth)/2;
+				}
+
+				function impostaNotazione(n){
+					notazione = n === 'en' ? 'en' : 'it';
+					try{
+						localStorage.setItem('cuboRubikNotazione', notazione);
+					}catch(e){
+					}
+					for(const k in cacheIcone){
+						delete cacheIcone[k];
+					}
+					document.querySelectorAll('[data-notazione]').forEach(b => {
+						b.classList.toggle('attivo', b.dataset.notazione === notazione);
+					});
+					const passo = riproduttore ? riproduttore.passo : 0;
+					const y = window.scrollY;
+					mostra();
+					if(riproduttore){
+						riproduttore.passo = Math.min(passo, riproduttore.gettoni.length);
+						aggiornaRiproduttore();
+					}
+					window.scrollTo(0, y);
+				}
+
+				function avvia(){
+					costruisciMenu();
+					document.querySelectorAll('[data-notazione]').forEach(b => {
+						b.classList.toggle('attivo', b.dataset.notazione === notazione);
+					});
+					document.addEventListener('click', ev => {
+						const vai = ev.target.closest('[data-vai]');
+						if(vai){
+							const nuovo = '#' + vai.dataset.vai;
+							if(location.hash === nuovo){
+								mostra();
+							}else{
+								location.hash = nuovo;
+							}
+							return;
+						}
+						const passo = ev.target.closest('[data-passo]');
+						if(passo && riproduttore){
+							fermaRiproduzione();
+							riproduttore.passo = +passo.dataset.passo;
+							aggiornaRiproduttore();
+							return;
+						}
+						const nt = ev.target.closest('[data-notazione]');
+						if(nt){
+							impostaNotazione(nt.dataset.notazione);
+							return;
+						}
+						const cmd = ev.target.closest('[data-cmd]');
+						if(cmd){
+							comando(cmd.dataset.cmd);
+						}
+					});
+					document.addEventListener('keydown', ev => {
+						if(!riproduttore || ev.altKey || ev.ctrlKey || ev.metaKey){
+							return;
+						}
+						if(ev.key === 'ArrowRight'){
+							comando('avanti');
+						}else if(ev.key === 'ArrowLeft'){
+							comando('indietro');
+						}
+					});
+					window.addEventListener('hashchange', () => {
+						mostra();
+					});
+					mostra();
+				}
+
+				avvia();
+			})();
+		</script>
+	</body>
+</html>
