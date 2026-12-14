@@ -7,7 +7,7 @@ import java.util.*;
 //La cartella "Games" contiene cinque sottocartelle: "Arcade", "Board", "Card", "Math and Logic" e "Puzzle".
 //La cartella "Tools" contiene tre sottocartelle: "Clocks", "Lab" e "Utilities".
 //Codice creato da Gemini e Claude lunedì nove febbraio duemilaventisei dopo un altro tentativo fatto con Gemini due giorni prima.
-//Ho fatto varie altre modifiche. L'ultima mercoledì due dicembre duemilaventisei.
+//Ho fatto varie altre modifiche. L'ultima lunedì quattordici dicembre duemilaventisei.
 //Il numero di pagine cresce sempre più e stanno per arrivarne diverse altre.
 //Da mettere nella cartella in cui ci sono: "Games" e "Tools".
 //Da compilare e lanciare lì da terminale.
@@ -34,11 +34,13 @@ public class HTML_Pages_Unifier{
 	private static String injectEscHandler(String content){
 		String escScript = """
 			<script>
-			document.addEventListener('keydown', function(e){
+			window.addEventListener('keydown', function(e){
 				if(e.key === 'Escape'){
+					e.stopImmediatePropagation();
+					e.preventDefault();
 					window.parent.postMessage('CLOSE_REQUEST', '*');
 				}
-			});
+			}, true);
 			document.addEventListener('click', function(e){
 				const target = e.target.closest('a');
 				if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){

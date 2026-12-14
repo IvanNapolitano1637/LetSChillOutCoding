@@ -343,7 +343,7 @@
 				</div>
 				<button class="guide-btn" id="guideBtn">&#9432; GUIDA ALLE TRE VERSIONI</button>
 				<p class="hint">
-					PC: mouse o frecce &bull; spazio per lanciare &bull; P / Esc pausa<br>
+					PC: mouse o frecce &bull; spazio per lanciare &bull; P / Esc pausa &bull; Shift + lettera attiva l'aiuto<br>
 					Smartphone e tablet: trascina il dito per muovere, tocca per lanciare<br>
 					Il pulsante &#9776; dentro al gioco riporta a questo menu.
 				</p>
@@ -386,6 +386,7 @@
 				<h3>Comandi</h3>
 				<ul>
 					<li>PC: mouse o frecce per muovere; spazio o click per lanciare la pallina e sparare col laser; P o Esc per la pausa.</li>
+					<li>PC, in tutte e tre le versioni: <strong>Shift + la lettera della capsula</strong> attiva subito quell'aiuto (per esempio Shift+L per il laser, Shift+P per la vita extra), come se avessi preso la capsula, punti compresi. Funziona solo durante il gioco, non in pausa; nell'Arcade il Break non si attiva contro DOH.</li>
 					<li>Smartphone e tablet, Classico: slider in basso per la barra e pulsante per lanciare e sparare.</li>
 					<li>Smartphone e tablet, Neon e Arcade: trascini il dito sullo schermo e tocchi per lanciare e sparare.</li>
 				</ul>
@@ -1369,7 +1370,7 @@
 								txt(t[i], GW/2 - (t.length - 1)*20 + i*40, 200, 52, 'center', cols[i]);
 							}
 							txt(coarse ? 'TOCCA PER INIZIARE' : 'PREMI INVIO O SPAZIO', GW/2, 270, 20, 'center', '#fff', .55 + .45*Math.sin(tm*4));
-							const L = coarse ? ['Slider in basso: muovi la barra', 'Pulsante: lancia la pallina / spara'] : ['Mouse o frecce &#8592; &#8594;: muovi la barra', 'SPAZIO o click: lancia / spara', 'P: pausa   M: audio'];
+							const L = coarse ? ['Slider in basso: muovi la barra', 'Pulsante: lancia la pallina / spara'] : ['Mouse o frecce &#8592; &#8594;: muovi la barra', 'SPAZIO o click: lancia / spara', 'P: pausa   M: audio', 'SHIFT + lettera: attiva l\'aiuto'];
 							L.forEach((s, i) => txt(s.replace(/&#(\d+);/g, (_, c) => String.fromCharCode(c)), GW/2, 330 + i*26, 16, 'center', '#fff', .75));
 							const y0 = 440;
 							[['L', 'Laser'], ['E', 'Barra lunga'], ['C', 'Cattura palla'], ['S', 'Rallenta'], ['D', 'Tre palline'], ['P', 'Vita extra']].forEach((p, i) => {
@@ -1453,8 +1454,26 @@
 						}
 					}
 
+					const CHEAT = {KeyL: 'L', KeyE: 'E', KeyC: 'C', KeyS: 'S', KeyD: 'D', KeyP: 'P'};
+
+					function cheat(c){
+						const t = CHEAT[c];
+						if(!t || st !== 'play' || paused || respT > 0 || lvT > 0){
+							return;
+						}
+						collect(t);
+					}
+
 					addEventListener('keydown', e => {
 						const c = e.code;
+						if(e.shiftKey && CHEAT[c]){
+							e.preventDefault();
+							if(!e.repeat){
+								ainit();
+								cheat(c);
+							}
+							return;
+						}
 						if(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'Space', 'Enter'].includes(c)){
 							e.preventDefault();
 						}
@@ -2085,7 +2104,7 @@
 							<div class="legend-item"><span class="badge" style="background:#94a3b8;">#</span> Corazzato / indistruttibile</div>
 						</div>
 						<button id="btn-play" class="arcade-btn">GIOCA</button>
-						<p class="controls-hint">PC: mouse o frecce &larr;&rarr; &bull; spazio / click per lanciare<br>Smartphone e tablet: trascina per muovere &bull; tocca per lanciare<br>P / Esc = pausa</p>
+						<p class="controls-hint">PC: mouse o frecce &larr;&rarr; &bull; spazio / click per lanciare<br>Smartphone e tablet: trascina per muovere &bull; tocca per lanciare<br>P / Esc = pausa &bull; Shift + lettera = attiva l'aiuto</p>
 					</div>
 					<div id="overlay-pause" class="overlay hidden">
 						<h2 class="game-title" style="font-size: 36px;">PAUSA</h2>
@@ -2557,7 +2576,21 @@
 						return (canvasX - offsetX)/renderScale;
 					}
 
+					function cheatPowerUp(code){
+						const p = POWERUP_TYPES.find(t => t.label === code.slice(3));
+						if(p && gameState === 'PLAYING'){
+							applyPowerUp({type: p.type, label: p.label, color: p.color});
+						}
+					}
+
 					window.addEventListener('keydown', (e) => {
+						if(e.shiftKey && /^Key[A-Z]$/.test(e.code) && POWERUP_TYPES.some(t => t.label === e.code.slice(3))){
+							e.preventDefault();
+							if(!e.repeat){
+								cheatPowerUp(e.code);
+							}
+							return;
+						}
 						if(e.code === 'ArrowLeft' || e.code === 'KeyA'){
 							keys.left = true;
 						}else if(e.code === 'ArrowRight' || e.code === 'KeyD'){
@@ -3545,7 +3578,7 @@
 						<p class="controls-hint">
 							PC: Mouse o Frecce ←→ &bull; Spazio / Enter / Click per Lanciare e Sparare<br>
 							Mobile: Trascina ovunque per muovere &bull; Tocca per Lanciare e Sparare<br>
-							P / Esc = Pausa
+							P / Esc = Pausa &bull; Shift + Lettera = Attiva l'Aiuto
 						</p>
 					</div>
 					<div id="overlay-pause" class="overlay hidden">
@@ -4416,7 +4449,24 @@
 						return Math.max(PLAY_LEFT, Math.min(maxRight, x));
 					}
 
+					function cheatCapsule(code){
+						const c = CAPSULE_TYPES.find(t => t.label === code.slice(3));
+						if(c && gameState === 'PLAYING' && !(boss && c.type === 'BREAK')){
+							applyCapsule({type: c.type, label: c.label, color: c.color, light: c.light});
+						}
+					}
+
 					window.addEventListener('keydown', (e) => {
+						if(e.shiftKey && /^Key[A-Z]$/.test(e.code) && CAPSULE_TYPES.some(t => t.label === e.code.slice(3))){
+							if(e.target && e.target.tagName === 'SELECT'){
+								return;
+							}
+							e.preventDefault();
+							if(!e.repeat){
+								cheatCapsule(e.code);
+							}
+							return;
+						}
 						if(e.code === 'ArrowLeft' || e.code === 'KeyA'){
 							keys.left = true;
 						}else if(e.code === 'ArrowRight' || e.code === 'KeyD'){

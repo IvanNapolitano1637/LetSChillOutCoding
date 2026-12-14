@@ -1047,11 +1047,13 @@
 			})();
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -1947,11 +1949,13 @@ document.addEventListener('click', function(e){
 			})();
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -2733,11 +2737,13 @@ document.addEventListener('click', function(e){
 			})();
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -3638,11 +3644,13 @@ document.addEventListener('click', function(e){
 			})();
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -4004,7 +4012,7 @@ document.addEventListener('click', function(e){
 				</div>
 				<button class="guide-btn" id="guideBtn">&#9432; GUIDA ALLE TRE VERSIONI</button>
 				<p class="hint">
-					PC: mouse o frecce &bull; spazio per lanciare &bull; P / Esc pausa<br>
+					PC: mouse o frecce &bull; spazio per lanciare &bull; P / Esc pausa &bull; Shift + lettera attiva l'aiuto<br>
 					Smartphone e tablet: trascina il dito per muovere, tocca per lanciare<br>
 					Il pulsante &#9776; dentro al gioco riporta a questo menu.
 				</p>
@@ -4047,6 +4055,7 @@ document.addEventListener('click', function(e){
 				<h3>Comandi</h3>
 				<ul>
 					<li>PC: mouse o frecce per muovere; spazio o click per lanciare la pallina e sparare col laser; P o Esc per la pausa.</li>
+					<li>PC, in tutte e tre le versioni: <strong>Shift + la lettera della capsula</strong> attiva subito quell'aiuto (per esempio Shift+L per il laser, Shift+P per la vita extra), come se avessi preso la capsula, punti compresi. Funziona solo durante il gioco, non in pausa; nell'Arcade il Break non si attiva contro DOH.</li>
 					<li>Smartphone e tablet, Classico: slider in basso per la barra e pulsante per lanciare e sparare.</li>
 					<li>Smartphone e tablet, Neon e Arcade: trascini il dito sullo schermo e tocchi per lanciare e sparare.</li>
 				</ul>
@@ -5030,7 +5039,7 @@ document.addEventListener('click', function(e){
 								txt(t[i], GW/2 - (t.length - 1)*20 + i*40, 200, 52, 'center', cols[i]);
 							}
 							txt(coarse ? 'TOCCA PER INIZIARE' : 'PREMI INVIO O SPAZIO', GW/2, 270, 20, 'center', '#fff', .55 + .45*Math.sin(tm*4));
-							const L = coarse ? ['Slider in basso: muovi la barra', 'Pulsante: lancia la pallina / spara'] : ['Mouse o frecce &#8592; &#8594;: muovi la barra', 'SPAZIO o click: lancia / spara', 'P: pausa   M: audio'];
+							const L = coarse ? ['Slider in basso: muovi la barra', 'Pulsante: lancia la pallina / spara'] : ['Mouse o frecce &#8592; &#8594;: muovi la barra', 'SPAZIO o click: lancia / spara', 'P: pausa   M: audio', 'SHIFT + lettera: attiva l\\'aiuto'];
 							L.forEach((s, i) => txt(s.replace(/&#(\\d+);/g, (_, c) => String.fromCharCode(c)), GW/2, 330 + i*26, 16, 'center', '#fff', .75));
 							const y0 = 440;
 							[['L', 'Laser'], ['E', 'Barra lunga'], ['C', 'Cattura palla'], ['S', 'Rallenta'], ['D', 'Tre palline'], ['P', 'Vita extra']].forEach((p, i) => {
@@ -5114,8 +5123,26 @@ document.addEventListener('click', function(e){
 						}
 					}
 
+					const CHEAT = {KeyL: 'L', KeyE: 'E', KeyC: 'C', KeyS: 'S', KeyD: 'D', KeyP: 'P'};
+
+					function cheat(c){
+						const t = CHEAT[c];
+						if(!t || st !== 'play' || paused || respT > 0 || lvT > 0){
+							return;
+						}
+						collect(t);
+					}
+
 					addEventListener('keydown', e => {
 						const c = e.code;
+						if(e.shiftKey && CHEAT[c]){
+							e.preventDefault();
+							if(!e.repeat){
+								ainit();
+								cheat(c);
+							}
+							return;
+						}
 						if(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'Space', 'Enter'].includes(c)){
 							e.preventDefault();
 						}
@@ -5746,7 +5773,7 @@ document.addEventListener('click', function(e){
 							<div class="legend-item"><span class="badge" style="background:#94a3b8;">#</span> Corazzato / indistruttibile</div>
 						</div>
 						<button id="btn-play" class="arcade-btn">GIOCA</button>
-						<p class="controls-hint">PC: mouse o frecce &larr;&rarr; &bull; spazio / click per lanciare<br>Smartphone e tablet: trascina per muovere &bull; tocca per lanciare<br>P / Esc = pausa</p>
+						<p class="controls-hint">PC: mouse o frecce &larr;&rarr; &bull; spazio / click per lanciare<br>Smartphone e tablet: trascina per muovere &bull; tocca per lanciare<br>P / Esc = pausa &bull; Shift + lettera = attiva l'aiuto</p>
 					</div>
 					<div id="overlay-pause" class="overlay hidden">
 						<h2 class="game-title" style="font-size: 36px;">PAUSA</h2>
@@ -6218,7 +6245,21 @@ document.addEventListener('click', function(e){
 						return (canvasX - offsetX)/renderScale;
 					}
 
+					function cheatPowerUp(code){
+						const p = POWERUP_TYPES.find(t => t.label === code.slice(3));
+						if(p && gameState === 'PLAYING'){
+							applyPowerUp({type: p.type, label: p.label, color: p.color});
+						}
+					}
+
 					window.addEventListener('keydown', (e) => {
+						if(e.shiftKey && /^Key[A-Z]$/.test(e.code) && POWERUP_TYPES.some(t => t.label === e.code.slice(3))){
+							e.preventDefault();
+							if(!e.repeat){
+								cheatPowerUp(e.code);
+							}
+							return;
+						}
 						if(e.code === 'ArrowLeft' || e.code === 'KeyA'){
 							keys.left = true;
 						}else if(e.code === 'ArrowRight' || e.code === 'KeyD'){
@@ -7206,7 +7247,7 @@ document.addEventListener('click', function(e){
 						<p class="controls-hint">
 							PC: Mouse o Frecce ←→ &bull; Spazio / Enter / Click per Lanciare e Sparare<br>
 							Mobile: Trascina ovunque per muovere &bull; Tocca per Lanciare e Sparare<br>
-							P / Esc = Pausa
+							P / Esc = Pausa &bull; Shift + Lettera = Attiva l'Aiuto
 						</p>
 					</div>
 					<div id="overlay-pause" class="overlay hidden">
@@ -8077,7 +8118,24 @@ document.addEventListener('click', function(e){
 						return Math.max(PLAY_LEFT, Math.min(maxRight, x));
 					}
 
+					function cheatCapsule(code){
+						const c = CAPSULE_TYPES.find(t => t.label === code.slice(3));
+						if(c && gameState === 'PLAYING' && !(boss && c.type === 'BREAK')){
+							applyCapsule({type: c.type, label: c.label, color: c.color, light: c.light});
+						}
+					}
+
 					window.addEventListener('keydown', (e) => {
+						if(e.shiftKey && /^Key[A-Z]$/.test(e.code) && CAPSULE_TYPES.some(t => t.label === e.code.slice(3))){
+							if(e.target && e.target.tagName === 'SELECT'){
+								return;
+							}
+							e.preventDefault();
+							if(!e.repeat){
+								cheatCapsule(e.code);
+							}
+							return;
+						}
 						if(e.code === 'ArrowLeft' || e.code === 'KeyA'){
 							keys.left = true;
 						}else if(e.code === 'ArrowRight' || e.code === 'KeyD'){
@@ -9462,11 +9520,13 @@ document.addEventListener('click', function(e){
 			})();
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -10432,11 +10492,13 @@ document.addEventListener('click', function(e){
 			})();
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -11390,11 +11452,13 @@ document.addEventListener('click', function(e){
 			})();
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -12251,11 +12315,13 @@ document.addEventListener('click', function(e){
 			})();
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -13108,11 +13174,13 @@ document.addEventListener('click', function(e){
 			})();
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -15578,11 +15646,13 @@ document.addEventListener('click', function(e){
 			})();
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -16875,11 +16945,13 @@ document.addEventListener('click', function(e){
 			})();
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -17769,11 +17841,13 @@ document.addEventListener('click', function(e){
 			})();
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -18805,11 +18879,13 @@ document.addEventListener('click', function(e){
 			})();
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -20057,11 +20133,13 @@ document.addEventListener('click', function(e){
 			})();
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -20776,11 +20854,13 @@ document.addEventListener('click', function(e){
 			(function loop(n){const dt = Math.min(.05, (n - last)/1000); last = n; if(st == 1 && !pz){upd(dt); eng();}else if(OS){OS.frequency.value = 0;} draw(); requestAnimationFrame(loop);})(last);
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -31016,11 +31096,13 @@ document.addEventListener('click', function(e){
 			run();
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -33150,11 +33232,13 @@ document.addEventListener('click', function(e){
 			})();
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -40160,11 +40244,13 @@ document.addEventListener('click', function(e){
 			})();
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -42049,11 +42135,13 @@ document.addEventListener('click', function(e){
 			})();
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -42794,11 +42882,13 @@ document.addEventListener('click', function(e){
 			});
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -44100,11 +44190,13 @@ document.addEventListener('click', function(e){
 			}
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -47218,11 +47310,13 @@ document.addEventListener('click', function(e){
 			}
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -48380,11 +48474,13 @@ document.addEventListener('click', function(e){
 			});
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -49395,11 +49491,13 @@ document.addEventListener('click', function(e){
 			draw();
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -50539,11 +50637,13 @@ document.addEventListener('click', function(e){
 			initBoard(9);
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -51714,11 +51814,13 @@ document.addEventListener('click', function(e){
 			}
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -53316,11 +53418,13 @@ document.addEventListener('click', function(e){
 			}
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -55023,11 +55127,13 @@ document.addEventListener('click', function(e){
 			newGame();
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -56467,11 +56573,13 @@ document.addEventListener('click', function(e){
 			newGame();
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -57626,11 +57734,13 @@ document.addEventListener('click', function(e){
 			window.addEventListener('resize', render);
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -59695,11 +59805,13 @@ document.addEventListener('click', function(e){
 			initMenu();
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -61192,11 +61304,13 @@ document.addEventListener('click', function(e){
 			document.getElementById('ov-btn1').onclick = newGame;
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -62679,11 +62793,13 @@ document.addEventListener('click', function(e){
 			});
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -63898,11 +64014,13 @@ document.addEventListener('click', function(e){
 			})();
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -64416,11 +64534,13 @@ document.addEventListener('click', function(e){
 			});
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -65309,11 +65429,13 @@ document.addEventListener('click', function(e){
 			}
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -65346,12 +65468,14 @@ document.addEventListener('click', function(e){
 				--color-soon: #ffc800;
 				--color-opposite: #ff00ff;
 				--color-both: #0000ff;
+				--bg-control: #f6ecfa;
+				--bg-control-hover: #ead6f3;
 			}
 			body{
 				font-family: 'Segoe UI', sans-serif;
 				margin: 0;
 				min-height: 100vh;
-				background-color: #fafafa;
+				background-color: #e0b0ff;
 				display: flex;
 				flex-direction: column;
 				align-items: center;
@@ -65368,7 +65492,7 @@ document.addEventListener('click', function(e){
 				position: sticky;
 				top: 0;
 				width: 100%;
-				background: white;
+				background: #e0b0ff;
 				padding: 15px 0;
 				text-align: center;
 				box-shadow: 0 2px 10px rgba(0,0,0,0.1);
@@ -65399,7 +65523,7 @@ document.addEventListener('click', function(e){
 				border-radius: 4px;
 				border: 1px solid #ccc;
 				font-weight: bold;
-				background: white;
+				background: var(--bg-control);
 			}
 			input[type="number"]{
 				width: 60px;
@@ -65407,19 +65531,20 @@ document.addEventListener('click', function(e){
 				border-radius: 4px;
 				border: 1px solid #ccc;
 				font-weight: bold;
+				background: var(--bg-control);
 			}
 			button{
 				padding: 8px 12px;
 				cursor: pointer;
 				border-radius: 5px;
 				border: 1px solid #ccc;
-				background: white;
+				background: var(--bg-control);
 				transition: all 0.3s;
 				font-size: 0.95em;
 				hyphens: auto;
 			}
 			button:hover{
-				background: #f5f5f5;
+				background: var(--bg-control-hover);
 			}
 			button.active{
 				background: #e0e0e0;
@@ -65442,12 +65567,12 @@ document.addEventListener('click', function(e){
 				display: none;
 			}
 			.btn-primary{
-				background-color: #2196f3;
+				background-color: #7b1fa2;
 				color: white;
 				border: none;
 			}
 			.btn-primary:hover{
-				background-color: #1976d2;
+				background-color: #6a1b9a;
 			}
 			.stats-container{
 				display: flex;
@@ -65628,7 +65753,7 @@ document.addEventListener('click', function(e){
 				display: flex;
 			}
 			#helpBox{
-				background: #fff;
+				background: #e0f2f1;
 				border-radius: 12px;
 				box-shadow: 0 8px 32px rgba(0,0,0,0.35);
 				padding: 28px 32px 24px;
@@ -65643,7 +65768,7 @@ document.addEventListener('click', function(e){
 				margin: 0 0 18px;
 				font-size: 1.3em;
 				text-align: center;
-				color: #2196f3;
+				color: #7b1fa2;
 			}
 			#helpBox table{
 				width: 100%;
@@ -65654,7 +65779,7 @@ document.addEventListener('click', function(e){
 				vertical-align: top;
 			}
 			#helpBox tr:nth-child(even) td{
-				background: #f4f4f4;
+				background: #b2dfdb;
 				border-radius: 4px;
 			}
 			#helpBox .key{
@@ -66330,11 +66455,13 @@ document.addEventListener('click', function(e){
 			});
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -68278,11 +68405,13 @@ document.addEventListener('click', function(e){
 			}
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -69178,11 +69307,13 @@ document.addEventListener('click', function(e){
 			buildHelpModal();
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -72290,11 +72421,13 @@ document.addEventListener('click', function(e){
 			startGame();
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -74477,11 +74610,13 @@ document.addEventListener('click', function(e){
 			applyLang('en');
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -74784,11 +74919,13 @@ document.addEventListener('click', function(e){
 			setInterval(clock, 200);
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -75190,11 +75327,13 @@ document.addEventListener('click', function(e){
 			updateColorRuleLabel();
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -75465,11 +75604,13 @@ document.addEventListener('click', function(e){
 			updateClock();
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -75639,11 +75780,13 @@ document.addEventListener('click', function(e){
 			setInterval(updateTime, 200);
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -76392,11 +76535,13 @@ document.addEventListener('click', function(e){
 			setInterval(updateTimes, 200);
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -76472,11 +76617,13 @@ document.addEventListener('click', function(e){
 			setInterval(updateClock, 200);
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -76710,11 +76857,13 @@ document.addEventListener('click', function(e){
 			setInterval(getCurrentTime, 1000);
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -76961,11 +77110,13 @@ document.addEventListener('click', function(e){
 		updateDisplay();
 	<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -77688,11 +77839,13 @@ document.addEventListener('click', function(e){
 			applyTranslation('en');
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -79214,11 +79367,13 @@ document.addEventListener('click', function(e){
 			});
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -79428,11 +79583,13 @@ document.addEventListener('click', function(e){
 			});
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -79636,11 +79793,13 @@ document.addEventListener('click', function(e){
 			document.getElementById('auth-button').addEventListener('click', handleTouchAction);
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -80002,11 +80161,13 @@ document.addEventListener('click', function(e){
 			drawTimeline(parsePattern());
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -80504,11 +80665,13 @@ document.addEventListener('click', function(e){
 			document.getElementById('txt-export').addEventListener('click', downloadImage);
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -80785,11 +80948,13 @@ document.addEventListener('click', function(e){
 			window.onload = randomize;
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -81867,11 +82032,13 @@ document.addEventListener('click', function(e){
 			update();
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -82011,7 +82178,7 @@ document.addEventListener('click', function(e){
 				{number: "010", code: "U04", name_1: "Roberto", name_2: "Days.html", size: "34257", rows: "1013"},
 				{number: "011", code: "U05", name_1: "Gennaro", name_2: "SuperEnalotto.html", size: "23403", rows: "472"},
 				{number: "012", code: "B02", name_1: "Carmela", name_2: "Connect Four.html", size: "46099", rows: "1286"},
-				{number: "013", code: "M03", name_1: "Federico", name_2: "Modular Matching.html", size: "41815", rows: "1001"},
+				{number: "013", code: "M03", name_1: "Federico", name_2: "Modular Matching.html", size: "40955", rows: "1004"},
 				{number: "014", code: "P01", name_1: "Serena", name_2: "Fifteen.html", size: "33839", rows: "880"},
 				{number: "015", code: "C04", name_1: "Paolo", name_2: "Strange Clock.html", size: "5598", rows: "154"},
 				{number: "016", code: "B03", name_1: "Filippo", name_2: "Chess.html", size: "104921", rows: "3098"},
@@ -82046,7 +82213,7 @@ document.addEventListener('click', function(e){
 				{number: "045", code: "R02", name_1: "Vincenzo", name_2: "Pac-Man.html", size: "21571", rows: "880"},
 				{number: "046", code: "R03", name_1: "Rocco", name_2: "Space Invaders.html", size: "20802", rows: "741"},
 				{number: "047", code: "R04", name_1: "Stefano", name_2: "Asteroids.html", size: "24573", rows: "849"},
-				{number: "048", code: "R05", name_1: "Lorenzo", name_2: "Arkanoid.html", size: "202481", rows: "5804"},
+				{number: "048", code: "R05", name_1: "Lorenzo", name_2: "Arkanoid.html", size: "204382", rows: "5854"},
 				{number: "049", code: "R06", name_1: "Alfredo", name_2: "Tetris.html", size: "26593", rows: "950"},
 				{number: "050", code: "U08", name_1: "Amedeo", name_2: "Chimica.html", size: "53104", rows: "1439"},
 				{number: "051", code: "L09", name_1: "Gaia", name_2: "Nomi pagine e poco altro.html", size: "12603", rows: "260"},
@@ -82147,11 +82314,13 @@ document.addEventListener('click', function(e){
 			render();
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -82683,11 +82852,13 @@ document.addEventListener('click', function(e){
 			};
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -83629,11 +83800,13 @@ document.addEventListener('click', function(e){
 			})();
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -84276,11 +84449,13 @@ document.addEventListener('click', function(e){
 			})();
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -85016,11 +85191,13 @@ document.addEventListener('click', function(e){
 			window.onload = init;
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -86272,11 +86449,13 @@ document.addEventListener('click', function(e){
 			applyTranslation(currentLangIndex);
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -87862,11 +88041,13 @@ document.addEventListener('click', function(e){
 			applyTranslation(currentLangIndex);
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -88895,11 +89076,13 @@ document.addEventListener('click', function(e){
 			window.onload = init;
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -89387,11 +89570,13 @@ document.addEventListener('click', function(e){
 			}, 60000);
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -91404,11 +91589,13 @@ document.addEventListener('click', function(e){
 			});
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -92034,11 +92221,13 @@ document.addEventListener('click', function(e){
 			})();
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -93493,11 +93682,13 @@ document.addEventListener('click', function(e){
 			go(0);
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -94383,11 +94574,13 @@ document.addEventListener('click', function(e){
 			go(0);
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -96042,11 +96235,13 @@ document.addEventListener('click', function(e){
 			go(0);
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -96763,11 +96958,13 @@ document.addEventListener('click', function(e){
 			rcu();
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -97246,11 +97443,13 @@ document.addEventListener('click', function(e){
 			render();
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -98719,11 +98918,13 @@ document.addEventListener('click', function(e){
 			})();
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -100517,11 +100718,13 @@ document.addEventListener('click', function(e){
 			})();
 		<\/script>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
@@ -101493,7 +101696,7 @@ document.addEventListener('click', function(e){
 					<span class="badge badge-it">Italiano</span>
 					<strong>Games, Arcade</strong>
 					<div class="page-body">
-						<p>Famosissimo ed amatissimo gioco di vecchia data che non richiederebbe spiegazioni. Bisogna distruggere tutti i mattoni colpendoli con la palla che rimbalza ed usando piccoli eventuali aiuti. Ne ho inserite tre diverse versioni. Le uniche spiegazioni utili, come i comandi del gioco e gli aiuti presenti, sono presenti nella schermata iniziale di ciascuna delle versioni del gioco. Una spiegazione del gioco e delle differenze tra le tre versioni è stata inserita nel gioco stesso.</p>
+						<p>Famosissimo ed amatissimo gioco di vecchia data che non richiederebbe spiegazioni. Bisogna distruggere tutti i mattoni colpendoli con la palla che rimbalza ed usando piccoli eventuali aiuti. Ne ho inserite tre diverse versioni. Le uniche spiegazioni utili, come i comandi del gioco e gli aiuti presenti, sono presenti nella schermata iniziale di ciascuna delle versioni del gioco. Una spiegazione del gioco e delle differenze tra le tre versioni è stata inserita nel gioco stesso. Da pc ho aggiunto la possibilità di barare. Si può ottenere in qualsiasi momento uno qualsiasi degli aiuti previsti dal gioco e dalla versione. Per ottenerlo basta cliccare la lettera corrispondente mentre è premuto shift.</p>
 					</div>
 				</div>
 				<div class="page-entry" id="pag-48">
@@ -101724,11 +101927,13 @@ document.addEventListener('click', function(e){
 		</div>
 		<footer>Documentazione inizialmente generata da file Markdown · Ivan Napolitano</footer>
 	<script>
-document.addEventListener('keydown', function(e){
+window.addEventListener('keydown', function(e){
 	if(e.key === 'Escape'){
+		e.stopImmediatePropagation();
+		e.preventDefault();
 		window.parent.postMessage('CLOSE_REQUEST', '*');
 	}
-});
+}, true);
 document.addEventListener('click', function(e){
 	const target = e.target.closest('a');
 	if(target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')){
