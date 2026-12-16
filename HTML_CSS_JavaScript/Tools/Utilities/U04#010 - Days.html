@@ -1,1013 +1,2696 @@
 <!DOCTYPE html>
 <html lang="en"><!--U04#010 - Roberto - Days-->
 	<head>
-		<meta charset="UTF-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 		<title>Days</title>
 		<style>
+			:root{
+				--page: #e9edf3;
+				--surface: #f8fafc;
+				--text: #151b28;
+				--muted: #556074;
+				--line: #c5cdd9;
+				--accent: #27407a;
+				--onAccent: #ffffff;
+				--holiday: #b3202a;
+				color-scheme: light;
+			}
+			:root[data-theme="dark"]{
+				--page: #10141d;
+				--surface: #1a202c;
+				--text: #e8ecf4;
+				--muted: #a3aec1;
+				--line: #394355;
+				--accent: #a9c1ff;
+				--onAccent: #10141d;
+				--holiday: #ff9c9c;
+				color-scheme: dark;
+			}
+			*{
+				box-sizing: border-box;
+				-webkit-tap-highlight-color: transparent;
+			}
+			html, body{
+				height: 100%;
+				margin: 0;
+			}
 			body{
-				font-family: sans-serif;
-				margin: 20px;
-				background-color: #ccccff;
-			}
-			.container{
-				max-width: 450px;
-				margin: auto;
-				background: white;
-				padding: 20px;
-				border-radius: 12px;
-				box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-			}
-			h3{
-				color: #5c5cff;
-				margin-top: 0;
-				text-align: center;
-			}
-			.language-selector{
-				text-align: right;
-				margin-bottom: 15px;
-			}
-			select#langSelect{
-				padding: 5px;
-				border-radius: 4px;
-				border: 1px solid #5c5cff;
-				background: white;
-				cursor: pointer;
-				font-size: 0.9em;
-			}
-			.section{
-				margin-bottom: 25px;
-				padding-bottom: 15px;
-				border-bottom: 1px solid #eee;
-			}
-			.section:last-child{
-				border-bottom: none;
-			}
-			label{
-				display: block;
-				font-weight: bold;
-				margin-bottom: 8px;
-				font-size: 0.9em;
-			}
-			.row-group{
 				display: flex;
-				align-items: center;
-				gap: 10px;
-				margin-bottom: 8px;
+				flex-direction: column;
+				gap: 6px;
+				height: 100vh;
+				height: 100dvh;
+				padding: max(6px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+				overflow: hidden;
+				background: var(--page);
+				color: var(--text);
+				font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+				font-size: 15px;
+				line-height: 1.3;
 			}
-			input[type="text"]{
-				flex-grow: 1;
-				padding: 8px;
-				border: 1px solid #ccc;
-				border-radius: 4px;
-				min-width: 50px;
+			button, input, select{
+				font: inherit;
+				color: inherit;
 			}
 			button{
 				cursor: pointer;
-				padding: 8px 15px;
-				background-color: #5c5cff;
-				color: white;
-				border: none;
-				border-radius: 4px;
-				font-weight: bold;
-				white-space: nowrap;
-				transition: background-color 0.2s, color 0.2s;
+				touch-action: manipulation;
 			}
-			button:hover{
-				background-color: #4040e6;
+			:focus-visible{
+				outline: 3px solid var(--accent);
+				outline-offset: 1px;
 			}
-			.btn-today{
-				background-color: #27ae60;
-				min-width: 95px;
-				font-size: 0.8em;
-				padding: 8px 5px;
-				letter-spacing: -0.3px;
-			}
-			.btn-clear{
-				background-color: #e74c3c;
-				width: 100%;
-				margin-top: 10px;
-			}
-			.btn-clear:hover{
-				background-color: #c0392b;
-				color: white;
-			}
-			.output-field{
-				background-color: #f0f0f0;
-				font-weight: bold;
-				color: #333;
-			}
-			.btn-action{
-				min-width: 45px;
-			}
-			.btn-step{
-				user-select: none;
-				background-color: #5c5cff;
-				color: white;
-				border: 1px solid #5c5cff;
-				min-width: 40px;
-				padding: 5px;
-				font-family: monospace;
-			}
-			.language-selector{
-				display: flex;
-				justify-content: flex-end;
-				gap: 8px;
-				margin-bottom: 15px;
-				flex-wrap: wrap;
-			}
-			.flag-icon:hover{
-				transform: scale(1.1);
-				border-color: #5c5cff;
-			}
-			.flag-icon.active{
-				border-color: #5c5cff;
-				background: #e0e0ff;
-			}
-			.custom-select-container{
-				position: relative;
-				display: inline-block;
-				width: 60px;
-				cursor: pointer;
-				user-select: none;
-			}
-			.selected-flag{
-				padding: 5px;
-				border: 1px solid #5c5cff;
-				border-radius: 4px;
-				background: white;
-				display: flex;
-				align-items: center;
-				justify-content: center;
-			}
-			.options-container{
-				display: none;
-				position: absolute;
-				top: 100%;
-				right: 0;
-				z-index: 100;
-				background: white;
-				border: 1px solid #ccc;
-				border-radius: 4px;
-				box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-				margin-top: 5px;
-				width: 50px;
-			}
-			.options-container.show{
-				display: block;
-			}
-			.option-flag{
-				padding: 8px;
-				transition: background 0.2s;
-				display: flex;
-				justify-content: center;
-			}
-			.option-flag:hover{
-				background-color: #f0f0ff;
+			.hidden{
+				display: none !important;
 			}
 			.flag-svg{
-				width: 30px;
-				height: 20px;
+				display: block;
+				width: auto;
+				height: 16px;
+				margin: 0 auto;
+				outline: 1px solid var(--line);
 			}
-			*{
-				-webkit-tap-highlight-color: transparent;
+			.languages .flag-svg{
+				height: 36px;
 			}
-			@keyframes blink-effect{
-				0%{
-					background-color: #f0f0f0;
-				}
-				50%{
-					background-color: #ffeb3b;
-				}
-				100%{
-					background-color: #f0f0f0;
-				}
+			#language{
+				min-width: 44px;
+				padding: 0;
 			}
-			.blink{
-				animation: blink-effect 0.4s ease-in-out 2;
-			}
-			.help-overlay{
+			.short{
 				display: none;
-				position: fixed;
-				top: 0;
-				left: 0;
-				right: 0;
-				bottom: 0;
-				background: rgba(0,0,0,0.45);
-				z-index: 1000;
+			}
+			#openDifference{
+				display: flex;
 				align-items: center;
 				justify-content: center;
+				gap: 7px;
 			}
-			.help-overlay.show{
+			h1{
+				margin: 0;
+				font-size: 20px;
+				line-height: 1.2;
+			}
+			.toolbar{
 				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 6px 12px;
 			}
-			.help-modal{
-				background: white;
-				border-radius: 14px;
-				box-shadow: 0 8px 32px rgba(0,0,0,0.25);
-				padding: 24px 28px 20px 28px;
-				max-width: 420px;
-				width: 92%;
-				position: relative;
-				animation: fadeIn 0.18s ease;
-			}
-			@keyframes fadeIn{
-				from{
-					opacity:0;
-					transform:scale(0.95);
-				}
-				to{
-					opacity:1;
-					transform:scale(1);
-				}
-			}
-			.help-modal h4{
-				color: #5c5cff;
-				margin: 0 0 16px 0;
-				font-size: 1.1em;
-				text-align: center;
-				letter-spacing: 0.5px;
-			}
-			.help-close{
+			.toolbar h1{
 				position: absolute;
-				top: 12px;
-				right: 14px;
+				width: 1px;
+				height: 1px;
+				overflow: hidden;
+				clip-path: inset(50%);
+				white-space: nowrap;
+			}
+			.bar{
+				display: flex;
+				align-items: center;
+				gap: 5px;
+			}
+			.icons{
+				margin-left: auto;
+			}
+			.btn{
+				min-width: 36px;
+				height: 36px;
+				padding: 0 9px;
+				border: 1px solid var(--line);
+				border-radius: 8px;
+				background: var(--surface);
+				font-weight: 600;
+				white-space: nowrap;
+			}
+			.btn svg{
+				display: block;
+				margin: 0 auto;
+			}
+			.btn:hover{
+				border-color: var(--accent);
+			}
+			.btn:disabled{
+				opacity: 0.4;
+				cursor: default;
+			}
+			.btn[aria-pressed="true"]{
+				border-color: var(--accent);
+				box-shadow: inset 0 0 0 1px var(--accent);
+			}
+			.segmented{
+				display: flex;
+				height: 36px;
+				padding: 2px;
+				border: 1px solid var(--line);
+				border-radius: 9px;
+				background: var(--surface);
+			}
+			.segmented button{
+				padding: 0 11px;
+				border: 0;
+				border-radius: 6px;
 				background: none;
-				border: none;
-				font-size: 1.3em;
-				color: #999;
-				cursor: pointer;
-				padding: 2px 6px;
+				font-weight: 600;
+				white-space: nowrap;
+			}
+			.segmented button[aria-pressed="true"]{
+				background: var(--accent);
+				color: var(--onAccent);
+			}
+			#year{
+				width: 62px;
+				height: 36px;
+				padding: 0;
+				border: 1px solid var(--muted);
+				border-radius: 8px;
+				background: var(--surface);
+				font-size: 18px;
+				font-weight: 700;
+				text-align: center;
+				font-variant-numeric: tabular-nums;
+			}
+			#year[aria-invalid="true"]{
+				border-color: var(--holiday);
+			}
+			select{
+				max-width: 100%;
+				height: 36px;
+				padding: 0 6px;
+				border: 1px solid var(--line);
+				border-radius: 8px;
+				background: var(--surface);
+			}
+			.statusLine{
+				display: flex;
+				flex: none;
+				flex-wrap: wrap;
+				align-items: baseline;
+				gap: 0 18px;
+			}
+			#fullDate{
+				margin: 0;
+				font-size: 16px;
+				font-weight: 700;
+			}
+			#summary{
+				margin: 0;
+				font-size: 14px;
+			}
+			#summary.error{
+				color: var(--holiday);
+			}
+			.months{
+				display: grid;
+				flex: 1;
+				min-height: 0;
+				grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr));
+				grid-auto-rows: minmax(0, 1fr);
+				gap: var(--spacing, 6px);
+				overflow: auto;
+			}
+			.month{
+				display: flex;
+				flex-direction: column;
+				min-width: 0;
+				min-height: 0;
+			}
+			.month h2{
+				flex: none;
+				margin: 0;
+				height: var(--titleHeight, 16px);
+				font-size: var(--titleText, 12px);
+				line-height: var(--titleHeight, 16px);
+			}
+			.grid{
+				display: grid;
+				flex: 1;
+				min-height: 0;
+				grid-template-columns: repeat(7, minmax(0, 1fr));
+				grid-template-rows: repeat(var(--weeks, 5), minmax(0, 1fr));
+				gap: 1px;
+			}
+			.grid.withInitials{
+				grid-template-rows: var(--initialsHeight, 11px) repeat(var(--weeks, 6), minmax(0, 1fr));
+			}
+			.grid span{
+				color: var(--muted);
+				font-size: var(--initialsText, 10px);
+				font-weight: 600;
+				line-height: var(--initialsHeight, 11px);
+				text-align: center;
+			}
+			.day{
+				min-width: 0;
+				min-height: 0;
+				padding: 0;
+				border: 0;
+				border-radius: 3px;
+				background: var(--surface);
+				font-size: var(--dayText, 11px);
+				font-weight: 600;
 				line-height: 1;
-				border-radius: 4px;
-				font-weight: bold;
+				font-variant-numeric: tabular-nums;
 			}
-			.help-close:hover{
-				background: #f0f0ff;
-				color: #5c5cff;
+			.day.sunday{
+				color: var(--holiday);
 			}
-			.help-table{
+			.day.tinted{
+				background: var(--tint);
+				color: #151b28;
+			}
+			.day.today{
+				text-decoration: underline;
+				text-decoration-thickness: 2px;
+				text-underline-offset: 2px;
+			}
+			.day:hover{
+				box-shadow: 0 0 0 1px var(--text);
+			}
+			.highlighting .day{
+				opacity: 0.35;
+			}
+			.highlighting .day.same{
+				opacity: 1;
+			}
+			.day.selected{
+				position: relative;
+				box-shadow: 0 0 0 2px var(--text);
+			}
+			dialog{
+				width: min(560px, calc(100vw - 20px));
+				max-height: calc(100vh - 20px);
+				padding: 14px;
+				border: 1px solid var(--line);
+				border-radius: 12px;
+				background: var(--page);
+				color: var(--text);
+			}
+			dialog::backdrop{
+				background: rgba(10, 14, 22, 0.6);
+			}
+			dialog h2{
+				flex: 1;
+				margin: 0;
+				font-size: 18px;
+			}
+			dialog p{
+				margin: 10px 0 0;
+				font-size: 15px;
+				line-height: 1.45;
+			}
+			.dateFields{
+				display: flex;
+				gap: 6px;
+				min-width: 0;
+				margin: 12px 0 0;
+				padding: 0;
+				border: 0;
+			}
+			.dateFields legend{
+				margin-bottom: 4px;
+				padding: 0;
+				font-size: 14px;
+				font-weight: 600;
+			}
+			.dateFields input, .dateFields select{
+				height: 40px;
+				border: 1px solid var(--muted);
+				border-radius: 8px;
+				background: var(--surface);
+				font-size: 16px;
+				font-weight: 600;
+			}
+			.dateFields input{
+				flex: none;
+				width: 44px;
+				padding: 0;
+				text-align: center;
+				font-variant-numeric: tabular-nums;
+			}
+			.dateFields input:last-of-type{
+				width: 62px;
+			}
+			.dateFields select{
+				flex: 1;
+				min-width: 0;
+			}
+			.dateFields .btn{
+				height: 40px;
+			}
+			.dateFields [aria-invalid="true"]{
+				border-color: var(--holiday);
+			}
+			#dateCalendar{
+				margin-top: 12px;
+			}
+			#result{
+				min-height: 116px;
+			}
+			#total{
+				margin-top: 14px;
+				font-size: 30px;
+				font-weight: 700;
+				line-height: 1.2;
+			}
+			#total.error{
+				color: var(--holiday);
+				font-size: 16px;
+				line-height: 1.4;
+			}
+			#details{
+				margin-top: 6px;
+			}
+			#info .bar{
+				position: sticky;
+				top: -14px;
+				margin: -14px 0 0;
+				padding: 10px 0 6px;
+				background: var(--page);
+			}
+			#info table{
 				width: 100%;
+				margin-top: 8px;
 				border-collapse: collapse;
-				font-size: 0.92em;
+				font-size: 14px;
+				line-height: 1.35;
 			}
-			.help-table tr{
-				border-bottom: 1px solid #eee;
+			#keys{
+				display: none;
 			}
-			.help-table tr:last-child{
-				border-bottom: none;
+			@media (hover: hover) and (pointer: fine){
+				#keys{
+					display: block;
+				}
 			}
-			.help-table td{
-				padding: 8px 6px;
+			#keys td:first-child{
+				width: 130px;
+				white-space: nowrap;
+			}
+			kbd{
+				display: inline-block;
+				min-width: 26px;
+				margin-right: 4px;
+				padding: 1px 6px;
+				border: 1px solid var(--muted);
+				border-radius: 5px;
+				background: var(--surface);
+				font: inherit;
+				font-size: 13px;
+				font-weight: 600;
+				text-align: center;
+			}
+			#info th + th, #info td + td{
+				padding-left: 10px;
+			}
+			#offsets td + td{
+				white-space: nowrap;
+			}
+			#info th, #info td{
+				padding: 4px 0;
+				border-bottom: 1px solid var(--line);
+				text-align: left;
 				vertical-align: top;
 			}
-			.help-key{
-				font-family: monospace;
-				background: #f0f0f0;
-				border: 1px solid #ccc;
-				border-radius: 4px;
-				padding: 2px 8px;
-				font-size: 1em;
-				font-weight: bold;
-				color: #333;
-				white-space: nowrap;
-				display: inline-block;
-				min-width: 28px;
-				text-align: center;
+			.chooser{
+				display: grid;
+				gap: 4px;
+				margin-top: 12px;
 			}
-			.help-desc{
-				color: #444;
-				padding-left: 8px;
+			.chooser.centuries{
+				grid-template-columns: repeat(5, 1fr);
 			}
-			.help-hint{
-				text-align: center;
-				margin-top: 14px;
-				font-size: 0.78em;
-				color: #aaa;
+			.chooser.languages{
+				grid-template-columns: repeat(4, minmax(0, 1fr));
+				gap: 8px;
 			}
-			@media (max-width: 400px){
-				.row-group{
-					gap: 5px;
+			.chooser.languages button{
+				height: 64px;
+			}
+			.chooser.years{
+				grid-template-columns: repeat(10, minmax(0, 1fr));
+				gap: 3px;
+			}
+			.chooser button{
+				height: 40px;
+				padding: 0;
+				border: 1px solid var(--line);
+				border-radius: 6px;
+				background: var(--surface);
+				font-weight: 600;
+				font-variant-numeric: tabular-nums;
+			}
+			.chooser.years button{
+				height: 36px;
+				font-size: clamp(11px, 3.1vw, 15px);
+			}
+			.chooser button:hover{
+				border-color: var(--accent);
+			}
+			.chooser button[aria-current="true"]{
+				background: var(--accent);
+				color: var(--onAccent);
+			}
+			@media (max-width: 1199px), (max-height: 480px){
+				#openDifference span{
+					display: none;
 				}
-				.btn-today{
-					min-width: 85px;
-					font-size: 0.75em;
+				#openDifference svg{
+					margin: 0;
 				}
-				input[type="text"]{
-					padding: 8px 4px;
+				.long{
+					display: none;
+				}
+				.short{
+					display: inline;
 				}
 			}
-			@media (min-width: 600px) and (min-height: 600px) and (pointer: coarse){
-				body{
-					margin: 32px;
+			@media (max-width: 600px), (max-height: 480px){
+				.toolbar .icons{
+					gap: 3px;
 				}
-				.container{
-					max-width: 640px;
-					padding: 32px;
+				.toolbar .icons .btn{
+					width: 33px;
+					min-width: 0;
+					padding: 0;
 				}
-				h3{
-					font-size: 1.8em;
+				#language{
+					min-width: 0;
 				}
-				label{
-					font-size: 1.1em;
-					margin-bottom: 10px;
+				.languages .flag-svg{
+					height: 30px;
 				}
-				.row-group{
-					gap: 14px;
-					margin-bottom: 12px;
+				.toolbar .flag-svg{
+					height: 14px;
 				}
-				input[type="text"]{
-					font-size: 1.2rem;
-					padding: 12px 10px;
-					min-height: 52px;
+				.toolbar .segmented button{
+					padding: 0 6px;
+					font-size: 14px;
 				}
-				button{
-					font-size: 1.1rem;
-					padding: 12px 22px;
-					min-height: 52px;
+				#yearControls .btn{
+					padding: 0 5px;
+					font-size: 14px;
 				}
-				.btn-today{
-					font-size: 1rem;
-					min-width: 130px;
+			}
+			@media (max-width: 600px){
+				.toolbar{
+					gap: 6px;
+				}
+				.toolbar > *{
+					order: 2;
+				}
+				.toolbar .segmented:first-of-type, .toolbar .icons{
+					order: 1;
+				}
+				dialog{
 					padding: 12px 8px;
-					letter-spacing: 0;
 				}
-				.btn-step{
-					min-width: 64px;
-					padding: 12px;
-					font-size: 1.2rem;
+				.dateFields select{
+					padding: 0 2px;
+					font-size: 15px;
 				}
-				.btn-action{
-					min-width: 80px;
+				.dateFields input:last-of-type{
+					width: 54px;
 				}
-				.custom-select-container{
-					width: 84px;
+				.chooser.years{
+					gap: 2px;
 				}
-				.selected-flag{
-					padding: 8px;
+				.chooser.years button{
+					border-color: transparent;
+					font-size: 11px;
+					letter-spacing: -0.4px;
 				}
-				.options-container{
-					width: 84px;
+				.statusLine{
+					line-height: 1.15;
 				}
-				.option-flag{
-					padding: 12px;
+				#fullDate{
+					width: 100%;
+					font-size: 15px;
 				}
-				.flag-svg{
-					width: 42px;
-					height: 28px;
+				#summary{
+					font-size: 13px;
 				}
-				.help-modal{
-					max-width: 560px;
-					padding: 32px 36px 28px 36px;
+				#yearControls{
+					width: 100%;
 				}
-				.help-table{
-					font-size: 1.1em;
+				#yearControls .btn{
+					flex: 1 1 auto;
 				}
-				.help-close{
-					font-size: 1.8em;
-					padding: 6px 12px;
+			}
+			@media (max-height: 480px){
+				.toolbar{
+					gap: 6px 8px;
+				}
+				.endpoints{
+					display: grid;
+					grid-template-columns: 1fr 1fr;
+					gap: 16px;
+				}
+				.chooser.centuries{
+					grid-template-columns: repeat(10, 1fr);
+				}
+				.chooser.centuries button, .chooser.years button{
+					height: 23px;
+				}
+				dialog{
+					width: min(700px, calc(100vw - 20px));
+					padding: 8px 12px;
+				}
+				.chooser.languages button{
+					height: 60px;
+				}
+				.chooser, .chooser.years{
+					gap: 2px;
+					margin-top: 6px;
+				}
+			}
+			@media (min-width: 1300px) and (min-height: 560px){
+				.toolbar h1{
+					position: static;
+					width: auto;
+					height: auto;
+					overflow: visible;
+					clip-path: none;
+				}
+			}
+			@media (min-width: 900px) and (min-height: 560px){
+				body{
+					gap: 10px;
+					padding: 12px 18px;
+				}
+				#fullDate{
+					font-size: 20px;
+				}
+				#summary{
+					font-size: 15px;
 				}
 			}
 		</style>
 	</head>
 	<body>
-		<div class="container">
-			<div class="language-selector">
-				<div class="custom-select-container" id="customSelect">
-					<div class="selected-flag" id="currentFlag">
-						</div>
-					<div class="options-container" id="optionsContainer">
-						</div>
-				</div>
+		<header class="toolbar">
+			<h1 data-text="title"></h1>
+			<div class="segmented" role="group" data-label="modeLabel">
+				<button type="button" id="yearMode" data-key="Y" data-text="yearMode"></button>
+				<button type="button" id="leapMode" data-key="L" data-label="leapMode"><span class="long" data-text="leapMode"></span><span class="short" data-text="leapModeShort"></span></button>
 			</div>
-			<h3 data-key="title">Days</h3>
-			<div class="section">
-				<label data-key="findDay">Find the day of the week:</label>
-				<div class="row-group">
-					<button type="button" class="btn-today" onclick="setTodayAndClear(0);" data-key="today">Today</button>
-					<button type="button" class="btn-step" onclick="shiftDay('firstDate', -1);">-1</button>
-					<input type="text" id="firstDate" data-key-ph="phDate" placeholder="dd/mm/yyyy"/>
-					<button type="button" class="btn-step" onclick="shiftDay('firstDate', 1);">+1</button>
-				</div>
-				<div class="row-group">
-					<button type="button" class="btn-action" onclick="handleAction('getDayOfTheWeek');"> → </button>
-					<input type="text" id="dayOfTheWeek" class="output-field" disabled data-key-ph="phResult" placeholder="Result">
-				</div>
+			<div class="bar" id="yearControls">
+				<button type="button" class="btn" id="previous" data-key="-" data-label="previousYear">&minus;</button>
+				<input type="text" id="year" data-label="yearField" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="summary">
+				<button type="button" class="btn" id="next" data-key="+" data-label="nextYear">+</button>
+				<button type="button" class="btn" id="openYears" data-key="G" data-text="goTo"></button>
+				<button type="button" class="btn" id="today" data-key="T" data-text="today"></button>
+				<button type="button" class="btn" id="colors" data-key="C" data-text="colors"></button>
 			</div>
-			<div class="section">
-				<label data-key="todayExtended">Today's date extended:</label>
-				<div class="row-group">
-					<button type="button" style="width: 100%;" onclick="handleAction('getFullTodayDate');" data-key="showFull">Show full date</button>
-				</div>
-				<div class="row-group">
-					<span style="font-size: 1.2em; padding-left: 10px;">📅</span>
-					<input type="text" id="todayDate" class="output-field" disabled data-key-ph="phExtended" placeholder="Extended date">
-				</div>
+			<div class="segmented" id="leapControls" role="group" data-label="yearType">
+				<button type="button" id="common" data-key="N" data-text="common"></button>
+				<button type="button" id="leap" data-key="B" data-text="leap"></button>
 			</div>
-			<div class="section">
-				<label data-key="diffDates">Difference between two dates:</label>
-				<div class="row-group">
-					<button type="button" class="btn-today" onclick="setTodayAndClear(1);" data-key="today">Today</button>
-					<button type="button" class="btn-step" onclick="shiftDay('secondDate', -1);">-1</button>
-					<input type="text" id="secondDate" data-key-ph="phDate" placeholder="First Date"/>
-					<button type="button" class="btn-step" onclick="shiftDay('secondDate', 1);">+1</button>
-				</div>
-				<div class="row-group">
-					<button type="button" class="btn-today" onclick="setTodayAndClear(2);" data-key="today">Today</button>
-					<button type="button" class="btn-step" onclick="shiftDay('thirdDate', -1);">-1</button>
-					<input type="text" id="thirdDate" data-key-ph="phDate" placeholder="Latter Date"/>
-					<button type="button" class="btn-step" onclick="shiftDay('thirdDate', 1);">+1</button>
-				</div>
-				<div class="row-group">
-					<button type="button" onclick="handleAction('getDaysOfDifference');" data-key="calcDiff">Calculate the difference</button>
-					<input type="text" id="daysOfDifference" class="output-field" disabled placeholder="0"/>
-				</div>
+			<select id="calendar" data-key="H" data-label="calendar">
+				<option value="historical" data-text="historical"></option>
+				<option value="gregorian" data-text="gregorian"></option>
+			</select>
+			<div class="bar icons">
+				<button type="button" class="btn" id="openDifference" data-key="D" data-label="differenceTitle"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M2 3v14M18 3v14M5 10h10M8 7l-3 3 3 3M12 7l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-text="difference"></span></button>
+				<button type="button" class="btn" id="openInfo" data-key="?" data-label="information">?</button>
+				<button type="button" class="btn" id="theme" data-key="A"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+				<button type="button" class="btn" id="language" data-key="F"></button>
+				<button type="button" class="btn" id="nextLanguage" data-key="X" data-label="nextLanguage"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 			</div>
-			<button type="button" class="btn-clear" onclick="clearFields();" data-key="clear">Clear Fields</button>
+		</header>
+		<div class="statusLine">
+			<p id="fullDate" role="status"></p>
+			<p id="summary" role="status"></p>
 		</div>
-		<div class="help-overlay" id="helpOverlay" onclick="closeHelp(event);">
-			<div class="help-modal" id="helpModal">
-				<button class="help-close" onclick="toggleHelp();" title="Close">✕</button>
-				<h4 data-key="helpTitle">Keyboard Shortcuts</h4>
-				<table class="help-table" id="helpTable"></table>
-				<div class="help-hint" data-key="helpHint">Press ? to close</div>
+		<main class="months" id="months"></main>
+		<dialog id="yearDialog" aria-labelledby="yearsTitle">
+			<div class="bar">
+				<button type="button" class="btn" id="back">&#8249; <span data-text="centuries"></span></button>
+				<h2 id="yearsTitle"></h2>
+				<button type="button" class="btn" id="closeYears" data-label="close">&#10005;</button>
 			</div>
-		</div>
+			<div class="chooser" id="chooser"></div>
+		</dialog>
+		<dialog id="languageDialog" aria-labelledby="languagesTitle">
+			<div class="bar">
+				<h2 id="languagesTitle" data-text="language"></h2>
+				<button type="button" class="btn" id="closeLanguages" data-label="close">&#10005;</button>
+			</div>
+			<div class="chooser languages" id="languages"></div>
+		</dialog>
+		<dialog id="difference" aria-labelledby="differenceTitle">
+			<div class="bar">
+				<h2 id="differenceTitle" data-text="differenceTitle"></h2>
+				<button type="button" class="btn" id="closeDifference" data-label="close">&#10005;</button>
+			</div>
+			<div class="endpoints">
+				<fieldset class="dateFields" id="dateOne">
+					<legend data-text="firstDate"></legend>
+					<input type="text" id="dayOne" data-label="day" inputmode="numeric" maxlength="2" autocomplete="off">
+					<select id="monthOne" data-label="month"></select>
+					<input type="text" id="yearOne" data-label="yearField" inputmode="numeric" maxlength="4" autocomplete="off">
+					<button type="button" class="btn" id="todayOne" data-text="today"></button>
+				</fieldset>
+				<fieldset class="dateFields" id="dateTwo">
+					<legend data-text="secondDate"></legend>
+					<input type="text" id="dayTwo" data-label="day" inputmode="numeric" maxlength="2" autocomplete="off">
+					<select id="monthTwo" data-label="month"></select>
+					<input type="text" id="yearTwo" data-label="yearField" inputmode="numeric" maxlength="4" autocomplete="off">
+					<button type="button" class="btn" id="todayTwo" data-text="today"></button>
+				</fieldset>
+			</div>
+			<select id="dateCalendar" data-label="calendar">
+				<option value="historical" data-text="historical"></option>
+				<option value="gregorian" data-text="gregorian"></option>
+			</select>
+			<div id="result" role="status">
+				<p id="total"></p>
+				<p id="details"></p>
+			</div>
+		</dialog>
+		<dialog id="info" aria-labelledby="infoTitle">
+			<div class="bar">
+				<h2 id="infoTitle" data-text="infoTitle"></h2>
+				<button type="button" class="btn" id="closeInfo" data-label="close">&#10005;</button>
+			</div>
+			<div id="helpText"></div>
+		</dialog>
 		<script>
-			const TRANSLATIONS = {
-				English: {
-					days: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-					title: "Days",
-					findDay: "Find the day of the week:",
-					today: "Today",
-					todayExtended: "Today's date extended:",
-					showFull: "Show full date",
-					diffDates: "The difference between two dates:",
-					calcDiff: "Calculate the difference",
-					clear: "Clear Fields",
-					wrong: "Wrong date!",
-					error: "Error",
-					phDate: "dd/mm/yyyy",
-					phResult: "Result",
-					phExtended: "Extended date",
-					helpTitle: "Keyboard Shortcuts",
-					helpHint: "Press ? to close",
-					helpShortcuts: [
-						["S", "Show today's full date"],
-						["C", "Clear all fields"],
-						["R", "Reload the page"],
-						["L", "Switch to next language"],
-						["?", "Show / hide this help"]
-					]
-				},
-				Italiano: {
-					days: ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"],
-					title: "Giorni",
-					findDay: "Trova il giorno della settimana:",
-					today: "Oggi",
-					todayExtended: "Data di oggi estesa:",
-					showFull: "Mostra data completa",
-					diffDates: "Differenza tra due date:",
-					calcDiff: "Calcola la differenza",
-					clear: "Cancella Campi",
-					wrong: "Data errata!",
-					error: "Errore",
-					phDate: "gg/mm/aaaa",
-					phResult: "Risultato",
-					phExtended: "Data estesa",
-					helpTitle: "Scorciatoie da Tastiera",
-					helpHint: "Premi ? per chiudere",
-					helpShortcuts: [
-						["S", "Mostra la data odierna completa"],
-						["C", "Cancella tutti i campi"],
-						["R", "Ricarica la pagina"],
-						["L", "Passa alla lingua successiva"],
-						["?", "Mostra / nascondi questa guida"]
-					]
-				},
-				Français: {
-					days: ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"],
-					title: "Jours",
-					findDay: "Trouver le jour de la semaine:",
-					today: "Aujourd'hui",
-					todayExtended: "Date d'aujourd'hui étendue:",
-					showFull: "Afficher la date complète",
-					diffDates: "Différence entre deux dates:",
-					calcDiff: "Calculer la différence",
-					clear: "Effacer les champs",
-					wrong: "Date incorrecte!",
-					error: "Erreur",
-					phDate: "jj/mm/aaaa",
-					phResult: "Résultat",
-					phExtended: "Date étendue",
-					helpTitle: "Raccourcis Clavier",
-					helpHint: "Appuyez sur ? pour fermer",
-					helpShortcuts: [
-						["S", "Afficher la date complète d'aujourd'hui"],
-						["C", "Effacer tous les champs"],
-						["R", "Recharger la page"],
-						["L", "Passer à la langue suivante"],
-						["?", "Afficher / masquer cette aide"]
-					]
-				},
-				Español: {
-					days: ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"],
-					title: "Días",
-					findDay: "Buscar el día de la semana:",
-					today: "Hoy",
-					todayExtended: "Fecha de hoy extendida:",
-					showFull: "Mostrar fecha completa",
-					diffDates: "Diferencia entre dos fechas:",
-					calcDiff: "Calcular la diferencia",
-					clear: "Borrar campos",
-					wrong: "¡Fecha incorrecta!",
-					error: "Error",
-					phDate: "dd/mm/aaaa",
-					phResult: "Resultado",
-					phExtended: "Fecha extendida",
-					helpTitle: "Atajos de Teclado",
-					helpHint: "Pulsa ? para cerrar",
-					helpShortcuts: [
-						["S", "Mostrar la fecha completa de hoy"],
-						["C", "Borrar todos los campos"],
-						["R", "Recargar la página"],
-						["L", "Cambiar al siguiente idioma"],
-						["?", "Mostrar / ocultar esta ayuda"]
-					]
-				},
-				Deutsch: {
-					days: ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"],
-					title: "Tage",
-					findDay: "Wochentag finden:",
-					today: "Heute",
-					todayExtended: "Heutiges Datum (erweitert):",
-					showFull: "Vollständiges Datum anzeigen",
-					diffDates: "Differenz zwischen zwei Daten:",
-					calcDiff: "Differenz berechnen",
-					clear: "Felder leeren",
-					wrong: "Falsches Datum!",
-					error: "Fehler",
-					phDate: "TT/MM/JJJJ",
-					phResult: "Ergebnis",
-					phExtended: "Erweitertes Datum",
-					helpTitle: "Tastaturkürzel",
-					helpHint: "? drücken zum Schließen",
-					helpShortcuts: [
-						["S", "Heutiges vollständiges Datum anzeigen"],
-						["C", "Alle Felder leeren"],
-						["R", "Seite neu laden"],
-						["L", "Zur nächsten Sprache wechseln"],
-						["?", "Diese Hilfe ein- / ausblenden"]
-					]
-				},
-				Português: {
-					days: ["Domingo", "Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado"],
-					title: "Dias",
-					findDay: "Encontrar o dia da semana:",
-					today: "Hoje",
-					todayExtended: "Data de hoje estendida:",
-					showFull: "Mostrar data completa",
-					diffDates: "Diferença entre duas datas:",
-					calcDiff: "Calcular a diferença",
-					clear: "Limpar campos",
-					wrong: "Data incorreta!",
-					error: "Erro",
-					phDate: "dd/mm/aaaa",
-					phResult: "Resultado",
-					phExtended: "Data estendida",
-					helpTitle: "Atalhos de Teclado",
-					helpHint: "Prima ? para fechar",
-					helpShortcuts: [
-						["S", "Mostrar a data completa de hoje"],
-						["C", "Limpar todos os campos"],
-						["R", "Recarregar a página"],
-						["L", "Mudar para o próximo idioma"],
-						["?", "Mostrar / ocultar esta ajuda"]
-					]
-				},
-				Română: {
-					days: ["Duminică", "Luni", "Marți", "Miercuri", "Joi", "Vineri", "Sâmbătă"],
-					title: "Zile",
-					findDay: "Găsește ziua săptămânii:",
-					today: "Astăzi",
-					todayExtended: "Data de azi extinsă:",
-					showFull: "Afișează data completă",
-					diffDates: "Diferența între două date:",
-					calcDiff: "Calculează diferența",
-					clear: "Șterge câmpurile",
-					wrong: "Dată incorectă!",
-					error: "Eroare",
-					phDate: "zz/ll/aaaa",
-					phResult: "Rezultat",
-					phExtended: "Data extinsă",
-					helpTitle: "Comenzi Rapide",
-					helpHint: "Apăsați ? pentru a închide",
-					helpShortcuts: [
-						["S", "Afișează data completă de azi"],
-						["C", "Șterge toate câmpurile"],
-						["R", "Reîncarcă pagina"],
-						["L", "Treci la limba următoare"],
-						["?", "Arată / ascunde acest ajutor"]
-					]
-				},
-				Українська: {
-					days: ["Неділя", "Понеділок", "Вівторок", "Середа", "Четвер", "П'ятниця", "Субота"],
-					title: "Дні",
-					findDay: "Знайти день тижня:",
-					today: "Сьогодні",
-					todayExtended: "Сьогоднішня дата розширена:",
-					showFull: "Показати повну дату",
-					diffDates: "Різниця між двома датами:",
-					calcDiff: "Розрахувати різницю",
-					clear: "Очистити поля",
-					wrong: "Невірна дата!",
-					error: "Помилка",
-					phDate: "дд/мм/рррр",
-					phResult: "Результат",
-					phExtended: "Розширена дата",
-					helpTitle: "Клавіатурні Скорочення",
-					helpHint: "Натисніть ? щоб закрити",
-					helpShortcuts: [
-						["S", "Показати повну дату сьогодні"],
-						["C", "Очистити всі поля"],
-						["R", "Перезавантажити сторінку"],
-						["L", "Перейти до наступної мови"],
-						["?", "Показати / приховати цю довідку"]
-					]
-				},
-				Ελληνικά: {
-					days: ["Κυριακή", "Δευτέρα", "Τρίτη", "Τετάρτη", "Πέμπτη", "Παρασκευή", "Σάββατο"],
-					title: "Ημέρες",
-					findDay: "Βρείτε την ημέρα της εβδομάδας:",
-					today: "Σήμερα",
-					todayExtended: "Σημερινή ημερομηνία πλήρης:",
-					showFull: "Εμφάνιση πλήρους ημερομηνίας",
-					diffDates: "Διαφορά μεταξύ δύο ημερομηνιών:",
-					calcDiff: "Υπολογισμός διαφοράς",
-					clear: "Καθαρισμός πεδίων",
-					wrong: "Λάθος ημερομηνία!",
-					error: "Σφάλμα",
-					phDate: "ηη/μμ/εεεε",
-					phResult: "Αποτέλεσμα",
-					phExtended: "Πλήρης ημερομηνία",
-					helpTitle: "Συντομεύσεις Πληκτρολογίου",
-					helpHint: "Πατήστε ? για κλείσιμο",
-					helpShortcuts: [
-						["S", "Εμφάνιση πλήρους σημερινής ημερομηνίας"],
-						["C", "Καθαρισμός όλων των πεδίων"],
-						["R", "Επαναφόρτωση της σελίδας"],
-						["L", "Αλλαγή στην επόμενη γλώσσα"],
-						["?", "Εμφάνιση / απόκρυψη αυτής της βοήθειας"]
-					]
-				},
-				Latine: {
-					days: ["Dies Solis", "Dies Lunae", "Dies Martis", "Dies Mercurii", "Dies Iovis", "Dies Veneris", "Dies Saturni"],
-					title: "Dies",
-					findDay: "Invenire diem hebdomadis:",
-					today: "Hodie",
-					todayExtended: "Hodie data extensa:",
-					showFull: "Ostende datam",
-					diffDates: "Differentia inter duas datas:",
-					calcDiff: "Calculare differentiam",
-					clear: "Dele omnia",
-					wrong: "Data errata!",
-					error: "Error",
-					phDate: "dd/mm/aaaa",
-					phResult: "Exitus",
-					phExtended: "Data extensa",
-					helpTitle: "Claves Auxiliares",
-					helpHint: "Preme ? ad claudendum",
-					helpShortcuts: [
-						["S", "Ostende datam hodiernam plenam"],
-						["C", "Dele omnia campia"],
-						["R", "Renoua paginam"],
-						["L", "Muta ad linguam proximam"],
-						["?", "Ostende / absconde hoc auxilium"]
-					]
-				},
-				中文: {
-					days: ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"],
-					title: "日期",
-					findDay: "查找星期几:",
-					today: "今天",
-					todayExtended: "今天的完整日期:",
-					showFull: "显示完整日期",
-					diffDates: "两个日期之间的差异:",
-					calcDiff: "计算差异",
-					clear: "清除所有字段",
-					wrong: "日期错误!",
-					error: "错误",
-					phDate: "日/月/年",
-					phResult: "结果",
-					phExtended: "完整日期",
-					helpTitle: "键盘快捷键",
-					helpHint: "按 ? 关闭",
-					helpShortcuts: [
-						["S", "显示今天的完整日期"],
-						["C", "清除所有字段"],
-						["R", "重新加载页面"],
-						["L", "切换到下一种语言"],
-						["?", "显示 / 隐藏此帮助"]
-					]
-				},
-				日本語: {
-					days: ["日曜日", "月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日"],
-					title: "日付",
-					findDay: "曜日を調べる:",
-					today: "今日",
-					todayExtended: "今日の詳細日付:",
-					showFull: "フル日付を表示",
-					diffDates: "二つの日付の差:",
-					calcDiff: "差を計算する",
-					clear: "入力をクリア",
-					wrong: "日付が正しくありません!",
-					error: "エラー",
-					phDate: "日/月/年",
-					phResult: "結果",
-					phExtended: "詳細日付",
-					helpTitle: "キーボードショートカット",
-					helpHint: "? を押して閉じる",
-					helpShortcuts: [
-						["S", "今日の完全な日付を表示"],
-						["C", "すべてのフィールドをクリア"],
-						["R", "ページを再読み込み"],
-						["L", "次の言語に切り替え"],
-						["?", "このヘルプを表示 / 非表示"]
-					]
-				}
-			};
-			const FLAGS_SVG = [
-				'<svg class="flag-svg" viewBox="0 0 60 30"><clipPath id="s"><path d="M0,0 v30 h60 v-30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#s)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>', // UK
-				//'<svg class="flag-svg" viewBox="0 0 7410 3900"><rect width="7410" height="3900" fill="#b22234"/><path d="M0 300h7410M0 900h7410M0 1500h7410M0 2100h7410M0 2700h7410M0 3300h7410" stroke="#fff" stroke-width="300"/><rect width="2964" height="2100" fill="#3c3b6e"/><path d="M247 175l247 759-646-469h798l-646 469z" fill="#fff" transform="scale(.2)"/></svg>', // US
-				'<svg class="flag-svg" viewBox="0 0 3 2"><rect width="1" height="2" fill="#008d46"/><rect width="1" height="2" x="1" fill="#f4f5f0"/><rect width="1" height="2" x="2" fill="#d2232c"/></svg>', // IT
-				'<svg class="flag-svg" viewBox="0 0 3 2"><rect width="1" height="2" fill="#002395"/><rect width="1" height="2" x="1" fill="#fff"/><rect width="1" height="2" x="2" fill="#ed2939"/></svg>', // FR
-				'<svg class="flag-svg" viewBox="0 0 3 2"><rect width="3" height="2" fill="#c60b1e"/><rect width="3" height="1" y="0.5" fill="#ffc400"/></svg>', // ES
-				'<svg class="flag-svg" viewBox="0 0 5 3"><rect width="5" height="3"/><rect width="5" height="2" y="1" fill="#d00"/><rect width="5" height="1" y="2" fill="#ffce00"/></svg>', // DE
-				'<svg class="flag-svg" viewBox="0 0 600 400"><rect width="240" height="400" fill="#006600"/><rect x="240" width="360" height="400" fill="#ff0000"/></svg>', // PT
-				'<svg class="flag-svg" viewBox="0 0 3 2"><rect width="1" height="2" fill="#002b7f"/><rect width="1" height="2" x="1" fill="#fcd116"/><rect width="1" height="2" x="2" fill="#ce1126"/></svg>', // RO
-				'<svg class="flag-svg" viewBox="0 0 3 2"><rect width="3" height="1" fill="#0057b7"/><rect width="3" height="1" y="1" fill="#ffd700"/></svg>', // UA
-				'<svg class="flag-svg" viewBox="0 0 27 18"><rect width="27" height="18" fill="#005bae"/><path d="M0 2h27M0 6h27M0 10h27M0 14h27" stroke="#fff" stroke-width="2"/><rect width="10" height="10" fill="#005bae"/><path d="M5 0v10M0 5h10" stroke="#fff" stroke-width="2"/></svg>', // GR
-				//'<svg class="flag-svg" viewBox="0 0 1 1"><rect width="0.5" height="1" fill="#ffe000"/><rect x="0.5" width="0.5" height="1" fill="#fff"/></svg>', // VA
-				'<svg class="flag-svg" viewBox="0 0 3 2"><rect width="3" height="2" fill="#800000"/><path d="M0.5,0.5 L2.5,0.5 L2.5,1.5 L0.5,1.5 Z" fill="none" stroke="#FFD700" stroke-width="0.1"/><text x="1.5" y="1.15" font-family="serif" font-weight="bold" font-size="0.4" fill="#FFD700" text-anchor="middle">SPQR</text></svg>', // ROMA
-				'<svg class="flag-svg" viewBox="0 0 3 2"><rect width="3" height="2" fill="#de2110"/><path d="M.5 1.1l.3-.9.3.9-1-.6h1z" fill="#ffde00" transform="matrix(.4 0 0 .4 .1 .1)"/></svg>', // CN
-				'<svg class="flag-svg" viewBox="0 0 3 2"><rect width="3" height="2" fill="#fff"/><circle cx="1.5" cy="1" r="0.6" fill="#bc002d"/></svg>' // JP
-			];
-			const NUMBER_OF_DAY_OF_EACH_MONTH = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-			const PATCH = 5;
-			let currentLang = "English";
-
-			function init(){
-				const currentFlagDiv = document.getElementById("currentFlag");
-				const optionsContainer = document.getElementById("optionsContainer");
-				const langKeys = Object.keys(TRANSLATIONS);
-				langKeys.forEach((lang, index) => {
-					let opt = document.createElement("div");
-					opt.className = "option-flag";
-					opt.innerHTML = FLAGS_SVG[index];
-					opt.title = lang;
-					opt.onclick = (e) => {
-						e.stopPropagation();
-						currentFlagDiv.innerHTML = FLAGS_SVG[index];
-						changeLanguage(lang);
-						optionsContainer.classList.remove("show");
-					};
-					optionsContainer.appendChild(opt);
-				});
-				document.getElementById("customSelect").onclick = function(e){
-					optionsContainer.classList.toggle("show");
-					e.stopPropagation();
+			(function(){
+				'use strict';
+				const LANGUAGES = {
+					en: {
+						name: 'English',
+						months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+						monthsInDates: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+						weekdays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+						initials: ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
+						colorNames: ['white', 'yellow', 'orange', 'pink', 'green', 'blue', 'grey'],
+						dayMonthPattern: '{d} {m}',
+						fullDatePattern: '{w} {dm} {y}',
+						monthYearPattern: '{m} {y}',
+						firstOfMonth: '',
+						thousands: ',',
+						dayForms: ['{n} day', '{n} days'],
+						weekForms: ['{n} week', '{n} weeks'],
+						title: 'Days',
+						yearMode: 'Year',
+						leapMode: 'Leap or not',
+						leapModeShort: 'Leap?',
+						common: 'Common year',
+						leap: 'Leap year',
+						goTo: 'Go to…',
+						today: 'Today',
+						todayDate: 'Today: {x}',
+						colors: 'Colours',
+						difference: 'Difference',
+						historical: 'Historical calendar',
+						gregorian: 'Gregorian extended backwards',
+						centuries: 'Centuries',
+						chooseCentury: 'Choose the century',
+						years: 'Years {x}',
+						firstDate: 'First date',
+						secondDate: 'Second date',
+						differenceTitle: 'Days between two dates',
+						infoTitle: 'How it works',
+						modeLabel: 'Mode',
+						previousYear: 'Previous year',
+						nextYear: 'Next year',
+						yearType: 'Type of year',
+						yearField: 'Year, from 1 to 3999',
+						calendar: 'Calendar for dates up to 1582',
+						information: 'Information',
+						close: 'Close',
+						day: 'Day',
+						month: 'Month',
+						lightTheme: 'Switch to light theme',
+						darkTheme: 'Switch to dark theme',
+						language: 'Language',
+						nextLanguage: 'Next language',
+						sameColor: 'Same colour, same day of the week.',
+						matchingDates: '{x}: matching dates highlighted.',
+						leapYear: '{y}, leap year.',
+						commonYear: '{y}, common year.',
+						startsOn: 'Starts on a {w}.',
+						gapNote: '4 October is followed by the 15th.',
+						yearError: 'Enter a year from 1 to 3999.',
+						gapError: 'This day does not exist in the historical calendar: 4 October 1582 is followed by the 15th.',
+						dayError: '{x}: days run from 1 to {n}.',
+						dateRange: 'From {x} to {y}.',
+						sameDate: 'The two dates are the same: {x}.',
+						weeks: 'That is {w}.',
+						weeksAndDays: 'That is {w} and {d}.',
+						ahead: '{x} ahead',
+						back: '{x} behind',
+						same: 'same',
+						period: 'Period',
+						julianDate: 'Julian date',
+						color: 'colour {x}',
+						keysTitle: 'Keyboard keys',
+						keyHundred: 'A hundred years forward or back',
+						keyDigits: 'Type the year',
+						keyGoTo: 'Choose the century, then the year',
+						keyToday: 'Go to today; in “Difference” it enters today’s date',
+						keyColors: 'Show or hide the colours',
+						keyCalendar: 'Change calendar, for years up to 1582',
+						keyTheme: 'Light or dark theme',
+						keyHelp: 'Open or close this guide',
+						keyArrows: 'Move between days, centuries, years or languages',
+						keyEnter: 'Choose the current item',
+						keyEscape: 'Close the window or cancel the highlighting',
+						keyBack: 'Go back from years to centuries',
+						pageUpName: 'Page Up',
+						pageDownName: 'Page Down',
+						enterName: 'Enter',
+						help: [
+							['', 'Press a day to highlight all the dates that fall on the same day of the week. Press it again to cancel.'],
+							['Year', 'Type the year in the box, or press “Go to…” and choose the century, then the year.'],
+							['Leap or not', 'The same colour means the same day of the week, but which day it is depends on the year. That is why every month starts in the first column.'],
+							['Difference', 'Counts the days between any two dates, from 1 January of year 1 to 31 December 3999. If you press a day in the calendar first, it is already filled in as the first date. The starting day is not counted: between today and tomorrow there is one day.'],
+							['Up to 1582', 'You can choose between two calendars. The historical one is the Julian calendar, with a leap year every four years (except AD 4, as explained below), up to Thursday 4 October 1582, which was followed by Friday 15 October. This is what happened in Italy, Spain, Portugal and Poland; other countries changed later, Great Britain in 1752. The other option extends today’s Gregorian rules backwards.'],
+							['Why the two calendars do not match', 'They are already out of step in the first years AD: 1 January of year 1 is a Sunday in the historical calendar and a Monday in the extended Gregorian one. The 1582 reform was not tied to year 1 but to the time of the Council of Nicaea (325), so as to bring the spring equinox back to 21 March. The two calendars therefore match only in the 3rd century.'],
+							['', 'The difference changes in years such as 100, 200 and 300, which are leap years in the Julian calendar but not in the Gregorian one, and in AD 4, where the opposite happens. This is how far the Julian date is ahead of or behind the Gregorian date:'],
+							['The first leap years', 'Julius Caesar established a leap year every four years, starting from 45 BC. After his death the pontiffs miscounted and inserted one every three years. To absorb the extra days, Augustus had some leap years skipped: according to the most widely accepted reconstruction, AD 4 was not a leap year and the rule returned to normal with AD 8.'],
+							['', 'The historical calendar on this page follows that reconstruction: in year 4 February has 28 days, and the first leap year AD is year 8. Scholars do not all agree on the exact years, however, so dates up to February of year 4 remain the least certain.']
+						]
+					},
+					it: {
+						name: 'Italiano',
+						months: ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'],
+						monthsInDates: ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'],
+						weekdays: ['lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato', 'domenica'],
+						initials: ['L', 'M', 'M', 'G', 'V', 'S', 'D'],
+						colorNames: ['bianco', 'giallo', 'arancione', 'rosa', 'verde', 'azzurro', 'grigio'],
+						dayMonthPattern: '{d} {m}',
+						fullDatePattern: '{w} {dm} {y}',
+						monthYearPattern: '{m} {y}',
+						firstOfMonth: '1°',
+						thousands: '.',
+						dayForms: ['{n} giorno', '{n} giorni'],
+						weekForms: ['{n} settimana', '{n} settimane'],
+						title: 'Giorni',
+						yearMode: 'Anno',
+						leapMode: 'Bisestile o no',
+						leapModeShort: 'Bisestile?',
+						common: 'Non bisestile',
+						leap: 'Bisestile',
+						goTo: 'Vai a…',
+						today: 'Oggi',
+						todayDate: 'Oggi: {x}',
+						colors: 'Colori',
+						difference: 'Differenza',
+						historical: 'Calendario storico',
+						gregorian: 'Gregoriano esteso all’indietro',
+						centuries: 'Secoli',
+						chooseCentury: 'Scegli il secolo',
+						years: 'Anni {x}',
+						firstDate: 'Prima data',
+						secondDate: 'Seconda data',
+						differenceTitle: 'Giorni tra due date',
+						infoTitle: 'Come funziona',
+						modeLabel: 'Modalità',
+						previousYear: 'Anno precedente',
+						nextYear: 'Anno successivo',
+						yearType: 'Tipo di anno',
+						yearField: 'Anno, da 1 a 3999',
+						calendar: 'Calendario per le date fino al 1582',
+						information: 'Informazioni',
+						close: 'Chiudi',
+						day: 'Giorno',
+						month: 'Mese',
+						lightTheme: 'Passa al tema chiaro',
+						darkTheme: 'Passa al tema scuro',
+						language: 'Lingua',
+						nextLanguage: 'Lingua successiva',
+						sameColor: 'Stesso colore, stesso giorno della settimana.',
+						matchingDates: '{x}: in evidenza le date equivalenti.',
+						leapYear: '{y}, bisestile.',
+						commonYear: '{y}, non bisestile.',
+						startsOn: 'Inizia di {w}.',
+						gapNote: 'Dopo il 4 ottobre viene il 15.',
+						yearError: 'Scrivi un anno da 1 a 3999.',
+						gapError: 'Nel calendario storico questo giorno non esiste: dopo il 4 ottobre 1582 viene il 15.',
+						dayError: '{x}: i giorni vanno da 1 a {n}.',
+						dateRange: 'Da {x} a {y}.',
+						sameDate: 'Le due date coincidono: {x}.',
+						weeks: 'Cioè {w}.',
+						weeksAndDays: 'Cioè {w} e {d}.',
+						ahead: '{x} avanti',
+						back: '{x} indietro',
+						same: 'uguale',
+						period: 'Periodo',
+						julianDate: 'Data giuliana',
+						color: 'colore {x}',
+						keysTitle: 'Tasti della tastiera',
+						keyHundred: 'Cento anni avanti o indietro',
+						keyDigits: 'Scrivi l’anno',
+						keyGoTo: 'Scegli il secolo e poi l’anno',
+						keyToday: 'Vai a oggi; in «Differenza» inserisce la data di oggi',
+						keyColors: 'Mostra o nascondi i colori',
+						keyCalendar: 'Cambia calendario, per gli anni fino al 1582',
+						keyTheme: 'Tema chiaro o scuro',
+						keyHelp: 'Apri o chiudi questa guida',
+						keyArrows: 'Spostati tra i giorni, i secoli, gli anni o le lingue',
+						keyEnter: 'Scegli l’elemento su cui ti trovi',
+						keyEscape: 'Chiudi la finestra o annulla l’evidenziazione',
+						keyBack: 'Torna dagli anni ai secoli',
+						pageUpName: 'Pag su',
+						pageDownName: 'Pag giù',
+						enterName: 'Invio',
+						help: [
+							['', 'Premi un giorno per evidenziare tutte le date che cadono nello stesso giorno della settimana. Premi di nuovo per annullare.'],
+							['Anno', 'Scrivi l’anno nella casella oppure premi «Vai a…» e scegli prima il secolo e poi l’anno.'],
+							['Bisestile o no', 'Stesso colore vuol dire stesso giorno della settimana, ma quale sia dipende dall’anno. Per questo i mesi partono tutti dalla prima colonna.'],
+							['Differenza', 'Calcola i giorni che separano due date qualsiasi, dal 1° gennaio dell’anno 1 al 31 dicembre 3999. Se prima premi un giorno del calendario, lo trovi già come prima data. Il giorno iniziale non è contato: tra oggi e domani c’è un giorno.'],
+							['Fino al 1582', 'Puoi scegliere tra due calendari. Quello storico è il giuliano, bisestile ogni quattro anni (tranne il 4 d.C., come spiegato più sotto), fino a giovedì 4 ottobre 1582, a cui seguì venerdì 15 ottobre. Fu così in Italia, Spagna, Portogallo e Polonia; altri Paesi cambiarono più tardi. L’altro estende all’indietro le regole gregoriane di oggi.'],
+							['Perché i due calendari non coincidono', 'Sono sfasati già nei primi anni dopo Cristo: il 1° gennaio dell’anno 1 è domenica nel calendario storico e lunedì nel gregoriano esteso. La riforma del 1582, infatti, non si agganciò all’anno 1 ma all’epoca del concilio di Nicea (325), per riportare l’equinozio di primavera al 21 marzo. I due calendari coincidono quindi solo nel III secolo.'],
+							['', 'La differenza cambia negli anni come 100, 200 e 300, bisestili per il giuliano ma non per il gregoriano, e nel 4 d.C., in cui accade il contrario. Ecco di quanto la data giuliana è avanti o indietro rispetto a quella gregoriana:'],
+							['I primi bisestili', 'Giulio Cesare stabilì un bisestile ogni quattro anni, a partire dal 45 a.C. Dopo la sua morte i pontefici sbagliarono il conteggio e ne inserirono uno ogni tre. Per smaltire i giorni in più Augusto fece saltare alcuni bisestili: secondo la ricostruzione più accettata il 4 d.C. non lo fu e la regola tornò normale con l’8 d.C.'],
+							['', 'Il calendario storico di questa pagina segue questa ricostruzione: il 4 ha 28 giorni a febbraio e il primo bisestile dopo Cristo è l’8. Gli studiosi non sono però tutti d’accordo sugli anni esatti, quindi le date fino al febbraio del 4 restano le meno sicure.']
+						]
+					},
+					fr: {
+						name: 'Français',
+						months: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
+						monthsInDates: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
+						weekdays: ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'],
+						initials: ['L', 'M', 'M', 'J', 'V', 'S', 'D'],
+						colorNames: ['blanc', 'jaune', 'orange', 'rose', 'vert', 'bleu', 'gris'],
+						dayMonthPattern: '{d} {m}',
+						fullDatePattern: '{w} {dm} {y}',
+						monthYearPattern: '{m} {y}',
+						firstOfMonth: '1er',
+						thousands: '\u202f',
+						dayForms: ['{n} jour', '{n} jours'],
+						weekForms: ['{n} semaine', '{n} semaines'],
+						title: 'Jours',
+						yearMode: 'Année',
+						leapMode: 'Bissextile ?',
+						leapModeShort: 'Bissextile ?',
+						common: 'Non bissextile',
+						leap: 'Bissextile',
+						goTo: 'Aller à…',
+						today: 'Auj.',
+						todayDate: 'Aujourd’hui : {x}',
+						colors: 'Couleurs',
+						difference: 'Différence',
+						historical: 'Calendrier historique',
+						gregorian: 'Grégorien étendu au passé',
+						centuries: 'Siècles',
+						chooseCentury: 'Choisis le siècle',
+						years: 'Années {x}',
+						firstDate: 'Première date',
+						secondDate: 'Seconde date',
+						differenceTitle: 'Jours entre deux dates',
+						infoTitle: 'Mode d’emploi',
+						modeLabel: 'Mode',
+						previousYear: 'Année précédente',
+						nextYear: 'Année suivante',
+						yearType: 'Type d’année',
+						yearField: 'Année, de 1 à 3999',
+						calendar: 'Calendrier pour les dates jusqu’en 1582',
+						information: 'Informations',
+						close: 'Fermer',
+						day: 'Jour',
+						month: 'Mois',
+						lightTheme: 'Passer au thème clair',
+						darkTheme: 'Passer au thème sombre',
+						language: 'Langue',
+						nextLanguage: 'Langue suivante',
+						sameColor: 'Même couleur, même jour de la semaine.',
+						matchingDates: '{x} : dates équivalentes en évidence.',
+						leapYear: '{y}, bissextile.',
+						commonYear: '{y}, non bissextile.',
+						startsOn: 'Commence un {w}.',
+						gapNote: 'Après le 4 octobre vient le 15.',
+						yearError: 'Écris une année de 1 à 3999.',
+						gapError: 'Ce jour n’existe pas dans le calendrier historique : après le 4 octobre 1582 vient le 15.',
+						dayError: '{x} : les jours vont de 1 à {n}.',
+						dateRange: 'Du {x} au {y}.',
+						sameDate: 'Les deux dates coïncident : {x}.',
+						weeks: 'Soit {w}.',
+						weeksAndDays: 'Soit {w} et {d}.',
+						ahead: '{x} d’avance',
+						back: '{x} de retard',
+						same: 'identique',
+						period: 'Période',
+						julianDate: 'Date julienne',
+						color: 'couleur {x}',
+						keysTitle: 'Touches du clavier',
+						keyHundred: 'Cent ans en avant ou en arrière',
+						keyDigits: 'Écris l’année',
+						keyGoTo: 'Choisis le siècle puis l’année',
+						keyToday: 'Aller à aujourd’hui ; dans « Différence », insère la date du jour',
+						keyColors: 'Afficher ou masquer les couleurs',
+						keyCalendar: 'Changer de calendrier, pour les années jusqu’en 1582',
+						keyTheme: 'Thème clair ou sombre',
+						keyHelp: 'Ouvrir ou fermer ce guide',
+						keyArrows: 'Se déplacer entre les jours, les siècles, les années ou les langues',
+						keyEnter: 'Choisir l’élément actif',
+						keyEscape: 'Fermer la fenêtre ou annuler la mise en évidence',
+						keyBack: 'Revenir des années aux siècles',
+						pageUpName: 'Page préc.',
+						pageDownName: 'Page suiv.',
+						enterName: 'Entrée',
+						help: [
+							['', 'Appuie sur un jour pour mettre en évidence toutes les dates qui tombent le même jour de la semaine. Appuie de nouveau pour annuler.'],
+							['Année', 'Écris l’année dans la case, ou appuie sur « Aller à… » et choisis le siècle puis l’année.'],
+							['Bissextile ?', 'Une même couleur indique le même jour de la semaine, mais lequel dépend de l’année. C’est pourquoi tous les mois commencent dans la première colonne.'],
+							['Différence', 'Calcule les jours qui séparent deux dates quelconques, du 1er janvier de l’an 1 au 31 décembre 3999. Si tu appuies d’abord sur un jour du calendrier, il sert de première date. Le jour de départ n’est pas compté : entre aujourd’hui et demain, il y a un jour.'],
+							['Jusqu’en 1582', 'Tu peux choisir entre deux calendriers. Le calendrier historique est le julien, bissextile tous les quatre ans (sauf l’an 4, comme expliqué plus bas), jusqu’au jeudi 4 octobre 1582, suivi du vendredi 15 octobre. Ce fut le cas en Italie, en Espagne, au Portugal et en Pologne ; d’autres pays changèrent plus tard, la France en décembre 1582. L’autre étend au passé les règles grégoriennes actuelles.'],
+							['Pourquoi les deux calendriers ne coïncident pas', 'Ils sont décalés dès les premières années après J.-C. : le 1er janvier de l’an 1 est un dimanche dans le calendrier historique et un lundi dans le grégorien étendu. La réforme de 1582 ne fut pas calée sur l’an 1 mais sur l’époque du concile de Nicée (325), pour ramener l’équinoxe de printemps au 21 mars. Les deux calendriers ne coïncident donc qu’au IIIe siècle.'],
+							['', 'La différence change lors d’années comme 100, 200 et 300, bissextiles pour le julien mais pas pour le grégorien, et en l’an 4, où c’est l’inverse. Voici l’avance ou le retard de la date julienne sur la date grégorienne :'],
+							['Les premières années bissextiles', 'Jules César établit une année bissextile tous les quatre ans, à partir de 45 av. J.-C. Après sa mort, les pontifes se trompèrent dans le compte et en insérèrent une tous les trois ans. Pour résorber les jours en trop, Auguste fit sauter quelques années bissextiles : selon la reconstitution la plus admise, l’an 4 ne le fut pas et la règle redevint normale avec l’an 8.'],
+							['', 'Le calendrier historique de cette page suit cette reconstitution : en l’an 4, février a 28 jours et la première année bissextile après J.-C. est l’an 8. Les spécialistes ne s’accordent toutefois pas tous sur les années exactes ; les dates jusqu’en février de l’an 4 restent donc les moins sûres.']
+						]
+					},
+					es: {
+						name: 'Español',
+						months: ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'],
+						monthsInDates: ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'],
+						weekdays: ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'],
+						initials: ['L', 'M', 'X', 'J', 'V', 'S', 'D'],
+						colorNames: ['blanco', 'amarillo', 'naranja', 'rosa', 'verde', 'azul', 'gris'],
+						dayMonthPattern: '{d} de {m}',
+						fullDatePattern: '{w}, {dm} de {y}',
+						monthYearPattern: '{m} de {y}',
+						firstOfMonth: '',
+						thousands: '.',
+						dayForms: ['{n} día', '{n} días'],
+						weekForms: ['{n} semana', '{n} semanas'],
+						title: 'Días',
+						yearMode: 'Año',
+						leapMode: 'Bisiesto o no',
+						leapModeShort: '¿Bisiesto?',
+						common: 'No bisiesto',
+						leap: 'Bisiesto',
+						goTo: 'Ir a…',
+						today: 'Hoy',
+						todayDate: 'Hoy: {x}',
+						colors: 'Colores',
+						difference: 'Diferencia',
+						historical: 'Calendario histórico',
+						gregorian: 'Gregoriano extendido al pasado',
+						centuries: 'Siglos',
+						chooseCentury: 'Elige el siglo',
+						years: 'Años {x}',
+						firstDate: 'Primera fecha',
+						secondDate: 'Segunda fecha',
+						differenceTitle: 'Días entre dos fechas',
+						infoTitle: 'Cómo funciona',
+						modeLabel: 'Modo',
+						previousYear: 'Año anterior',
+						nextYear: 'Año siguiente',
+						yearType: 'Tipo de año',
+						yearField: 'Año, de 1 a 3999',
+						calendar: 'Calendario para las fechas hasta 1582',
+						information: 'Información',
+						close: 'Cerrar',
+						day: 'Día',
+						month: 'Mes',
+						lightTheme: 'Cambiar al tema claro',
+						darkTheme: 'Cambiar al tema oscuro',
+						language: 'Idioma',
+						nextLanguage: 'Idioma siguiente',
+						sameColor: 'Mismo color, mismo día de la semana.',
+						matchingDates: '{x}: fechas equivalentes resaltadas.',
+						leapYear: '{y}, bisiesto.',
+						commonYear: '{y}, no bisiesto.',
+						startsOn: 'Empieza en {w}.',
+						gapNote: 'Tras el 4 de octubre viene el 15.',
+						yearError: 'Escribe un año de 1 a 3999.',
+						gapError: 'Este día no existe en el calendario histórico: tras el 4 de octubre de 1582 viene el 15.',
+						dayError: '{x}: los días van del 1 al {n}.',
+						dateRange: 'Del {x}, al {y}.',
+						sameDate: 'Las dos fechas coinciden: {x}.',
+						weeks: 'Es decir, {w}.',
+						weeksAndDays: 'Es decir, {w} y {d}.',
+						ahead: '{x} por delante',
+						back: '{x} por detrás',
+						same: 'igual',
+						period: 'Período',
+						julianDate: 'Fecha juliana',
+						color: 'color {x}',
+						keysTitle: 'Teclas del teclado',
+						keyHundred: 'Cien años adelante o atrás',
+						keyDigits: 'Escribe el año',
+						keyGoTo: 'Elige el siglo y después el año',
+						keyToday: 'Ir a hoy; en «Diferencia» introduce la fecha de hoy',
+						keyColors: 'Mostrar u ocultar los colores',
+						keyCalendar: 'Cambiar de calendario, para los años hasta 1582',
+						keyTheme: 'Tema claro u oscuro',
+						keyHelp: 'Abrir o cerrar esta guía',
+						keyArrows: 'Moverse entre los días, los siglos, los años o los idiomas',
+						keyEnter: 'Elegir el elemento actual',
+						keyEscape: 'Cerrar la ventana o anular el resaltado',
+						keyBack: 'Volver de los años a los siglos',
+						pageUpName: 'Re Pág',
+						pageDownName: 'Av Pág',
+						enterName: 'Intro',
+						help: [
+							['', 'Pulsa un día para resaltar todas las fechas que caen en el mismo día de la semana. Púlsalo de nuevo para anular.'],
+							['Año', 'Escribe el año en la casilla o pulsa «Ir a…» y elige primero el siglo y después el año.'],
+							['Bisiesto o no', 'El mismo color significa el mismo día de la semana, pero cuál es depende del año. Por eso todos los meses empiezan en la primera columna.'],
+							['Diferencia', 'Calcula los días que separan dos fechas cualesquiera, del 1 de enero del año 1 al 31 de diciembre de 3999. Si antes pulsas un día del calendario, aparece ya como primera fecha. El día inicial no se cuenta: entre hoy y mañana hay un día.'],
+							['Hasta 1582', 'Puedes elegir entre dos calendarios. El histórico es el juliano, bisiesto cada cuatro años (salvo el 4 d. C., como se explica más abajo), hasta el jueves 4 de octubre de 1582, al que siguió el viernes 15 de octubre. Así fue en Italia, España, Portugal y Polonia; otros países cambiaron más tarde. El otro extiende al pasado las reglas gregorianas de hoy.'],
+							['Por qué los dos calendarios no coinciden', 'Están desfasados ya en los primeros años después de Cristo: el 1 de enero del año 1 es domingo en el calendario histórico y lunes en el gregoriano extendido. La reforma de 1582 no se ajustó al año 1, sino a la época del concilio de Nicea (325), para devolver el equinoccio de primavera al 21 de marzo. Por eso los dos calendarios solo coinciden en el siglo III.'],
+							['', 'La diferencia cambia en años como 100, 200 y 300, bisiestos en el juliano pero no en el gregoriano, y en el 4 d. C., en el que ocurre lo contrario. Esto es lo que la fecha juliana va por delante o por detrás de la gregoriana:'],
+							['Los primeros bisiestos', 'Julio César estableció un bisiesto cada cuatro años, a partir del 45 a. C. Tras su muerte, los pontífices se equivocaron al contar e insertaron uno cada tres. Para absorber los días sobrantes, Augusto hizo omitir algunos bisiestos: según la reconstrucción más aceptada, el 4 d. C. no lo fue y la regla volvió a la normalidad con el 8 d. C.'],
+							['', 'El calendario histórico de esta página sigue esa reconstrucción: en el año 4 febrero tiene 28 días y el primer bisiesto después de Cristo es el 8. Sin embargo, no todos los estudiosos coinciden en los años exactos, así que las fechas hasta febrero del año 4 son las menos seguras.']
+						]
+					},
+					de: {
+						name: 'Deutsch',
+						months: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+						monthsInDates: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+						weekdays: ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'],
+						initials: ['M', 'D', 'M', 'D', 'F', 'S', 'S'],
+						colorNames: ['Weiß', 'Gelb', 'Orange', 'Rosa', 'Grün', 'Blau', 'Grau'],
+						dayMonthPattern: '{d}. {m}',
+						fullDatePattern: '{w}, {dm} {y}',
+						monthYearPattern: '{m} {y}',
+						firstOfMonth: '',
+						thousands: '.',
+						dayForms: ['{n} Tag', '{n} Tage'],
+						weekForms: ['{n} Woche', '{n} Wochen'],
+						title: 'Tage',
+						yearMode: 'Jahr',
+						leapMode: 'Schaltjahr?',
+						leapModeShort: 'Schaltjahr?',
+						common: 'Gemeinjahr',
+						leap: 'Schaltjahr',
+						goTo: 'Gehe zu…',
+						today: 'Heute',
+						todayDate: 'Heute: {x}',
+						colors: 'Farben',
+						difference: 'Differenz',
+						historical: 'Historischer Kalender',
+						gregorian: 'Gregorianisch zurückgerechnet',
+						centuries: 'Jahrhunderte',
+						chooseCentury: 'Jahrhundert wählen',
+						years: 'Jahre {x}',
+						firstDate: 'Erstes Datum',
+						secondDate: 'Zweites Datum',
+						differenceTitle: 'Tage zwischen zwei Daten',
+						infoTitle: 'So funktioniert es',
+						modeLabel: 'Modus',
+						previousYear: 'Vorheriges Jahr',
+						nextYear: 'Nächstes Jahr',
+						yearType: 'Art des Jahres',
+						yearField: 'Jahr, von 1 bis 3999',
+						calendar: 'Kalender für Daten bis 1582',
+						information: 'Informationen',
+						close: 'Schließen',
+						day: 'Tag',
+						month: 'Monat',
+						lightTheme: 'Zum hellen Design wechseln',
+						darkTheme: 'Zum dunklen Design wechseln',
+						language: 'Sprache',
+						nextLanguage: 'Nächste Sprache',
+						sameColor: 'Gleiche Farbe, gleicher Wochentag.',
+						matchingDates: '{x}: gleiche Wochentage hervorgehoben.',
+						leapYear: '{y}, Schaltjahr.',
+						commonYear: '{y}, Gemeinjahr.',
+						startsOn: 'Beginnt an einem {w}.',
+						gapNote: 'Auf den 4. Oktober folgt der 15.',
+						yearError: 'Gib ein Jahr von 1 bis 3999 ein.',
+						gapError: 'Diesen Tag gibt es im historischen Kalender nicht: Auf den 4. Oktober 1582 folgt der 15.',
+						dayError: '{x}: Die Tage gehen von 1 bis {n}.',
+						dateRange: '{x} – {y}.',
+						sameDate: 'Beide Daten sind gleich: {x}.',
+						weeks: 'Also {w}.',
+						weeksAndDays: 'Also {w} und {d}.',
+						ahead: '{x} voraus',
+						back: '{x} zurück',
+						same: 'gleich',
+						period: 'Zeitraum',
+						julianDate: 'Julianisches Datum',
+						color: 'Farbe {x}',
+						keysTitle: 'Tasten der Tastatur',
+						keyHundred: 'Hundert Jahre vor oder zurück',
+						keyDigits: 'Jahr eingeben',
+						keyGoTo: 'Erst das Jahrhundert, dann das Jahr wählen',
+						keyToday: 'Zum heutigen Tag; in „Differenz“ wird das heutige Datum eingetragen',
+						keyColors: 'Farben ein- oder ausblenden',
+						keyCalendar: 'Kalender wechseln, für Jahre bis 1582',
+						keyTheme: 'Helles oder dunkles Design',
+						keyHelp: 'Diese Anleitung öffnen oder schließen',
+						keyArrows: 'Zwischen Tagen, Jahrhunderten, Jahren oder Sprachen bewegen',
+						keyEnter: 'Aktuelles Element wählen',
+						keyEscape: 'Fenster schließen oder Hervorhebung aufheben',
+						keyBack: 'Von den Jahren zurück zu den Jahrhunderten',
+						pageUpName: 'Bild auf',
+						pageDownName: 'Bild ab',
+						enterName: 'Eingabe',
+						help: [
+							['', 'Tippe auf einen Tag, um alle Daten mit demselben Wochentag hervorzuheben. Tippe noch einmal darauf, um es aufzuheben.'],
+							['Jahr', 'Gib das Jahr in das Feld ein oder tippe auf „Gehe zu…“ und wähle erst das Jahrhundert, dann das Jahr.'],
+							['Schaltjahr?', 'Gleiche Farbe bedeutet gleicher Wochentag, aber welcher es ist, hängt vom Jahr ab. Deshalb beginnen alle Monate in der ersten Spalte.'],
+							['Differenz', 'Berechnet die Tage zwischen zwei beliebigen Daten, vom 1. Januar des Jahres 1 bis zum 31. Dezember 3999. Wenn du vorher auf einen Tag im Kalender tippst, ist er schon als erstes Datum eingetragen. Der Anfangstag wird nicht mitgezählt: Zwischen heute und morgen liegt ein Tag.'],
+							['Bis 1582', 'Du kannst zwischen zwei Kalendern wählen. Der historische ist der julianische mit einem Schaltjahr alle vier Jahre (außer 4 n. Chr., wie unten erklärt), bis Donnerstag, 4. Oktober 1582, auf den Freitag, 15. Oktober folgte. So war es in Italien, Spanien, Portugal und Polen; andere Länder stellten später um. Der andere wendet die heutigen gregorianischen Regeln auch rückwirkend an.'],
+							['Warum die beiden Kalender nicht übereinstimmen', 'Sie sind schon in den ersten Jahren n. Chr. verschoben: Der 1. Januar des Jahres 1 ist im historischen Kalender ein Sonntag und im zurückgerechneten gregorianischen ein Montag. Die Reform von 1582 richtete sich nicht nach dem Jahr 1, sondern nach der Zeit des Konzils von Nicäa (325), um die Frühlings-Tagundnachtgleiche wieder auf den 21. März zu legen. Deshalb stimmen die beiden Kalender nur im 3. Jahrhundert überein.'],
+							['', 'Der Unterschied ändert sich in Jahren wie 100, 200 und 300, die im julianischen Kalender Schaltjahre sind, im gregorianischen aber nicht, und im Jahr 4 n. Chr., wo es umgekehrt ist. So weit ist das julianische Datum dem gregorianischen voraus oder liegt es zurück:'],
+							['Die ersten Schaltjahre', 'Julius Cäsar legte ab 45 v. Chr. ein Schaltjahr alle vier Jahre fest. Nach seinem Tod verzählten sich die Pontifices und fügten alle drei Jahre eines ein. Um die überzähligen Tage abzubauen, ließ Augustus einige Schaltjahre ausfallen: Nach der am meisten anerkannten Rekonstruktion war 4 n. Chr. keines, und ab 8 n. Chr. galt die Regel wieder normal.'],
+							['', 'Der historische Kalender dieser Seite folgt dieser Rekonstruktion: Im Jahr 4 hat der Februar 28 Tage, und das erste Schaltjahr n. Chr. ist das Jahr 8. Die Fachleute sind sich über die genauen Jahre jedoch nicht alle einig, daher bleiben die Daten bis Februar des Jahres 4 am unsichersten.']
+						]
+					},
+					pt: {
+						name: 'Português',
+						months: ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'],
+						monthsInDates: ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'],
+						weekdays: ['segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado', 'domingo'],
+						initials: ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'],
+						colorNames: ['branco', 'amarelo', 'laranja', 'rosa', 'verde', 'azul', 'cinzento'],
+						dayMonthPattern: '{d} de {m}',
+						fullDatePattern: '{w}, {dm} de {y}',
+						monthYearPattern: '{m} de {y}',
+						firstOfMonth: '',
+						thousands: '.',
+						dayForms: ['{n} dia', '{n} dias'],
+						weekForms: ['{n} semana', '{n} semanas'],
+						title: 'Dias',
+						yearMode: 'Ano',
+						leapMode: 'Bissexto ou não',
+						leapModeShort: 'Bissexto?',
+						common: 'Não bissexto',
+						leap: 'Bissexto',
+						goTo: 'Ir para…',
+						today: 'Hoje',
+						todayDate: 'Hoje: {x}',
+						colors: 'Cores',
+						difference: 'Diferença',
+						historical: 'Calendário histórico',
+						gregorian: 'Gregoriano alargado ao passado',
+						centuries: 'Séculos',
+						chooseCentury: 'Escolher o século',
+						years: 'Anos {x}',
+						firstDate: 'Primeira data',
+						secondDate: 'Segunda data',
+						differenceTitle: 'Dias entre duas datas',
+						infoTitle: 'Como funciona',
+						modeLabel: 'Modo',
+						previousYear: 'Ano anterior',
+						nextYear: 'Ano seguinte',
+						yearType: 'Tipo de ano',
+						yearField: 'Ano, de 1 a 3999',
+						calendar: 'Calendário para as datas até 1582',
+						information: 'Informações',
+						close: 'Fechar',
+						day: 'Dia',
+						month: 'Mês',
+						lightTheme: 'Mudar para o tema claro',
+						darkTheme: 'Mudar para o tema escuro',
+						language: 'Idioma',
+						nextLanguage: 'Idioma seguinte',
+						sameColor: 'Mesma cor, mesmo dia da semana.',
+						matchingDates: '{x}: datas equivalentes em destaque.',
+						leapYear: '{y}, bissexto.',
+						commonYear: '{y}, não bissexto.',
+						startsOn: 'Primeiro dia: {w}.',
+						gapNote: 'Depois de 4 de outubro vem o dia 15.',
+						yearError: 'Escrever um ano de 1 a 3999.',
+						gapError: 'Este dia não existe no calendário histórico: depois de 4 de outubro de 1582 vem o dia 15.',
+						dayError: '{x}: os dias vão de 1 a {n}.',
+						dateRange: 'De {x}, a {y}.',
+						sameDate: 'As duas datas coincidem: {x}.',
+						weeks: 'Ou seja, {w}.',
+						weeksAndDays: 'Ou seja, {w} e {d}.',
+						ahead: '{x} à frente',
+						back: '{x} atrás',
+						same: 'igual',
+						period: 'Período',
+						julianDate: 'Data juliana',
+						color: 'cor {x}',
+						keysTitle: 'Teclas do teclado',
+						keyHundred: 'Cem anos para a frente ou para trás',
+						keyDigits: 'Escrever o ano',
+						keyGoTo: 'Escolher o século e depois o ano',
+						keyToday: 'Ir para hoje; em «Diferença» insere a data de hoje',
+						keyColors: 'Mostrar ou ocultar as cores',
+						keyCalendar: 'Mudar de calendário, para os anos até 1582',
+						keyTheme: 'Tema claro ou escuro',
+						keyHelp: 'Abrir ou fechar este guia',
+						keyArrows: 'Percorrer os dias, os séculos, os anos ou os idiomas',
+						keyEnter: 'Escolher o elemento atual',
+						keyEscape: 'Fechar a janela ou anular o destaque',
+						keyBack: 'Voltar dos anos aos séculos',
+						pageUpName: 'Page Up',
+						pageDownName: 'Page Down',
+						enterName: 'Enter',
+						help: [
+							['', 'Premir um dia destaca todas as datas que calham no mesmo dia da semana. Premir de novo anula o destaque.'],
+							['Ano', 'O ano pode ser escrito na caixa ou escolhido em «Ir para…», primeiro o século e depois o ano.'],
+							['Bissexto ou não', 'A mesma cor significa o mesmo dia da semana, mas qual deles depende do ano. Por isso, todos os meses começam na primeira coluna.'],
+							['Diferença', 'Calcula os dias que separam duas datas quaisquer, de 1 de janeiro do ano 1 a 31 de dezembro de 3999. Um dia premido antes no calendário aparece já como primeira data. O dia inicial não é contado: entre hoje e amanhã há um dia.'],
+							['Até 1582', 'Há dois calendários à escolha. O histórico é o juliano, bissexto de quatro em quatro anos (exceto o ano 4 d.C., como se explica mais abaixo), até quinta-feira, 4 de outubro de 1582, a que se seguiu sexta-feira, 15 de outubro. Foi assim em Itália, Espanha, Portugal e Polónia; outros países mudaram mais tarde. O outro alarga ao passado as regras gregorianas de hoje.'],
+							['Porque é que os dois calendários não coincidem', 'Estão desfasados logo nos primeiros anos depois de Cristo: 1 de janeiro do ano 1 é domingo no calendário histórico e segunda-feira no gregoriano alargado. A reforma de 1582 não se baseou no ano 1, mas na época do concílio de Niceia (325), para repor o equinócio da primavera em 21 de março. Por isso, os dois calendários só coincidem no século III.'],
+							['', 'A diferença muda em anos como 100, 200 e 300, bissextos no juliano mas não no gregoriano, e no ano 4 d.C., em que acontece o contrário. Eis quanto a data juliana está à frente ou atrás da gregoriana:'],
+							['Os primeiros anos bissextos', 'Júlio César estabeleceu um ano bissexto de quatro em quatro anos, a partir de 45 a.C. Depois da sua morte, os pontífices enganaram-se na contagem e inseriram um de três em três. Para absorver os dias a mais, Augusto mandou saltar alguns anos bissextos: segundo a reconstituição mais aceite, o ano 4 d.C. não o foi e a regra voltou ao normal com o ano 8 d.C.'],
+							['', 'O calendário histórico desta página segue essa reconstituição: no ano 4, fevereiro tem 28 dias e o primeiro ano bissexto depois de Cristo é o 8. No entanto, nem todos os estudiosos concordam quanto aos anos exatos, pelo que as datas até fevereiro do ano 4 são as menos seguras.']
+						]
+					},
+					ro: {
+						name: 'Română',
+						months: ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'],
+						monthsInDates: ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'],
+						weekdays: ['luni', 'marți', 'miercuri', 'joi', 'vineri', 'sâmbătă', 'duminică'],
+						initials: ['L', 'M', 'M', 'J', 'V', 'S', 'D'],
+						colorNames: ['alb', 'galben', 'portocaliu', 'roz', 'verde', 'albastru', 'gri'],
+						dayMonthPattern: '{d} {m}',
+						fullDatePattern: '{w}, {dm} {y}',
+						monthYearPattern: '{m} {y}',
+						firstOfMonth: '',
+						thousands: '.',
+						dayForms: ['{n} zi', '{n} zile', '{n} de zile'],
+						weekForms: ['{n} săptămână', '{n} săptămâni', '{n} de săptămâni'],
+						title: 'Zile',
+						yearMode: 'An',
+						leapMode: 'Bisect sau nu',
+						leapModeShort: 'Bisect?',
+						common: 'Nebisect',
+						leap: 'Bisect',
+						goTo: 'Mergi la…',
+						today: 'Azi',
+						todayDate: 'Azi: {x}',
+						colors: 'Culori',
+						difference: 'Diferență',
+						historical: 'Calendar istoric',
+						gregorian: 'Gregorian extins în trecut',
+						centuries: 'Secole',
+						chooseCentury: 'Alege secolul',
+						years: 'Anii {x}',
+						firstDate: 'Prima dată',
+						secondDate: 'A doua dată',
+						differenceTitle: 'Zile între două date',
+						infoTitle: 'Cum funcționează',
+						modeLabel: 'Mod',
+						previousYear: 'Anul precedent',
+						nextYear: 'Anul următor',
+						yearType: 'Tipul anului',
+						yearField: 'Anul, de la 1 la 3999',
+						calendar: 'Calendarul pentru datele până în 1582',
+						information: 'Informații',
+						close: 'Închide',
+						day: 'Ziua',
+						month: 'Luna',
+						lightTheme: 'Treci la tema luminoasă',
+						darkTheme: 'Treci la tema întunecată',
+						language: 'Limba',
+						nextLanguage: 'Limba următoare',
+						sameColor: 'Aceeași culoare, aceeași zi a săptămânii.',
+						matchingDates: '{x}: datele echivalente sunt evidențiate.',
+						leapYear: '{y}, bisect.',
+						commonYear: '{y}, nebisect.',
+						startsOn: 'Prima zi: {w}.',
+						gapNote: 'După 4 octombrie urmează 15.',
+						yearError: 'Scrie un an de la 1 la 3999.',
+						gapError: 'Această zi nu există în calendarul istoric: după 4 octombrie 1582 urmează 15.',
+						dayError: '{x}: zilele merg de la 1 la {n}.',
+						dateRange: 'De {x}, până {y}.',
+						sameDate: 'Cele două date coincid: {x}.',
+						weeks: 'Adică {w}.',
+						weeksAndDays: 'Adică {w} și {d}.',
+						ahead: '{x} înainte',
+						back: '{x} în urmă',
+						same: 'la fel',
+						period: 'Perioada',
+						julianDate: 'Data iuliană',
+						color: 'culoare: {x}',
+						keysTitle: 'Tastele tastaturii',
+						keyHundred: 'O sută de ani înainte sau înapoi',
+						keyDigits: 'Scrie anul',
+						keyGoTo: 'Alege secolul, apoi anul',
+						keyToday: 'Mergi la ziua de azi; în „Diferență” introduce data de azi',
+						keyColors: 'Arată sau ascunde culorile',
+						keyCalendar: 'Schimbă calendarul, pentru anii până în 1582',
+						keyTheme: 'Temă luminoasă sau întunecată',
+						keyHelp: 'Deschide sau închide acest ghid',
+						keyArrows: 'Deplasează-te între zile, secole, ani sau limbi',
+						keyEnter: 'Alege elementul curent',
+						keyEscape: 'Închide fereastra sau anulează evidențierea',
+						keyBack: 'Revino de la ani la secole',
+						pageUpName: 'Page Up',
+						pageDownName: 'Page Down',
+						enterName: 'Enter',
+						help: [
+							['', 'Apasă pe o zi pentru a evidenția toate datele care cad în aceeași zi a săptămânii. Apasă din nou pentru a anula.'],
+							['An', 'Scrie anul în casetă sau apasă „Mergi la…” și alege mai întâi secolul, apoi anul.'],
+							['Bisect sau nu', 'Aceeași culoare înseamnă aceeași zi a săptămânii, dar care anume depinde de an. De aceea toate lunile încep din prima coloană.'],
+							['Diferență', 'Calculează zilele dintre două date oarecare, de la 1 ianuarie anul 1 până la 31 decembrie 3999. Dacă apeși mai întâi pe o zi din calendar, o găsești deja ca primă dată. Ziua de început nu se numără: între azi și mâine este o zi.'],
+							['Până în 1582', 'Poți alege între două calendare. Cel istoric este cel iulian, bisect o dată la patru ani (cu excepția anului 4 d.Hr., după cum se explică mai jos), până joi, 4 octombrie 1582, după care a urmat vineri, 15 octombrie. Așa a fost în Italia, Spania, Portugalia și Polonia; alte țări au trecut mai târziu, România în 1919. Celălalt extinde în trecut regulile gregoriene de azi.'],
+							['De ce nu coincid cele două calendare', 'Sunt decalate încă din primii ani după Hristos: 1 ianuarie anul 1 este duminică în calendarul istoric și luni în cel gregorian extins. Reforma din 1582 nu s-a raportat la anul 1, ci la epoca Conciliului de la Niceea (325), pentru a readuce echinocțiul de primăvară la 21 martie. De aceea cele două calendare coincid doar în secolul al III-lea.'],
+							['', 'Diferența se schimbă în ani precum 100, 200 și 300, bisecți în calendarul iulian, dar nu și în cel gregorian, și în anul 4 d.Hr., când se întâmplă invers. Iată cu cât este data iuliană înainte sau în urmă față de cea gregoriană:'],
+							['Primii ani bisecți', 'Iulius Cezar a stabilit un an bisect la fiecare patru ani, începând din 45 î.Hr. După moartea sa, pontifii au greșit numărătoarea și au introdus unul la fiecare trei ani. Pentru a elimina zilele în plus, Augustus a dispus să fie omiși câțiva ani bisecți: potrivit reconstituirii celei mai acceptate, anul 4 d.Hr. nu a fost bisect, iar regula a revenit la normal cu anul 8 d.Hr.'],
+							['', 'Calendarul istoric al acestei pagini urmează această reconstituire: în anul 4 februarie are 28 de zile, iar primul an bisect după Hristos este 8. Totuși, nu toți cercetătorii sunt de acord asupra anilor exacți, așa că datele până în februarie anul 4 rămân cele mai nesigure.']
+						]
+					},
+					uk: {
+						name: 'Українська',
+						months: ['січень', 'лютий', 'березень', 'квітень', 'травень', 'червень', 'липень', 'серпень', 'вересень', 'жовтень', 'листопад', 'грудень'],
+						monthsInDates: ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня', 'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'],
+						weekdays: ['понеділок', 'вівторок', 'середа', 'четвер', 'п’ятниця', 'субота', 'неділя'],
+						initials: ['П', 'В', 'С', 'Ч', 'П', 'С', 'Н'],
+						colorNames: ['білий', 'жовтий', 'помаранчевий', 'рожевий', 'зелений', 'блакитний', 'сірий'],
+						dayMonthPattern: '{d} {m}',
+						fullDatePattern: '{w}, {dm} {y} року',
+						monthYearPattern: '{m} {y}',
+						firstOfMonth: '',
+						thousands: '\u00a0',
+						dayForms: ['{n} день', '{n} дні', '{n} днів'],
+						weekForms: ['{n} тиждень', '{n} тижні', '{n} тижнів'],
+						title: 'Дні',
+						yearMode: 'Рік',
+						leapMode: 'Високосний чи ні',
+						leapModeShort: 'Високосний?',
+						common: 'Звичайний',
+						leap: 'Високосний',
+						goTo: 'Рік…',
+						today: 'Сьогодні',
+						todayDate: 'Сьогодні: {x}',
+						colors: 'Колір',
+						difference: 'Різниця',
+						historical: 'Історичний календар',
+						gregorian: 'Григоріанський у минуле',
+						centuries: 'Століття',
+						chooseCentury: 'Вибери століття',
+						years: 'Роки {x}',
+						firstDate: 'Перша дата',
+						secondDate: 'Друга дата',
+						differenceTitle: 'Дні між двома датами',
+						infoTitle: 'Як це працює',
+						modeLabel: 'Режим',
+						previousYear: 'Попередній рік',
+						nextYear: 'Наступний рік',
+						yearType: 'Тип року',
+						yearField: 'Рік, від 1 до 3999',
+						calendar: 'Календар для дат до 1582 року',
+						information: 'Довідка',
+						close: 'Закрити',
+						day: 'День',
+						month: 'Місяць',
+						lightTheme: 'Увімкнути світлу тему',
+						darkTheme: 'Увімкнути темну тему',
+						language: 'Мова',
+						nextLanguage: 'Наступна мова',
+						sameColor: 'Однаковий колір – однаковий день тижня.',
+						matchingDates: '{x}: виділено такі самі дні тижня.',
+						leapYear: '{y}, високосний.',
+						commonYear: '{y}, звичайний.',
+						startsOn: 'Перший день: {w}.',
+						gapNote: 'Після 4 жовтня йде 15.',
+						yearError: 'Введи рік від 1 до 3999.',
+						gapError: 'Цього дня немає в історичному календарі: після 4 жовтня 1582 року йде 15.',
+						dayError: '{x}: дні від 1 до {n}.',
+						dateRange: '{x} – {y}.',
+						sameDate: 'Обидві дати однакові: {x}.',
+						weeks: 'Тобто {w}.',
+						weeksAndDays: 'Тобто {w} і {d}.',
+						ahead: '{x} вперед',
+						back: '{x} назад',
+						same: 'без різниці',
+						period: 'Період',
+						julianDate: 'Юліанська дата',
+						color: 'колір: {x}',
+						keysTitle: 'Клавіші клавіатури',
+						keyHundred: 'Сто років уперед або назад',
+						keyDigits: 'Введи рік',
+						keyGoTo: 'Вибери століття, а потім рік',
+						keyToday: 'Перейти до сьогодні; у вікні «Різниця» вписує сьогоднішню дату',
+						keyColors: 'Показати або сховати кольори',
+						keyCalendar: 'Змінити календар, для років до 1582',
+						keyTheme: 'Світла або темна тема',
+						keyHelp: 'Відкрити або закрити цю довідку',
+						keyArrows: 'Переміщення між днями, століттями, роками або мовами',
+						keyEnter: 'Вибрати поточний елемент',
+						keyEscape: 'Закрити вікно або скасувати виділення',
+						keyBack: 'Повернутися від років до століть',
+						pageUpName: 'Page Up',
+						pageDownName: 'Page Down',
+						enterName: 'Enter',
+						help: [
+							['', 'Натисни на день, щоб виділити всі дати, які припадають на той самий день тижня. Натисни ще раз, щоб скасувати.'],
+							['Рік', 'Введи рік у поле або натисни «Рік…» і вибери спочатку століття, а потім рік.'],
+							['Високосний чи ні', 'Однаковий колір означає однаковий день тижня, але який саме, залежить від року. Тому всі місяці починаються з першого стовпця.'],
+							['Різниця', 'Обчислює кількість днів між будь-якими двома датами, від 1 січня 1 року до 31 грудня 3999 року. Якщо спочатку натиснути на день у календарі, він уже буде вписаний як перша дата. Початковий день не враховується: між сьогодні й завтра – один день.'],
+							['До 1582 року', 'Можна вибрати один із двох календарів. Історичний – це юліанський, з високосним роком кожні чотири роки (крім 4 року н. е., як пояснено нижче), до четверга 4 жовтня 1582 року, після якого настала п’ятниця 15 жовтня. Так було в Італії, Іспанії, Португалії та Польщі; інші країни перейшли пізніше, Україна – 1918 року. Другий поширює сучасні григоріанські правила на минуле.'],
+							['Чому ці два календарі не збігаються', 'Вони розходяться вже в перші роки нашої ери: 1 січня 1 року – це неділя в історичному календарі й понеділок у григоріанському, поширеному на минуле. Реформа 1582 року орієнтувалася не на 1 рік, а на час Нікейського собору (325), щоб повернути весняне рівнодення на 21 березня. Тому календарі збігаються лише в III столітті.'],
+							['', 'Різниця змінюється в такі роки, як 100, 200 і 300, високосні в юліанському календарі, але не в григоріанському, а також у 4 році н. е., коли все навпаки. Ось на скільки юліанська дата випереджає григоріанську або відстає від неї:'],
+							['Перші високосні роки', 'Юлій Цезар запровадив високосний рік кожні чотири роки, починаючи з 45 року до н. е. Після його смерті понтифіки помилилися в підрахунку й додавали його кожні три роки. Щоб усунути зайві дні, Август наказав пропустити кілька високосних років: за найбільш визнаною реконструкцією, 4 рік н. е. не був високосним, а з 8 року н. е. правило знову діяло як належить.'],
+							['', 'Історичний календар на цій сторінці відповідає цій реконструкції: у 4 році лютий має 28 днів, а перший високосний рік нашої ери – 8. Проте не всі вчені згодні щодо точних років, тому дати до лютого 4 року залишаються найменш певними.']
+						]
+					},
+					el: {
+						name: 'Ελληνικά',
+						months: ['Ιανουάριος', 'Φεβρουάριος', 'Μάρτιος', 'Απρίλιος', 'Μάιος', 'Ιούνιος', 'Ιούλιος', 'Αύγουστος', 'Σεπτέμβριος', 'Οκτώβριος', 'Νοέμβριος', 'Δεκέμβριος'],
+						monthsInDates: ['Ιανουαρίου', 'Φεβρουαρίου', 'Μαρτίου', 'Απριλίου', 'Μαΐου', 'Ιουνίου', 'Ιουλίου', 'Αυγούστου', 'Σεπτεμβρίου', 'Οκτωβρίου', 'Νοεμβρίου', 'Δεκεμβρίου'],
+						weekdays: ['Δευτέρα', 'Τρίτη', 'Τετάρτη', 'Πέμπτη', 'Παρασκευή', 'Σάββατο', 'Κυριακή'],
+						initials: ['Δ', 'Τ', 'Τ', 'Π', 'Π', 'Σ', 'Κ'],
+						colorNames: ['λευκό', 'κίτρινο', 'πορτοκαλί', 'ροζ', 'πράσινο', 'γαλάζιο', 'γκρι'],
+						dayMonthPattern: '{d} {m}',
+						fullDatePattern: '{w} {dm} {y}',
+						monthYearPattern: '{m} {y}',
+						firstOfMonth: '1η',
+						thousands: '.',
+						dayForms: ['{n} ημέρα', '{n} ημέρες'],
+						weekForms: ['{n} εβδομάδα', '{n} εβδομάδες'],
+						title: 'Ημέρες',
+						yearMode: 'Έτος',
+						leapMode: 'Δίσεκτο ή όχι',
+						leapModeShort: 'Δίσεκτο;',
+						common: 'Μη δίσεκτο',
+						leap: 'Δίσεκτο',
+						goTo: 'Έτος…',
+						today: 'Σήμερα',
+						todayDate: 'Σήμερα: {x}',
+						colors: 'Χρώμα',
+						difference: 'Διαφορά',
+						historical: 'Ιστορικό ημερολόγιο',
+						gregorian: 'Γρηγοριανό προς τα πίσω',
+						centuries: 'Αιώνες',
+						chooseCentury: 'Διάλεξε αιώνα',
+						years: 'Έτη {x}',
+						firstDate: 'Πρώτη ημερομηνία',
+						secondDate: 'Δεύτερη ημερομηνία',
+						differenceTitle: 'Ημέρες μεταξύ δύο ημερομηνιών',
+						infoTitle: 'Πώς λειτουργεί',
+						modeLabel: 'Λειτουργία',
+						previousYear: 'Προηγούμενο έτος',
+						nextYear: 'Επόμενο έτος',
+						yearType: 'Είδος έτους',
+						yearField: 'Έτος, από 1 έως 3999',
+						calendar: 'Ημερολόγιο για ημερομηνίες έως το 1582',
+						information: 'Πληροφορίες',
+						close: 'Κλείσιμο',
+						day: 'Ημέρα',
+						month: 'Μήνας',
+						lightTheme: 'Αλλαγή σε φωτεινό θέμα',
+						darkTheme: 'Αλλαγή σε σκούρο θέμα',
+						language: 'Γλώσσα',
+						nextLanguage: 'Επόμενη γλώσσα',
+						sameColor: 'Ίδιο χρώμα, ίδια ημέρα της εβδομάδας.',
+						matchingDates: '{x}: τονίζονται ίδιες ημέρες.',
+						leapYear: '{y}, δίσεκτο.',
+						commonYear: '{y}, μη δίσεκτο.',
+						startsOn: 'Πρώτη ημέρα: {w}.',
+						gapNote: 'Μετά τις 4 Οκτωβρίου έρχεται η 15η.',
+						yearError: 'Γράψε ένα έτος από 1 έως 3999.',
+						gapError: 'Αυτή η ημέρα δεν υπάρχει στο ιστορικό ημερολόγιο: μετά τις 4 Οκτωβρίου 1582 έρχεται η 15η.',
+						dayError: '{x}: οι ημέρες είναι από 1 έως {n}.',
+						dateRange: 'Από {x} έως {y}.',
+						sameDate: 'Οι δύο ημερομηνίες συμπίπτουν: {x}.',
+						weeks: 'Δηλαδή {w}.',
+						weeksAndDays: 'Δηλαδή {w} και {d}.',
+						ahead: '{x} μπροστά',
+						back: '{x} πίσω',
+						same: 'ίδια',
+						period: 'Περίοδος',
+						julianDate: 'Ιουλιανή ημερομηνία',
+						color: 'χρώμα {x}',
+						keysTitle: 'Πλήκτρα του πληκτρολογίου',
+						keyHundred: 'Εκατό έτη μπροστά ή πίσω',
+						keyDigits: 'Γράψε το έτος',
+						keyGoTo: 'Διάλεξε τον αιώνα και μετά το έτος',
+						keyToday: 'Μετάβαση στο σήμερα· στη «Διαφορά» βάζει τη σημερινή ημερομηνία',
+						keyColors: 'Εμφάνιση ή απόκρυψη των χρωμάτων',
+						keyCalendar: 'Αλλαγή ημερολογίου, για έτη έως το 1582',
+						keyTheme: 'Φωτεινό ή σκούρο θέμα',
+						keyHelp: 'Άνοιγμα ή κλείσιμο αυτού του οδηγού',
+						keyArrows: 'Μετακίνηση ανάμεσα σε ημέρες, αιώνες, έτη ή γλώσσες',
+						keyEnter: 'Επιλογή του τρέχοντος στοιχείου',
+						keyEscape: 'Κλείσιμο του παραθύρου ή ακύρωση του τονισμού',
+						keyBack: 'Επιστροφή από τα έτη στους αιώνες',
+						pageUpName: 'Page Up',
+						pageDownName: 'Page Down',
+						enterName: 'Enter',
+						help: [
+							['', 'Πάτησε μια ημέρα για να τονιστούν όλες οι ημερομηνίες που πέφτουν την ίδια ημέρα της εβδομάδας. Πάτησέ την ξανά για ακύρωση.'],
+							['Έτος', 'Γράψε το έτος στο πλαίσιο ή πάτησε «Έτος…» και διάλεξε πρώτα τον αιώνα και μετά το έτος.'],
+							['Δίσεκτο ή όχι', 'Ίδιο χρώμα σημαίνει ίδια ημέρα της εβδομάδας, αλλά ποια είναι εξαρτάται από το έτος. Γι’ αυτό όλοι οι μήνες ξεκινούν από την πρώτη στήλη.'],
+							['Διαφορά', 'Υπολογίζει τις ημέρες ανάμεσα σε δύο οποιεσδήποτε ημερομηνίες, από την 1η Ιανουαρίου του έτους 1 έως τις 31 Δεκεμβρίου 3999. Αν πατήσεις πρώτα μια ημέρα του ημερολογίου, θα τη βρεις ήδη ως πρώτη ημερομηνία. Η αρχική ημέρα δεν μετριέται: από σήμερα έως αύριο είναι μία ημέρα.'],
+							['Έως το 1582', 'Μπορείς να διαλέξεις ανάμεσα σε δύο ημερολόγια. Το ιστορικό είναι το ιουλιανό, με δίσεκτο κάθε τέσσερα έτη (εκτός από το 4 μ.Χ., όπως εξηγείται παρακάτω), έως την Πέμπτη 4 Οκτωβρίου 1582, που την ακολούθησε η Παρασκευή 15 Οκτωβρίου. Έτσι έγινε στην Ιταλία, την Ισπανία, την Πορτογαλία και την Πολωνία· άλλες χώρες άλλαξαν αργότερα, η Ελλάδα το 1923. Το άλλο επεκτείνει προς τα πίσω τους σημερινούς γρηγοριανούς κανόνες.'],
+							['Γιατί τα δύο ημερολόγια δεν συμπίπτουν', 'Διαφέρουν ήδη από τα πρώτα έτη μετά Χριστόν: η 1η Ιανουαρίου του έτους 1 είναι Κυριακή στο ιστορικό ημερολόγιο και Δευτέρα στο γρηγοριανό που επεκτείνεται προς τα πίσω. Η μεταρρύθμιση του 1582 δεν βασίστηκε στο έτος 1 αλλά στην εποχή της Συνόδου της Νίκαιας (325), ώστε η εαρινή ισημερία να επιστρέψει στις 21 Μαρτίου. Γι’ αυτό τα δύο ημερολόγια συμπίπτουν μόνο τον 3ο αιώνα.'],
+							['', 'Η διαφορά αλλάζει σε έτη όπως το 100, το 200 και το 300, δίσεκτα στο ιουλιανό αλλά όχι στο γρηγοριανό, και στο 4 μ.Χ., όπου συμβαίνει το αντίθετο. Δες πόσο μπροστά ή πίσω είναι η ιουλιανή ημερομηνία σε σχέση με τη γρηγοριανή:'],
+							['Τα πρώτα δίσεκτα έτη', 'Ο Ιούλιος Καίσαρας όρισε ένα δίσεκτο κάθε τέσσερα έτη, από το 45 π.Χ. Μετά τον θάνατό του οι ποντίφικες έκαναν λάθος στο μέτρημα και πρόσθεταν ένα κάθε τρία. Για να απορροφηθούν οι επιπλέον ημέρες, ο Αύγουστος παρέλειψε μερικά δίσεκτα: σύμφωνα με την πιο αποδεκτή αποκατάσταση, το 4 μ.Χ. δεν ήταν δίσεκτο και ο κανόνας ίσχυσε ξανά κανονικά από το 8 μ.Χ.'],
+							['', 'Το ιστορικό ημερολόγιο αυτής της σελίδας ακολουθεί αυτή την αποκατάσταση: το έτος 4 ο Φεβρουάριος έχει 28 ημέρες και το πρώτο δίσεκτο μετά Χριστόν είναι το 8. Οι μελετητές όμως δεν συμφωνούν όλοι για τα ακριβή έτη, οπότε οι ημερομηνίες έως τον Φεβρουάριο του 4 είναι οι λιγότερο βέβαιες.']
+						]
+					},
+					la: {
+						name: 'Latina',
+						months: ['Ianuarius', 'Februarius', 'Martius', 'Aprilis', 'Maius', 'Iunius', 'Iulius', 'Augustus', 'September', 'October', 'November', 'December'],
+						monthsInDates: ['Ianuarii', 'Februarii', 'Martii', 'Aprilis', 'Maii', 'Iunii', 'Iulii', 'Augusti', 'Septembris', 'Octobris', 'Novembris', 'Decembris'],
+						weekdays: ['dies Lunae', 'dies Martis', 'dies Mercurii', 'dies Iovis', 'dies Veneris', 'dies Saturni', 'dies Solis'],
+						initials: ['L', 'M', 'M', 'I', 'V', 'S', 'S'],
+						colorNames: ['albus', 'flavus', 'luteus', 'roseus', 'viridis', 'caeruleus', 'cinereus'],
+						dayMonthPattern: '{d} {m}',
+						fullDatePattern: '{w}, {dm} {y}',
+						monthYearPattern: '{m} {y}',
+						firstOfMonth: '',
+						thousands: '\u00a0',
+						dayForms: ['{n} dies', '{n} dies'],
+						weekForms: ['{n} hebdomas', '{n} hebdomades'],
+						title: 'Dies',
+						yearMode: 'Annus',
+						leapMode: 'Bisextilis?',
+						leapModeShort: 'Bisextilis?',
+						common: 'Communis',
+						leap: 'Bisextilis',
+						goTo: 'Adi…',
+						today: 'Hodie',
+						todayDate: 'Hodie: {x}',
+						colors: 'Colores',
+						difference: 'Differentia',
+						historical: 'Calendarium historicum',
+						gregorian: 'Gregorianum retro productum',
+						centuries: 'Saecula',
+						chooseCentury: 'Elige saeculum',
+						years: 'Anni {x}',
+						firstDate: 'Dies prior',
+						secondDate: 'Dies alter',
+						differenceTitle: 'Dies inter duas datas',
+						infoTitle: 'Quomodo utendum sit',
+						modeLabel: 'Modus',
+						previousYear: 'Annus prior',
+						nextYear: 'Annus sequens',
+						yearType: 'Genus anni',
+						yearField: 'Annus, ab 1 ad 3999',
+						calendar: 'Calendarium usque ad annum 1582',
+						information: 'Notitiae',
+						close: 'Claude',
+						day: 'Dies',
+						month: 'Mensis',
+						lightTheme: 'Ad colores claros transi',
+						darkTheme: 'Ad colores obscuros transi',
+						language: 'Lingua',
+						nextLanguage: 'Lingua sequens',
+						sameColor: 'Idem color, idem dies hebdomadis.',
+						matchingDates: '{x}: dies congruentes illustrantur.',
+						leapYear: '{y}, annus bisextilis.',
+						commonYear: '{y}, annus communis.',
+						startsOn: 'Primus: {w}.',
+						gapNote: 'Diem 4 Octobris sequitur dies 15.',
+						yearError: 'Scribe annum ab 1 ad 3999.',
+						gapError: 'Hic dies in calendario historico deest: diem 4 Octobris 1582 sequitur dies 15.',
+						dayError: '{x}: dies numerantur ab 1 ad {n}.',
+						dateRange: '{x} – {y}.',
+						sameDate: 'Ambo dies congruunt: {x}.',
+						weeks: 'Id est {w}.',
+						weeksAndDays: 'Id est {w} et {d}.',
+						ahead: '+{x}',
+						back: '−{x}',
+						same: 'idem',
+						period: 'Tempus',
+						julianDate: 'Dies Iulianus',
+						color: 'color {x}',
+						keysTitle: 'Claves claviaturae',
+						keyHundred: 'Centum anni ante vel retro',
+						keyDigits: 'Scribe annum',
+						keyGoTo: 'Elige saeculum, deinde annum',
+						keyToday: 'Ad hodiernum diem; in «Differentia» diem hodiernum inscribit',
+						keyColors: 'Colores ostende vel cela',
+						keyCalendar: 'Muta calendarium, in annis usque ad 1582',
+						keyTheme: 'Colores clari vel obscuri',
+						keyHelp: 'Aperi vel claude haec praecepta',
+						keyArrows: 'Move te inter dies, saecula, annos, linguas',
+						keyEnter: 'Elige rem praesentem',
+						keyEscape: 'Claude fenestram vel dele illustrationem',
+						keyBack: 'Redi ab annis ad saecula',
+						pageUpName: 'Page Up',
+						pageDownName: 'Page Down',
+						enterName: 'Enter',
+						help: [
+							['', 'Preme diem ut omnes dies illustrentur qui in eundem diem hebdomadis cadunt. Preme iterum ut deleas.'],
+							['Annus', 'Scribe annum in capsula aut preme «Adi…» et elige primum saeculum, deinde annum.'],
+							['Bisextilis?', 'Idem color eundem diem hebdomadis significat, sed quis sit ex anno pendet. Itaque omnes menses a prima columna incipiunt.'],
+							['Differentia', 'Computat dies inter duas quaslibet datas, a die 1 Ianuarii anni 1 ad diem 31 Decembris 3999. Si prius diem in calendario premis, is iam ut dies prior inscriptus est. Dies initialis non numeratur: inter hodiernum et crastinum unus dies est.'],
+							['Usque ad annum 1582', 'Duo calendaria eligere potes. Historicum est Iulianum, quarto quoque anno bisextile (praeter annum 4 p.C.n., ut infra explicatur), usque ad diem Iovis 4 Octobris 1582, quem secutus est dies Veneris 15 Octobris. Ita factum est in Italia, Hispania, Lusitania, Polonia; aliae terrae postea mutaverunt. Alterum hodiernas regulas Gregorianas retro producit.'],
+							['Cur duo calendaria non congruant', 'Iam primis annis post Christum natum discrepant: dies 1 Ianuarii anni 1 est dies Solis in calendario historico, dies Lunae in Gregoriano retro producto. Reformatio enim anni 1582 non ad annum 1 spectavit, sed ad tempus concilii Nicaeni (325), ut aequinoctium vernum ad diem 21 Martii rediret. Itaque duo calendaria tantum saeculo III congruunt.'],
+							['', 'Differentia mutatur annis qualibus 100, 200, 300, qui in calendario Iuliano bisextiles sunt, in Gregoriano non sunt, et anno 4 p.C.n., quo contrarium accidit. Ecce quot diebus dies Iulianus Gregorianum praecedat (+) aut post eum maneat (−):'],
+							['Primi anni bisextiles', 'Iulius Caesar quartum quemque annum bisextilem esse constituit, ab anno 45 a.C.n. Post mortem eius pontifices in numerando erraverunt et tertio quoque anno diem inseruerunt. Ut dies superflui tollerentur, Augustus aliquot annos bisextiles omitti iussit: secundum sententiam maxime receptam annus 4 p.C.n. bisextilis non fuit et regula ab anno 8 p.C.n. restituta est.'],
+							['', 'Calendarium historicum huius paginae hanc sententiam sequitur: anno 4 Februarius 28 dies habet et primus annus bisextilis post Christum natum est annus 8. Docti tamen de annis ipsis non omnes consentiunt; itaque dies usque ad Februarium anni 4 minime certi sunt.']
+						]
+					},
+					zh: {
+						name: '中文',
+						months: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+						monthsInDates: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+						weekdays: ['星期一', '星期二', '星期三', '星期四', '星期五', '星期六', '星期日'],
+						initials: ['一', '二', '三', '四', '五', '六', '日'],
+						colorNames: ['白色', '黄色', '橙色', '粉色', '绿色', '蓝色', '灰色'],
+						dayMonthPattern: '{m}{d}日',
+						fullDatePattern: '{y}年{dm}{w}',
+						monthYearPattern: '{y}年{m}',
+						firstOfMonth: '',
+						thousands: ',',
+						dayForms: ['{n}天'],
+						weekForms: ['{n}周'],
+						title: '日期',
+						yearMode: '年份',
+						leapMode: '是否闰年',
+						leapModeShort: '闰年？',
+						common: '平年',
+						leap: '闰年',
+						goTo: '跳转…',
+						today: '今天',
+						todayDate: '今天：{x}',
+						colors: '颜色',
+						difference: '日期差',
+						historical: '历史历法',
+						gregorian: '向前推算的格里历',
+						centuries: '世纪',
+						chooseCentury: '选择世纪',
+						years: '{x}年',
+						firstDate: '第一个日期',
+						secondDate: '第二个日期',
+						differenceTitle: '两个日期相隔的天数',
+						infoTitle: '使用说明',
+						modeLabel: '模式',
+						previousYear: '上一年',
+						nextYear: '下一年',
+						yearType: '年份类型',
+						yearField: '年份，1至3999',
+						calendar: '1582年及以前日期所用的历法',
+						information: '说明',
+						close: '关闭',
+						day: '日',
+						month: '月',
+						lightTheme: '切换到浅色主题',
+						darkTheme: '切换到深色主题',
+						language: '语言',
+						nextLanguage: '下一种语言',
+						sameColor: '颜色相同，星期相同。',
+						matchingDates: '{x}：已标出星期相同的日期。',
+						leapYear: '{y}年，闰年。',
+						commonYear: '{y}年，平年。',
+						startsOn: '第一天是{w}。',
+						gapNote: '10月4日的次日是15日。',
+						yearError: '请输入1至3999之间的年份。',
+						gapError: '历史历法中没有这一天：1582年10月4日的次日是15日。',
+						dayError: '{x}：日期为1至{n}日。',
+						dateRange: '从{x}到{y}。',
+						sameDate: '两个日期相同：{x}。',
+						weeks: '即{w}。',
+						weeksAndDays: '即{w}零{d}。',
+						ahead: '快{x}',
+						back: '慢{x}',
+						same: '相同',
+						period: '时期',
+						julianDate: '儒略历日期',
+						color: '{x}',
+						keysTitle: '键盘按键',
+						keyHundred: '前进或后退一百年',
+						keyDigits: '输入年份',
+						keyGoTo: '先选世纪，再选年份',
+						keyToday: '转到今天；在“日期差”中填入今天的日期',
+						keyColors: '显示或隐藏颜色',
+						keyCalendar: '切换历法，用于1582年及以前的年份',
+						keyTheme: '浅色或深色主题',
+						keyHelp: '打开或关闭本说明',
+						keyArrows: '在日期、世纪、年份或语言之间移动',
+						keyEnter: '选择当前项目',
+						keyEscape: '关闭窗口或取消标记',
+						keyBack: '从年份返回世纪',
+						pageUpName: 'Page Up',
+						pageDownName: 'Page Down',
+						enterName: 'Enter',
+						help: [
+							['', '点击某一天，即可标出全年所有星期相同的日期。再次点击可取消。'],
+							['年份', '在输入框中输入年份，或点击“跳转…”，先选世纪，再选年份。'],
+							['是否闰年', '颜色相同表示星期相同，但具体是星期几取决于年份。因此所有月份都从第一列开始。'],
+							['日期差', '计算任意两个日期之间相隔的天数，范围从公元1年1月1日到3999年12月31日。如果先在日历中点击某一天，它会自动成为第一个日期。起始日不计入：今天到明天相隔一天。'],
+							['1582年及以前', '可以选择两种历法。历史历法是儒略历，每四年一闰（公元4年除外，见下文），直到1582年10月4日星期四，次日为10月15日星期五。意大利、西班牙、葡萄牙和波兰就是如此；其他国家改历较晚，中国从1912年起采用公历。另一种则把今天的格里历规则向前推算。'],
+							['为什么两种历法不一致', '公元最初几年两者就已错开：公元1年1月1日在历史历法中是星期日，在向前推算的格里历中是星期一。1582年的改革不是以公元1年为基准，而是以尼西亚公会议（325年）的时代为基准，目的是让春分回到3月21日。因此两种历法只在公元3世纪一致。'],
+							['', '差距在100年、200年、300年这样的年份发生变化，它们在儒略历中是闰年，在格里历中不是；公元4年则相反。下表列出儒略历日期比格里历日期快或慢多少天：'],
+							['最初的闰年', '尤利乌斯·凯撒规定从公元前45年起每四年设一个闰年。他死后，祭司们数错了，每三年就设一个闰年。为了消除多出的天数，奥古斯都下令略去几个闰年：按照最为公认的复原，公元4年不是闰年，从公元8年起规则恢复正常。'],
+							['', '本页的历史历法采用这一复原：公元4年的2月有28天，公元后的第一个闰年是公元8年。不过学者们对具体年份看法不一，所以公元4年2月以前的日期最不确定。']
+						]
+					},
+					ja: {
+						name: '日本語',
+						months: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+						monthsInDates: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+						weekdays: ['月曜日', '火曜日', '水曜日', '木曜日', '金曜日', '土曜日', '日曜日'],
+						initials: ['月', '火', '水', '木', '金', '土', '日'],
+						colorNames: ['白', '黄', 'オレンジ', 'ピンク', '緑', '青', '灰色'],
+						dayMonthPattern: '{m}{d}日',
+						fullDatePattern: '{y}年{dm}（{w}）',
+						monthYearPattern: '{y}年{m}',
+						firstOfMonth: '',
+						thousands: ',',
+						dayForms: ['{n}日'],
+						weekForms: ['{n}週間'],
+						title: '日付',
+						yearMode: '年',
+						leapMode: 'うるう年かどうか',
+						leapModeShort: 'うるう年？',
+						common: '平年',
+						leap: 'うるう年',
+						goTo: '年を選ぶ',
+						today: '今日',
+						todayDate: '今日：{x}',
+						colors: '色',
+						difference: '日数計算',
+						historical: '歴史上の暦',
+						gregorian: 'グレゴリオ暦をさかのぼって適用',
+						centuries: '世紀',
+						chooseCentury: '年代を選択',
+						years: '{x}年',
+						firstDate: '1つ目の日付',
+						secondDate: '2つ目の日付',
+						differenceTitle: '2つの日付の間の日数',
+						infoTitle: '使い方',
+						modeLabel: 'モード',
+						previousYear: '前の年',
+						nextYear: '次の年',
+						yearType: '年の種類',
+						yearField: '年（1〜3999）',
+						calendar: '1582年までの日付に使う暦',
+						information: '説明',
+						close: '閉じる',
+						day: '日',
+						month: '月',
+						lightTheme: '明るいテーマに切り替え',
+						darkTheme: '暗いテーマに切り替え',
+						language: '言語',
+						nextLanguage: '次の言語',
+						sameColor: '同じ色は同じ曜日です。',
+						matchingDates: '{x}：同じ曜日の日付を強調表示中。',
+						leapYear: '{y}年、うるう年。',
+						commonYear: '{y}年、平年。',
+						startsOn: '{w}に始まります。',
+						gapNote: '10月4日の翌日は15日です。',
+						yearError: '1から3999までの年を入力してください。',
+						gapError: '歴史上の暦にこの日はありません。1582年10月4日の翌日は15日です。',
+						dayError: '{x}の日付は1日から{n}日までです。',
+						dateRange: '{x}から{y}まで。',
+						sameDate: '2つの日付は同じです：{x}。',
+						weeks: 'つまり{w}です。',
+						weeksAndDays: 'つまり{w}と{d}です。',
+						ahead: '{x}進み',
+						back: '{x}遅れ',
+						same: '同じ',
+						period: '期間',
+						julianDate: 'ユリウス暦の日付',
+						color: '{x}',
+						keysTitle: 'キーボードのキー',
+						keyHundred: '100年進む、または戻る',
+						keyDigits: '年を入力',
+						keyGoTo: '年代、年の順に選ぶ',
+						keyToday: '今日へ移動。「日数計算」では今日の日付を入力',
+						keyColors: '色の表示と非表示',
+						keyCalendar: '暦を切り替える（1582年まで）',
+						keyTheme: '明るいテーマと暗いテーマ',
+						keyHelp: 'この説明を開く、または閉じる',
+						keyArrows: '日、年代、年、言語の間を移動',
+						keyEnter: '現在の項目を選ぶ',
+						keyEscape: 'ウィンドウを閉じる、または強調表示を解除',
+						keyBack: '年から年代の一覧に戻る',
+						pageUpName: 'Page Up',
+						pageDownName: 'Page Down',
+						enterName: 'Enter',
+						help: [
+							['', '日を押すと、同じ曜日になる日付がすべて強調表示されます。もう一度押すと解除されます。'],
+							['年', '入力欄に年を入力するか、「年を選ぶ」を押して、年代、年の順に選びます。'],
+							['うるう年かどうか', '同じ色は同じ曜日を表しますが、それが何曜日かは年によって変わります。そのため、どの月も最初の列から始まります。'],
+							['日数計算', '西暦1年1月1日から3999年12月31日までの、任意の2つの日付の間の日数を計算します。先にカレンダーの日を押しておくと、それが1つ目の日付になります。開始日は数えません。今日から明日までは1日です。'],
+							['1582年まで', '2つの暦から選べます。歴史上の暦はユリウス暦で、4年ごとにうるう年があり（後述のとおり西暦4年を除く）、1582年10月4日（木曜日）まで続き、その翌日が10月15日（金曜日）になりました。イタリア、スペイン、ポルトガル、ポーランドではこのとおりで、ほかの国の改暦はもっと後です。日本は1873年に採用しました。もう一方は、現在のグレゴリオ暦の規則を過去にさかのぼって適用します。'],
+							['2つの暦が一致しない理由', '西暦の最初の数年から、すでにずれています。西暦1年1月1日は、歴史上の暦では日曜日、さかのぼったグレゴリオ暦では月曜日です。1582年の改暦は西暦1年ではなく、ニカイア公会議（325年）のころを基準にし、春分を3月21日に戻すことを目的としていました。そのため、2つの暦が一致するのは3世紀だけです。'],
+							['', '差が変わるのは、ユリウス暦ではうるう年でもグレゴリオ暦ではそうでない100年、200年、300年のような年と、その逆になる西暦4年です。ユリウス暦の日付がグレゴリオ暦よりどれだけ進んでいるか、遅れているかを示します。'],
+							['最初のうるう年', 'ユリウス・カエサルは、紀元前45年から4年ごとにうるう年を置くと定めました。彼の死後、神官たちが数え間違えて3年ごとに入れてしまいました。余分な日を解消するため、アウグストゥスはいくつかのうるう年を省かせました。最も広く受け入れられている復元では、西暦4年はうるう年ではなく、西暦8年から規則が元に戻りました。'],
+							['', 'このページの歴史上の暦はこの復元に従っています。西暦4年の2月は28日までで、西暦で最初のうるう年は8年です。ただし正確な年については研究者の意見が分かれているため、西暦4年2月までの日付は最も不確かです。']
+						]
+					}
 				};
-				window.onclick = function(){
-					optionsContainer.classList.remove("show");
-				};
-				currentFlagDiv.innerHTML = FLAGS_SVG[0];
-				changeLanguage("English");
-			}
+				const FLAGS_SVG = [
+					'<svg class="flag-svg" viewBox="0 0 60 30"><clipPath id="s"><path d="M0,0 v30 h60 v-30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#s)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>', // UK
+					//'<svg class="flag-svg" viewBox="0 0 7410 3900"><rect width="7410" height="3900" fill="#b22234"/><path d="M0 300h7410M0 900h7410M0 1500h7410M0 2100h7410M0 2700h7410M0 3300h7410" stroke="#fff" stroke-width="300"/><rect width="2964" height="2100" fill="#3c3b6e"/><path d="M247 175l247 759-646-469h798l-646 469z" fill="#fff" transform="scale(.2)"/></svg>', // US
+					'<svg class="flag-svg" viewBox="0 0 3 2"><rect width="1" height="2" fill="#008d46"/><rect width="1" height="2" x="1" fill="#f4f5f0"/><rect width="1" height="2" x="2" fill="#d2232c"/></svg>', // IT
+					'<svg class="flag-svg" viewBox="0 0 3 2"><rect width="1" height="2" fill="#002395"/><rect width="1" height="2" x="1" fill="#fff"/><rect width="1" height="2" x="2" fill="#ed2939"/></svg>', // FR
+					'<svg class="flag-svg" viewBox="0 0 3 2"><rect width="3" height="2" fill="#c60b1e"/><rect width="3" height="1" y="0.5" fill="#ffc400"/></svg>', // ES
+					'<svg class="flag-svg" viewBox="0 0 5 3"><rect width="5" height="3"/><rect width="5" height="2" y="1" fill="#d00"/><rect width="5" height="1" y="2" fill="#ffce00"/></svg>', // DE
+					'<svg class="flag-svg" viewBox="0 0 600 400"><rect width="240" height="400" fill="#006600"/><rect x="240" width="360" height="400" fill="#ff0000"/></svg>', // PT
+					'<svg class="flag-svg" viewBox="0 0 3 2"><rect width="1" height="2" fill="#002b7f"/><rect width="1" height="2" x="1" fill="#fcd116"/><rect width="1" height="2" x="2" fill="#ce1126"/></svg>', // RO
+					'<svg class="flag-svg" viewBox="0 0 3 2"><rect width="3" height="1" fill="#0057b7"/><rect width="3" height="1" y="1" fill="#ffd700"/></svg>', // UA
+					'<svg class="flag-svg" viewBox="0 0 27 18"><rect width="27" height="18" fill="#005bae"/><path d="M0 2h27M0 6h27M0 10h27M0 14h27" stroke="#fff" stroke-width="2"/><rect width="10" height="10" fill="#005bae"/><path d="M5 0v10M0 5h10" stroke="#fff" stroke-width="2"/></svg>', // GR
+					//'<svg class="flag-svg" viewBox="0 0 1 1"><rect width="0.5" height="1" fill="#ffe000"/><rect x="0.5" width="0.5" height="1" fill="#fff"/></svg>', // VA
+					'<svg class="flag-svg" viewBox="0 0 3 2"><rect width="3" height="2" fill="#800000"/><path d="M0.5,0.5 L2.5,0.5 L2.5,1.5 L0.5,1.5 Z" fill="none" stroke="#FFD700" stroke-width="0.1"/><text x="1.5" y="1.15" font-family="serif" font-weight="bold" font-size="0.4" fill="#FFD700" text-anchor="middle">SPQR</text></svg>', // ROMA
+					'<svg class="flag-svg" viewBox="0 0 3 2"><rect width="3" height="2" fill="#de2110"/><path d="M.5 1.1l.3-.9.3.9-1-.6h1z" fill="#ffde00" transform="matrix(.4 0 0 .4 .1 .1)"/></svg>', // CN
+					'<svg class="flag-svg" viewBox="0 0 3 2"><rect width="3" height="2" fill="#fff"/><circle cx="1.5" cy="1" r="0.6" fill="#bc002d"/></svg>' // JP
+				];
+				const COLORS = ['#fdfbf1', '#ffdc38', '#ff841e', '#ff83d0', '#4de297', '#36bfff', '#a09f8d'];
+				const PERIODS = [[1, 0, 4, 2, 1], [4, 3, 100, 2, 2], [100, 3, 200, 2, 1], [200, 3, 300, 2, 0], [300, 3, 500, 2, -1], [500, 3, 600, 2, -2], [600, 3, 700, 2, -3], [700, 3, 900, 2, -4], [900, 3, 1000, 2, -5], [1000, 3, 1100, 2, -6], [1100, 3, 1300, 2, -7], [1300, 3, 1400, 2, -8], [1400, 3, 1500, 2, -9], [1500, 3, 1582, 10, -10]];
+				const MIN_YEAR = 1;
+				const MAX_YEAR = 3999;
+				const $ = (id) => document.getElementById(id);
+				let now = new Date();
+				const state = {mode: load('mode', 'year'), year: now.getFullYear(), leap: false, colors: load('colors', true), historical: true, language: initialLanguage()};
+				let texts = LANGUAGES.en;
+				let days = [];
+				let cells = [];
+				let selectedGroup = -1;
+				let selectedIndex = -1;
 
-			function changeLanguage(lang){
-				currentLang = lang;
-				const t = TRANSLATIONS[lang];
-				document.title = t.title;
-				document.querySelectorAll("[data-key]").forEach(el => {
-					el.textContent = t[el.getAttribute("data-key")];
-				});
-				document.querySelectorAll("[data-key-ph]").forEach(el => {
-					el.placeholder = t[el.getAttribute("data-key-ph")];
-				});
-				getDayOfTheWeek(false);
-				if(document.getElementById("todayDate").value){
-					getFullTodayDate();
+				function load(name, fallback){
+					try{
+						const value = localStorage.getItem('days.' + name);
+						return value === null ? fallback : JSON.parse(value);
+					}catch(e){
+						return fallback;
+					}
 				}
-				getDaysOfDifference(false);
-				buildHelpTable(lang);
-			}
 
-			function clearFields(){
-				const ids = ["firstDate", "dayOfTheWeek", "todayDate", "secondDate", "thirdDate", "daysOfDifference"];
-				ids.forEach(id => {
-					document.getElementById(id).value = "";
-					document.getElementById(id).classList.remove("blink");
-				});
-			}
+				function initialLanguage(){
+					const code = load('language', 'en');
+					return Object.hasOwn(LANGUAGES, code) ? code : 'en';
+				}
 
-			function handleAction(actionName){
-				window[actionName](true);
-			}
+				function save(name, value){
+					try{
+						localStorage.setItem('days.' + name, JSON.stringify(value));
+					}catch(e){
+					}
+				}
 
-			function setTodayAndClear(field){
-				const today = getFormattedToday();
-				let v2 = document.getElementById("secondDate").value;
-				let v3 = document.getElementById("thirdDate").value;
-				if(field === 0){
-					clearFields();
-					document.getElementById("firstDate").value = today;
-					getDayOfTheWeek(true);
-				}else if(field === 1){
-					document.getElementById("secondDate").value = today;
-					getDaysOfDifference(true);
-				}else if(field === 2){
-					document.getElementById("thirdDate").value = today;
-					getDaysOfDifference(true);
+				function isJulian(year, month, day, historical){
+					return historical && (year < 1582 || (year === 1582 && (month < 10 || (month === 10 && day <= 4))));
 				}
-			}
 
-			function getFormattedToday(){
-				const d = new Date();
-				return (d.getDate() + "/" +(d.getMonth() + 1) + "/" + d.getFullYear());
-			}
+				function isLeapYear(year, historical){
+					if(year%4 !== 0 || (historical && year === 4)){
+						return false;
+					}
+					return (historical && year < 1582) || year%100 !== 0 || year%400 === 0;
+				}
 
-			function isLeapYear(year){
-				return ((year < 1582) ? (year%4 === 0) : ((year%4 === 0 && year%100 !== 0) || (year%400 === 0)));
-			}
+				function daysInMonth(month, leap){
+					return month === 2 ? (leap ? 29 : 28) : [4, 6, 9, 11].includes(month) ? 30 : 31;
+				}
 
-			function parseDateParts(dateStr){
-				const parts = dateStr.split("/");
-				if(parts.length !== 3){
-					return null;
+				function dayNumber(year, month, day, historical){
+					const a = month <= 2 ? year + 4799 : year + 4800;
+					const m = month <= 2 ? month + 9 : month - 3;
+					const base = day + Math.floor((153*m + 2)/5) + 365*a + Math.floor(a/4);
+					const julian = isJulian(year, month, day, historical);
+					const beforeMarchOfYear4 = year < 4 || (year === 4 && month <= 2);
+					return julian ? base - (beforeMarchOfYear4 ? 32082 : 32083) : base - Math.floor(a/100) + Math.floor(a/400) - 32045;
 				}
-				return {d: parseInt(parts[0]), m: parseInt(parts[1]), y: parseInt(parts[2])};
-			}
 
-			function isCorrectDate(dateStr){
-				const p = parseDateParts(dateStr);
-				if(!p || isNaN(p.d) || isNaN(p.m) || isNaN(p.y)){
-					return false;
+				function weekdayOf(year, month, day, historical){
+					return dayNumber(year, month, day, historical)%7;
 				}
-				if(p.y < 1 || p.y > 3999 || p.m < 1 || p.m > 12){
-					return false;
-				}
-				let maxDays = NUMBER_OF_DAY_OF_EACH_MONTH[p.m - 1] + ((p.m === 2 && isLeapYear(p.y)) ? 1 : 0);
-				if(p.d < 1 || p.d > maxDays){
-					return false;
-				}
-				if(p.y === 1582 && p.m === 10 && p.d > 4 && p.d < 15){
-					return false;
-				}
-				return true;
-			}
 
-			function getTotalDays(dateStr){
-				if(!isCorrectDate(dateStr)){
-					return -1;
-				}
-				const p = parseDateParts(dateStr);
-				let days = p.d;
-				if(p.y === 1582 && p.m === 10 && p.d > 14){
-					days -= 10;
-				}
-				for(let i = 1; i < p.y; i++){
-					days += (i === 1582) ? 355 :(365 +(isLeapYear(i) ? 1 : 0));
-				}
-				for(let i = 1; i < p.m; i++){
-					days += ((p.y === 1582 && i === 10) ? 21 : (NUMBER_OF_DAY_OF_EACH_MONTH[i - 1] + ((i === 2 && isLeapYear(p.y)) ? 1 : 0)));
-				}
-				return days;
-			}
-
-			function getDayOfTheWeek(doBlink){
-				const inputField = document.getElementById("dayOfTheWeek");
-				const dateValue = document.getElementById("firstDate").value;
-				const t = TRANSLATIONS[currentLang];
-				if(!dateValue){
-					inputField.value = "";
-					return;
-				}
-				const total = getTotalDays(dateValue);
-				const newValue = (total < 0) ? t.wrong : t.days[(total + PATCH)%7];
-				const previousValue = inputField.value;
-				inputField.value = newValue;
-				if(doBlink && newValue === previousValue && total >= 0 && newValue !== ""){
-					inputField.classList.remove("blink");
-					void inputField.offsetWidth;
-					inputField.classList.add("blink");
-				}
-			}
-
-			function getFullTodayDate(){
-				const date = getFormattedToday();
-				const total = getTotalDays(date);
-				const t = TRANSLATIONS[currentLang];
-				document.getElementById("todayDate").value = (total < 0) ? t.error : t.days[(total + PATCH)%7] + " " + date;
-			}
-
-			function getDaysOfDifference(doBlink){
-				const inputField = document.getElementById("daysOfDifference");
-				const val1 = document.getElementById("secondDate").value;
-				const val2 = document.getElementById("thirdDate").value;
-				const t = TRANSLATIONS[currentLang];
-				if(!val1 || !val2){
-					inputField.value = "";
-					return;
-				}
-				const days1 = getTotalDays(val1);
-				const days2 = getTotalDays(val2);
-				const newValue = (days1 >= 0 && days2 >= 0) ? Math.abs(days1 - days2) : t.error;
-				const previousValue = inputField.value;
-				inputField.value = newValue;
-				if(doBlink && newValue.toString() === previousValue.toString() && days1 >= 0 && days2 >= 0){
-					inputField.classList.remove("blink");
-					void inputField.offsetWidth;
-					inputField.classList.add("blink");
-				}
-			}
-
-			function shiftDay(fieldId, offset){
-				const input = document.getElementById(fieldId);
-				let dateStr = input.value || getFormattedToday();
-				if(!isCorrectDate(dateStr)){
-					return;
-				}
-				const p = parseDateParts(dateStr);
-				const dateObj = new Date(p.y, p.m - 1, p.d);
-				dateObj.setDate(dateObj.getDate() + offset);
-				let newY = dateObj.getFullYear(), newM = dateObj.getMonth() + 1, newD = dateObj.getDate();
-				if(newY < 1 || newY > 3999){
-					return;
-				}
-				if(newY === 1582 && newM === 10 && newD > 4 && newD < 15){
-					newD = (offset === 1) ? 15 : 4;
-				}
-				input.value = `${newD}/${newM}/${newY}`;
-				if(fieldId === 'firstDate'){
-					getDayOfTheWeek(true);
-				}else{
-					getDaysOfDifference(true);
-				}
-			}
-
-			function buildHelpTable(lang){
-				const t = TRANSLATIONS[lang];
-				const table = document.getElementById("helpTable");
-				table.innerHTML = "";
-				t.helpShortcuts.forEach(([key, desc]) => {
-					const tr = document.createElement("tr");
-					tr.innerHTML = `<td><span class="help-key">${key}</span></td><td class="help-desc">${desc}</td>`;
-					table.appendChild(tr);
-				});
-			}
-
-			function toggleHelp(){
-				const overlay = document.getElementById("helpOverlay");
-				overlay.classList.toggle("show");
-			}
-
-			function closeHelp(e){
-				if(e.target === document.getElementById("helpOverlay")){
-					document.getElementById("helpOverlay").classList.remove("show");
-				}
-			}
-
-			document.addEventListener("keydown", e => {
-				if(e.target.tagName === "INPUT"){
-					if(e.key === "Enter"){
-						if(e.target.id === "firstDate"){
-							getDayOfTheWeek(true);
-						}else if(e.target.id === "secondDate" || e.target.id === "thirdDate"){
-							getDaysOfDifference(true);
+				function buildDays(year, leap, historical){
+					const list = [];
+					for(let month = 1; month <= 12; month++){
+						for(let day = 1; day <= daysInMonth(month, leap); day++){
+							if(year === 1582 && historical && month === 10 && day > 4 && day < 15){
+								continue;
+							}
+							const group = year === null ? list.length%7 : weekdayOf(year, month, day, historical);
+							list.push({month: month, day: day, group: group});
 						}
 					}
-					return;
+					return list;
 				}
-				if(e.key === "?"){
-					toggleHelp();
-				}else if(e.key.toLowerCase() === "s"){
-					handleAction('getFullTodayDate');
-				}else if(e.key.toLowerCase() === "c"){
-					clearFields();
-				}else if(e.key.toLowerCase() === "r"){
-					window.location.reload();
-				}else if(e.key.toLowerCase() === "l"){
-					const langKeys = Object.keys(TRANSLATIONS);
-					const currentIndex = langKeys.indexOf(currentLang);
-					const nextIndex = (currentIndex + 1)%(langKeys.length);
-					const nextLang = langKeys[nextIndex];
-					const currentFlagDiv = document.getElementById("currentFlag");
-					currentFlagDiv.innerHTML = FLAGS_SVG[nextIndex];
-					changeLanguage(nextLang);
-				}
-			});
 
-			window.onload = init;
+				function createNode(tag, className, text){
+					const element = document.createElement(tag);
+					element.className = className;
+					element.textContent = text;
+					return element;
+				}
+
+				function fillTemplate(template, values){
+					return template.replace(/\{(\w+)\}/g, (match, name) => values[name]);
+				}
+
+				function sentenceSpace(){
+					return state.language === 'zh' || state.language === 'ja' ? '' : ' ';
+				}
+
+				function formatDayMonth(d){
+					return fillTemplate(texts.dayMonthPattern, {d: d.day === 1 && texts.firstOfMonth ? texts.firstOfMonth : d.day, m: texts.monthsInDates[d.month - 1]});
+				}
+
+				function formatFullDate(d, group, year){
+					return fillTemplate(texts.fullDatePattern, {w: texts.weekdays[group], dm: formatDayMonth(d), y: year});
+				}
+
+				function formatMonthYear(month, year){
+					return month === 0 ? year + (sentenceSpace() === '' ? '年' : '') : fillTemplate(texts.monthYearPattern, {m: texts.months[month - 1], y: year});
+				}
+
+				function pluralForm(n){
+					if(sentenceSpace() === ''){
+						return 0;
+					}
+					if(state.language === 'fr'){
+						return n < 2 ? 0 : 1;
+					}
+					if(state.language === 'uk'){
+						const few = n%10 >= 2 && n%10 <= 4 && (n%100 < 12 || n%100 > 14);
+						return n%10 === 1 && n%100 !== 11 ? 0 : few ? 1 : 2;
+					}
+					if(state.language === 'ro'){
+						return n === 1 ? 0 : n === 0 || (n%100 >= 1 && n%100 <= 19) ? 1 : 2;
+					}
+					return n === 1 ? 0 : 1;
+				}
+
+				function formatQuantity(number, forms){
+					return fillTemplate(forms[pluralForm(number)], {n: String(number).replace(/\B(?=(\d{3})+$)/g, texts.thousands)});
+				}
+
+				function capitalize(text){
+					return text[0].toUpperCase() + text.slice(1);
+				}
+
+				function colorsActive(){
+					return state.mode === 'colors' || state.colors;
+				}
+
+				function updateFullDate(){
+					const d = days[selectedIndex];
+					const today = {day: now.getDate(), month: now.getMonth() + 1};
+					const currentYear = now.getFullYear();
+					const isToday = !d || (state.year === currentYear && d.month === today.month && d.day === today.day);
+					const text = isToday ? fillTemplate(texts.todayDate, {x: formatFullDate(today, (now.getDay() + 6)%7, currentYear)}) : formatFullDate(d, d.group, state.year);
+					$('fullDate').classList.toggle('hidden', state.mode === 'colors');
+					$('fullDate').textContent = capitalize(text);
+				}
+
+				function refreshToday(){
+					const previous = now.toDateString();
+					now = new Date();
+					if(now.toDateString() !== previous){
+						const group = selectedGroup;
+						const index = selectedIndex;
+						render();
+						selectDay(group, index);
+					}
+				}
+
+				function updateTexts(){
+					const summary = $('summary');
+					const d = days[selectedIndex];
+					summary.className = '';
+					updateFullDate();
+					if(state.mode === 'colors'){
+						if(selectedGroup < 0){
+							summary.textContent = texts.sameColor;
+						}else{
+							summary.textContent = capitalize(fillTemplate(texts.matchingDates, {x: formatDayMonth(d)}));
+						}
+						return;
+					}
+					const hasGap = state.year === 1582 && state.historical;
+					summary.textContent = fillTemplate(isLeapYear(state.year, state.historical) ? texts.leapYear : texts.commonYear, {y: state.year}) + sentenceSpace() + (hasGap ? texts.gapNote : fillTemplate(texts.startsOn, {w: texts.weekdays[days[0].group]}));
+				}
+
+				function renderMonths(){
+					const container = $('months');
+					container.replaceChildren();
+					cells = [];
+					for(let month = 1; month <= 12; month++){
+						const box = createNode('section', 'month', '');
+						const grid = createNode('div', state.mode === 'year' ? 'grid withInitials' : 'grid', '');
+						box.append(createNode('h2', '', capitalize(texts.months[month - 1])), grid);
+						if(state.mode === 'year'){
+							texts.initials.forEach((s, i) => {
+								const initial = createNode('span', '', s);
+								initial.title = texts.weekdays[i];
+								grid.append(initial);
+							});
+						}
+						days.forEach((d, i) => {
+							if(d.month !== month){
+								return;
+							}
+							const cell = createNode('button', 'day', d.day);
+							cell.type = 'button';
+							cell.dataset.index = i;
+							cell.tabIndex = i === 0 ? 0 : -1;
+							cell.setAttribute('aria-label', state.mode === 'year' ? formatFullDate(d, d.group, state.year) : formatDayMonth(d) + ', ' + fillTemplate(texts.color, {x: texts.colorNames[d.group]}));
+							if(colorsActive()){
+								cell.classList.add('tinted');
+								cell.style.setProperty('--tint', COLORS[d.group]);
+							}
+							if(state.mode === 'year'){
+								if(d.day === 1){
+									cell.style.gridColumnStart = d.group + 1;
+								}
+								if(d.group === 6){
+									cell.classList.add('sunday');
+								}
+								if(state.year === now.getFullYear() && month === now.getMonth() + 1 && d.day === now.getDate()){
+									cell.classList.add('today');
+								}
+							}
+							cells.push(cell);
+							grid.append(cell);
+						});
+						container.append(box);
+					}
+				}
+
+				function fitLayout(){
+					const area = $('months');
+					const width = area.clientWidth;
+					const height = area.clientHeight;
+					const isYearMode = state.mode === 'year';
+					let weeks = 5;
+					if(isYearMode){
+						for(let month = 1; month <= 12; month++){
+							const monthDays = days.filter((d) => d.month === month);
+							weeks = Math.max(weeks, Math.ceil((monthDays[0].group + monthDays.length)/7));
+						}
+					}
+					let best = null;
+					for(const columns of [2, 3, 4, 6]){
+						const rows = 12/columns;
+						const spacing = Math.max(5, Math.min(18, Math.min(width, height)*0.018));
+						const blockHeight = (height - spacing*(rows - 1))/rows;
+						const title = Math.max(14, Math.min(26, blockHeight*0.12));
+						const initials = isYearMode ? Math.max(10, Math.min(18, blockHeight*0.08)) : 0;
+						const cellWidth = ((width - spacing*(columns - 1))/columns - 6)/7;
+						const cellHeight = (blockHeight - title - initials - weeks)/weeks;
+						const text = Math.max(9, Math.min(20, cellWidth*0.7, cellHeight*0.82));
+						const score = Math.min(cellWidth*0.7, cellHeight*0.82);
+						if(!best || score > best.score){
+							best = {score: score, columns: columns, spacing: spacing, title: title, initials: initials, text: text};
+						}
+					}
+					const measures = {'--columns': best.columns, '--weeks': weeks, '--spacing': best.spacing + 'px', '--titleHeight': best.title + 'px', '--titleText': Math.min(18, best.title*0.82) + 'px', '--initialsHeight': best.initials + 'px', '--initialsText': Math.min(14, best.initials*0.9) + 'px', '--dayText': best.text + 'px'};
+					for(const [name, value] of Object.entries(measures)){
+						area.style.setProperty(name, value);
+					}
+				}
+
+				function updateSelection(){
+					const active = selectedGroup >= 0;
+					$('months').classList.toggle('highlighting', active);
+					cells.forEach((cell, i) => {
+						cell.classList.toggle('same', active && days[i].group === selectedGroup);
+						cell.classList.toggle('selected', i === selectedIndex);
+						cell.setAttribute('aria-pressed', String(i === selectedIndex));
+					});
+					updateTexts();
+				}
+
+				function selectDay(group, index){
+					selectedGroup = group;
+					selectedIndex = index;
+					updateSelection();
+				}
+
+				function render(){
+					const isYearMode = state.mode === 'year';
+					days = isYearMode ? buildDays(state.year, isLeapYear(state.year, state.historical), state.historical) : buildDays(null, state.leap, false);
+					$('yearMode').setAttribute('aria-pressed', String(isYearMode));
+					$('leapMode').setAttribute('aria-pressed', String(!isYearMode));
+					$('yearControls').classList.toggle('hidden', !isYearMode);
+					$('leapControls').classList.toggle('hidden', isYearMode);
+					$('common').setAttribute('aria-pressed', String(!state.leap));
+					$('leap').setAttribute('aria-pressed', String(state.leap));
+					$('colors').setAttribute('aria-pressed', String(state.colors));
+					$('calendar').classList.toggle('hidden', !isYearMode || state.year > 1582);
+					$('previous').disabled = state.year <= MIN_YEAR;
+					$('next').disabled = state.year >= MAX_YEAR;
+					renderMonths();
+					selectDay(-1, -1);
+					fitLayout();
+				}
+
+				function showCenturies(){
+					const chooser = $('chooser');
+					const current = Math.floor(state.year/100);
+					$('yearsTitle').textContent = texts.chooseCentury;
+					$('back').classList.add('hidden');
+					chooser.className = 'chooser centuries';
+					chooser.replaceChildren();
+					for(let s = 0; s*100 <= MAX_YEAR; s++){
+						const button = createNode('button', '', s === 0 ? '1–99' : s*100);
+						button.type = 'button';
+						button.dataset.century = s;
+						button.setAttribute('aria-label', fillTemplate(texts.years, {x: Math.max(1, s*100) + '–' + (s*100 + 99)}));
+						button.setAttribute('aria-current', String(s === current));
+						chooser.append(button);
+					}
+					chooser.children[current].focus();
+				}
+
+				function showYears(century){
+					const chooser = $('chooser');
+					$('yearsTitle').textContent = fillTemplate(texts.years, {x: Math.max(1, century*100) + '–' + (century*100 + 99)});
+					$('back').classList.remove('hidden');
+					chooser.className = 'chooser years';
+					chooser.replaceChildren();
+					for(let year = Math.max(1, century*100); year < century*100 + 100; year++){
+						const button = createNode('button', '', year);
+						button.type = 'button';
+						button.dataset.year = year;
+						button.style.gridColumnStart = year%10 + 1;
+						button.setAttribute('aria-current', String(year === state.year));
+						chooser.append(button);
+					}
+					(chooser.querySelector('[aria-current="true"]') || chooser.firstChild).focus();
+				}
+
+				function setMode(mode){
+					state.mode = mode;
+					save('mode', mode);
+					$('year').value = state.year;
+					$('year').removeAttribute('aria-invalid');
+					render();
+				}
+
+				function setYear(year){
+					state.year = Math.max(MIN_YEAR, Math.min(MAX_YEAR, year));
+					$('year').value = state.year;
+					$('year').removeAttribute('aria-invalid');
+					render();
+				}
+
+				function readYear(committed){
+					const text = $('year').value.trim();
+					const year = /^\d{1,4}$/.test(text) ? Number(text) : 0;
+					if(year >= MIN_YEAR && year <= MAX_YEAR){
+						$('year').removeAttribute('aria-invalid');
+						if(year !== state.year || $('summary').className === 'error'){
+							state.year = year;
+							render();
+						}
+						return;
+					}
+					if(text !== '' || committed){
+						$('year').setAttribute('aria-invalid', 'true');
+						$('summary').className = 'error';
+						$('summary').textContent = texts.yearError;
+					}
+				}
+
+				function setCalendar(historical){
+					state.historical = historical;
+					$('calendar').value = historical ? 'historical' : 'gregorian';
+					$('dateCalendar').value = $('calendar').value;
+					render();
+				}
+
+				function fillFields(which, day, month, year){
+					$('day' + which).value = day;
+					$('month' + which).value = month;
+					$('year' + which).value = year;
+				}
+
+				function readDate(which){
+					const dayText = $('day' + which).value.trim();
+					const yearText = $('year' + which).value.trim();
+					const day = /^\d{1,2}$/.test(dayText) ? Number(dayText) : 0;
+					const year = /^\d{1,4}$/.test(yearText) ? Number(yearText) : 0;
+					const month = Number($('month' + which).value);
+					const validYear = year >= MIN_YEAR && year <= MAX_YEAR;
+					const lastDay = daysInMonth(month, !validYear || isLeapYear(year, state.historical));
+					const skipped = year === 1582 && state.historical && month === 10 && day > 4 && day < 15;
+					const validDay = day >= 1 && day <= lastDay && !skipped;
+					let error = '';
+					if(!validYear){
+						error = texts.yearError;
+					}else if(skipped){
+						error = texts.gapError;
+					}else if(!validDay){
+						error = capitalize(fillTemplate(texts.dayError, {x: formatMonthYear(month, year), n: lastDay}));
+					}
+					$('day' + which).setAttribute('aria-invalid', String(!validDay));
+					$('year' + which).setAttribute('aria-invalid', String(!validYear));
+					return {day: day, month: month, year: year, error: error};
+				}
+
+				function updateDifference(){
+					const endpoints = [readDate('One'), readDate('Two')];
+					const error = endpoints[0].error || endpoints[1].error;
+					const early = endpoints.some((d) => d.year >= MIN_YEAR && d.year <= 1582);
+					$('dateCalendar').classList.toggle('hidden', !early);
+					$('total').className = error ? 'error' : '';
+					if(error){
+						$('total').textContent = error;
+						$('details').textContent = '';
+						return;
+					}
+					for(const d of endpoints){
+						d.number = dayNumber(d.year, d.month, d.day, state.historical);
+					}
+					endpoints.sort((a, b) => a.number - b.number);
+					const dayCount = endpoints[1].number - endpoints[0].number;
+					const names = endpoints.map((d) => formatFullDate(d, d.number%7, d.year));
+					let text = dayCount === 0 ? fillTemplate(texts.sameDate, {x: names[0]}) : fillTemplate(texts.dateRange, {x: names[0], y: names[1]});
+					if(dayCount >= 7){
+						text += sentenceSpace() + fillTemplate(dayCount%7 === 0 ? texts.weeks : texts.weeksAndDays, {w: formatQuantity(Math.floor(dayCount/7), texts.weekForms), d: formatQuantity(dayCount%7, texts.dayForms)});
+					}
+					$('total').textContent = formatQuantity(dayCount, texts.dayForms);
+					$('details').textContent = capitalize(text);
+				}
+
+				$('openDifference').addEventListener('click', () => {
+					const d = days[selectedIndex];
+					if(state.mode === 'year' && d){
+						fillFields('One', d.day, d.month, state.year);
+					}else if($('yearOne').value === ''){
+						fillFields('One', 1, 1, state.year);
+					}
+					if($('yearTwo').value === ''){
+						fillFields('Two', now.getDate(), now.getMonth() + 1, now.getFullYear());
+					}
+					updateDifference();
+					$('difference').showModal();
+				});
+
+				$('closeDifference').addEventListener('click', () => $('difference').close());
+
+				for(const which of ['One', 'Two']){
+					$('date' + which).addEventListener('input', updateDifference);
+					$('date' + which).addEventListener('focusin', (e) => {
+						if(e.target.tagName === 'INPUT'){
+							e.target.select();
+						}
+					});
+					$('today' + which).addEventListener('click', () => {
+						fillFields(which, now.getDate(), now.getMonth() + 1, now.getFullYear());
+						updateDifference();
+					});
+				}
+
+				$('dateCalendar').addEventListener('change', () => {
+					setCalendar($('dateCalendar').value === 'historical');
+					updateDifference();
+				});
+
+				function renderHelp(){
+					const area = $('helpText');
+					area.replaceChildren();
+					texts.help.forEach((passage, i) => {
+						const paragraph = createNode('p', '', '');
+						if(passage[0]){
+							paragraph.append(createNode('strong', '', passage[0] + (sentenceSpace() === '' ? '。' : /[?]$/.test(passage[0]) ? '' : '.')), sentenceSpace());
+						}
+						paragraph.append(passage[1]);
+						area.append(paragraph);
+						if(i === 3){
+							area.append(createShortcutGuide());
+						}
+						if(i === 6){
+							area.append(createOffsetTable());
+						}
+					});
+				}
+
+				function createShortcutGuide(){
+					const box = createNode('div', '', '');
+					const title = createNode('p', '', '');
+					const table = createNode('table', '', '');
+					const separator = sentenceSpace() === '' ? '：' : ': ';
+					const rows = [
+						[['+'], texts.nextYear],
+						[['−'], texts.previousYear],
+						[[texts.pageUpName, texts.pageDownName], texts.keyHundred],
+						[['0', '…', '9'], texts.keyDigits],
+						[['G'], texts.keyGoTo],
+						[['T'], texts.keyToday],
+						[['C'], texts.keyColors],
+						[['H'], texts.keyCalendar],
+						[['Y'], texts.modeLabel + separator + texts.yearMode],
+						[['L'], texts.modeLabel + separator + texts.leapMode],
+						[['N'], texts.yearType + separator + texts.common],
+						[['B'], texts.yearType + separator + texts.leap],
+						[['D'], texts.differenceTitle],
+						[['F'], texts.language],
+						[['X'], texts.nextLanguage],
+						[['A'], texts.keyTheme],
+						[['?'], texts.keyHelp],
+						[['←', '↑', '↓', '→'], texts.keyArrows],
+						[[texts.enterName], texts.keyEnter],
+						[['Esc'], texts.keyEscape],
+						[['⌫'], texts.keyBack]
+					];
+					box.id = 'keys';
+					title.append(createNode('strong', '', texts.keysTitle));
+					for(const [keys, action] of rows){
+						const row = createNode('tr', '', '');
+						const cell = createNode('td', '', '');
+						for(const key of keys){
+							cell.append(key === '…' ? '… ' : createNode('kbd', '', key));
+						}
+						row.append(cell, createNode('td', '', action));
+						table.append(row);
+					}
+					box.append(title, table);
+					return box;
+				}
+
+				function createOffsetTable(){
+					const table = createNode('table', '', '');
+					table.id = 'offsets';
+					const headerRow = createNode('tr', '', '');
+					for(const title of [texts.period, texts.julianDate]){
+						const cell = createNode('th', '', title);
+						cell.scope = 'col';
+						headerRow.append(cell);
+					}
+					table.append(headerRow);
+					for(const [yearOne, monthOne, yearTwo, monthTwo, offset] of PERIODS){
+						const row = createNode('tr', '', '');
+						const dayCount = formatQuantity(Math.abs(offset), texts.dayForms);
+						const difference = offset === 0 ? texts.same : fillTemplate(offset > 0 ? texts.ahead : texts.back, {x: dayCount});
+						row.append(createNode('td', '', formatMonthYear(monthOne, yearOne) + ' – ' + formatMonthYear(monthTwo, yearTwo)), createNode('td', '', difference));
+						table.append(row);
+					}
+					return table;
+				}
+
+				function applyLanguage(code){
+					const group = selectedGroup;
+					const index = selectedIndex;
+					state.language = code;
+					texts = LANGUAGES[code];
+					document.documentElement.lang = code;
+					document.title = texts.title;
+					$('language').innerHTML = FLAGS_SVG[Object.keys(LANGUAGES).indexOf(code)];
+					$('language').setAttribute('aria-label', texts.language + ': ' + texts.name);
+					document.querySelectorAll('[data-text]').forEach((element) => {
+						element.textContent = texts[element.dataset.text];
+					});
+					document.querySelectorAll('[data-label]').forEach((element) => {
+						element.setAttribute('aria-label', texts[element.dataset.label]);
+					});
+					document.querySelectorAll('[data-key]').forEach((element) => {
+						const name = element.getAttribute('aria-label') || element.textContent;
+						element.title = name + ' (' + element.dataset.key.replace('-', '−') + ')';
+						element.setAttribute('aria-keyshortcuts', element.dataset.key);
+					});
+					for(const menu of [$('monthOne'), $('monthTwo')]){
+						const selected = menu.value || '1';
+						menu.replaceChildren(...texts.months.map((month, i) => new Option(month, i + 1)));
+						menu.value = selected;
+					}
+					renderHelp();
+					applyTheme(document.documentElement.dataset.theme === 'dark');
+					setYear(state.year);
+					selectDay(group, index);
+				}
+
+				function chooseLanguage(code){
+					applyLanguage(code);
+					save('language', code);
+				}
+
+				function showLanguages(){
+					const chooser = $('languages');
+					chooser.replaceChildren();
+					Object.keys(LANGUAGES).forEach((code, i) => {
+						const button = createNode('button', '', '');
+						button.type = 'button';
+						button.innerHTML = FLAGS_SVG[i];
+						button.title = LANGUAGES[code].name;
+						button.dataset.language = code;
+						button.setAttribute('aria-label', LANGUAGES[code].name);
+						button.setAttribute('aria-current', String(code === state.language));
+						chooser.append(button);
+					});
+					$('languageDialog').showModal();
+					chooser.querySelector('[aria-current="true"]').focus();
+				}
+
+				$('language').addEventListener('click', showLanguages);
+
+				$('nextLanguage').addEventListener('click', () => {
+					const codes = Object.keys(LANGUAGES);
+					chooseLanguage(codes[(codes.indexOf(state.language) + 1)%codes.length]);
+				});
+
+				$('languages').addEventListener('click', (e) => {
+					const button = e.target.closest('button');
+					if(button){
+						$('languageDialog').close();
+						chooseLanguage(button.dataset.language);
+					}
+				});
+
+				$('closeLanguages').addEventListener('click', () => $('languageDialog').close());
+
+				$('yearMode').addEventListener('click', () => setMode('year'));
+
+				$('leapMode').addEventListener('click', () => setMode('colors'));
+
+				$('year').addEventListener('input', () => readYear(false));
+
+				$('year').addEventListener('change', () => readYear(true));
+
+				$('year').addEventListener('focus', () => $('year').select());
+
+				$('year').addEventListener('keydown', (e) => {
+					if(e.key === 'Enter'){
+						readYear(true);
+						$('year').blur();
+					}
+				});
+
+				$('previous').addEventListener('click', () => setYear(state.year - 1));
+
+				$('next').addEventListener('click', () => setYear(state.year + 1));
+
+				$('today').addEventListener('click', () => {
+					setYear(now.getFullYear());
+					const i = days.findIndex((d) => d.month === now.getMonth() + 1 && d.day === now.getDate());
+					selectDay(days[i].group, i);
+				});
+
+				$('colors').addEventListener('click', () => {
+					state.colors = !state.colors;
+					save('colors', state.colors);
+					render();
+				});
+
+				$('calendar').addEventListener('change', () => {
+					setCalendar($('calendar').value === 'historical');
+					$('calendar').blur();
+				});
+
+				$('common').addEventListener('click', () => {
+					state.leap = false;
+					render();
+				});
+
+				$('leap').addEventListener('click', () => {
+					state.leap = true;
+					render();
+				});
+
+				$('months').addEventListener('click', (e) => {
+					const cell = e.target.closest('.day');
+					if(cell){
+						const i = Number(cell.dataset.index);
+						if(i === selectedIndex){
+							selectDay(-1, -1);
+						}else{
+							selectDay(days[i].group, i);
+						}
+					}
+				});
+
+				$('months').addEventListener('keydown', (e) => {
+					const step = {ArrowRight: 1, ArrowLeft: -1, ArrowDown: 7, ArrowUp: -7}[e.key];
+					const cell = e.target.closest('.day');
+					if(step && cell){
+						const nextCell = cells[Number(cell.dataset.index) + step];
+						e.preventDefault();
+						if(nextCell){
+							cell.tabIndex = -1;
+							nextCell.tabIndex = 0;
+							nextCell.focus();
+						}
+					}
+				});
+
+				$('openYears').addEventListener('click', () => {
+					$('yearDialog').showModal();
+					showCenturies();
+				});
+
+				$('back').addEventListener('click', showCenturies);
+
+				$('chooser').addEventListener('click', (e) => {
+					const button = e.target.closest('button');
+					if(!button){
+						return;
+					}
+					if(button.dataset.century){
+						showYears(Number(button.dataset.century));
+					}else{
+						$('yearDialog').close();
+						setYear(Number(button.dataset.year));
+					}
+				});
+
+				$('closeYears').addEventListener('click', () => $('yearDialog').close());
+
+				$('openInfo').addEventListener('click', () => $('info').showModal());
+
+				$('closeInfo').addEventListener('click', () => $('info').close());
+
+				document.querySelectorAll('dialog').forEach((dialog) => {
+					dialog.addEventListener('click', (e) => {
+						const rect = dialog.getBoundingClientRect();
+						const outside = e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom;
+						if(e.target === dialog && outside){
+							dialog.close();
+						}
+					});
+				});
+
+				setInterval(refreshToday, 30000);
+
+				document.addEventListener('visibilitychange', refreshToday);
+
+				new ResizeObserver(fitLayout).observe($('months'));
+
+				function pressedKey(e){
+					if(/^[a-z]$/i.test(e.key)){
+						return e.key.toUpperCase();
+					}
+					if(/^Key[A-Z]$/.test(e.code) && !/^[ -~]$/.test(e.key)){
+						return e.code.slice(3);
+					}
+					return e.key === '−' ? '-' : e.key;
+				}
+
+				function moveInChooser(chooser, key){
+					const columns = getComputedStyle(chooser).gridTemplateColumns.split(' ').length;
+					const step = {ArrowRight: 1, ArrowLeft: -1, ArrowDown: columns, ArrowUp: -columns}[key];
+					const buttons = [...chooser.children];
+					const current = buttons.indexOf(document.activeElement);
+					const nextButton = current < 0 ? buttons[0] : buttons[current + step];
+					if(nextButton){
+						nextButton.focus();
+					}
+				}
+
+				function handleDialogKey(dialog, key){
+					const closeKey = {yearDialog: 'G', languageDialog: 'F', difference: 'D', info: '?'}[dialog.id];
+					const chooser = dialog.querySelector('.chooser');
+					if(key === closeKey){
+						dialog.close();
+						return true;
+					}
+					if(key === 'X' && dialog.id === 'info'){
+						$('nextLanguage').click();
+						return true;
+					}
+					if(key === 'A'){
+						$('theme').click();
+						return true;
+					}
+					if(chooser && key.startsWith('Arrow')){
+						moveInChooser(chooser, key);
+						return true;
+					}
+					if(dialog.id === 'yearDialog' && key === 'Backspace' && !$('back').classList.contains('hidden')){
+						showCenturies();
+						return true;
+					}
+					if(dialog.id === 'difference' && key === 'T'){
+						const which = $('dateTwo').contains(document.activeElement) ? 'Two' : 'One';
+						$('today' + which).click();
+						return true;
+					}
+					if(dialog.id === 'difference' && key === 'H' && !$('dateCalendar').classList.contains('hidden')){
+						setCalendar(!state.historical);
+						updateDifference();
+						return true;
+					}
+					return false;
+				}
+
+				function handlePageKey(key){
+					const isYearMode = state.mode === 'year';
+					const step = {'+': 1, '-': -1, PageUp: 100, PageDown: -100}[key];
+					const btn = {Y: 'yearMode', L: 'leapMode', G: 'openYears', T: 'today', C: 'colors', D: 'openDifference', F: 'language', X: 'nextLanguage', A: 'theme', '?': 'openInfo'}[key];
+					if(step){
+						if(isYearMode){
+							setYear(state.year + step);
+						}
+						return true;
+					}
+					if(btn){
+						if((key === 'G' || key === 'T' || key === 'C') && !isYearMode){
+							setMode('year');
+						}
+						$(btn).click();
+						return true;
+					}
+					if(key === 'N' || key === 'B'){
+						state.leap = key === 'B';
+						setMode('colors');
+						return true;
+					}
+					if(key === 'H'){
+						if(isYearMode && state.year <= 1582){
+							setCalendar(!state.historical);
+						}
+						return true;
+					}
+					if(key.startsWith('Arrow')){
+						cells[selectedIndex < 0 ? cells.findIndex((cell) => cell.tabIndex === 0) : selectedIndex].focus();
+						return true;
+					}
+					return false;
+				}
+
+				document.addEventListener('keydown', (e) => {
+					const dialog = document.querySelector('dialog[open]');
+					const key = pressedKey(e);
+					if(e.defaultPrevented || e.isComposing || e.target.tagName === 'SELECT'){
+						return;
+					}
+					if((e.ctrlKey || e.altKey || e.metaKey) && !e.getModifierState('AltGraph')){
+						return;
+					}
+					if(e.key === 'Escape'){
+						if(!dialog){
+							selectDay(-1, -1);
+						}
+						return;
+					}
+					if(e.repeat && !/^(Arrow|Page|[+]|-)/.test(key)){
+						return;
+					}
+					if(!dialog && /^[0-9]$/.test(key) && e.target !== $('year')){
+						if(state.mode !== 'year'){
+							setMode('year');
+						}
+						$('year').focus();
+						return;
+					}
+					const handled = dialog ? handleDialogKey(dialog, key) : handlePageKey(key);
+					if(handled || (e.target.tagName === 'INPUT' && /^[^0-9]$/.test(e.key))){
+						e.preventDefault();
+					}
+				});
+
+				function applyTheme(dark){
+					document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+					$('theme').setAttribute('aria-label', dark ? texts.lightTheme : texts.darkTheme);
+					$('theme').title = $('theme').getAttribute('aria-label') + ' (A)';
+				}
+
+				$('theme').addEventListener('click', () => {
+					const dark = document.documentElement.dataset.theme !== 'dark';
+					applyTheme(dark);
+					save('dark', dark);
+				});
+
+				applyTheme(load('dark', window.matchMedia('(prefers-color-scheme: dark)').matches));
+				state.mode = state.mode === 'colors' ? 'colors' : 'year';
+				applyLanguage(state.language);
+			})();
 		</script>
 	</body>
 </html>
