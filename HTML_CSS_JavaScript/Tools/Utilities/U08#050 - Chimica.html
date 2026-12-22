@@ -408,7 +408,8 @@
 				<div id = pt></div>
 			</section>
 			<section id = s1 hidden></section>
-			<section id = s2 hidden>
+			<section id = s2 hidden></section>
+			<section id = s3 hidden>
 				<div id = tnav style = "margin:6px 0"></div>
 				<div class = card id = t0>
 					<h3>Massa molare e moli</h3>
@@ -435,7 +436,7 @@
 					<div id = phout></div>
 				</div>
 			</section>
-			<section id = s3 hidden>
+			<section id = s4 hidden>
 				<div class = "card q" id = qz></div>
 			</section>
 		</main>
@@ -855,6 +856,7 @@
 			const nav = [
 				'Tavola periodica',
 				'Nozioni di base',
+				'Storia',
 				'Strumenti',
 				'Quiz'
 			];
@@ -888,7 +890,7 @@
 					document.getElementById('s' + j).hidden = i != j;
 					document.getElementById('nav').children[j].classList.toggle('on', i == j);
 				});
-				if(i == 3){
+				if(i == 4){
 					startQuiz();
 				}
 			}
@@ -1046,6 +1048,187 @@
 				]
 			];
 			document.getElementById('s1').innerHTML = N.map(([t, h]) => `<details><summary>${t}</summary>${h}</details>`).join('');
+			const STORIA = [
+				[
+					'📐 Quanto è piccolo un atomo?',
+					`<p>Un atomo misura circa un decimo di miliardesimo di metro (10⁻¹⁰ m). Nessun microscopio ottico può mostrarlo, perché la luce visibile ha onde migliaia di volte più grandi.</p><table class = k>
+<tr><td>Spessore di un capello</td><td>≈ 0,07 mm</td></tr>
+<tr><td>Globulo rosso</td><td>≈ 0,007 mm</td></tr>
+<tr><td>Batterio</td><td>≈ 0,001 mm</td></tr>
+<tr><td>Virus</td><td>≈ 0,0001 mm</td></tr>
+<tr><td>Larghezza del DNA</td><td>≈ 0,000002 mm</td></tr>
+<tr><td>Molecola d'acqua</td><td>≈ 0,0000003 mm</td></tr>
+<tr><td>Atomo</td><td>≈ 0,0000001 mm</td></tr>
+<tr><td>Nucleo dell'atomo</td><td>≈ 0,000000000001 mm</td></tr>
+</table><div class = ex>Nello spessore di un capello stanno in fila circa mezzo milione di atomi di carbonio. Una goccia d'acqua contiene circa 1,7·10²¹ molecole: se ognuna fosse un granello di sabbia, coprirebbero l'Italia intera con uno strato alto circa 5 metri. Contando un atomo al secondo, per contare gli atomi di un solo grammo di idrogeno servirebbero 19 milioni di miliardi di anni.</div><p>Come si è arrivati a sapere che esistono, e quanto pesano, cose così piccole? Seguendo indizi, per più di duemila anni: è la storia raccontata qui sotto.</p>`
+				],
+				[
+					'🔥 Prima della chimica: fuoco, metalli e colori',
+					`<p>Per migliaia di anni le trasformazioni della materia sono state un sapere pratico, tramandato da artigiani, senza alcuna teoria.</p><ul>
+<li><b>Fuoco</b> (centinaia di migliaia di anni fa): cuocere il cibo è la prima reazione chimica usata di proposito.</li>
+<li><b>Ceramica</b> (oltre 20 000 anni fa): l'argilla cotta cambia in modo permanente.</li>
+<li><b>Metallurgia</b>: rame estratto dai minerali con il fuoco (circa 5000 a.C.), poi il <b>bronzo</b>, lega di rame e stagno (circa 3000 a.C.), e il <b>ferro</b> (circa 1200 a.C.).</li>
+<li><b>Egizi e Mesopotamici</b>: vetro, profumi, tinture, cosmetici, sapone, imbalsamazione.</li>
+</ul><div class = ex>Il nome «chimica» viene probabilmente dal greco <i>chymeia</i>, «fusione dei metalli», oppure da <i>Kemet</i>, antico nome dell'Egitto.</div>`
+				],
+				[
+					'🏛️ I Greci: l\'idea dell\'atomo',
+					`<ul>
+<li><b>Empedocle</b> (V secolo a.C.): tutto è fatto di quattro elementi, cioè terra, acqua, aria e fuoco.</li>
+<li><b>Leucippo</b> e <b>Democrito</b> (V secolo a.C.): la materia non si può dividere all'infinito. Alla fine si arriva a particelle indivisibili, gli <b>átomoi</b> («non divisibili»), che si muovono nel vuoto e si combinano tra loro.</li>
+<li><b>Aristotele</b> rifiutò il vuoto e gli atomi. La sua teoria dei quattro elementi dominò per quasi duemila anni.</li>
+<li><b>Epicuro</b> e il poeta latino <b>Lucrezio</b> (<i>De rerum natura</i>, I secolo a.C.) tramandarono l'atomismo.</li>
+</ul><div class = ex>Lucrezio portava come indizi la polvere che danza in un raggio di sole e gli anelli che si assottigliano a forza di portarli: qualcosa se ne va, ma in pezzetti troppo piccoli per vederli uno alla volta.</div><p>Era però filosofia: un'idea brillante, senza esperimenti né misure che la sostenessero.</p>`
+				],
+				[
+					'⚗️ L\'alchimia',
+					`<ul>
+<li>Nasce ad <b>Alessandria d'Egitto</b> nei primi secoli dopo Cristo, unendo tecniche artigiane, filosofia greca e misticismo.</li>
+<li>Gli alchimisti del <b>mondo arabo</b> (VIII–X secolo; molti testi sono attribuiti a <b>Jabir ibn Hayyan</b> e ad <b>al-Razi</b>) perfezionano distillazione, cristallizzazione e sublimazione, e classificano molte sostanze.</li>
+<li>In Europa, tra XIII e XIV secolo, compaiono le prime descrizioni degli acidi minerali: acido nitrico, acido solforico, acqua regia.</li>
+<li>Gli scopi: trasformare i metalli vili in oro con la <b>pietra filosofale</b> e trovare l'elisir di lunga vita.</li>
+<li><b>Paracelso</b> (XVI secolo) rivolge l'alchimia alla preparazione di medicinali.</li>
+</ul><div class = ex>L'oro non si ottenne mai, ma restarono strumenti e metodi: alambicco, crogioli, filtri, bagnomaria (da Maria l'Ebrea, alchimista di Alessandria). Dall'arabo vengono anche parole come alcol, alcali, elisir e alambicco.</div>`
+				],
+				[
+					'🔬 Nasce la scienza: Boyle e i gas',
+					`<ul>
+<li><b>Robert Boyle</b>, <i>Il chimico scettico</i> (1661): critica i quattro elementi e chiede di decidere con gli esperimenti. Propone di chiamare elementi le sostanze che non si possono scomporre in altre più semplici.</li>
+<li><b>Legge di Boyle</b> (1662): a temperatura costante, pressione per volume resta costante. Boyle la spiegava immaginando l'aria fatta di particelle elastiche, come piccole molle.</li>
+<li>Nel Settecento domina la teoria del <b>flogisto</b> (Stahl): bruciando, i corpi perderebbero una sostanza chiamata flogisto.</li>
+<li>Si scoprono i gas: <b>Black</b> l'«aria fissa» (anidride carbonica, anni 1750), <b>Cavendish</b> l'«aria infiammabile» (idrogeno, 1766), <b>Scheele</b> e <b>Priestley</b> l'ossigeno (1771–1774).</li>
+</ul><div class = ex>Il punto debole del flogisto: i metalli, bruciando, <b>aumentano</b> di peso. Se perdevano qualcosa, perché alla fine pesavano di più?</div>`
+				],
+				[
+					'⚖️ Lavoisier: la bilancia',
+					`<ul>
+<li><b>Antoine-Laurent Lavoisier</b> pesa con grande precisione reagenti e prodotti, in recipienti chiusi.</li>
+<li><b>Conservazione della massa</b>: «nulla si crea, nulla si distrugge, tutto si trasforma». La massa totale prima e dopo una reazione è la stessa.</li>
+<li>Spiega la combustione: chi brucia non perde flogisto, ma si combina con l'<b>ossigeno</b> dell'aria. Per questo i metalli bruciando pesano di più.</li>
+<li>Dimostra che l'acqua è fatta di idrogeno e ossigeno, crea con altri la <b>nomenclatura</b> moderna (1787) e nel <i>Trattato elementare di chimica</i> (1789) elenca 33 sostanze semplici (tra cui, per errore, la luce e il calorico).</li>
+<li>Muore ghigliottinato nel 1794, durante il Terrore, per il suo lavoro di esattore delle tasse.</li>
+</ul><div class = ex>Con Lavoisier la chimica diventa una scienza di <b>misure</b>. Ed è proprio dai numeri delle pesate che verrà la prima prova dell'esistenza degli atomi.</div>`
+				],
+				[
+					'🔢 Gli indizi degli atomi: i numeri interi',
+					`<p>Nessuno poteva vedere un atomo, ma le pesate mostravano regolarità che si spiegano solo se la materia è fatta di «pezzetti» tutti uguali.</p><ul>
+<li><b>Proust</b>, legge delle proporzioni definite (1799): un composto ha sempre la stessa composizione in massa. L'acqua contiene sempre 1 g di idrogeno ogni 8 g di ossigeno, da qualunque fonte provenga.</li>
+<li><b>Dalton</b>, legge delle proporzioni multiple (1803): se due elementi formano più composti, le masse dell'uno che si legano alla stessa massa dell'altro stanno in rapporti di <b>numeri interi piccoli</b>.</li>
+</ul><div class = ex>Carbonio e ossigeno formano due gas diversi. Con 12 g di carbonio si combinano <b>16 g</b> di ossigeno (monossido di carbonio, CO) oppure <b>32 g</b> (anidride carbonica, CO₂). Il rapporto è 16 : 32 = <b>1 : 2</b>, mai un valore intermedio come 1 : 1,4. L'ossigeno si aggiunge «a scatti», un atomo alla volta.</div><p><b>La teoria atomica di Dalton</b> (1808, <i>Nuovo sistema di filosofia chimica</i>):</p><ol>
+<li>la materia è fatta di atomi indivisibili;</li>
+<li>gli atomi di uno stesso elemento sono uguali tra loro e hanno la stessa massa;</li>
+<li>i composti si formano unendo atomi diversi in rapporti di numeri interi semplici;</li>
+<li>nelle reazioni gli atomi si riorganizzano, ma non si creano né si distruggono.</li>
+</ol><p>Dalton preparò la prima tabella dei <b>pesi atomici relativi</b>, con l'idrogeno uguale a 1 e un simbolo rotondo per ogni elemento. Non poteva pesare un atomo: poteva solo dire quanto pesava rispetto a un altro.</p>`
+				],
+				[
+					'🎈 Gas e molecole: Gay-Lussac, Avogadro, Cannizzaro',
+					`<ul>
+<li><b>Gay-Lussac</b> (1808): i gas reagiscono in rapporti di volume semplici. 2 volumi di idrogeno e 1 di ossigeno danno 2 volumi di vapore acqueo.</li>
+<li>Per Dalton era un enigma: come può 1 volume di ossigeno diventare 2 volumi di vapore, se l'atomo non si divide?</li>
+<li><b>Amedeo Avogadro</b> (Torino, 1811) risolve il problema: volumi uguali di gas, alla stessa temperatura e pressione, contengono lo stesso numero di particelle. E i gas come idrogeno e ossigeno sono fatti di <b>molecole</b> di due atomi: H₂ e O₂.</li>
+</ul><div class = ex>2H₂ + O₂ → 2H₂O: ogni molecola O₂ si divide in due atomi, e ciascuno finisce in una diversa molecola d'acqua. Ecco perché da 1 volume di ossigeno nascono 2 volumi di vapore.</div><ul>
+<li>L'ipotesi di Avogadro fu quasi ignorata per cinquant'anni. Nel 1860, al <b>congresso di Karlsruhe</b>, il siciliano <b>Stanislao Cannizzaro</b> mostrò che usandola si ottengono finalmente masse atomiche coerenti: ossigeno 16 e carbonio 12, non 8 e 6 come pensavano in molti.</li>
+<li>Il numero di particelle contenute in una mole si chiama oggi <b>numero di Avogadro</b>: 6,022·10²³.</li>
+</ul>`
+				],
+				[
+					'⚡ Elettricità e chimica',
+					`<ul>
+<li><b>Alessandro Volta</b> (1800) costruisce la <b>pila</b>: dischi di zinco e di rame separati da panni imbevuti di acqua salata. È la prima sorgente di corrente continua.</li>
+<li>Nello stesso anno Nicholson e Carlisle scompongono l'acqua in idrogeno e ossigeno con la corrente.</li>
+<li><b>Humphry Davy</b> (1807–1808) isola con l'elettrolisi sodio, potassio, calcio, magnesio e altri metalli: la corrente separa quello che il fuoco non riusciva a separare.</li>
+<li><b>Michael Faraday</b> (1833–1834): la quantità di sostanza depositata è proporzionale alla carica elettrica passata. Per ogni mole di ioni con una carica servono sempre circa 96 500 coulomb.</li>
+</ul><div class = ex>Se la materia si deposita «a pacchetti» proporzionali alla carica, allora anche l'elettricità è fatta di pacchetti. È il primo indizio dell'<b>elettrone</b>: nel 1891 Stoney darà questo nome all'unità di carica.</div>`
+				],
+				[
+					'📋 La tavola periodica',
+					`<ul>
+<li>Verso il 1860 si conoscono circa 60 elementi, e si cercano regolarità: le triadi di <b>Döbereiner</b> (1829), le ottave di <b>Newlands</b> (1865).</li>
+<li>Nel 1869 <b>Dmitrij Mendeleev</b> ordina gli elementi per massa atomica crescente e li dispone in colonne di proprietà simili. Quasi negli stessi anni <b>Lothar Meyer</b> arriva a un'idea simile.</li>
+<li>Il colpo di genio: Mendeleev lascia <b>caselle vuote</b> e prevede le proprietà degli elementi che mancano.</li>
+</ul><div class = ex>Per l'«eka-silicio» Mendeleev previde massa atomica circa 72 e densità circa 5,5 g/cm³. Nel 1886 Winkler scoprì il <b>germanio</b>: massa 72,6, densità 5,35. Anche il gallio (1875) e lo scandio (1879) confermarono le previsioni.</div><p>Perché la tavola funzioni si capirà solo nel Novecento, scoprendo com'è fatto l'atomo al suo interno.</p>`
+				],
+				[
+					'🔍 Atomi reali o solo un modo di contare?',
+					`<p>Ancora alla fine dell'Ottocento alcuni scienziati, come Ostwald e Mach, consideravano gli atomi una finzione utile per fare i conti. Servivano prove più dirette.</p><ul>
+<li><b>Teoria cinetica dei gas</b> (Maxwell e Boltzmann, 1860–1870): pressione e temperatura si spiegano con gli urti e la velocità di un numero enorme di molecole.</li>
+<li>Nel 1865 <b>Loschmidt</b> stima per la prima volta la grandezza delle molecole dell'aria: circa un milionesimo di millimetro.</li>
+<li><b>Moto browniano</b>: nel 1827 il botanico Robert Brown osserva al microscopio particelle minuscole, uscite da granuli di polline, che tremolano senza sosta nell'acqua. Nel 1905 <b>Albert Einstein</b> spiega che sono spinte dagli urti delle molecole d'acqua e calcola di quanto dovrebbero spostarsi.</li>
+<li><b>Jean Perrin</b> (1908) misura quegli spostamenti e ne ricava il numero di Avogadro, uguale a quello trovato con metodi del tutto diversi. Il dubbio è chiuso: Perrin riceve il Nobel nel 1926.</li>
+</ul><div class = ex>Un esperimento che si può immaginare: un cucchiaino d'olio versato su uno stagno si allarga in una macchia di circa 2000 m² (Benjamin Franklin, 1773). Nel 1890 Lord Rayleigh fa il conto: il volume diviso per l'area dà lo spessore della pellicola, che non può essere più sottile di una molecola. Risultato: un paio di milionesimi di millimetro.</div>`
+				],
+				[
+					'💡 Dentro l\'atomo: elettroni e nucleo',
+					`<ul>
+<li><b>J. J. Thomson</b> (1897): i raggi catodici sono fatti di particelle negative circa 2000 volte più leggere dell'atomo di idrogeno, gli <b>elettroni</b>. L'atomo, quindi, non è indivisibile.</li>
+<li><b>Millikan</b> (1909) misura la carica dell'elettrone osservando goccioline d'olio elettrizzate tra due piastre.</li>
+<li><b>Radioattività</b>: Becquerel (1896) scopre che l'uranio emette radiazioni; Marie e Pierre Curie scoprono il polonio e il radio (1898). Un atomo può trasformarsi in un altro.</li>
+<li><b>Rutherford</b>, con Geiger e Marsden (1909–1911), lancia particelle alfa contro una lamina d'oro sottilissima. Quasi tutte passano, ma circa una su ottomila rimbalza indietro.</li>
+</ul><div class = ex>Rutherford disse che era incredibile quanto vedere un proiettile di cannone, sparato contro un foglio di carta velina, tornare indietro. La conclusione: quasi tutta la massa sta in un <b>nucleo</b> positivo piccolissimo, e il resto dell'atomo è quasi vuoto. Se l'atomo fosse grande come uno stadio, il nucleo sarebbe una formica al centro del campo.</div><ul>
+<li><b>Niels Bohr</b> (1913): gli elettroni stanno su livelli di energia precisi. Saltando da un livello all'altro emettono luce di colori precisi: le righe degli spettri.</li>
+<li><b>Henry Moseley</b> (1913), con i raggi X, scopre che la tavola è ordinata dal <b>numero atomico</b>, cioè dalla carica del nucleo, e non dalla massa.</li>
+<li>La scoperta del protone (Rutherford, 1919–1920) e del <b>neutrone</b> (Chadwick, 1932) completa il quadro del nucleo.</li>
+<li>La <b>meccanica quantistica</b> (Heisenberg, Schrödinger, Pauli, anni 1920) spiega orbitali, regola dell'ottetto e forma della tavola periodica. Linus Pauling (1939) la applica ai legami chimici.</li>
+</ul>`
+				],
+				[
+					'📷 Finalmente si «vedono» gli atomi',
+					`<ul>
+<li><b>Diffrazione dei raggi X</b> (von Laue, 1912; William e Lawrence Bragg, 1913): i raggi X rimbalzano sugli strati ordinati di atomi di un cristallo e ne rivelano disposizione e distanze. Così si sono capite le strutture del sale, del diamante e, nel 1953, del DNA (Rosalind Franklin, Watson e Crick).</li>
+<li><b>Microscopio elettronico</b> (anni 1930): usa elettroni al posto della luce e ingrandisce molto di più.</li>
+<li><b>Microscopio a emissione di campo ionico</b> (Erwin Müller, 1955): le prime immagini di singoli atomi, sulla punta di un ago di metallo.</li>
+<li><b>Microscopio a effetto tunnel</b> (Binnig e Rohrer, 1981): una punta finissima «tasta» la superficie e mostra gli atomi come puntini. Nel 1989 Don Eigler, all'IBM, spostò 35 atomi di xeno uno per uno per scrivere la sigla «IBM».</li>
+</ul><div class = ex>Da Democrito alla prima immagine di un atomo sono passati circa 2400 anni; dalla teoria di Dalton, circa 150. Per quasi tutto quel tempo gli atomi sono stati «visti» solo con il ragionamento.</div>`
+				],
+				[
+					'🏭 La chimica che cambia il mondo',
+					`<ul>
+<li><b>Wöhler</b> (1828) ottiene l'<b>urea</b>, sostanza prodotta dagli esseri viventi, partendo da composti inorganici. Cade l'idea che le molecole della vita richiedano una «forza vitale», e nasce la chimica organica.</li>
+<li><b>Perkin</b> (1856) ottiene per caso la mauveina, il primo colorante sintetico: nasce l'industria chimica.</li>
+<li><b>Kekulé</b> (1858–1865): il carbonio forma quattro legami e lunghe catene; il benzene ha una struttura ad anello.</li>
+<li><b>Haber e Bosch</b> (1909–1913): l'ammoniaca prodotta dall'azoto dell'aria. I fertilizzanti che ne derivano sfamano oggi circa metà dell'umanità.</li>
+<li><b>Materie plastiche</b>: la bachelite (Baekeland, 1907); nel 1954 <b>Giulio Natta</b>, al Politecnico di Milano, ottiene il polipropilene isotattico (Nobel 1963 con Ziegler).</li>
+<li><b>Farmaci</b>: l'aspirina (1897), la penicillina (Fleming, 1928), e oggi la chimica di nuovi materiali, batterie e medicinali.</li>
+</ul>`
+				],
+				[
+					'🗓️ Cronologia',
+					`<table class = k>
+<tr><td>≈ 5000 a.C.</td><td>Primo rame estratto dai minerali</td></tr>
+<tr><td>≈ 3000 a.C.</td><td>Età del bronzo</td></tr>
+<tr><td>V sec. a.C.</td><td>Leucippo e Democrito: l'idea dell'atomo</td></tr>
+<tr><td>I sec. a.C.</td><td>Lucrezio, <i>De rerum natura</i></td></tr>
+<tr><td>I–IV sec.</td><td>Alchimia ad Alessandria d'Egitto</td></tr>
+<tr><td>VIII–X sec.</td><td>Alchimia araba: distillazione e nuove sostanze</td></tr>
+<tr><td>1661</td><td>Boyle, <i>Il chimico scettico</i></td></tr>
+<tr><td>1774</td><td>Priestley isola l'ossigeno</td></tr>
+<tr><td>1789</td><td>Lavoisier, <i>Trattato elementare di chimica</i></td></tr>
+<tr><td>1799</td><td>Proust: legge delle proporzioni definite</td></tr>
+<tr><td>1800</td><td>Volta inventa la pila</td></tr>
+<tr><td>1808</td><td>Dalton: teoria atomica</td></tr>
+<tr><td>1811</td><td>Avogadro: le molecole</td></tr>
+<tr><td>1828</td><td>Wöhler sintetizza l'urea</td></tr>
+<tr><td>1833</td><td>Faraday: leggi dell'elettrolisi</td></tr>
+<tr><td>1860</td><td>Congresso di Karlsruhe: Cannizzaro</td></tr>
+<tr><td>1869</td><td>Mendeleev: la tavola periodica</td></tr>
+<tr><td>1886</td><td>Scoperta del germanio previsto da Mendeleev</td></tr>
+<tr><td>1896</td><td>Becquerel: la radioattività</td></tr>
+<tr><td>1897</td><td>Thomson: l'elettrone</td></tr>
+<tr><td>1898</td><td>I Curie: polonio e radio</td></tr>
+<tr><td>1905</td><td>Einstein spiega il moto browniano</td></tr>
+<tr><td>1908</td><td>Perrin misura il numero di Avogadro</td></tr>
+<tr><td>1911</td><td>Rutherford: il nucleo</td></tr>
+<tr><td>1913</td><td>Bohr: i livelli di energia; Moseley: il numero atomico</td></tr>
+<tr><td>1932</td><td>Chadwick: il neutrone</td></tr>
+<tr><td>1953</td><td>La struttura del DNA</td></tr>
+<tr><td>1955</td><td>Prime immagini di singoli atomi</td></tr>
+<tr><td>1981</td><td>Microscopio a effetto tunnel</td></tr>
+<tr><td>2016</td><td>Nomi degli ultimi quattro elementi: la tavola arriva a 118</td></tr>
+</table>`
+				]
+			];
+			document.getElementById('s2').innerHTML = '<div class = card><b>Come abbiamo scoperto gli atomi.</b> Nessuno ha mai visto un atomo a occhio nudo, eppure i chimici ne hanno dedotto l\'esistenza, la massa e perfino la struttura molto prima di poterli fotografare, mettendo insieme indizi: pesate precise, rapporti tra numeri interi, il comportamento dei gas e della corrente elettrica.</div>' + STORIA.map(([t, h]) => `<details><summary>${t}</summary>${h}</details>`).join('');
 			const fsub = f => f.replace(/\d+/g, '<sub>$&</sub>');
 			const M = {};
 			E.forEach(e => M[e.s] = e.m);
