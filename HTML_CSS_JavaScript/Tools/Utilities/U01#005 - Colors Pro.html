@@ -187,6 +187,95 @@
 				outline: none !important;
 				box-shadow: none !important;
 			}
+			#hexBox{
+				display: flex;
+				align-items: center;
+				gap: 10px;
+				width: 230px;
+				height: 49px;
+				margin: 0 auto;
+				padding: 0 5px;
+				box-sizing: border-box;
+				background: white;
+				border: 2px solid #333;
+				border-radius: 25px;
+				cursor: text;
+				transition: border-color 0.15s, box-shadow 0.15s;
+			}
+			#hexBox:focus-within{
+				border-color: #0075FF;
+				box-shadow: 0 0 0 4px rgba(0,117,255,0.22);
+			}
+			#hexBox.wrong{
+				border-color: #E5202B;
+				box-shadow: 0 0 0 4px rgba(229,32,43,0.22);
+				animation: hexShake 0.3s;
+			}
+			@keyframes hexShake{
+				25%{
+					transform: translateX(-7px);
+				}
+				50%{
+					transform: translateX(6px);
+				}
+				75%{
+					transform: translateX(-4px);
+				}
+			}
+			#hexSign{
+				flex-shrink: 0;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				width: 35px;
+				height: 35px;
+				border-radius: 50%;
+				background: radial-gradient(circle, white 52%, transparent 54%), conic-gradient(#FF0000, #FFFF00, #00FF00, #00FFFF, #0000FF, #FF00FF, #FF0000);
+				color: #333;
+				font-family: monospace;
+				font-size: 17px;
+				font-weight: bold;
+			}
+			#hexInput{
+				flex: 1 1 0;
+				min-width: 0;
+				padding: 0;
+				border: none;
+				background: transparent;
+				color: #222;
+				font-family: monospace;
+				font-size: 22px;
+				font-weight: bold;
+				letter-spacing: 3px;
+				user-select: text;
+				-webkit-user-select: text;
+			}
+			#hexInput::placeholder{
+				color: #BBB;
+				opacity: 1;
+			}
+			#hexOk{
+				flex-shrink: 0;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				width: 35px;
+				height: 35px;
+				padding: 0;
+				border: none;
+				border-radius: 50%;
+				background: #0075FF;
+				color: white;
+				font-size: 17px;
+				font-weight: bold;
+				cursor: pointer;
+				transition: background-color 0.15s, color 0.15s;
+			}
+			#hexOk:disabled{
+				background: #EEE;
+				color: #AAA;
+				cursor: default;
+			}
 			.help-overlay{
 				display: none;
 				position: fixed;
@@ -297,6 +386,11 @@
 				<button type="button" class="color-preset-btn" onclick="setColor(0, 0, 0);" style="background: black;"></button>
 				<output id="valueHexCode" title="Clicca per copiare">#FFFFFF</output>
 				<button type="button" class="color-preset-btn" onclick="setColor(255, 255, 255);" style="background: white;"></button>
+			</div>
+			<div id="hexBox">
+				<span id="hexSign">#</span>
+				<input type="text" id="hexInput" placeholder="······" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" oninput="typeHex();"/>
+				<button type="button" id="hexOk" onclick="confirmHex();" disabled>✓</button>
 			</div>
 			<div class="btn-group">
 				<button type="button" class="random-btn" onclick="random();">🎲</button>
@@ -420,8 +514,11 @@
 				document.querySelector("#yellow"),
 				document.querySelector("#black")
 			];
+			const HEX_BOX = document.querySelector("#hexBox");
+			const HEX_INPUT = document.querySelector("#hexInput");
+			const HEX_OK = document.querySelector("#hexOk");
 			const HIGHLIGHT_ERROR = false;
-			let viewModes = ["Essential", "Mini", "Medium", "Maxi"];
+			let viewModes = ["Minimal", "Essential", "Mini", "Medium", "Maxi"];
 			let currentModeIndex = viewModes.length - 1;
 
 			function init(){
@@ -444,6 +541,23 @@
 					setTimeout(() => {
 						this.textContent = oldText;
 					}, 800);
+				};
+				HEX_INPUT.onfocus = function(){
+					this.select();
+				};
+				HEX_INPUT.onkeydown = function(e){
+					if(e.key === "Enter"){
+						confirmHex();
+					}else if(e.key === "Escape"){
+						this.value = "";
+						typeHex();
+						this.blur();
+					}
+				};
+				HEX_BOX.onclick = function(e){
+					if(e.target !== HEX_OK){
+						HEX_INPUT.focus();
+					}
 				};
 			}
 
@@ -571,6 +685,11 @@
 				VALUES[9].textContent = hex;
 				document.body.style.backgroundColor = hex;
 				document.getElementById('colorPreviewCircle').style.backgroundColor = hex;
+				if(hex !== "#" + HEX_INPUT.value){
+					HEX_INPUT.value = "";
+					HEX_OK.disabled = true;
+					HEX_BOX.classList.remove("wrong");
+				}
 			}
 
 			function setColor_CMYK(c, m, y, k){
@@ -578,6 +697,40 @@
 				let g = 255*(1 - m)*(1 - k);
 				let b = 255*(1 - y)*(1 - k);
 				setColor(r, g, b);
+			}
+
+			function typeHex(){
+				const caret = HEX_INPUT.value.slice(0, HEX_INPUT.selectionStart).replace(/[^0-9a-f]/gi, "").length;
+				const clean = HEX_INPUT.value.replace(/[^0-9a-f]/gi, "").slice(0, 6).toUpperCase();
+				if(clean !== HEX_INPUT.value){
+					HEX_INPUT.value = clean;
+					HEX_INPUT.setSelectionRange(caret, caret);
+				}
+				HEX_BOX.classList.remove("wrong");
+				HEX_OK.disabled = (clean.length !== 3 && clean.length !== 6);
+				if(clean.length === 6){
+					setColor_Hex(clean);
+				}
+			}
+
+			function confirmHex(){
+				let hex = HEX_INPUT.value;
+				if(hex.length === 3){
+					hex = [...hex].map(x => x + x).join("");
+				}
+				if(hex.length === 6){
+					HEX_INPUT.value = hex;
+					setColor_Hex(hex);
+					HEX_INPUT.blur();
+				}else{
+					HEX_BOX.classList.remove("wrong");
+					void HEX_BOX.offsetWidth;
+					HEX_BOX.classList.add("wrong");
+				}
+			}
+
+			function setColor_Hex(hex){
+				setColor(parseInt(hex.slice(0, 2), 16), parseInt(hex.slice(2, 4), 16), parseInt(hex.slice(4, 6), 16));
 			}
 
 			function revert(){
@@ -623,6 +776,7 @@
 				const rows = document.querySelectorAll(".slider-row");
 				const colorBtnGroup = document.getElementById("colorButtons");
 				const sliderContainer = document.getElementById("sliders");
+				HEX_BOX.style.display = (mode === "Minimal") ? "none" : "flex";
 				if(mode === "Maxi"){
 					sliderContainer.style.display = "block";
 					rows.forEach(row => row.style.display = "flex");
@@ -641,7 +795,7 @@
 						row.style.display = i < 3 ? "flex" : "none";
 					});
 					colorBtnGroup.style.display = "none";
-				}else if(mode === "Essential"){
+				}else if(mode === "Essential" || mode === "Minimal"){
 					sliderContainer.style.display = "none";
 					colorBtnGroup.style.display = "none";
 				}
@@ -667,6 +821,9 @@
 
 			document.addEventListener('keydown', function(e){
 				if(e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA'){
+					return;
+				}
+				if(e.ctrlKey || e.metaKey){
 					return;
 				}
 				switch(e.key){

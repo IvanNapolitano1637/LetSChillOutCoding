@@ -115405,7 +115405,7 @@ document.addEventListener('click', function(e){
 				{number: "002", code: "B01", name_1: "Brigida", name_2: "Eight Queens.html", size: "31807", rows: "725"},
 				{number: "003", code: "M01", name_1: "Marco", name_2: "Game of Life.html", size: "22932", rows: "498"},
 				{number: "004", code: "C02", name_1: "Giovanna", name_2: "24h Clock.html", size: "16257", rows: "386"},
-				{number: "005", code: "U01", name_1: "Irene", name_2: "Colors Pro.html", size: "24550", rows: "720"},
+				{number: "005", code: "U01", name_1: "Irene", name_2: "Colors Pro.html", size: "28820", rows: "877"},
 				{number: "006", code: "S01", name_1: "Claudia", name_2: "Some Maths.html", size: "48841", rows: "1236"},
 				{number: "007", code: "M02", name_1: "Luca", name_2: "Tower of Hanoi.html", size: "36560", rows: "873"},
 				{number: "008", code: "C03", name_1: "Nicola", name_2: "Orbit Clock.html", size: "7255", rows: "255"},
@@ -115418,7 +115418,7 @@ document.addEventListener('click', function(e){
 				{number: "015", code: "C04", name_1: "Paolo", name_2: "Strange Clock.html", size: "5598", rows: "154"},
 				{number: "016", code: "B03", name_1: "Filippo", name_2: "Chess.html", size: "104921", rows: "3098"},
 				{number: "017", code: "B04", name_1: "Mara", name_2: "Checkers.html", size: "40708", rows: "1142"},
-				{number: "018", code: "U05", name_1: "Giada", name_2: "Colors Hub.html", size: "65721", rows: "1997"},
+				{number: "018", code: "U05", name_1: "Giada", name_2: "Colors Hub.html", size: "70933", rows: "2180"},
 				{number: "019", code: "B05", name_1: "Samuele", name_2: "Backgammon.html", size: "35049", rows: "995"},
 				{number: "020", code: "A01", name_1: "Armando", name_2: "Solitario carte napoletane.html", size: "3970375", rows: "1582"},
 				{number: "021", code: "C05", name_1: "Angela", name_2: "World Time Zones.html", size: "29416", rows: "733"},
@@ -117897,6 +117897,95 @@ document.addEventListener('click', function(e){
 				outline: none !important;
 				box-shadow: none !important;
 			}
+			#hexBox{
+				display: flex;
+				align-items: center;
+				gap: 10px;
+				width: 230px;
+				height: 49px;
+				margin: 0 auto;
+				padding: 0 5px;
+				box-sizing: border-box;
+				background: white;
+				border: 2px solid #333;
+				border-radius: 25px;
+				cursor: text;
+				transition: border-color 0.15s, box-shadow 0.15s;
+			}
+			#hexBox:focus-within{
+				border-color: #0075FF;
+				box-shadow: 0 0 0 4px rgba(0,117,255,0.22);
+			}
+			#hexBox.wrong{
+				border-color: #E5202B;
+				box-shadow: 0 0 0 4px rgba(229,32,43,0.22);
+				animation: hexShake 0.3s;
+			}
+			@keyframes hexShake{
+				25%{
+					transform: translateX(-7px);
+				}
+				50%{
+					transform: translateX(6px);
+				}
+				75%{
+					transform: translateX(-4px);
+				}
+			}
+			#hexSign{
+				flex-shrink: 0;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				width: 35px;
+				height: 35px;
+				border-radius: 50%;
+				background: radial-gradient(circle, white 52%, transparent 54%), conic-gradient(#FF0000, #FFFF00, #00FF00, #00FFFF, #0000FF, #FF00FF, #FF0000);
+				color: #333;
+				font-family: monospace;
+				font-size: 17px;
+				font-weight: bold;
+			}
+			#hexInput{
+				flex: 1 1 0;
+				min-width: 0;
+				padding: 0;
+				border: none;
+				background: transparent;
+				color: #222;
+				font-family: monospace;
+				font-size: 22px;
+				font-weight: bold;
+				letter-spacing: 3px;
+				user-select: text;
+				-webkit-user-select: text;
+			}
+			#hexInput::placeholder{
+				color: #BBB;
+				opacity: 1;
+			}
+			#hexOk{
+				flex-shrink: 0;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				width: 35px;
+				height: 35px;
+				padding: 0;
+				border: none;
+				border-radius: 50%;
+				background: #0075FF;
+				color: white;
+				font-size: 17px;
+				font-weight: bold;
+				cursor: pointer;
+				transition: background-color 0.15s, color 0.15s;
+			}
+			#hexOk:disabled{
+				background: #EEE;
+				color: #AAA;
+				cursor: default;
+			}
 			.help-overlay{
 				display: none;
 				position: fixed;
@@ -118007,6 +118096,11 @@ document.addEventListener('click', function(e){
 				<button type="button" class="color-preset-btn" onclick="setColor(0, 0, 0);" style="background: black;"></button>
 				<output id="valueHexCode" title="Clicca per copiare">#FFFFFF</output>
 				<button type="button" class="color-preset-btn" onclick="setColor(255, 255, 255);" style="background: white;"></button>
+			</div>
+			<div id="hexBox">
+				<span id="hexSign">#</span>
+				<input type="text" id="hexInput" placeholder="······" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" oninput="typeHex();"/>
+				<button type="button" id="hexOk" onclick="confirmHex();" disabled>✓</button>
 			</div>
 			<div class="btn-group">
 				<button type="button" class="random-btn" onclick="random();">🎲</button>
@@ -118130,8 +118224,11 @@ document.addEventListener('click', function(e){
 				document.querySelector("#yellow"),
 				document.querySelector("#black")
 			];
+			const HEX_BOX = document.querySelector("#hexBox");
+			const HEX_INPUT = document.querySelector("#hexInput");
+			const HEX_OK = document.querySelector("#hexOk");
 			const HIGHLIGHT_ERROR = false;
-			let viewModes = ["Essential", "Mini", "Medium", "Maxi"];
+			let viewModes = ["Minimal", "Essential", "Mini", "Medium", "Maxi"];
 			let currentModeIndex = viewModes.length - 1;
 
 			function init(){
@@ -118154,6 +118251,23 @@ document.addEventListener('click', function(e){
 					setTimeout(() => {
 						this.textContent = oldText;
 					}, 800);
+				};
+				HEX_INPUT.onfocus = function(){
+					this.select();
+				};
+				HEX_INPUT.onkeydown = function(e){
+					if(e.key === "Enter"){
+						confirmHex();
+					}else if(e.key === "Escape"){
+						this.value = "";
+						typeHex();
+						this.blur();
+					}
+				};
+				HEX_BOX.onclick = function(e){
+					if(e.target !== HEX_OK){
+						HEX_INPUT.focus();
+					}
 				};
 			}
 
@@ -118281,6 +118395,11 @@ document.addEventListener('click', function(e){
 				VALUES[9].textContent = hex;
 				document.body.style.backgroundColor = hex;
 				document.getElementById('colorPreviewCircle').style.backgroundColor = hex;
+				if(hex !== "#" + HEX_INPUT.value){
+					HEX_INPUT.value = "";
+					HEX_OK.disabled = true;
+					HEX_BOX.classList.remove("wrong");
+				}
 			}
 
 			function setColor_CMYK(c, m, y, k){
@@ -118288,6 +118407,40 @@ document.addEventListener('click', function(e){
 				let g = 255*(1 - m)*(1 - k);
 				let b = 255*(1 - y)*(1 - k);
 				setColor(r, g, b);
+			}
+
+			function typeHex(){
+				const caret = HEX_INPUT.value.slice(0, HEX_INPUT.selectionStart).replace(/[^0-9a-f]/gi, "").length;
+				const clean = HEX_INPUT.value.replace(/[^0-9a-f]/gi, "").slice(0, 6).toUpperCase();
+				if(clean !== HEX_INPUT.value){
+					HEX_INPUT.value = clean;
+					HEX_INPUT.setSelectionRange(caret, caret);
+				}
+				HEX_BOX.classList.remove("wrong");
+				HEX_OK.disabled = (clean.length !== 3 && clean.length !== 6);
+				if(clean.length === 6){
+					setColor_Hex(clean);
+				}
+			}
+
+			function confirmHex(){
+				let hex = HEX_INPUT.value;
+				if(hex.length === 3){
+					hex = [...hex].map(x => x + x).join("");
+				}
+				if(hex.length === 6){
+					HEX_INPUT.value = hex;
+					setColor_Hex(hex);
+					HEX_INPUT.blur();
+				}else{
+					HEX_BOX.classList.remove("wrong");
+					void HEX_BOX.offsetWidth;
+					HEX_BOX.classList.add("wrong");
+				}
+			}
+
+			function setColor_Hex(hex){
+				setColor(parseInt(hex.slice(0, 2), 16), parseInt(hex.slice(2, 4), 16), parseInt(hex.slice(4, 6), 16));
 			}
 
 			function revert(){
@@ -118333,6 +118486,7 @@ document.addEventListener('click', function(e){
 				const rows = document.querySelectorAll(".slider-row");
 				const colorBtnGroup = document.getElementById("colorButtons");
 				const sliderContainer = document.getElementById("sliders");
+				HEX_BOX.style.display = (mode === "Minimal") ? "none" : "flex";
 				if(mode === "Maxi"){
 					sliderContainer.style.display = "block";
 					rows.forEach(row => row.style.display = "flex");
@@ -118351,7 +118505,7 @@ document.addEventListener('click', function(e){
 						row.style.display = i < 3 ? "flex" : "none";
 					});
 					colorBtnGroup.style.display = "none";
-				}else if(mode === "Essential"){
+				}else if(mode === "Essential" || mode === "Minimal"){
 					sliderContainer.style.display = "none";
 					colorBtnGroup.style.display = "none";
 				}
@@ -118377,6 +118531,9 @@ document.addEventListener('click', function(e){
 
 			document.addEventListener('keydown', function(e){
 				if(e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA'){
+					return;
+				}
+				if(e.ctrlKey || e.metaKey){
 					return;
 				}
 				switch(e.key){
@@ -123668,6 +123825,7 @@ document.addEventListener('click', function(e){
 					width: 100%;
 				}
 				#v1 #v1_colorPreviewCircle{
+					flex-shrink: 0;
 					width: 45px;
 					height: 45px;
 					border-radius: 50%;
@@ -123692,6 +123850,120 @@ document.addEventListener('click', function(e){
 					padding: 0;
 					margin: 0;
 				}
+				@media (max-width: 380px){
+					#v1 .btn-group .icon-btn{
+						min-width: 45px;
+					}
+				}
+				@media (max-width: 352px){
+					#v1 .btn-group{
+						gap: 5px;
+					}
+					#v1 .btn-group button, #v1 .btn-group .icon-btn{
+						height: 40px !important;
+					}
+					#v1 .btn-group .icon-btn{
+						width: 40px !important;
+						min-width: 40px;
+					}
+					#v1 #v1_more, #v1 #v1_less{
+						width: 32px !important;
+						min-width: 32px !important;
+					}
+					#v1 #v1_colorPreviewCircle{
+						width: 40px;
+						height: 40px;
+					}
+				}
+				#v1 #v1_hexBox{
+					display: flex;
+					align-items: center;
+					gap: 10px;
+					width: 230px;
+					height: 49px;
+					margin: 0 auto;
+					padding: 0 5px;
+					box-sizing: border-box;
+					background: white;
+					border: 2px solid #333;
+					border-radius: 25px;
+					cursor: text;
+					transition: border-color 0.15s, box-shadow 0.15s;
+				}
+				#v1 #v1_hexBox:focus-within{
+					border-color: #0075FF;
+					box-shadow: 0 0 0 4px rgba(0,117,255,0.22);
+				}
+				#v1 #v1_hexBox.wrong{
+					border-color: #E5202B;
+					box-shadow: 0 0 0 4px rgba(229,32,43,0.22);
+					animation: v1_hexShake 0.3s;
+				}
+				@keyframes v1_hexShake{
+					25%{
+						transform: translateX(-7px);
+					}
+					50%{
+						transform: translateX(6px);
+					}
+					75%{
+						transform: translateX(-4px);
+					}
+				}
+				#v1 #v1_hexSign{
+					flex-shrink: 0;
+					display: flex;
+					align-items: center;
+					justify-content: center;
+					width: 35px;
+					height: 35px;
+					border-radius: 50%;
+					background: radial-gradient(circle, white 52%, transparent 54%), conic-gradient(#FF0000, #FFFF00, #00FF00, #00FFFF, #0000FF, #FF00FF, #FF0000);
+					color: #333;
+					font-family: monospace;
+					font-size: 17px;
+					font-weight: bold;
+				}
+				#v1 #v1_hexInput{
+					flex: 1 1 0;
+					min-width: 0;
+					padding: 0;
+					border: none;
+					background: transparent;
+					color: #222;
+					font-family: monospace;
+					font-size: 22px;
+					font-weight: bold;
+					letter-spacing: 3px;
+					user-select: text;
+					-webkit-user-select: text;
+				}
+				#v1 #v1_hexInput::placeholder{
+					color: #BBB;
+					opacity: 1;
+				}
+				#v1 #v1_hexOk{
+					flex-shrink: 0;
+					display: flex;
+					align-items: center;
+					justify-content: center;
+					width: 35px;
+					height: 35px;
+					padding: 0;
+					border: none;
+					border-radius: 50%;
+					background: #0075FF;
+					color: white;
+					font-size: 17px;
+					font-weight: bold;
+					cursor: pointer;
+					transition: background-color 0.15s, color 0.15s;
+				}
+				#v1 #v1_hexOk:disabled{
+					background: #EEE;
+					color: #AAA;
+					cursor: default;
+				}
 				.v1-color-header{
 					margin-bottom: 20px;
 					display: flex;
@@ -123706,6 +123978,11 @@ document.addEventListener('click', function(e){
 						<button type="button" class="color-preset-btn bg-white" onclick="v1_setColor(255, 255, 255);"></button>
 						<output id="v1_valueHexCode" title="Clicca per copiare">#FFFFFF</output>
 						<button type="button" class="color-preset-btn bg-black" onclick="v1_setColor(0, 0, 0);"></button>
+					</div>
+					<div id="v1_hexBox">
+						<span id="v1_hexSign">#</span>
+						<input type="text" id="v1_hexInput" placeholder="······" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" oninput="v1_typeHex();"/>
+						<button type="button" id="v1_hexOk" onclick="v1_confirmHex();" disabled>✓</button>
 					</div>
 					<div class="btn-group">
 						<button type="button" class="icon-btn random-btn-v1" onclick="v1_random();">🎲</button>
@@ -123805,8 +124082,11 @@ document.addEventListener('click', function(e){
 					document.querySelector("#v1_yellow"),
 					document.querySelector("#v1_black")
 				];
+				const v1_HEX_BOX = document.querySelector("#v1_hexBox");
+				const v1_HEX_INPUT = document.querySelector("#v1_hexInput");
+				const v1_HEX_OK = document.querySelector("#v1_hexOk");
 				const HIGHLIGHT_ERROR = false;
-				let v1_viewModes = ["Essential", "Mini", "Medium", "Maxi"];
+				let v1_viewModes = ["Minimal", "Essential", "Mini", "Medium", "Maxi"];
 				let v1_currentModeIndex = v1_viewModes.length - 1;
 
 				function v1_init(){
@@ -123829,6 +124109,23 @@ document.addEventListener('click', function(e){
 						setTimeout(() => {
 							this.textContent = oldText;
 						}, 800);
+					};
+					v1_HEX_INPUT.onfocus = function(){
+						this.select();
+					};
+					v1_HEX_INPUT.onkeydown = function(e){
+						if(e.key === "Enter"){
+							v1_confirmHex();
+						}else if(e.key === "Escape"){
+							this.value = "";
+							v1_typeHex();
+							this.blur();
+						}
+					};
+					v1_HEX_BOX.onclick = function(e){
+						if(e.target !== v1_HEX_OK){
+							v1_HEX_INPUT.focus();
+						}
 					};
 				}
 
@@ -123956,6 +124253,11 @@ document.addEventListener('click', function(e){
 					v1_VALUES[9].textContent = hex;
 					document.getElementById('v1-body').style.backgroundColor = hex;
 					document.getElementById('v1_colorPreviewCircle').style.backgroundColor = hex;
+					if(hex !== "#" + v1_HEX_INPUT.value){
+						v1_HEX_INPUT.value = "";
+						v1_HEX_OK.disabled = true;
+						v1_HEX_BOX.classList.remove("wrong");
+					}
 				}
 
 				function v1_setColor_CMYK(c, m, y, k){
@@ -123963,6 +124265,40 @@ document.addEventListener('click', function(e){
 					let g = 255*(1 - m)*(1 - k);
 					let b = 255*(1 - y)*(1 - k);
 					v1_setColor(r, g, b);
+				}
+
+				function v1_typeHex(){
+					const caret = v1_HEX_INPUT.value.slice(0, v1_HEX_INPUT.selectionStart).replace(/[^0-9a-f]/gi, "").length;
+					const clean = v1_HEX_INPUT.value.replace(/[^0-9a-f]/gi, "").slice(0, 6).toUpperCase();
+					if(clean !== v1_HEX_INPUT.value){
+						v1_HEX_INPUT.value = clean;
+						v1_HEX_INPUT.setSelectionRange(caret, caret);
+					}
+					v1_HEX_BOX.classList.remove("wrong");
+					v1_HEX_OK.disabled = (clean.length !== 3 && clean.length !== 6);
+					if(clean.length === 6){
+						v1_setColor_Hex(clean);
+					}
+				}
+
+				function v1_confirmHex(){
+					let hex = v1_HEX_INPUT.value;
+					if(hex.length === 3){
+						hex = [...hex].map(x => x + x).join("");
+					}
+					if(hex.length === 6){
+						v1_HEX_INPUT.value = hex;
+						v1_setColor_Hex(hex);
+						v1_HEX_INPUT.blur();
+					}else{
+						v1_HEX_BOX.classList.remove("wrong");
+						void v1_HEX_BOX.offsetWidth;
+						v1_HEX_BOX.classList.add("wrong");
+					}
+				}
+
+				function v1_setColor_Hex(hex){
+					v1_setColor(parseInt(hex.slice(0, 2), 16), parseInt(hex.slice(2, 4), 16), parseInt(hex.slice(4, 6), 16));
 				}
 
 				function v1_revert(){
@@ -124008,6 +124344,7 @@ document.addEventListener('click', function(e){
 					const rows = document.querySelectorAll("#v1 .slider-row");
 					const colorBtnGroup = document.getElementById("colorButtons");
 					const sliderContainer = document.getElementById("sliders");
+					v1_HEX_BOX.style.display = (mode === "Minimal") ? "none" : "flex";
 					if(mode === "Maxi"){
 						sliderContainer.style.display = "block";
 						rows.forEach(row => row.style.display = "flex");
@@ -124026,7 +124363,7 @@ document.addEventListener('click', function(e){
 							row.style.display = i < 3 ? "flex" : "none";
 						});
 						colorBtnGroup.style.display = "none";
-					}else if(mode === "Essential"){
+					}else if(mode === "Essential" || mode === "Minimal"){
 						sliderContainer.style.display = "none";
 						colorBtnGroup.style.display = "none";
 					}
@@ -125113,6 +125450,9 @@ document.addEventListener('click', function(e){
 
 			document.addEventListener('keydown', function(e){
 				if(e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA'){
+					return;
+				}
+				if(e.ctrlKey || e.metaKey){
 					return;
 				}
 				switch(e.key.toLowerCase()){
@@ -145523,7 +145863,7 @@ document.addEventListener('click', function(e){
 					<span class="badge badge-none">Nessuna lingua</span>
 					<strong>Tools, Utilities</strong>
 					<div class="page-body">
-						<p>Pagina per "giocare" con dei colori. Mi serviva soprattutto per trovare il colore di sfondo da dare alle mie pagine. Modificando dei parametri si possono avere ben 4.294.967.296 diversi colori, ciascuno con il suo codice esadecimale. Il colore si ottiene come background della pagina. Ci sono degli slider per modificare le componenti sia <strong>RGB</strong> (rosso, verde e blue) sia <strong>CMYK</strong> (ciano, magenta, giallo e nero). C'è anche uno slider per ottenere il grigio corrispondente all'attuale colore ed un altro per schiarire o scurire il colore attuale. C'è un pulsante per ottenere direttamente il bianco, uno per il nero, uno per un colore preso completamente a caso, uno per il colore opposto a quello attualmente mostrato. Ci sono anche dei pulsanti per fare aumenti o riduzioni più o meno grandi sia di ciascuna componente RGB sia di tutte e tre in contemporanea. Dato che tutti questi strumenti hanno preso molto spazio ho inserito un "foro" per avere un campione del colore ed ho inserito la possibilità di variare il numero di elementi mostrati. Ci sono quattro possibili diverse visualizzazioni.</p>
+						<p>Pagina per "giocare" con dei colori. Mi serviva soprattutto per trovare il colore di sfondo da dare alle mie pagine. Modificando dei parametri si possono avere ben 4.294.967.296 diversi colori, ciascuno con il suo codice esadecimale. Il colore si ottiene come background della pagina. Ci sono degli slider per modificare le componenti sia <strong>RGB</strong> (rosso, verde e blue) sia <strong>CMYK</strong> (ciano, magenta, giallo e nero). C'è anche uno slider per ottenere il grigio corrispondente all'attuale colore ed un altro per schiarire o scurire il colore attuale. C'è un pulsante per ottenere direttamente il bianco, uno per il nero, uno per un colore preso completamente a caso, uno per il colore opposto a quello attualmente mostrato. Ci sono anche dei pulsanti per fare aumenti o riduzioni più o meno grandi sia di ciascuna componente RGB sia di tutte e tre in contemporanea. Ho aggiunto anche un campo per inserire direttamente il codice esadecimale del colore. Accetta sia tre cifre che sei. Dato che tutti questi strumenti hanno preso molto spazio ho inserito un "foro" per avere un campione del colore ed ho inserito la possibilità di variare il numero di elementi mostrati. Ci sono cinque possibili diverse visualizzazioni. Se si è da pc si possono delle funzioni anche con delle specifiche lettere. Per conoscerle cliccare "?" e leggere la guida (in inglese).</p>
 					</div>
 				</div>
 				<div class="page-entry" id="pag-06">
