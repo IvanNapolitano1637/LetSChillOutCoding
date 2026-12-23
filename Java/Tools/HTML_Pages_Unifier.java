@@ -5,9 +5,9 @@ import java.util.*;
 
 //Codice per creare un unico file HTML con all'interno tutte le pagine che stanno nelle cartelle "Games" e "Tools" più un nuovo file parallelo ad esse.
 //La cartella "Games" contiene cinque sottocartelle: "Arcade", "Board", "Card", "Math and Logic" e "Puzzle".
-//La cartella "Tools" contiene tre sottocartelle: "Clocks", "Lab" e "Utilities".
+//La cartella "Tools" contiene quattro sottocartelle: "Clocks", "Lab", "Utilities" e "Science".
 //Codice creato da Gemini e Claude lunedì nove febbraio duemilaventisei dopo un altro tentativo fatto con Gemini due giorni prima.
-//Ho fatto varie altre modifiche. L'ultima lunedì quattordici dicembre duemilaventisei.
+//Ho fatto varie altre modifiche. L'ultima mercoledì ventitré dicembre duemilaventisei.
 //Il numero di pagine cresce sempre più e stanno per arrivarne diverse altre.
 //Da mettere nella cartella in cui ci sono: "Games" e "Tools".
 //Da compilare e lanciare lì da terminale.
@@ -28,6 +28,7 @@ public class HTML_Pages_Unifier{
 		tempMap.put("Clocks","🕰️");
 		tempMap.put("Lab","🧪");
 		tempMap.put("Utilities","⚙️");
+		tempMap.put("Science","🔬");
 		EMOJIS = Collections.unmodifiableMap(tempMap);
 	}
 
@@ -67,7 +68,7 @@ public class HTML_Pages_Unifier{
 		StringBuilder htmlMenuBuilder = new StringBuilder();
 		Map<String, String[]> subFolderMap = new LinkedHashMap<>();
 		subFolderMap.put("Games", new String[]{"Arcade", "Board", "Card", "Math and Logic", "Puzzle"});
-		subFolderMap.put("Tools", new String[]{"Clocks", "Lab", "Utilities"});
+		subFolderMap.put("Tools", new String[]{"Clocks", "Lab", "Utilities", "Science"});
 		for(String folderName : FOLDERS){
 			File folder = new File(folderName);
 			String sectionId = "grid-" + folderName.toLowerCase().replace(" ", "-");
@@ -711,6 +712,7 @@ public class HTML_Pages_Unifier{
 				    { key: 'U', desc: 'Toggle Utilities subsection' },
 				    { key: 'L', desc: 'Toggle Lab subsection' },
 				    { key: 'C', desc: 'Toggle Clocks subsection' },
+				    { key: 'S', desc: 'Toggle Science subsection' },
 				    { key: 'N', desc: 'Next language in this popup' },
 				    { key: '?', desc: 'Open / close this popup' },
 				    { key: 'Esc', desc: 'Close open app or this popup' }
@@ -729,6 +731,7 @@ public class HTML_Pages_Unifier{
 				    { key: 'U', desc: 'Apri/chiudi sottosezione Utilities' },
 				    { key: 'L', desc: 'Apri/chiudi sottosezione Lab' },
 				    { key: 'C', desc: 'Apri/chiudi sottosezione Clocks' },
+				    { key: 'S', desc: 'Apri/chiudi sottosezione Science' },
 				    { key: 'N', desc: 'Lingua successiva in questo popup' },
 				    { key: '?', desc: 'Apri / chiudi questo popup' },
 				    { key: 'Esc', desc: 'Chiudi l\u2019app aperta o questo popup' }
@@ -747,6 +750,7 @@ public class HTML_Pages_Unifier{
 				    { key: 'U', desc: 'Afficher/masquer la sous-section Utilities' },
 				    { key: 'L', desc: 'Afficher/masquer la sous-section Lab' },
 				    { key: 'C', desc: 'Afficher/masquer la sous-section Clocks' },
+				    { key: 'S', desc: 'Afficher/masquer la sous-section Science' },
 				    { key: 'N', desc: 'Langue suivante dans ce pop-up' },
 				    { key: '?', desc: 'Ouvrir / fermer ce pop-up' },
 				    { key: 'Esc', desc: 'Fermer l\u2019app ouverte ou ce pop-up' }
@@ -765,6 +769,7 @@ public class HTML_Pages_Unifier{
 				    { key: 'U', desc: 'Mostrar/ocultar subsecci\u00f3n Utilities' },
 				    { key: 'L', desc: 'Mostrar/ocultar subsecci\u00f3n Lab' },
 				    { key: 'C', desc: 'Mostrar/ocultar subsecci\u00f3n Clocks' },
+				    { key: 'S', desc: 'Mostrar/ocultar subsecci\u00f3n Science' },
 				    { key: 'N', desc: 'Siguiente idioma en este pop-up' },
 				    { key: '?', desc: 'Abrir / cerrar este pop-up' },
 				    { key: 'Esc', desc: 'Cerrar la app abierta o este pop-up' }
@@ -783,6 +788,7 @@ public class HTML_Pages_Unifier{
 				    { key: 'U', desc: 'Unterabschnitt Utilities ein-/ausblenden' },
 				    { key: 'L', desc: 'Unterabschnitt Lab ein-/ausblenden' },
 				    { key: 'C', desc: 'Unterabschnitt Clocks ein-/ausblenden' },
+				    { key: 'S', desc: 'Unterabschnitt Science ein-/ausblenden' },
 				    { key: 'N', desc: 'N\u00e4chste Sprache in diesem Pop-up' },
 				    { key: '?', desc: 'Dieses Pop-up \u00f6ffnen / schlie\u00dfen' },
 				    { key: 'Esc', desc: 'Ge\u00f6ffnete App oder dieses Pop-up schlie\u00dfen' }
@@ -801,6 +807,7 @@ public class HTML_Pages_Unifier{
 				    { key: 'U', desc: 'Mostrar/ocultar subse\u00e7\u00e3o Utilities' },
 				    { key: 'L', desc: 'Mostrar/ocultar subse\u00e7\u00e3o Lab' },
 				    { key: 'C', desc: 'Mostrar/ocultar subse\u00e7\u00e3o Clocks' },
+				    { key: 'S', desc: 'Mostrar/ocultar subse\u00e7\u00e3o Science' },
 				    { key: 'N', desc: 'Pr\u00f3ximo idioma neste pop-up' },
 				    { key: '?', desc: 'Abrir / fechar este pop-up' },
 				    { key: 'Esc', desc: 'Fechar o app aberto ou este pop-up' }
@@ -819,6 +826,7 @@ public class HTML_Pages_Unifier{
 				    { key: 'U', desc: 'Arat\u0103/ascunde subsec\u021biunea Utilities' },
 				    { key: 'L', desc: 'Arat\u0103/ascunde subsec\u021biunea Lab' },
 				    { key: 'C', desc: 'Arat\u0103/ascunde subsec\u021biunea Clocks' },
+				    { key: 'S', desc: 'Arat\u0103/ascunde subsec\u021biunea Science' },
 				    { key: 'N', desc: 'Urm\u0103toarea limb\u0103 \u00een acest pop-up' },
 				    { key: '?', desc: 'Deschide / \u00eenchide acest pop-up' },
 				    { key: 'Esc', desc: '\u00cenchide aplica\u021bia deschis\u0103 sau acest pop-up' }
@@ -837,6 +845,7 @@ public class HTML_Pages_Unifier{
 				    { key: 'U', desc: '\u041f\u043e\u043a\u0430\u0437\u0430\u0442\u0438/\u0441\u0445\u043e\u0432\u0430\u0442\u0438 \u043f\u0456\u0434\u0440\u043e\u0437\u0434\u0456\u043b Utilities' },
 				    { key: 'L', desc: '\u041f\u043e\u043a\u0430\u0437\u0430\u0442\u0438/\u0441\u0445\u043e\u0432\u0430\u0442\u0438 \u043f\u0456\u0434\u0440\u043e\u0437\u0434\u0456\u043b Lab' },
 				    { key: 'C', desc: '\u041f\u043e\u043a\u0430\u0437\u0430\u0442\u0438/\u0441\u0445\u043e\u0432\u0430\u0442\u0438 \u043f\u0456\u0434\u0440\u043e\u0437\u0434\u0456\u043b Clocks' },
+				    { key: 'S', desc: '\u041f\u043e\u043a\u0430\u0437\u0430\u0442\u0438/\u0441\u0445\u043e\u0432\u0430\u0442\u0438 \u043f\u0456\u0434\u0440\u043e\u0437\u0434\u0456\u043b Science' },
 				    { key: 'N', desc: '\u041d\u0430\u0441\u0442\u0443\u043f\u043d\u0430 \u043c\u043e\u0432\u0430 \u0432 \u0446\u044c\u043e\u043c\u0443 \u0432\u0456\u043a\u043d\u0456' },
 				    { key: '?', desc: '\u0412\u0456\u0434\u043a\u0440\u0438\u0442\u0438 / \u0437\u0430\u043a\u0440\u0438\u0442\u0438 \u0446\u0435 \u0432\u0456\u043a\u043d\u043e' },
 				    { key: 'Esc', desc: '\u0417\u0430\u043a\u0440\u0438\u0442\u0438 \u0432\u0456\u0434\u043a\u0440\u0438\u0442\u0443 \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u0443 \u0430\u0431\u043e \u0446\u0435 \u0432\u0456\u043a\u043d\u043e' }
@@ -855,6 +864,7 @@ public class HTML_Pages_Unifier{
 				    { key: 'U', desc: '\u0395\u03bc\u03c6\u03ac\u03bd\u03b9\u03c3\u03b7/\u03b1\u03c0\u03cc\u03ba\u03c1\u03c5\u03c8\u03b7 \u03c5\u03c0\u03bf\u03b5\u03bd\u03cc\u03c4\u03b7\u03c4\u03b1\u03c2 Utilities' },
 				    { key: 'L', desc: '\u0395\u03bc\u03c6\u03ac\u03bd\u03b9\u03c3\u03b7/\u03b1\u03c0\u03cc\u03ba\u03c1\u03c5\u03c8\u03b7 \u03c5\u03c0\u03bf\u03b5\u03bd\u03cc\u03c4\u03b7\u03c4\u03b1\u03c2 Lab' },
 				    { key: 'C', desc: '\u0395\u03bc\u03c6\u03ac\u03bd\u03b9\u03c3\u03b7/\u03b1\u03c0\u03cc\u03ba\u03c1\u03c5\u03c8\u03b7 \u03c5\u03c0\u03bf\u03b5\u03bd\u03cc\u03c4\u03b7\u03c4\u03b1\u03c2 Clocks' },
+				    { key: 'S', desc: '\u0395\u03bc\u03c6\u03ac\u03bd\u03b9\u03c3\u03b7/\u03b1\u03c0\u03cc\u03ba\u03c1\u03c5\u03c8\u03b7 \u03c5\u03c0\u03bf\u03b5\u03bd\u03cc\u03c4\u03b7\u03c4\u03b1\u03c2 Science' },
 				    { key: 'N', desc: '\u0395\u03c0\u03cc\u03bc\u03b5\u03bd\u03b7 \u03b3\u03bb\u03ce\u03c3\u03c3\u03b1 \u03c3\u03b5 \u03b1\u03c5\u03c4\u03cc \u03c4\u03bf pop-up' },
 				    { key: '?', desc: '\u0386\u03bd\u03bf\u03b9\u03b3\u03bc\u03b1 / \u03ba\u03bb\u03b5\u03af\u03c3\u03b9\u03bc\u03bf \u03b1\u03c5\u03c4\u03bf\u03cd \u03c4\u03bf\u03c5 pop-up' },
 				    { key: 'Esc', desc: '\u039a\u03bb\u03b5\u03af\u03c3\u03b9\u03bc\u03bf \u03b1\u03bd\u03bf\u03b9\u03c7\u03c4\u03ae\u03c2 \u03b5\u03c6\u03b1\u03c1\u03bc\u03bf\u03b3\u03ae\u03c2 \u03ae \u03c4\u03bf\u03c5 pop-up' }
@@ -873,6 +883,7 @@ public class HTML_Pages_Unifier{
 				    { key: 'U', desc: 'Ostende/occlude subsectionem Utilities' },
 				    { key: 'L', desc: 'Ostende/occlude subsectionem Lab' },
 				    { key: 'C', desc: 'Ostende/occlude subsectionem Clocks' },
+				    { key: 'S', desc: 'Ostende/occlude subsectionem Science' },
 				    { key: 'N', desc: 'Lingua proxima in hac fenestra' },
 				    { key: '?', desc: 'Aperi / claude hanc fenestram' },
 				    { key: 'Esc', desc: 'Claude applicationem apertam aut hanc fenestram' }
@@ -891,6 +902,7 @@ public class HTML_Pages_Unifier{
 				    { key: 'U', desc: '\u663e\u793a/\u9690\u85cf Utilities \u5b50\u533a\u57df' },
 				    { key: 'L', desc: '\u663e\u793a/\u9690\u85cf Lab \u5b50\u533a\u57df' },
 				    { key: 'C', desc: '\u663e\u793a/\u9690\u85cf Clocks \u5b50\u533a\u57df' },
+				    { key: 'S', desc: '\u663e\u793a/\u9690\u85cf Science \u5b50\u533a\u57df' },
 				    { key: 'N', desc: '\u5f39\u7a97\u4e2d\u5207\u6362\u4e0b\u4e00\u79cd\u8bed\u8a00' },
 				    { key: '?', desc: '\u6253\u5f00 / \u5173\u95ed\u5f39\u7a97' },
 				    { key: 'Esc', desc: '\u5173\u95ed\u5df2\u6253\u5f00\u7684\u5e94\u7528\u6216\u5f39\u7a97' }
@@ -909,6 +921,7 @@ public class HTML_Pages_Unifier{
 				    { key: 'U', desc: 'Utilities \u30b5\u30d6\u30bb\u30af\u30b7\u30e7\u30f3\u3092\u958b\u9589' },
 				    { key: 'L', desc: 'Lab \u30b5\u30d6\u30bb\u30af\u30b7\u30e7\u30f3\u3092\u958b\u9589' },
 				    { key: 'C', desc: 'Clocks \u30b5\u30d6\u30bb\u30af\u30b7\u30e7\u30f3\u3092\u958b\u9589' },
+				    { key: 'S', desc: 'Science \u30b5\u30d6\u30bb\u30af\u30b7\u30e7\u30f3\u3092\u958b\u9589' },
 				    { key: 'N', desc: '\u3053\u306e\u30dd\u30c3\u30d7\u30a2\u30c3\u30d7\u3067\u6b21\u306e\u8a00\u8a9e\u3078' },
 				    { key: '?', desc: '\u3053\u306e\u30dd\u30c3\u30d7\u30a2\u30c3\u30d7\u3092\u958b\u304f / \u9589\u3058\u308b' },
 				    { key: 'Esc', desc: '\u958b\u3044\u3066\u3044\u308b\u30a2\u30d7\u30ea\u307e\u305f\u306f\u30dd\u30c3\u30d7\u30a2\u30c3\u30d7\u3092\u9589\u3058\u308b' }
@@ -991,6 +1004,9 @@ public class HTML_Pages_Unifier{
 					}
 					if(e.key.toLowerCase() === 'l'){
 						toggleSection('grid-lab');
+					}
+					if(e.key.toLowerCase() === 's'){
+						toggleSection('grid-science');
 					}
 					if(e.key.toLowerCase() === 'n'){
 						activeKbLang = (activeKbLang + 1) % kbMessages.length;
