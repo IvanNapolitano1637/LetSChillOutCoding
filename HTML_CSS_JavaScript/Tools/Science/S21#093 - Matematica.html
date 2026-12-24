@@ -1,0 +1,2032 @@
+<!DOCTYPE html>
+<html lang="it"><!--S21#093 - Sabrina - Matematica-->
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Matematica</title>
+		<style>
+			:root{
+				--bg: #f4f6fb;
+				--fg: #1c2230;
+				--card: #fff;
+				--ac: #2563eb;
+				--bd: #d5dae6;
+				--mut: #5b6478;
+				--ok: #15803d;
+				--warn: #b45309;
+			}
+			@media (prefers-color-scheme: dark){
+				:root{
+					--bg: #10141c;
+					--fg: #e6e9f0;
+					--card: #1a2030;
+					--ac: #7aa6ff;
+					--bd: #2c3550;
+					--mut: #9aa3b8;
+					--ok: #4ade80;
+					--warn: #fbbf24;
+				}
+			}
+			*{
+				box-sizing: border-box;
+				-webkit-tap-highlight-color: transparent;
+			}
+			body{
+				margin: 0;
+				font: 15px/1.55 system-ui, sans-serif;
+				background: var(--bg);
+				color: var(--fg);
+			}
+			header{
+				padding: 14px 16px 4px;
+				max-width: 1100px;
+				margin: auto;
+			}
+			h1{
+				margin: 0;
+				font-size: 22px;
+			}
+			.sub{
+				color: var(--mut);
+			}
+			nav{
+				display: flex;
+				gap: 6px;
+				padding: 8px 12px;
+				overflow-x: auto;
+				position: sticky;
+				top: 0;
+				background: var(--bg);
+				z-index: 5;
+				max-width: 1100px;
+				margin: auto;
+			}
+			nav button, .btn{
+				border: 1px solid var(--bd);
+				background: var(--card);
+				color: var(--fg);
+				padding: 7px 12px;
+				border-radius: 8px;
+				font: inherit;
+				cursor: pointer;
+				white-space: nowrap;
+			}
+			nav button.on{
+				background: var(--ac);
+				color: #fff;
+				border-color: var(--ac);
+			}
+			main{
+				padding: 8px 12px 40px;
+				max-width: 1100px;
+				margin: auto;
+			}
+			section[hidden]{
+				display: none;
+			}
+			.card{
+				background: var(--card);
+				border: 1px solid var(--bd);
+				border-radius: 12px;
+				padding: 12px 14px;
+				margin: 10px 0;
+			}
+			details{
+				border: 1px solid var(--bd);
+				background: var(--card);
+				border-radius: 10px;
+				margin: 8px 0;
+				padding: 8px 12px;
+			}
+			summary{
+				cursor: pointer;
+				display: flex;
+				flex-wrap: wrap;
+				align-items: baseline;
+				gap: 2px 10px;
+				list-style: none;
+			}
+			summary::-webkit-details-marker{
+				display: none;
+			}
+			summary::before{
+				content: "▸";
+				color: var(--ac);
+			}
+			details[open] > summary::before{
+				content: "▾";
+			}
+			.sym{
+				font: 700 18px Georgia, "Times New Roman", serif;
+				font-style: italic;
+				min-width: 34px;
+			}
+			.nm{
+				font-weight: 600;
+				flex: 1;
+				min-width: 160px;
+			}
+			.val{
+				font-family: ui-monospace, Consolas, monospace;
+				font-size: 13.5px;
+			}
+			.tag{
+				display: inline-block;
+				font-size: 11px;
+				font-weight: 700;
+				padding: 1px 7px;
+				border-radius: 999px;
+				border: 1px solid currentColor;
+				vertical-align: 1px;
+			}
+			.tag.ex{
+				color: var(--ok);
+			}
+			.tag.mis{
+				color: var(--warn);
+			}
+			.tag.conv{
+				color: var(--mut);
+			}
+			h3{
+				margin: 14px 0 4px;
+				font-size: 15px;
+				color: var(--ac);
+			}
+			ul{
+				margin: 6px 0;
+				padding-left: 22px;
+			}
+			li{
+				margin: 3px 0;
+			}
+			.note{
+				background: #2563eb14;
+				border-left: 3px solid var(--ac);
+				padding: 6px 10px;
+				margin: 8px 0;
+				border-radius: 4px;
+			}
+			.f{
+				font-family: Georgia, "Times New Roman", serif;
+				font-style: italic;
+				white-space: nowrap;
+			}
+			.calc{
+				border: 1px dashed var(--ac);
+				border-radius: 10px;
+				padding: 8px 12px 10px;
+				margin: 10px 0 4px;
+			}
+			.calc h3{
+				margin-top: 2px;
+			}
+			.grid{
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+				gap: 8px 12px;
+				margin: 6px 0;
+			}
+			.grid label{
+				display: flex;
+				flex-direction: column;
+				font-size: 13px;
+				color: var(--mut);
+			}
+			.grid input, .grid select{
+				margin-top: 2px;
+				padding: 7px;
+				border: 1px solid var(--bd);
+				border-radius: 8px;
+				background: var(--bg);
+				color: var(--fg);
+				font: inherit;
+				font-size: 16px;
+				width: 100%;
+			}
+			.res{
+				font-size: 15px;
+			}
+			.res b{
+				font-family: ui-monospace, Consolas, monospace;
+			}
+			.tw{
+				overflow-x: auto;
+				-webkit-overflow-scrolling: touch;
+			}
+			table{
+				border-collapse: collapse;
+				width: 100%;
+				font-size: 14px;
+			}
+			th, td{
+				padding: 5px 8px;
+				border-bottom: 1px solid var(--bd);
+				text-align: left;
+				vertical-align: top;
+			}
+			th{
+				white-space: nowrap;
+			}
+			td.v{
+				font-family: ui-monospace, Consolas, monospace;
+				font-size: 13px;
+				white-space: nowrap;
+			}
+			.filters{
+				display: flex;
+				flex-wrap: wrap;
+				gap: 6px;
+				margin: 6px 0;
+			}
+			.filters .on{
+				background: var(--ac);
+				color: #fff;
+				border-color: var(--ac);
+			}
+			.eq{
+				font-family: Georgia, "Times New Roman", serif;
+				font-style: italic;
+				font-size: 17px;
+				text-align: center;
+				margin: 8px 0;
+				overflow-x: auto;
+			}
+			.tree ul{
+				border-left: 1px dashed var(--bd);
+				margin-left: 6px;
+				padding-left: 16px;
+			}
+			.tree li{
+				list-style: none;
+			}
+			.tree li::before{
+				content: "─ ";
+				color: var(--mut);
+			}
+			.cards{
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+				gap: 10px;
+			}
+			.cards .card{
+				margin: 0;
+			}
+			.cards h4{
+				margin: 0 0 2px;
+				font-size: 16px;
+			}
+			.meta{
+				font-size: 13px;
+				color: var(--mut);
+				margin-bottom: 6px;
+			}
+			.kv{
+				display: grid;
+				grid-template-columns: auto 1fr;
+				gap: 2px 10px;
+				font-size: 13.5px;
+				margin: 6px 0;
+			}
+			.kv b{
+				color: var(--mut);
+				font-weight: 600;
+			}
+			.plot{
+				width: 100%;
+				max-width: 640px;
+				display: block;
+				margin: 6px auto;
+				background: var(--bg);
+				border: 1px solid var(--bd);
+				border-radius: 8px;
+			}
+			.rerun{
+				margin-top: 4px;
+			}
+			.lead{
+				font-size: 16px;
+			}
+			.search{
+				width: 100%;
+				max-width: 380px;
+				padding: 7px;
+				border: 1px solid var(--bd);
+				border-radius: 8px;
+				background: var(--bg);
+				color: var(--fg);
+				font: inherit;
+				font-size: 16px;
+			}
+			details{
+				scroll-margin-top: 64px;
+			}
+			.sw{
+				display: inline-block;
+				width: 14px;
+				height: 14px;
+				border-radius: 3px;
+				border: 1px solid var(--bd);
+				vertical-align: -2px;
+			}
+			.quiz .opt{
+				display: block;
+				width: 100%;
+				margin: 5px 0;
+				text-align: left;
+				white-space: normal;
+			}
+			.opt.ok{
+				background: #16a34a;
+				border-color: #16a34a;
+				color: #fff;
+			}
+			.opt.no{
+				background: #dc2626;
+				border-color: #dc2626;
+				color: #fff;
+			}
+			.why{
+				margin-top: 8px;
+			}
+			.sil{
+				width: 100%;
+				height: auto;
+				display: block;
+				margin: 4px 0 6px;
+				background: var(--bg);
+				border-radius: 8px;
+			}
+			.cmp{
+				display: flex;
+				flex-wrap: wrap;
+				gap: 8px;
+				margin: 6px 0;
+			}
+			.cmp select{
+				padding: 7px;
+				border: 1px solid var(--bd);
+				border-radius: 8px;
+				background: var(--bg);
+				color: var(--fg);
+				font: inherit;
+				max-width: 100%;
+			}
+			.mini{
+				display: flex;
+				align-items: flex-end;
+				gap: 8px;
+				font-size: 12px;
+				color: var(--mut);
+				margin-bottom: 6px;
+			}
+			.sil.small{
+				width: auto;
+				max-width: 60%;
+				height: 56px;
+				margin: 0;
+			}
+			.doors{
+				display: flex;
+				gap: 10px;
+				flex-wrap: wrap;
+			}
+			.door{
+				font-size: 28px;
+				line-height: 1.3;
+				min-width: 90px;
+				padding: 10px 14px;
+			}
+			.door.on{
+				border-color: var(--ac);
+				box-shadow: 0 0 0 2px var(--ac);
+			}
+			.ph{
+				margin: 4px 0 6px;
+				position: relative;
+			}
+			.ph img{
+				width: 100%;
+				height: 220px;
+				object-fit: contain;
+				display: block;
+				background: var(--bg);
+				border-radius: 8px;
+			}
+			.ph figcaption, .phw{
+				font-size: 11px;
+				color: var(--mut);
+				margin-top: 3px;
+			}
+			.ph figcaption a{
+				color: inherit;
+			}
+			.pit td, .pit th{
+				text-align: center;
+				padding: 5px 3px;
+				font-size: 14px;
+			}
+			.pit td{
+				cursor: pointer;
+			}
+			.pit td.hl{
+				background: var(--bg);
+			}
+			.pit td.sel{
+				background: var(--ac);
+				color: #fff;
+				font-weight: 700;
+			}
+			textarea.search{
+				font: inherit;
+				resize: vertical;
+			}
+			ol{
+				padding-left: 22px;
+			}
+			@media (max-width: 600px){
+				body{
+					font-size: 14px;
+				}
+				h1{
+					font-size: 19px;
+				}
+				.nm{
+					min-width: 0;
+				}
+				.val{
+					flex-basis: 100%;
+					padding-left: 18px;
+				}
+				table{
+					font-size: 13px;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<header>
+			<h1>📐 Matematica</h1>
+			<div class="sub">La matematica della scuola, dalle elementari al liceo: spiegazioni, esempi, strumenti di calcolo, formulario e quiz. Funziona offline.</div>
+		</header>
+		<nav id="nav"></nav>
+		<main id="main"></main>
+		<script>
+			const SUP = {'0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻'};
+			const CALCS = [];
+			const QUIZZES = [];
+
+			function num(x, sig){
+				if(!isFinite(x)){
+					return '—';
+				}
+				const a = Math.abs(x);
+				if(a !== 0 && (a < 1e-3 || a >= 1e6)){
+					const [m, ex] = x.toExponential(sig - 1).split('e');
+					return m.replace('.', ',').replace('-', '−') + '·10' + String(+ex).split('').map(c => SUP[c]).join('');
+				}
+				return (+x.toPrecision(sig)).toLocaleString('it-IT', {minimumSignificantDigits: sig, maximumSignificantDigits: sig}).replace(/\./g, '\u00a0').replace('-', '−');
+			}
+
+			function pct(x, sig){
+				return num(x*100, sig || 3) + ' %';
+			}
+
+			function card(h){
+				return '<div class="card">' + h + '</div>';
+			}
+
+			function det(sum, body){
+				return '<details><summary><span class="nm">' + sum + '</span></summary>' + body + '</details>';
+			}
+
+			function calc(c){
+				CALCS.push(c);
+				return '<div class="calc" data-calc="' + (CALCS.length - 1) + '"><h3>🧪 ' + c.title + '</h3>' + (c.text ? '<p>' + c.text + '</p>' : '') + '<div class="grid">' + c.inputs.map(([id, label, val, unit, opts]) => '<label>' + label + (unit ? ' (' + unit + ')' : '') + (opts ? '<select data-k="' + id + '">' + opts.map(([k, t]) => '<option value="' + k + '"' + (k === val ? ' selected' : '') + '>' + t + '</option>').join('') + '</select>' : '<input type="number" step="any" data-k="' + id + '" value="' + val + '">') + '</label>').join('') + '</div>' + (c.rnd ? '<button class="btn rerun" type="button">↻ Ripeti</button>' : '') + '<div class="res"></div></div>';
+			}
+
+			function bindCalcs(root){
+				root.querySelectorAll('[data-calc]').forEach(box => {
+					const c = CALCS[+box.dataset.calc], out = box.querySelector('.res');
+					const run = () => {
+						const v = {};
+						box.querySelectorAll('[data-k]').forEach(el => {
+							v[el.dataset.k] = el.tagName === 'SELECT' ? el.value : parseFloat(el.value.replace(',', '.'));
+						});
+						out.innerHTML = '➜ ' + c.fn(v);
+					};
+					box.addEventListener('input', run);
+					const b = box.querySelector('.rerun');
+					if(b){
+						b.onclick = run;
+					}
+					run();
+				});
+			}
+
+			function quiz(qs){
+				QUIZZES.push(qs);
+				return '<div class="calc quiz" data-quiz="' + (QUIZZES.length - 1) + '"></div>';
+			}
+
+			function bindQuizzes(root){
+				root.querySelectorAll('[data-quiz]').forEach(box => {
+					const qs = QUIZZES[+box.dataset.quiz];
+					let order = [], i = 0, score = 0;
+					const shuffle = a => {
+						const b = a.slice();
+						for(let k = b.length - 1; k > 0; k--){
+							const j = Math.floor(Math.random()*(k + 1));
+							[b[k], b[j]] = [b[j], b[k]];
+						}
+						return b;
+					};
+					const start = () => {
+						order = shuffle(qs.map((q, k) => k)).slice(0, Math.min(10, qs.length));
+						i = 0;
+						score = 0;
+						show();
+					};
+					const show = () => {
+						if(i >= order.length){
+							box.innerHTML = '<h3>🏁 Risultato: ' + score + ' su ' + order.length + '</h3><p>' + (score === order.length ? 'Perfetto!' : score >= order.length*0.7 ? 'Ottimo lavoro.' : 'Rileggi le schede e riprova.') + '</p><button class="btn" type="button" data-q="again">↻ Nuove domande</button>';
+							return;
+						}
+						const [q, opts, ok, why] = qs[order[i]], sh = shuffle(opts.map((o, k) => [o, k === ok]));
+						box.innerHTML = '<div class="meta">Domanda ' + (i + 1) + ' di ' + order.length + ' · punti ' + score + '</div><h3>' + q + '</h3>' + sh.map(([o, c]) => '<button class="btn opt" type="button" data-ok="' + (c ? 1 : 0) + '">' + o + '</button>').join('') + '<div class="why" hidden>' + why + '</div>';
+					};
+					box.addEventListener('click', e => {
+						const b = e.target.closest('button');
+						if(!b){
+							return;
+						}
+						if(b.dataset.q === 'again'){
+							start();
+						}else if(b.dataset.q === 'next'){
+							i++;
+							show();
+						}else if(b.dataset.ok !== undefined && !box.querySelector('.opt.ok, .opt.no')){
+							const good = b.dataset.ok === '1';
+							if(good){
+								score++;
+							}
+							b.classList.add(good ? 'ok' : 'no');
+							box.querySelectorAll('.opt[data-ok="1"]').forEach(x => x.classList.add('ok'));
+							const w = box.querySelector('.why');
+							w.hidden = false;
+							w.innerHTML = (good ? '✅ ' : '❌ ') + w.innerHTML + '<br><button class="btn" type="button" data-q="next">Avanti ➜</button>';
+						}
+					});
+					start();
+				});
+			}
+
+			function svgPlot(series, opt){
+				const W = 600, H = opt.h || 240, P = 34;
+				const xs = series.flatMap(s => s.pts.map(p => p[0])), ys = series.flatMap(s => s.pts.map(p => p[1]));
+				const x0 = opt.x0 !== undefined ? opt.x0 : Math.min(...xs), x1 = opt.x1 !== undefined ? opt.x1 : Math.max(...xs);
+				const y0 = opt.y0 !== undefined ? opt.y0 : Math.min(...ys), y1 = opt.y1 !== undefined ? opt.y1 : Math.max(...ys);
+				const X = x => P + (x - x0)/(x1 - x0 || 1)*(W - P - 10), Y = y => H - P + 10 - (y - y0)/(y1 - y0 || 1)*(H - P - 10);
+				let s = '<svg class="plot" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + (opt.label || 'grafico') + '">';
+				s += '<line x1="' + P + '" y1="' + (H - P + 10) + '" x2="' + (W - 10) + '" y2="' + (H - P + 10) + '" stroke="currentColor" opacity=".4"/><line x1="' + P + '" y1="10" x2="' + P + '" y2="' + (H - P + 10) + '" stroke="currentColor" opacity=".4"/>';
+				s += '<text x="' + P + '" y="' + (H - P + 24) + '" font-size="11" text-anchor="start" fill="currentColor">' + num(x0, 3) + '</text><text x="' + (W - 10) + '" y="' + (H - P + 24) + '" font-size="11" text-anchor="end" fill="currentColor">' + num(x1, 3) + '</text>';
+				if(opt.xl){
+					s += '<text x="' + (W/2) + '" y="' + (H - 4) + '" font-size="12" text-anchor="middle" fill="currentColor">' + opt.xl + '</text>';
+				}
+				if(opt.yl){
+					s += '<text x="12" y="' + (H/2) + '" font-size="12" text-anchor="middle" fill="currentColor" transform="rotate(-90 12 ' + (H/2) + ')">' + opt.yl + '</text>';
+				}
+				(opt.hl || []).forEach(([y, t]) => {
+					s += '<line x1="' + P + '" x2="' + (W - 10) + '" y1="' + Y(y).toFixed(1) + '" y2="' + Y(y).toFixed(1) + '" stroke="currentColor" stroke-dasharray="4 4" opacity=".35"/><text x="' + (W - 12) + '" y="' + (Y(y) - 4).toFixed(1) + '" font-size="11" text-anchor="end" fill="currentColor">' + t + '</text>';
+				});
+				series.forEach(se => {
+					if(se.dots){
+						s += se.pts.map(p => '<circle cx="' + X(p[0]).toFixed(1) + '" cy="' + Y(p[1]).toFixed(1) + '" r="' + (se.r || 1.6) + '" fill="' + se.c + '"/>').join('');
+					}else{
+						s += '<polyline fill="none" stroke="' + se.c + '" stroke-width="2" points="' + se.pts.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ') + '"/>';
+					}
+				});
+				return s + '</svg>';
+			}
+
+			function buildPage(tabs){
+				const main = document.getElementById('main'), nav = document.getElementById('nav');
+				main.innerHTML = tabs.map((t, i) => '<section id="s' + i + '"' + (i ? ' hidden' : '') + '>' + t.html + '</section>').join('');
+				const go = i => {
+					tabs.forEach((t, j) => {
+						document.getElementById('s' + j).hidden = i !== j;
+						nav.children[j].classList.toggle('on', i === j);
+					});
+					scrollTo(0, 0);
+				};
+				tabs.forEach((t, i) => {
+					const b = document.createElement('button');
+					b.textContent = t.title;
+					b.onclick = () => go(i);
+					nav.append(b);
+				});
+				bindCalcs(main);
+				bindQuizzes(main);
+				go(0);
+			}
+
+			const MCD = (a, b) => {
+				a = Math.abs(Math.round(a));
+				b = Math.abs(Math.round(b));
+				while(b){
+					[a, b] = [b, a%b];
+				}
+				return a;
+			};
+
+			function fattori(n){
+				n = Math.abs(Math.round(n));
+				const f = {};
+				for(let p = 2; p*p <= n; p++){
+					while(n%p === 0){
+						f[p] = (f[p] || 0) + 1;
+						n /= p;
+					}
+				}
+				if(n > 1){
+					f[n] = (f[n] || 0) + 1;
+				}
+				return f;
+			}
+
+			function fmt(x, sig){
+				if(!isFinite(x)){
+					return '—';
+				}
+				if(Math.abs(x) < 1e-10){
+					return '0';
+				}
+				const a = Math.abs(x);
+				if(a < 1e-4 || a >= 1e12){
+					const [m, e] = x.toExponential(sig - 1).split('e');
+					return m.replace(/\.?0+$/, '').replace('.', ',').replace('-', '−') + '·10' + String(+e).split('').map(c => SUP[c]).join('');
+				}
+				const t = (+x.toPrecision(sig)).toString().split('.');
+				return t[0].replace('-', '−').replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + (t[1] ? ',' + t[1] : '');
+			}
+
+			const SUPS = n => String(n).split('').map(c => SUP[c] || c).join('');
+			const FTXT = f => Object.entries(f).map(([p, e]) => p + (e > 1 ? SUPS(e) : '')).join(' · ') || '1';
+			const fr = (a, b) => {
+				if(b < 0){
+					a = -a;
+					b = -b;
+				}
+				const g = MCD(a, b) || 1;
+				a /= g;
+				b /= g;
+				return b === 1 ? String(a).replace('-', '−') : String(a).replace('-', '−') + '/' + b;
+			};
+			const ex = t => '<div class="note"><b>Esempio.</b> ' + t + '</div>';
+			const L = {el: 'Elementari', me: 'Medie', bi: 'Biennio superiori', tr: 'Triennio superiori'};
+			const TAB_INTRO = card(`<p class="lead">Questa pagina raccoglie la matematica che si studia a scuola in Italia, dalla <b>scuola primaria</b> (le elementari) alla <b>secondaria di primo grado</b> (le medie) fino alla <b>secondaria di secondo grado</b> (le superiori), con spiegazioni, esempi, formule, strumenti per fare i calcoli e quiz.</p>
+<p>Gli argomenti sono ordinati come si incontrano di solito, ma i programmi cambiano da scuola a scuola: al liceo scientifico, per esempio, l'analisi matematica è molto più approfondita che in un liceo linguistico o in un istituto professionale. Il riferimento ufficiale sono le <b>Indicazioni nazionali</b> del Ministero.</p>`) + card('<h3>Il percorso, in breve</h3><div class="tw"><table><tr><th>Livello</th><th>Anni</th><th>Grandi temi</th></tr>' + [
+				['Elementari', '6–11 anni', 'Numeri naturali e valore posizionale, le quattro operazioni, tabelline, frazioni e numeri decimali, misure, figure piane, perimetri e aree, primi grafici e probabilità.'],
+				['Medie', '11–14 anni', 'Divisibilità, potenze, frazioni, rapporti e proporzioni, percentuali, radici, numeri relativi, calcolo letterale, equazioni di primo grado, teorema di Pitagora, cerchio, solidi, piano cartesiano, statistica e probabilità.'],
+				['Biennio delle superiori', '14–16 anni', 'Insiemi e logica, polinomi, scomposizioni, frazioni algebriche, equazioni, disequazioni e sistemi, radicali, equazioni di secondo grado, retta nel piano cartesiano, funzioni, geometria euclidea, statistica.'],
+				['Triennio delle superiori', '16–19 anni', 'Coniche, esponenziali e logaritmi, goniometria e trigonometria, successioni, limiti, derivate, studio di funzione, integrali, calcolo combinatorio e probabilità, geometria nello spazio, numeri complessi, equazioni differenziali.']
+			].map(r => '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>').join('') + '</table></div>') + det('Come usare questa pagina', `<ul>
+<li>Ogni scheda corrisponde a un livello. Dentro, ogni argomento è un pannello da aprire, con la spiegazione, le regole e almeno un esempio svolto.</li>
+<li>La scheda <b>Strumenti</b> contiene calcolatori: fattori primi, frazioni, equazioni, sistemi, figure, trigonometria, statistica, probabilità e un disegnatore di grafici di funzioni.</li>
+<li>Il <b>Formulario</b> raccoglie tutte le formule principali, con un campo di ricerca.</li>
+<li>Il <b>Quiz</b> propone domande dei diversi livelli.</li>
+<li>La pagina funziona anche senza connessione a internet.</li>
+</ul>`) + det('Simboli usati', '<div class="tw"><table>' + [
+				['+ − · :', 'addizione, sottrazione, moltiplicazione, divisione (alle superiori si usa anche /)'],
+				['= ≠ ≈', 'uguale, diverso, circa uguale'],
+				['< > ≤ ≥', 'minore, maggiore, minore o uguale, maggiore o uguale'],
+				['aⁿ, √a, ∛a', 'potenza, radice quadrata, radice cubica'],
+				['|a|', 'valore assoluto (il numero senza segno)'],
+				['ℕ ℤ ℚ ℝ ℂ', 'numeri naturali, interi, razionali, reali, complessi'],
+				['∈ ∉ ⊂ ∪ ∩ ∅', 'appartiene, non appartiene, è contenuto, unione, intersezione, insieme vuoto'],
+				['⇒ ⇔ ∀ ∃', 'implica, se e solo se, per ogni, esiste'],
+				['π', 'pi greco ≈ 3,14159, rapporto tra circonferenza e diametro'],
+				['∑ ∏', 'somma e prodotto di più termini'],
+				['n!', 'fattoriale: 1 · 2 · 3 · … · n'],
+				['lim, f′(x), ∫', 'limite, derivata, integrale']
+			].map(r => '<tr><td class="v"><b>' + r[0] + '</b></td><td>' + r[1] + '</td></tr>').join('') + '</table></div>');
+			const TAB_EL = det('I numeri naturali e il valore posizionale', `<p>I <b>numeri naturali</b> sono quelli che usiamo per contare: 0, 1, 2, 3… Il nostro sistema di scrittura è <b>decimale e posizionale</b>: usa dieci cifre (da 0 a 9) e il valore di una cifra dipende dalla sua posizione. Ogni posizione vale dieci volte quella alla sua destra: unità (u), decine (da), centinaia (h), migliaia (k), decine di migliaia, centinaia di migliaia, milioni…</p>` + ex('Nel numero 3 452 la cifra 4 vale 4 centinaia = 400, la cifra 3 vale 3 migliaia = 3 000. Si scrive 3 452 = 3·1000 + 4·100 + 5·10 + 2.') + `<p>Lo <b>zero</b> è fondamentale: indica una posizione vuota (in 205 non ci sono decine). Il sistema posizionale con lo zero nacque in India e arrivò in Europa tramite gli Arabi; lo diffuse in Italia Leonardo Fibonacci con il <i>Liber abbaci</i> (1202). I Romani invece usavano un sistema additivo, senza zero: I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1000 (per esempio MCMXCIV = 1994).</p>`) + det('Le quattro operazioni', `<ul>
+<li><b>Addizione</b>: addendi → somma. Si possono scambiare gli addendi (proprietà <b>commutativa</b>) e raggrupparli come si vuole (<b>associativa</b>). Lo 0 è l'elemento neutro: 7 + 0 = 7.</li>
+<li><b>Sottrazione</b>: minuendo − sottraendo = differenza. È l'operazione inversa dell'addizione. Proprietà <b>invariantiva</b>: aggiungendo o togliendo lo stesso numero a entrambi i termini la differenza non cambia (83 − 47 = 86 − 50 = 36).</li>
+<li><b>Moltiplicazione</b>: fattori → prodotto. È un'addizione ripetuta (4 · 3 = 3 + 3 + 3 + 3). Commutativa, associativa, <b>distributiva</b> rispetto all'addizione: 7 · 12 = 7 · 10 + 7 · 2 = 84. L'1 è l'elemento neutro, lo 0 è l'elemento assorbente.</li>
+<li><b>Divisione</b>: dividendo : divisore = quoziente (con eventuale resto). È l'inversa della moltiplicazione. Proprietà invariantiva: moltiplicando o dividendo entrambi i termini per lo stesso numero il quoziente non cambia (600 : 25 = 2400 : 100 = 24). <b>Non si può dividere per zero.</b></li>
+</ul>` + ex('Prova della divisione: 47 : 5 = 9 con resto 2, perché 9 · 5 + 2 = 47. Il resto deve essere sempre minore del divisore.') + `<p><b>Ordine delle operazioni</b>: prima le parentesi (tonde, poi quadre, poi graffe), poi potenze, poi moltiplicazioni e divisioni da sinistra a destra, infine addizioni e sottrazioni da sinistra a destra.</p>` + ex('3 + 4 · 2 = 3 + 8 = 11, non 14. Invece (3 + 4) · 2 = 14.')) + det('Le tabelline', '<p>La tavola pitagorica contiene tutti i prodotti da 1 · 1 a 10 · 10. Si dimezza il lavoro ricordando che 7 · 8 = 8 · 7. Tocca un numero per vedere da quali fattori nasce.</p><div class="tw"><table class="pit" id="pit">' + Array.from({length: 11}, (r, i) => '<tr>' + Array.from({length: 11}, (c, j) => i === 0 && j === 0 ? '<th>·</th>' : i === 0 ? '<th>' + j + '</th>' : j === 0 ? '<th>' + i + '</th>' : '<td data-i="' + i + '" data-j="' + j + '">' + i*j + '</td>').join('') + '</tr>').join('') + '</table></div><p class="sub" id="pitout">Tocca una casella.</p>' + calc({
+				title: 'Allenati con le tabelline',
+				rnd: true,
+				inputs: [['t', 'Tabellina (0 = tutte)', 0, '']],
+				fn: v => {
+					const a = v.t >= 1 && v.t <= 10 ? Math.round(v.t) : 1 + Math.floor(Math.random()*10), b = 1 + Math.floor(Math.random()*10);
+					return 'Quanto fa <b>' + a + ' · ' + b + '</b>? <details><summary>Mostra la risposta</summary>' + a*b + '</details>';
+				}
+			})) + det('Le frazioni', `<p>Una <b>frazione</b> indica una o più parti uguali di un intero: in <span class="f">3/4</span> il <b>denominatore</b> 4 dice in quante parti uguali si divide l'intero, il <b>numeratore</b> 3 quante se ne prendono.</p><ul>
+<li><b>Propria</b> (numeratore minore del denominatore, vale meno di 1), <b>impropria</b> (vale più di 1), <b>apparente</b> (il numeratore è multiplo del denominatore, rappresenta un numero intero: 8/4 = 2).</li>
+<li><b>Frazioni equivalenti</b>: moltiplicando o dividendo numeratore e denominatore per lo stesso numero si ottiene la stessa quantità: 1/2 = 2/4 = 50/100.</li>
+<li>La frazione di un numero: per calcolare i 3/4 di 20 si divide per 4 e si moltiplica per 3: 20 : 4 · 3 = 15.</li>
+<li><b>Frazioni decimali</b>: hanno al denominatore 10, 100, 1000… e si scrivono con la virgola: 7/10 = 0,7; 25/100 = 0,25.</li>
+</ul>`) + det('I numeri decimali', `<p>Dopo la virgola vengono i decimi (d), i centesimi (c) e i millesimi (m): in 4,375 ci sono 4 unità, 3 decimi, 7 centesimi e 5 millesimi.</p><ul>
+<li>Per addizionare e sottrarre si incolonnano le virgole.</li>
+<li>Per moltiplicare si moltiplica senza virgole e poi si separano tante cifre decimali quante sono in totale nei fattori: 2,5 · 1,3 = 3,25.</li>
+<li>Moltiplicare per 10, 100, 1000 sposta la virgola a destra di 1, 2, 3 posti; dividere la sposta a sinistra.</li>
+<li>Per confrontare due decimali si confrontano prima gli interi, poi i decimi, i centesimi…: 0,8 è maggiore di 0,75.</li>
+</ul>`) + det('Le misure', '<p>Il <b>Sistema Internazionale</b> usa multipli e sottomultipli di 10. Per passare da un\'unità alla successiva più piccola si moltiplica per 10 (lunghezze, masse, capacità), per 100 (superfici) o per 1000 (volumi).</p><div class="tw"><table><tr><th>Grandezza</th><th>Unità</th><th>Multipli e sottomultipli</th></tr>' + [
+				['Lunghezza', 'metro (m)', 'km, hm, dam, m, dm, cm, mm'],
+				['Massa', 'chilogrammo (kg); si usa anche il grammo', 'kg, hg, dag, g, dg, cg, mg; 1 quintale = 100 kg; 1 tonnellata = 1000 kg'],
+				['Capacità', 'litro (l)', 'hl, dal, l, dl, cl, ml; 1 l = 1 dm³'],
+				['Superficie', 'metro quadrato (m²)', '1 m² = 100 dm²; 1 ettaro = 10 000 m²'],
+				['Volume', 'metro cubo (m³)', '1 m³ = 1000 dm³ = 1000 litri'],
+				['Tempo', 'secondo (s)', '1 min = 60 s; 1 h = 60 min = 3600 s; 1 giorno = 24 h'],
+				['Angoli', 'grado (°)', 'angolo retto 90°, piatto 180°, giro 360°; 1° = 60′']
+			].map(r => '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>').join('') + '</table></div>' + ex('3,5 km = 3500 m; 250 g = 0,25 kg; 2 m² = 20 000 cm²; 1,5 h = 90 min.') + '<p>Alle elementari si studiano anche il <b>denaro</b> (euro e centesimi) e i problemi di compravendita: <span class="f">ricavo = spesa + guadagno</span>, <span class="f">costo totale = costo unitario · quantità</span>, <span class="f">peso lordo = peso netto + tara</span>.</p>') + det('Le figure geometriche', `<ul>
+<li><b>Linee</b>: retta (illimitata), semiretta (ha un'origine), segmento (ha due estremi). Rette <b>parallele</b> (non si incontrano mai), <b>incidenti</b>, <b>perpendicolari</b> (si incontrano formando angoli retti).</li>
+<li><b>Angoli</b>: acuto (meno di 90°), retto (90°), ottuso (tra 90° e 180°), piatto (180°), giro (360°).</li>
+<li><b>Poligoni</b>: figure piane chiuse formate da segmenti. Triangoli (3 lati), quadrilateri (4), pentagoni (5), esagoni (6)… Un poligono è <b>regolare</b> se ha tutti i lati e tutti gli angoli uguali.</li>
+<li><b>Triangoli</b>: per i lati equilatero, isoscele, scaleno; per gli angoli acutangolo, rettangolo, ottusangolo. La somma degli angoli interni è sempre 180°.</li>
+<li><b>Quadrilateri</b>: quadrato, rettangolo, rombo, parallelogramma, trapezio.</li>
+<li><b>Simmetria</b>, traslazione e rotazione: trasformazioni che spostano una figura senza deformarla.</li>
+</ul>`) + det('Perimetri e aree', `<p>Il <b>perimetro</b> è la lunghezza del contorno; l'<b>area</b> è la misura della superficie, in unità quadrate.</p><div class="tw"><table><tr><th>Figura</th><th>Perimetro</th><th>Area</th></tr>
+<tr><td>Quadrato di lato l</td><td>4 · l</td><td>l · l = l²</td></tr>
+<tr><td>Rettangolo b × h</td><td>2 · (b + h)</td><td>b · h</td></tr>
+<tr><td>Parallelogramma</td><td>somma dei lati</td><td>b · h</td></tr>
+<tr><td>Triangolo</td><td>somma dei lati</td><td>b · h : 2</td></tr>
+<tr><td>Rombo (diagonali D, d)</td><td>4 · l</td><td>D · d : 2</td></tr>
+<tr><td>Trapezio</td><td>somma dei lati</td><td>(B + b) · h : 2</td></tr>
+<tr><td>Cerchio di raggio r</td><td>2 · π · r (circonferenza)</td><td>π · r²</td></tr>
+</table></div>` + ex('Un rettangolo di 8 cm × 5 cm ha perimetro 2 · (8 + 5) = 26 cm e area 8 · 5 = 40 cm².') + '<p>Figure con lo stesso perimetro possono avere aree diverse: tra tutti i rettangoli con perimetro dato, il quadrato ha l\'area massima.</p>') + det('I problemi', `<p>Per risolvere un problema conviene seguire sempre gli stessi passi:</p><ol>
+<li>Leggere con attenzione e individuare i <b>dati</b> e la <b>domanda</b>.</li>
+<li>Rappresentare la situazione con un disegno o uno schema.</li>
+<li>Scegliere le operazioni e scriverle con le parentesi giuste (espressione risolutiva).</li>
+<li>Calcolare e controllare che il risultato abbia senso, con l'unità di misura giusta.</li>
+</ol>` + ex('Marco compra 3 quaderni da 2,40 € e una penna da 1,50 €. Paga con 10 €. Resto: 10 − (3 · 2,40 + 1,50) = 10 − 8,70 = 1,30 €.')) + det('Dati, grafici e probabilità', `<p>I dati raccolti si organizzano in <b>tabelle</b> e si rappresentano con <b>ideogrammi</b>, <b>istogrammi</b> (colonne), <b>areogrammi</b> (torte) e <b>diagrammi cartesiani</b>.</p><ul>
+<li><b>Moda</b>: il valore più frequente.</li>
+<li><b>Media</b>: la somma dei valori divisa per il loro numero.</li>
+<li><b>Mediana</b>: il valore centrale dopo averli messi in ordine.</li>
+</ul><p>Un evento può essere <b>certo</b>, <b>possibile</b> o <b>impossibile</b>. La <b>probabilità</b> si esprime con una frazione: casi favorevoli / casi possibili. Lanciando un dado, la probabilità di ottenere un numero pari è 3/6 = 1/2.</p>`);
+			const TAB_ME = det('Insiemi', `<p>Un <b>insieme</b> è una raccolta di oggetti (elementi) definita in modo che si possa sempre dire se un oggetto vi appartiene o no. Si rappresenta per <b>elencazione</b> (A = {2, 4, 6}), con una <b>proprietà caratteristica</b> (A = {x | x è pari e 0 &lt; x &lt; 8}) o con un <b>diagramma di Eulero-Venn</b>.</p><ul>
+<li><b>Sottoinsieme</b> B ⊂ A: ogni elemento di B appartiene ad A.</li>
+<li><b>Unione</b> A ∪ B: gli elementi che stanno in A o in B (o in entrambi).</li>
+<li><b>Intersezione</b> A ∩ B: gli elementi comuni.</li>
+<li><b>Differenza</b> A − B: gli elementi di A che non stanno in B.</li>
+<li><b>Prodotto cartesiano</b> A × B: tutte le coppie ordinate (a, b).</li>
+</ul>`) + det('Potenze', `<p>La potenza <span class="f">aⁿ</span> è il prodotto di n fattori uguali ad a: 2⁵ = 2 · 2 · 2 · 2 · 2 = 32. a è la <b>base</b>, n l'<b>esponente</b>. Per convenzione a¹ = a e a⁰ = 1 (con a ≠ 0); 0⁰ non ha significato.</p><div class="tw"><table><tr><th>Proprietà</th><th>Esempio</th></tr>
+<tr><td>aᵐ · aⁿ = aᵐ⁺ⁿ</td><td>3² · 3⁴ = 3⁶</td></tr>
+<tr><td>aᵐ : aⁿ = aᵐ⁻ⁿ</td><td>5⁷ : 5³ = 5⁴</td></tr>
+<tr><td>(aᵐ)ⁿ = aᵐ·ⁿ</td><td>(2³)² = 2⁶</td></tr>
+<tr><td>aⁿ · bⁿ = (a · b)ⁿ</td><td>2³ · 5³ = 10³</td></tr>
+<tr><td>aⁿ : bⁿ = (a : b)ⁿ</td><td>12² : 4² = 3²</td></tr>
+<tr><td>a⁻ⁿ = 1/aⁿ</td><td>2⁻³ = 1/8</td></tr>
+</table></div><p>Le potenze di 10 permettono la <b>notazione scientifica</b>: 300 000 000 = 3 · 10⁸; 0,0004 = 4 · 10⁻⁴. L'<b>ordine di grandezza</b> è la potenza di 10 più vicina al numero.</p>`) + det('Divisibilità, numeri primi, MCD e mcm', `<p>Un numero è <b>divisibile</b> per un altro se la divisione ha resto zero. Criteri di divisibilità:</p><ul>
+<li>per 2: l'ultima cifra è pari; per 5: termina con 0 o 5; per 10: termina con 0;</li>
+<li>per 3 (per 9): la somma delle cifre è divisibile per 3 (per 9);</li>
+<li>per 4 (per 25): le ultime due cifre formano un numero divisibile per 4 (per 25);</li>
+<li>per 11: la differenza tra la somma delle cifre di posto dispari e quella delle cifre di posto pari è 0 o un multiplo di 11.</li>
+</ul><p>Un <b>numero primo</b> ha esattamente due divisori, 1 e sé stesso: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29… (1 non è primo). I primi sono infiniti (dimostrazione di Euclide). Ogni numero maggiore di 1 si scrive in un solo modo come prodotto di primi (<b>teorema fondamentale dell'aritmetica</b>): 360 = 2³ · 3² · 5.</p><ul>
+<li><b>MCD</b> (massimo comune divisore): si prendono i fattori primi <b>comuni</b>, con l'esponente <b>minore</b>.</li>
+<li><b>mcm</b> (minimo comune multiplo): si prendono i fattori primi <b>comuni e non comuni</b>, con l'esponente <b>maggiore</b>.</li>
+<li>Per due numeri vale MCD · mcm = a · b. Due numeri con MCD = 1 si dicono <b>primi tra loro</b>.</li>
+</ul>` + ex('MCD(12, 18): 12 = 2² · 3, 18 = 2 · 3², quindi MCD = 2 · 3 = 6, mcm = 2² · 3² = 36.') + '<p>Il MCD si trova anche con l\'<b>algoritmo di Euclide</b>: MCD(a, b) = MCD(b, resto di a : b), finché il resto è 0.</p>') + det('Operazioni con le frazioni', `<ul>
+<li><b>Semplificare</b>: dividere numeratore e denominatore per il loro MCD, ottenendo la frazione <b>ridotta ai minimi termini</b> (18/24 = 3/4).</li>
+<li><b>Addizione e sottrazione</b>: si riducono allo stesso denominatore (il mcm dei denominatori) e si sommano i numeratori: 1/4 + 1/6 = 3/12 + 2/12 = 5/12.</li>
+<li><b>Moltiplicazione</b>: numeratore per numeratore, denominatore per denominatore, semplificando in croce prima: 4/9 · 3/8 = 1/6.</li>
+<li><b>Divisione</b>: si moltiplica per l'<b>inversa</b> (reciproca) della seconda frazione: 2/3 : 4/5 = 2/3 · 5/4 = 5/6.</li>
+<li><b>Potenza</b>: (2/3)³ = 8/27.</li>
+<li>Per <b>confrontare</b> due frazioni si riducono allo stesso denominatore o si confrontano i prodotti in croce.</li>
+</ul><p>Ogni frazione si trasforma in numero decimale dividendo il numeratore per il denominatore. Si ottiene un decimale <b>limitato</b> se il denominatore (ridotto ai minimi termini) ha solo i fattori 2 e 5, altrimenti un decimale <b>periodico</b>: 1/3 = 0,333… = 0,(3); 1/6 = 0,1(6). La <b>frazione generatrice</b> di un periodico: al numeratore il numero senza virgola meno la parte che precede il periodo, al denominatore tanti 9 quante le cifre del periodo seguiti da tanti 0 quante le cifre dell'antiperiodo: 0,1(6) = (16 − 1)/90 = 15/90 = 1/6.</p>`) + det('Rapporti, proporzioni e percentuali', `<p>Il <b>rapporto</b> tra due numeri è il loro quoziente. Una <b>proporzione</b> è l'uguaglianza tra due rapporti: <span class="f">a : b = c : d</span> (a e d sono gli estremi, b e c i medi).</p><ul>
+<li><b>Proprietà fondamentale</b>: il prodotto dei medi è uguale al prodotto degli estremi, b · c = a · d. Quindi un estremo incognito vale (prodotto dei medi) : (l'altro estremo), un medio incognito vale (prodotto degli estremi) : (l'altro medio).</li>
+<li>Proprietà del comporre e dello scomporre: (a + b) : b = (c + d) : d.</li>
+</ul><p>La <b>percentuale</b> è un rapporto con denominatore 100: il 15 % di 80 è 80 · 15/100 = 12. Uno sconto del 20 % su 50 € porta il prezzo a 50 · 0,8 = 40 €; un aumento del 10 % lo porta a 50 · 1,1 = 55 €. Attenzione: un aumento del 10 % seguito da uno sconto del 10 % non riporta al prezzo iniziale (1,1 · 0,9 = 0,99).</p><p>Il rapporto tra lunghezze su una carta e lunghezze reali è la <b>scala</b>: in scala 1 : 25 000, 1 cm sulla carta corrisponde a 250 m.</p>`) + det('Proporzionalità diretta e inversa', `<ul>
+<li>Due grandezze sono <b>direttamente proporzionali</b> se il loro rapporto è costante: y = k · x (raddoppiando x raddoppia y). Il grafico è una retta che passa per l'origine. Esempio: costo e quantità di merce.</li>
+<li>Sono <b>inversamente proporzionali</b> se il loro prodotto è costante: x · y = k (raddoppiando x, y si dimezza). Il grafico è un ramo di iperbole equilatera. Esempio: velocità e tempo per percorrere una distanza fissa.</li>
+</ul>` + ex('Se 4 operai impiegano 6 giorni per un lavoro, 3 operai ne impiegano 4 · 6 : 3 = 8 (proporzionalità inversa).')) + det('Radici', `<p>La <b>radice quadrata</b> di un numero a ≥ 0 è il numero non negativo che, elevato al quadrato, dà a: √49 = 7 perché 7² = 49. La radice cubica: ∛8 = 2.</p><ul>
+<li>√(a · b) = √a · √b; √(a/b) = √a / √b.</li>
+<li>√(a + b) <b>non</b> è uguale a √a + √b: √(9 + 16) = 5, mentre √9 + √16 = 7.</li>
+<li>I <b>quadrati perfetti</b> hanno radice intera: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100…</li>
+<li>√2 non è il rapporto di due interi: è un numero <b>irrazionale</b>, con infinite cifre decimali non periodiche (1,41421…). La scoperta risale ai pitagorici.</li>
+</ul>`) + det('Numeri relativi', `<p>I <b>numeri interi relativi</b> (ℤ) comprendono i positivi, lo zero e i negativi: … −3, −2, −1, 0, +1, +2… Il <b>valore assoluto</b> |a| è il numero senza segno. Due numeri con lo stesso valore assoluto e segno diverso sono <b>opposti</b>.</p><ul>
+<li><b>Somma</b>: se hanno lo stesso segno si sommano i valori assoluti e si tiene il segno; se hanno segno diverso si sottrae il valore assoluto minore dal maggiore e si tiene il segno del maggiore: (−7) + (+3) = −4.</li>
+<li><b>Sottrazione</b>: si somma l'opposto: (+5) − (−2) = +5 + 2 = +7.</li>
+<li><b>Moltiplicazione e divisione</b>: regola dei segni: + per + = +, − per − = +, + per − = −. (−3) · (−4) = +12.</li>
+<li><b>Potenze</b>: una base negativa con esponente pari dà un risultato positivo, con esponente dispari negativo: (−2)⁴ = 16, (−2)³ = −8. Attenzione: −2⁴ = −16.</li>
+</ul><p>Aggiungendo le frazioni si ottengono i <b>razionali relativi</b> (ℚ); aggiungendo gli irrazionali come √2 e π si ottengono i <b>reali</b> (ℝ), che corrispondono a tutti i punti di una retta.</p>`) + det('Calcolo letterale', `<p>Nel calcolo letterale le lettere rappresentano numeri qualsiasi. Un <b>monomio</b> è un prodotto di numeri e lettere (−3a²b): ha un <b>coefficiente</b> (−3) e una <b>parte letterale</b> (a²b). Il <b>grado</b> è la somma degli esponenti delle lettere (qui 3). Monomi con la stessa parte letterale sono <b>simili</b> e si possono sommare: 5x² − 2x² = 3x².</p><p>Un <b>polinomio</b> è una somma di monomi. Si moltiplicano monomi moltiplicando i coefficienti e sommando gli esponenti delle stesse lettere: 2a³ · 4a² = 8a⁵.</p>` + ex('Area di un rettangolo con lati x e x + 3: x(x + 3) = x² + 3x.')) + det('Equazioni di primo grado', `<p>Un'<b>equazione</b> è un'uguaglianza tra due espressioni che è vera solo per certi valori dell'incognita, le <b>soluzioni</b>. Due <b>principi di equivalenza</b>:</p><ol>
+<li>Si può aggiungere o togliere lo stesso numero (o espressione) a entrambi i membri: un termine si sposta da un membro all'altro cambiandogli il segno.</li>
+<li>Si possono moltiplicare o dividere entrambi i membri per lo stesso numero diverso da zero.</li>
+</ol>` + ex('3x − 5 = x + 7 ⇒ 3x − x = 7 + 5 ⇒ 2x = 12 ⇒ x = 6. Verifica: 3 · 6 − 5 = 13 = 6 + 7.') + '<p>L\'equazione ax = b è <b>determinata</b> se a ≠ 0 (soluzione x = b/a), <b>impossibile</b> se a = 0 e b ≠ 0 (nessuna soluzione), <b>indeterminata</b> se a = b = 0 (ogni numero è soluzione).</p>') + det('Geometria piana: angoli e triangoli', `<ul>
+<li>Angoli <b>complementari</b> (somma 90°), <b>supplementari</b> (180°), <b>esplementari</b> (360°). Gli angoli <b>opposti al vertice</b> sono uguali.</li>
+<li>Due parallele tagliate da una trasversale formano angoli <b>alterni interni</b> uguali e <b>coniugati</b> supplementari.</li>
+<li>In un triangolo ogni lato è minore della somma degli altri due (<b>disuguaglianza triangolare</b>); a lato maggiore si oppone angolo maggiore.</li>
+<li>La somma degli angoli interni di un poligono di n lati è (n − 2) · 180°; la somma degli angoli esterni è sempre 360°.</li>
+<li><b>Punti notevoli</b> del triangolo: baricentro (incontro delle mediane), incentro (bisettrici, centro della circonferenza inscritta), circocentro (assi, centro della circoscritta), ortocentro (altezze).</li>
+</ul>`) + det('Il teorema di Pitagora', `<p>In un triangolo rettangolo il quadrato costruito sull'<b>ipotenusa</b> (il lato opposto all'angolo retto) è uguale alla somma dei quadrati costruiti sui due <b>cateti</b>:</p><div class="eq">i² = c₁² + c₂²</div><p>Quindi i = √(c₁² + c₂²) e c₁ = √(i² − c₂²). Vale anche il contrario: se i lati verificano la relazione, il triangolo è rettangolo.</p><ul>
+<li><b>Terne pitagoriche</b>: 3, 4, 5; 5, 12, 13; 8, 15, 17; 7, 24, 25 e i loro multipli.</li>
+<li>Diagonale del quadrato di lato l: l√2. Altezza del triangolo equilatero di lato l: l√3/2.</li>
+<li>Applicazioni: distanza tra due punti nel piano cartesiano, diagonale del rettangolo e del parallelepipedo, apotema della piramide.</li>
+</ul><p>I <b>teoremi di Euclide</b>: in un triangolo rettangolo, ogni cateto è medio proporzionale tra l'ipotenusa e la sua proiezione sull'ipotenusa; l'altezza relativa all'ipotenusa è media proporzionale tra le proiezioni dei cateti.</p>`) + det('Similitudine e teorema di Talete', `<p>Due figure sono <b>simili</b> se hanno la stessa forma: angoli uguali e lati in proporzione. Se il <b>rapporto di similitudine</b> tra i lati è k, i perimetri stanno nello stesso rapporto k, le aree nel rapporto k² e i volumi (per i solidi) nel rapporto k³.</p><p><b>Teorema di Talete</b>: un fascio di rette parallele tagliato da due trasversali determina su di esse segmenti proporzionali. Talete, secondo la tradizione, misurò così l'altezza delle piramidi confrontando la loro ombra con quella di un bastone.</p>`) + det('Cerchio e circonferenza', `<ul>
+<li><b>Circonferenza</b>: insieme dei punti a distanza r (raggio) dal centro. Lunghezza C = 2πr = πd.</li>
+<li><b>Cerchio</b>: la parte di piano racchiusa. Area A = πr².</li>
+<li><b>Arco</b> di ampiezza α°: l = 2πr · α/360; <b>settore circolare</b>: A = πr² · α/360.</li>
+<li>Corda, angolo al centro, angolo alla circonferenza: l'angolo al centro è il doppio dell'angolo alla circonferenza che insiste sullo stesso arco. Ogni angolo inscritto in una semicirconferenza è retto.</li>
+<li>Una retta può essere esterna, tangente (perpendicolare al raggio nel punto di contatto) o secante.</li>
+<li><b>π</b> ≈ 3,14159 è irrazionale (Lambert, 1761) e trascendente (Lindemann, 1882): per questo è impossibile la «quadratura del cerchio» con riga e compasso.</li>
+</ul>`) + det('Solidi', '<div class="tw"><table><tr><th>Solido</th><th>Superficie</th><th>Volume</th></tr>' + [
+				['Cubo di spigolo l', '6l²', 'l³'],
+				['Parallelepipedo a × b × c', '2(ab + bc + ac)', 'a · b · c'],
+				['Prisma retto', 'perimetro di base · h + 2 · area di base', 'area di base · h'],
+				['Piramide retta', 'perimetro di base · apotema : 2 + area di base', 'area di base · h : 3'],
+				['Cilindro', '2πr · h + 2πr²', 'πr² · h'],
+				['Cono', 'πr · a + πr² (a = apotema)', 'πr² · h : 3'],
+				['Sfera', '4πr²', '4/3 · πr³']
+			].map(r => '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>').join('') + '</table></div><p>Per i <b>poliedri</b> convessi vale la relazione di Eulero: facce + vertici − spigoli = 2 (il cubo ha 6 + 8 − 12 = 2). I poliedri regolari sono solo cinque: tetraedro, cubo, ottaedro, dodecaedro, icosaedro.</p><p>Il <b>peso specifico</b> (o densità) collega volume e massa: massa = densità · volume. L\'acqua ha densità 1 kg/dm³.</p>') + det('Il piano cartesiano', `<p>Due rette perpendicolari orientate, l'asse delle <b>ascisse</b> (x) e quello delle <b>ordinate</b> (y), permettono di individuare ogni punto con una coppia di numeri P(x; y). Gli assi dividono il piano in quattro <b>quadranti</b>.</p><ul>
+<li>Distanza tra due punti: AB = √((x₂ − x₁)² + (y₂ − y₁)²).</li>
+<li>Punto medio: M((x₁ + x₂)/2; (y₁ + y₂)/2).</li>
+<li>Le grandezze direttamente proporzionali y = kx hanno per grafico una retta per l'origine; y = mx + q è una retta qualsiasi (non verticale).</li>
+</ul>`) + det('Statistica e probabilità', `<p>Un'indagine statistica studia un <b>carattere</b> (qualitativo o quantitativo) su una <b>popolazione</b> o su un suo <b>campione</b>. Per ogni valore si calcola la <b>frequenza assoluta</b> (quante volte compare), <b>relativa</b> (frequenza / totale) e <b>percentuale</b>.</p><ul>
+<li><b>Media aritmetica</b>: somma dei valori / numero dei valori.</li>
+<li><b>Mediana</b>: il valore centrale dei dati ordinati (con un numero pari di dati, la media dei due centrali).</li>
+<li><b>Moda</b>: il valore con frequenza maggiore.</li>
+<li><b>Campo di variazione</b>: valore massimo − valore minimo.</li>
+</ul><p>Probabilità classica: P = casi favorevoli / casi possibili, con casi tutti ugualmente possibili. Vale tra 0 (evento impossibile) e 1 (certo). La probabilità dell'evento contrario è 1 − P. La <b>frequenza</b> con cui un evento si verifica in molte prove si avvicina alla sua probabilità (legge dei grandi numeri).</p>` + ex('Lanciando due dadi, la somma 7 si ottiene in 6 casi su 36: P = 1/6. La somma 2 solo in 1 caso: P = 1/36.'));
+			const TAB_BI = det('Logica', `<p>Una <b>proposizione</b> è un'affermazione che è vera o falsa. I <b>connettivi</b> le combinano:</p><div class="tw"><table><tr><th>p</th><th>q</th><th>non p (¬p)</th><th>p e q (∧)</th><th>p o q (∨)</th><th>se p allora q (⇒)</th><th>p se e solo se q (⇔)</th></tr>
+<tr><td>V</td><td>V</td><td>F</td><td>V</td><td>V</td><td>V</td><td>V</td></tr>
+<tr><td>V</td><td>F</td><td>F</td><td>F</td><td>V</td><td>F</td><td>F</td></tr>
+<tr><td>F</td><td>V</td><td>V</td><td>F</td><td>V</td><td>V</td><td>F</td></tr>
+<tr><td>F</td><td>F</td><td>V</td><td>F</td><td>F</td><td>V</td><td>V</td></tr>
+</table></div><ul>
+<li><b>Leggi di De Morgan</b>: ¬(p ∧ q) = ¬p ∨ ¬q; ¬(p ∨ q) = ¬p ∧ ¬q.</li>
+<li>Un'implicazione p ⇒ q è equivalente alla sua <b>contronominale</b> ¬q ⇒ ¬p, ma non alla sua inversa q ⇒ p.</li>
+<li><b>Quantificatori</b>: ∀ (per ogni), ∃ (esiste). La negazione di «tutti i gatti sono neri» è «esiste un gatto che non è nero».</li>
+<li>Una <b>condizione necessaria</b> deve valere perché valga la tesi; una <b>sufficiente</b> basta da sola a garantirla.</li>
+<li>Dimostrazione <b>per assurdo</b>: si suppone falsa la tesi e si arriva a una contraddizione.</li>
+</ul>`) + det('Insiemi numerici', `<p>ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ. Ogni ampliamento rende possibile un'operazione prima impossibile: la sottrazione (interi), la divisione (razionali), la radice di numeri positivi e il passaggio al limite (reali), la radice di numeri negativi (complessi).</p><p>Gli <b>intervalli</b> di numeri reali: [a; b] chiuso (estremi inclusi), ]a; b[ o (a; b) aperto, [a; +∞) illimitato.</p>`) + det('Polinomi e prodotti notevoli', `<p>Si moltiplicano due polinomi moltiplicando ogni termine del primo per ogni termine del secondo. Alcuni prodotti ricorrono spesso:</p><div class="tw"><table>
+<tr><td>(a + b)² = a² + 2ab + b²</td><td>quadrato di binomio</td></tr>
+<tr><td>(a − b)² = a² − 2ab + b²</td><td></td></tr>
+<tr><td>(a + b)(a − b) = a² − b²</td><td>somma per differenza</td></tr>
+<tr><td>(a + b + c)² = a² + b² + c² + 2ab + 2ac + 2bc</td><td>quadrato di trinomio</td></tr>
+<tr><td>(a + b)³ = a³ + 3a²b + 3ab² + b³</td><td>cubo di binomio</td></tr>
+<tr><td>(a + b)(a² − ab + b²) = a³ + b³</td><td>somma di cubi</td></tr>
+<tr><td>(a − b)(a² + ab + b²) = a³ − b³</td><td>differenza di cubi</td></tr>
+</table></div><p>I coefficienti di (a + b)ⁿ si leggono nel <b>triangolo di Tartaglia</b> (o di Pascal): ogni numero è la somma dei due sopra.</p><div class="eq">1<br>1 1<br>1 2 1<br>1 3 3 1<br>1 4 6 4 1<br>1 5 10 10 5 1</div><p><b>Divisione tra polinomi</b>: A(x) = Q(x) · B(x) + R(x), con grado di R minore di quello di B. Per dividere per (x − a) si usa la <b>regola di Ruffini</b>. <b>Teorema del resto</b>: il resto della divisione di P(x) per (x − a) è P(a); quindi P(x) è divisibile per (x − a) se e solo se P(a) = 0.</p>`) + det('Scomposizione in fattori', `<p>Scomporre un polinomio significa scriverlo come prodotto. Metodi, nell'ordine in cui conviene provarli:</p><ol>
+<li><b>Raccoglimento a fattore comune</b>: 6x³ − 9x² = 3x²(2x − 3).</li>
+<li><b>Raccoglimento parziale</b>: ax + ay + bx + by = a(x + y) + b(x + y) = (a + b)(x + y).</li>
+<li><b>Prodotti notevoli</b> al contrario: x² − 25 = (x − 5)(x + 5); x² + 6x + 9 = (x + 3)².</li>
+<li><b>Trinomio di secondo grado</b>: x² + sx + p = (x + m)(x + n) se m + n = s e m · n = p. Esempio: x² + 5x + 6 = (x + 2)(x + 3).</li>
+<li><b>Regola di Ruffini</b>: si cerca un valore a che annulla il polinomio tra i divisori del termine noto.</li>
+</ol>`) + det('Frazioni algebriche', `<p>Sono frazioni con polinomi al numeratore e al denominatore. Si studiano come le frazioni numeriche, ma prima bisogna porre le <b>condizioni di esistenza</b>: il denominatore non può essere zero.</p>` + ex('(x² − 4)/(x² + 2x) = (x − 2)(x + 2) / (x(x + 2)) = (x − 2)/x, con x ≠ 0 e x ≠ −2.')) + det('Equazioni di primo grado e problemi', `<p>Le equazioni intere, fratte e letterali si risolvono con i principi di equivalenza. Nelle <b>fratte</b> si pongono le condizioni di esistenza e alla fine si scartano le soluzioni che le violano. Nelle <b>letterali</b> si discute al variare dei parametri.</p>` + ex('Un numero sommato al suo doppio e a 7 dà 31: x + 2x + 7 = 31 ⇒ 3x = 24 ⇒ x = 8.')) + det('Disequazioni di primo grado', `<p>Si risolvono come le equazioni, con una differenza essenziale: <b>moltiplicando o dividendo per un numero negativo il verso si inverte</b>. −2x &lt; 6 ⇒ x &gt; −3.</p><ul>
+<li><b>Sistemi di disequazioni</b>: si risolve ciascuna e si prende l'intersezione delle soluzioni.</li>
+<li><b>Disequazioni fratte e prodotto</b>: si studia il segno di ogni fattore e si usa la regola dei segni in uno schema grafico.</li>
+<li>Disequazioni con il <b>valore assoluto</b>: |x| &lt; k ⇔ −k &lt; x &lt; k; |x| &gt; k ⇔ x &lt; −k o x &gt; k (con k &gt; 0).</li>
+</ul>`) + det('Sistemi lineari', `<p>Un sistema di due equazioni in due incognite si risolve con il metodo di <b>sostituzione</b>, di <b>riduzione</b> (somma o differenza delle equazioni), del <b>confronto</b> o di <b>Cramer</b> (determinanti).</p><div class="eq">ax + by = c<br>a′x + b′y = c′<br>D = ab′ − a′b, x = (cb′ − c′b)/D, y = (ac′ − a′c)/D</div><p>Se D ≠ 0 il sistema è <b>determinato</b> (le due rette si incontrano in un punto); se D = 0 è <b>impossibile</b> (rette parallele) o <b>indeterminato</b> (rette coincidenti).</p>` + ex('x + y = 10 e x − y = 4: sommando 2x = 14, x = 7, y = 3.')) + det('Radicali', `<p>La radice n-esima ⁿ√a è il numero che elevato a n dà a. Con n pari serve a ≥ 0 e il risultato è non negativo; con n dispari a può essere qualsiasi. Si scrive anche come potenza: ⁿ√(aᵐ) = a^(m/n).</p><ul>
+<li><b>Proprietà invariantiva</b>: ⁿ√(aᵐ) = ⁿᵖ√(aᵐᵖ).</li>
+<li><b>Portare fuori</b>: √12 = √(4 · 3) = 2√3. <b>Portare dentro</b>: 3√2 = √18.</li>
+<li>Somma solo tra radicali simili: 2√3 + 5√3 = 7√3.</li>
+<li><b>Razionalizzare</b> il denominatore: 1/√2 = √2/2; 1/(√3 − 1) = (√3 + 1)/2.</li>
+<li>Attenzione: √(x²) = |x|.</li>
+</ul>`) + det('Equazioni di secondo grado', `<p>Forma normale: <span class="f">ax² + bx + c = 0</span> con a ≠ 0. Si calcola il <b>discriminante</b> Δ = b² − 4ac:</p><div class="eq">x = (−b ± √Δ) / (2a)</div><ul>
+<li>Δ &gt; 0: due soluzioni reali distinte; Δ = 0: due soluzioni coincidenti x = −b/(2a); Δ &lt; 0: nessuna soluzione reale.</li>
+<li>Se b è pari conviene la <b>formula ridotta</b>: x = (−b/2 ± √(Δ/4))/a.</li>
+<li><b>Equazioni incomplete</b>: ax² + bx = 0 ⇒ x(ax + b) = 0 ⇒ x = 0, x = −b/a; ax² + c = 0 ⇒ x = ±√(−c/a) se −c/a ≥ 0.</li>
+<li><b>Relazioni tra soluzioni e coefficienti</b>: x₁ + x₂ = −b/a, x₁ · x₂ = c/a. Scomposizione: ax² + bx + c = a(x − x₁)(x − x₂).</li>
+<li>Equazioni <b>biquadratiche</b> ax⁴ + bx² + c = 0: si pone t = x².</li>
+</ul>` + ex('x² − 5x + 6 = 0: Δ = 25 − 24 = 1, x = (5 ± 1)/2, cioè x = 3 e x = 2.')) + det('Disequazioni di secondo grado', `<p>Per ax² + bx + c &gt; 0 (o &lt; 0) si guarda il grafico della parabola y = ax² + bx + c. Con a &gt; 0 e Δ &gt; 0 il trinomio è positivo <b>all'esterno</b> delle soluzioni e negativo <b>all'interno</b>.</p>` + ex('x² − 5x + 6 &lt; 0 ⇔ 2 &lt; x &lt; 3. x² + 1 &gt; 0 è vera per ogni x (Δ &lt; 0 e a &gt; 0).')) + det('La retta nel piano cartesiano', `<ul>
+<li>Forma esplicita: <span class="f">y = mx + q</span>; m è il <b>coefficiente angolare</b> (pendenza), q l'<b>ordinata all'origine</b>. Forma implicita: ax + by + c = 0, con m = −a/b.</li>
+<li>Retta per due punti: m = (y₂ − y₁)/(x₂ − x₁). Retta per un punto con pendenza m: y − y₁ = m(x − x₁).</li>
+<li>Rette <b>parallele</b>: stessa m. Rette <b>perpendicolari</b>: m · m′ = −1.</li>
+<li>Rette verticali x = k (pendenza non definita), orizzontali y = k (m = 0).</li>
+<li>Distanza di un punto (x₀; y₀) dalla retta ax + by + c = 0: |ax₀ + by₀ + c| / √(a² + b²).</li>
+</ul>`) + det('Funzioni', `<p>Una <b>funzione</b> f da A a B associa a ogni elemento x di A (il <b>dominio</b>) uno e un solo elemento y = f(x) di B. L'insieme dei valori assunti è l'<b>immagine</b> (o codominio).</p><ul>
+<li><b>Iniettiva</b>: elementi diversi hanno immagini diverse. <b>Suriettiva</b>: ogni elemento di B è immagine di qualcosa. <b>Biiettiva</b>: entrambe le cose; allora esiste la funzione <b>inversa</b>.</li>
+<li>Funzioni elementari: lineare (y = mx + q), quadratica (y = ax² + bx + c), proporzionalità inversa (y = k/x), valore assoluto (y = |x|), radice (y = √x).</li>
+<li>Una funzione è <b>pari</b> se f(−x) = f(x) (grafico simmetrico rispetto all'asse y) e <b>dispari</b> se f(−x) = −f(x) (simmetrico rispetto all'origine).</li>
+</ul>`) + det('Geometria euclidea', `<p>Gli <b>Elementi</b> di Euclide (circa 300 a.C.) costruiscono la geometria a partire da enti primitivi (punto, retta, piano), <b>assiomi</b> o postulati e <b>teoremi</b> dimostrati. Il quinto postulato, delle parallele, dice che per un punto esterno a una retta passa una e una sola parallela; nell'Ottocento si scoprì che negandolo si ottengono geometrie non euclidee coerenti.</p><ul>
+<li><b>Criteri di congruenza dei triangoli</b>: due triangoli sono congruenti se hanno uguali (1) due lati e l'angolo compreso, (2) un lato e i due angoli adiacenti, (3) i tre lati.</li>
+<li><b>Criteri di similitudine</b>: due angoli uguali; due lati proporzionali e l'angolo compreso uguale; tre lati proporzionali.</li>
+<li>Proprietà dei parallelogrammi: lati opposti uguali, diagonali che si dividono a metà. Rettangolo: diagonali uguali. Rombo: diagonali perpendicolari.</li>
+<li>Poligoni inscritti e circoscritti: un quadrilatero è inscrivibile in una circonferenza se gli angoli opposti sono supplementari, circoscrivibile se le somme dei lati opposti sono uguali.</li>
+<li>Luoghi geometrici: l'asse di un segmento (punti equidistanti dagli estremi), la bisettrice di un angolo (punti equidistanti dai lati).</li>
+</ul>`) + det('Trasformazioni geometriche', `<p><b>Isometrie</b> (conservano le distanze): traslazioni, rotazioni, simmetrie centrali e assiali. <b>Omotetie</b> e similitudini: conservano la forma ma cambiano le dimensioni. Nel piano cartesiano: la traslazione di vettore (a; b) porta (x; y) in (x + a; y + b); la simmetria rispetto all'asse x porta (x; y) in (x; −y); rispetto all'origine in (−x; −y).</p>`) + det('Vettori', `<p>Un <b>vettore</b> è definito da modulo, direzione e verso. Si sommano con la regola del parallelogramma o componente per componente: (a₁; a₂) + (b₁; b₂) = (a₁ + b₁; a₂ + b₂). Il modulo è √(a₁² + a₂²). Il <b>prodotto scalare</b> a · b = a₁b₁ + a₂b₂ = |a| |b| cos θ; è zero se i vettori sono perpendicolari.</p>`) + det('Statistica descrittiva', `<p>Oltre a media, mediana e moda servono gli <b>indici di variabilità</b>:</p><ul>
+<li><b>Varianza</b>: media dei quadrati degli scarti dalla media, σ² = Σ(xᵢ − x̄)²/n.</li>
+<li><b>Deviazione standard</b> (scarto quadratico medio): σ = √σ². Ha la stessa unità dei dati.</li>
+<li><b>Coefficiente di variazione</b>: σ / x̄, per confrontare dati con unità diverse.</li>
+<li>Quartili, percentili e diagramma a scatola (box plot).</li>
+</ul><p>Nei dati campionari la varianza si stima dividendo per n − 1 invece che per n.</p>`);
+			const TAB_TR = det('Le coniche', `<p>Si ottengono tagliando un cono con un piano (Apollonio di Perga le studiò nel III secolo a.C.). Ognuna è il luogo dei punti con una proprietà di distanza:</p><div class="tw"><table><tr><th>Conica</th><th>Definizione</th><th>Equazione tipica</th></tr>
+<tr><td><b>Circonferenza</b></td><td>punti a distanza r dal centro</td><td>(x − x₀)² + (y − y₀)² = r², oppure x² + y² + ax + by + c = 0 con centro (−a/2; −b/2)</td></tr>
+<tr><td><b>Parabola</b></td><td>punti equidistanti da un punto (fuoco) e da una retta (direttrice)</td><td>y = ax² + bx + c; vertice V(−b/(2a); −Δ/(4a)), fuoco (−b/(2a); (1 − Δ)/(4a))</td></tr>
+<tr><td><b>Ellisse</b></td><td>somma costante delle distanze da due fuochi</td><td>x²/a² + y²/b² = 1; con a &gt; b, c² = a² − b², eccentricità e = c/a &lt; 1</td></tr>
+<tr><td><b>Iperbole</b></td><td>differenza costante (in valore assoluto) delle distanze da due fuochi</td><td>x²/a² − y²/b² = 1; c² = a² + b², asintoti y = ±(b/a)x, e &gt; 1; equilatera xy = k</td></tr>
+</table></div><p>Le orbite dei pianeti sono ellissi con il Sole in un fuoco (Keplero, 1609); le antenne paraboliche concentrano i segnali nel fuoco.</p>`) + det('Esponenziali e logaritmi', `<p>La funzione esponenziale <span class="f">y = aˣ</span> (a &gt; 0, a ≠ 1) è crescente se a &gt; 1 e decrescente se 0 &lt; a &lt; 1; è sempre positiva e passa per (0; 1). Descrive crescite e decadimenti: popolazioni, interessi composti, radioattività.</p><p>Il <b>logaritmo</b> è l'operazione inversa: <span class="f">log_a b = c ⇔ aᶜ = b</span> (con a &gt; 0, a ≠ 1, b &gt; 0). log₂ 8 = 3 perché 2³ = 8.</p><div class="tw"><table>
+<tr><td>log_a(x · y) = log_a x + log_a y</td></tr>
+<tr><td>log_a(x / y) = log_a x − log_a y</td></tr>
+<tr><td>log_a(xⁿ) = n · log_a x</td></tr>
+<tr><td>log_a x = log_b x / log_b a (cambiamento di base)</td></tr>
+<tr><td>log_a 1 = 0, log_a a = 1, a^(log_a x) = x</td></tr>
+</table></div><p>Si usano soprattutto il logaritmo decimale (log, base 10) e il <b>logaritmo naturale</b> (ln, base <b>e</b> ≈ 2,71828, il numero di Nepero). Le equazioni esponenziali si risolvono riducendo alla stessa base o applicando il logaritmo a entrambi i membri: 3ˣ = 20 ⇒ x = ln 20 / ln 3 ≈ 2,73.</p>`) + det('Goniometria', `<p>Gli angoli si misurano in gradi o in <b>radianti</b>: un angolo di 1 radiante sottende un arco lungo quanto il raggio; 180° = π rad, quindi α(rad) = α(°) · π/180.</p><p>Sulla <b>circonferenza goniometrica</b> (raggio 1) un angolo α individua un punto P: la sua ascissa è <b>cos α</b>, l'ordinata <b>sin α</b>; <b>tan α</b> = sin α / cos α.</p><div class="tw"><table><tr><th>α</th><th>0</th><th>30° (π/6)</th><th>45° (π/4)</th><th>60° (π/3)</th><th>90° (π/2)</th></tr>
+<tr><td>sin</td><td>0</td><td>1/2</td><td>√2/2</td><td>√3/2</td><td>1</td></tr>
+<tr><td>cos</td><td>1</td><td>√3/2</td><td>√2/2</td><td>1/2</td><td>0</td></tr>
+<tr><td>tan</td><td>0</td><td>√3/3</td><td>1</td><td>√3</td><td>non esiste</td></tr>
+</table></div><ul>
+<li><b>Relazione fondamentale</b>: sin²α + cos²α = 1.</li>
+<li>Formule di <b>addizione</b>: sin(α ± β) = sin α cos β ± cos α sin β; cos(α ± β) = cos α cos β ∓ sin α sin β.</li>
+<li><b>Duplicazione</b>: sin 2α = 2 sin α cos α; cos 2α = cos²α − sin²α = 1 − 2 sin²α.</li>
+<li><b>Bisezione</b>: sin²(α/2) = (1 − cos α)/2; cos²(α/2) = (1 + cos α)/2.</li>
+<li>Seno e coseno sono periodici di periodo 2π; la tangente di periodo π.</li>
+<li>Equazioni elementari: sin x = k ha soluzioni x = arcsin k + 2kπ e x = π − arcsin k + 2kπ (se |k| ≤ 1).</li>
+</ul>`) + det('Trigonometria', `<p>Collega lati e angoli dei triangoli.</p><ul>
+<li><b>Triangolo rettangolo</b>: un cateto è uguale all'ipotenusa per il seno dell'angolo opposto (o per il coseno dell'angolo adiacente); un cateto è uguale all'altro cateto per la tangente dell'angolo opposto al primo.</li>
+<li><b>Teorema dei seni</b>: a / sin α = b / sin β = c / sin γ = 2R (R raggio della circonferenza circoscritta).</li>
+<li><b>Teorema del coseno</b> (di Carnot): a² = b² + c² − 2bc cos α. Generalizza Pitagora.</li>
+<li>Area di un triangolo: ½ · a · b · sin γ.</li>
+</ul>` + ex('Per misurare la larghezza di un fiume: da un punto si vede l\'altra riva con un angolo di 35° rispetto a una base di 50 m lungo la riva; larghezza = 50 · tan 35° ≈ 35 m.')) + det('Successioni e progressioni', `<p>Una <b>successione</b> è una funzione da ℕ in ℝ: a₁, a₂, a₃…</p><ul>
+<li><b>Progressione aritmetica</b>: ogni termine si ottiene dal precedente aggiungendo la ragione d. aₙ = a₁ + (n − 1)d; somma dei primi n termini Sₙ = n(a₁ + aₙ)/2. (Il giovane Gauss sommò così i numeri da 1 a 100: 100 · 101 / 2 = 5050.)</li>
+<li><b>Progressione geometrica</b>: si moltiplica ogni volta per la ragione q. aₙ = a₁ · qⁿ⁻¹; Sₙ = a₁(1 − qⁿ)/(1 − q). Se |q| &lt; 1 la somma infinita vale a₁/(1 − q).</li>
+<li><b>Principio di induzione</b>: se una proprietà vale per n = 1 e, quando vale per n, vale anche per n + 1, allora vale per ogni n.</li>
+<li>Successione di Fibonacci: 1, 1, 2, 3, 5, 8, 13…, ciascun termine somma dei due precedenti; il rapporto tra termini consecutivi tende al numero aureo φ = (1 + √5)/2 ≈ 1,618.</li>
+</ul>`) + det('Limiti e continuità', `<p>Il <b>limite</b> descrive il comportamento di una funzione vicino a un punto o all'infinito: lim(x→c) f(x) = L significa che f(x) si avvicina quanto si vuole a L pur di prendere x abbastanza vicino a c. In formula (Weierstrass): per ogni ε &gt; 0 esiste δ &gt; 0 tale che 0 &lt; |x − c| &lt; δ implica |f(x) − L| &lt; ε.</p><ul>
+<li><b>Forme indeterminate</b>: ∞ − ∞, 0 · ∞, 0/0, ∞/∞, 1^∞, 0⁰, ∞⁰. Si risolvono con raccoglimenti, scomposizioni, razionalizzazioni, limiti notevoli o il teorema di De L'Hôpital.</li>
+<li><b>Limiti notevoli</b>: lim(x→0) sin x / x = 1; lim(x→0) (1 − cos x)/x² = 1/2; lim(x→∞) (1 + 1/x)ˣ = e; lim(x→0) (eˣ − 1)/x = 1; lim(x→0) ln(1 + x)/x = 1.</li>
+<li>Per x → +∞, in ordine di velocità crescente: logaritmi, potenze, esponenziali.</li>
+<li>Una funzione è <b>continua</b> in c se lim(x→c) f(x) = f(c). Punti di discontinuità di prima specie (salto), seconda specie (limite infinito o inesistente), terza specie (eliminabile).</li>
+<li>Teoremi sulle funzioni continue in un intervallo chiuso: <b>Weierstrass</b> (hanno massimo e minimo), <b>degli zeri</b> (se agli estremi hanno segno opposto si annullano almeno una volta), <b>dei valori intermedi</b>.</li>
+<li><b>Asintoti</b>: verticali (x = c, limite infinito), orizzontali (y = L per x → ±∞), obliqui (y = mx + q, con m = lim f(x)/x e q = lim (f(x) − mx)).</li>
+</ul>`) + det('Derivate', `<p>La <b>derivata</b> di f in x₀ è il limite del rapporto incrementale:</p><div class="eq">f′(x₀) = lim(h→0) [f(x₀ + h) − f(x₀)] / h</div><p>Geometricamente è il coefficiente angolare della <b>retta tangente</b> al grafico: y − f(x₀) = f′(x₀)(x − x₀). In fisica è una velocità istantanea: la derivata della posizione rispetto al tempo è la velocità, quella della velocità è l'accelerazione.</p><div class="tw"><table><tr><th>f(x)</th><th>f′(x)</th></tr>
+<tr><td>k (costante)</td><td>0</td></tr><tr><td>xⁿ</td><td>n xⁿ⁻¹</td></tr><tr><td>√x</td><td>1/(2√x)</td></tr><tr><td>eˣ</td><td>eˣ</td></tr><tr><td>aˣ</td><td>aˣ ln a</td></tr><tr><td>ln x</td><td>1/x</td></tr><tr><td>sin x</td><td>cos x</td></tr><tr><td>cos x</td><td>−sin x</td></tr><tr><td>tan x</td><td>1/cos²x = 1 + tan²x</td></tr><tr><td>arctan x</td><td>1/(1 + x²)</td></tr>
+</table></div><ul>
+<li>(f + g)′ = f′ + g′; (k f)′ = k f′.</li>
+<li><b>Prodotto</b>: (f g)′ = f′g + f g′. <b>Quoziente</b>: (f/g)′ = (f′g − f g′)/g².</li>
+<li><b>Funzione composta</b> (regola della catena): [f(g(x))]′ = f′(g(x)) · g′(x). Esempio: (sin x²)′ = 2x cos x².</li>
+<li>Una funzione derivabile è continua; non vale il contrario (|x| in 0 ha un punto angoloso).</li>
+</ul><p><b>Teoremi</b>: di Rolle, di Lagrange (del valor medio: esiste c con f′(c) = (f(b) − f(a))/(b − a)), di De L'Hôpital (per le forme 0/0 e ∞/∞ il limite di f/g è uguale a quello di f′/g′, se esiste).</p>`) + det('Studio di funzione', `<p>Per disegnare il grafico di una funzione si studiano, nell'ordine:</p><ol>
+<li><b>Dominio</b> (denominatori non nulli, radicandi di indice pari non negativi, argomenti dei logaritmi positivi).</li>
+<li>Eventuali <b>simmetrie</b> (pari, dispari) e periodicità.</li>
+<li><b>Intersezioni</b> con gli assi e <b>segno</b>.</li>
+<li><b>Limiti</b> agli estremi del dominio e <b>asintoti</b>.</li>
+<li><b>Derivata prima</b>: dove f′ &gt; 0 la funzione cresce, dove f′ &lt; 0 decresce; dove f′ cambia segno ci sono <b>massimi e minimi</b> relativi.</li>
+<li><b>Derivata seconda</b>: f″ &gt; 0 concavità verso l'alto, f″ &lt; 0 verso il basso; dove cambia segno ci sono <b>flessi</b>.</li>
+<li>Grafico.</li>
+</ol><p>I problemi di <b>ottimizzazione</b> (massimizzare un'area, minimizzare un costo) si risolvono trovando i massimi e i minimi di una funzione.</p>`) + det('Integrali', `<p>L'<b>integrale indefinito</b> ∫f(x)dx è l'insieme delle <b>primitive</b> di f, cioè delle funzioni F con F′ = f; due primitive differiscono per una costante: ∫2x dx = x² + C.</p><div class="tw"><table><tr><th>∫ f(x) dx</th><th>risultato</th></tr>
+<tr><td>∫ xⁿ dx (n ≠ −1)</td><td>xⁿ⁺¹/(n + 1) + C</td></tr><tr><td>∫ 1/x dx</td><td>ln|x| + C</td></tr><tr><td>∫ eˣ dx</td><td>eˣ + C</td></tr><tr><td>∫ sin x dx</td><td>−cos x + C</td></tr><tr><td>∫ cos x dx</td><td>sin x + C</td></tr><tr><td>∫ 1/(1 + x²) dx</td><td>arctan x + C</td></tr>
+</table></div><ul>
+<li>Metodi: integrazione per <b>sostituzione</b>, <b>per parti</b> (∫f g′ = f g − ∫f′ g), delle funzioni razionali (scomposizione in fratti semplici).</li>
+<li>L'<b>integrale definito</b> ∫ₐᵇ f(x)dx misura l'area con segno tra il grafico e l'asse x, come limite di somme di rettangoli (somme di Riemann).</li>
+<li><b>Teorema fondamentale del calcolo integrale</b> (Newton e Leibniz): ∫ₐᵇ f(x)dx = F(b) − F(a). Derivazione e integrazione sono operazioni inverse.</li>
+<li>Applicazioni: aree tra curve, volumi dei solidi di rotazione (V = π∫f(x)²dx), lavoro, spazio percorso, valor medio di una funzione.</li>
+<li>Integrali impropri: su intervalli illimitati o di funzioni illimitate, definiti come limiti.</li>
+</ul>` + ex('∫₀² x² dx = [x³/3]₀² = 8/3.')) + det('Equazioni differenziali', `<p>Sono equazioni la cui incognita è una funzione e in cui compaiono le sue derivate.</p><ul>
+<li>y′ = ky ha soluzione y = C eᵏˣ: crescita o decadimento esponenziale (popolazioni, radioattività, interessi continui).</li>
+<li>Equazioni a <b>variabili separabili</b>: y′ = f(x) g(y) ⇒ ∫dy/g(y) = ∫f(x)dx.</li>
+<li>Lineari del primo ordine: y′ + a(x) y = b(x).</li>
+<li>Lineari del secondo ordine a coefficienti costanti: y″ + ay′ + by = 0 si risolve con l'equazione caratteristica λ² + aλ + b = 0. y″ = −ω²y descrive le oscillazioni di una molla: y = A cos(ωt + φ).</li>
+<li>Il <b>problema di Cauchy</b> fissa le condizioni iniziali e, sotto ipotesi ragionevoli, ha una sola soluzione.</li>
+</ul>`) + det('Calcolo combinatorio', `<div class="tw"><table><tr><th>Raggruppamenti</th><th>Conta l'ordine?</th><th>Formula</th></tr>
+<tr><td>Permutazioni di n oggetti</td><td>sì</td><td>Pₙ = n!</td></tr>
+<tr><td>Permutazioni con ripetizione</td><td>sì</td><td>n! / (k₁! k₂! …)</td></tr>
+<tr><td>Disposizioni semplici di n oggetti a k a k</td><td>sì</td><td>D(n, k) = n! / (n − k)!</td></tr>
+<tr><td>Disposizioni con ripetizione</td><td>sì</td><td>nᵏ</td></tr>
+<tr><td>Combinazioni semplici</td><td>no</td><td>C(n, k) = n! / (k!(n − k)!) = coefficiente binomiale</td></tr>
+<tr><td>Combinazioni con ripetizione</td><td>no</td><td>C(n + k − 1, k)</td></tr>
+</table></div><p>Per convenzione 0! = 1. Binomio di Newton: (a + b)ⁿ = Σ C(n, k) aⁿ⁻ᵏ bᵏ.</p>` + ex('Quante cinquine si possono estrarre da 90 numeri? C(90, 5) = 43 949 268. Quanti podi diversi con 8 atleti? D(8, 3) = 336.')) + det('Probabilità', `<ul>
+<li><b>Definizioni</b>: classica (casi favorevoli / possibili), frequentista (frequenza su molte prove), soggettiva (grado di fiducia coerente), assiomatica (Kolmogorov, 1933).</li>
+<li><b>Somma</b>: P(A ∪ B) = P(A) + P(B) − P(A ∩ B); se gli eventi sono incompatibili P(A ∪ B) = P(A) + P(B).</li>
+<li><b>Probabilità condizionata</b>: P(A | B) = P(A ∩ B) / P(B). Eventi <b>indipendenti</b>: P(A ∩ B) = P(A) · P(B).</li>
+<li><b>Probabilità totale</b> e <b>teorema di Bayes</b>: P(A | B) = P(B | A) · P(A) / P(B).</li>
+<li><b>Variabili aleatorie</b>: valore atteso E(X) = Σ xᵢ pᵢ, varianza Var(X) = E(X²) − E(X)².</li>
+<li>Distribuzione <b>binomiale</b> (k successi in n prove indipendenti con probabilità p): P(X = k) = C(n, k) pᵏ (1 − p)ⁿ⁻ᵏ, media np, varianza np(1 − p).</li>
+<li>Distribuzione di <b>Poisson</b> per eventi rari: P(X = k) = λᵏ e^(−λ) / k!.</li>
+<li>Distribuzione <b>normale</b> (gaussiana): la curva a campana; circa il 68 % dei valori cade entro una deviazione standard dalla media, il 95 % entro due, il 99,7 % entro tre.</li>
+</ul>`) + det('Geometria nello spazio', `<ul>
+<li>Posizioni reciproche di rette e piani: rette incidenti, parallele, <b>sghembe</b> (non complanari). Una retta è perpendicolare a un piano se è perpendicolare a due rette del piano passanti per il suo piede.</li>
+<li><b>Teorema delle tre perpendicolari</b>.</li>
+<li><b>Principio di Cavalieri</b>: solidi con sezioni di area uguale alla stessa altezza hanno volume uguale. Archimede dimostrò che la sfera ha i 2/3 del volume del cilindro circoscritto.</li>
+<li>Geometria analitica nello spazio: punto (x; y; z), piano ax + by + cz + d = 0, distanza tra due punti √(Δx² + Δy² + Δz²), sfera (x − x₀)² + (y − y₀)² + (z − z₀)² = r².</li>
+</ul>`) + det('Numeri complessi', `<p>Si introduce l'<b>unità immaginaria</b> i, con i² = −1. Un numero complesso è z = a + bi (a parte reale, b parte immaginaria); il <b>coniugato</b> è a − bi, il <b>modulo</b> |z| = √(a² + b²).</p><ul>
+<li>Forma trigonometrica: z = ρ(cos θ + i sin θ); forma esponenziale z = ρe^(iθ) (formula di Eulero).</li>
+<li>Prodotto: si moltiplicano i moduli e si sommano gli argomenti. <b>Formula di De Moivre</b>: zⁿ = ρⁿ(cos nθ + i sin nθ).</li>
+<li>Ogni numero complesso non nullo ha n radici n-esime, ai vertici di un poligono regolare.</li>
+<li><b>Teorema fondamentale dell'algebra</b>: ogni polinomio di grado n ha esattamente n radici complesse, contate con la loro molteplicità.</li>
+<li>L'identità di Eulero: e^(iπ) + 1 = 0.</li>
+</ul>`) + det('Metodi numerici', `<p>Quando un'equazione non si sa risolvere esattamente si cerca un'approssimazione:</p><ul>
+<li><b>Bisezione</b>: se f cambia segno in [a; b] si dimezza ripetutamente l'intervallo tenendo la metà in cui c'è il cambio di segno.</li>
+<li><b>Metodo di Newton</b> (delle tangenti): xₙ₊₁ = xₙ − f(xₙ)/f′(xₙ). Converge molto rapidamente vicino alla soluzione.</li>
+<li>Integrazione numerica: metodo dei rettangoli, dei trapezi, di Cavalieri-Simpson.</li>
+</ul>`);
+
+			function parse(src){
+				let s = src.toLowerCase().replace(/\s+/g, '').replace(/,/g, '.').replace(/·|×/g, '*').replace(/÷|:/g, '/').replace(/−/g, '-').replace(/π/g, 'pi').replace(/√/g, 'sqrt');
+				if(!/^[0-9a-z.+\-*/^()]*$/.test(s)){
+					throw new Error('carattere non valido');
+				}
+				const FN = ['asin', 'acos', 'atan', 'sinh', 'cosh', 'tanh', 'sin', 'cos', 'tan', 'sqrt', 'cbrt', 'abs', 'exp', 'ln', 'log', 'floor', 'sign'];
+				const tok = [];
+				let i = 0;
+				while(i < s.length){
+					const r = s.slice(i);
+					let m;
+					if((m = r.match(/^\d*\.?\d+(e[+-]?\d+)?/))){
+						tok.push(['n', m[0]]);
+					}else if((m = r.match(new RegExp('^(' + FN.join('|') + ')')))){
+						tok.push(['f', m[0]]);
+					}else if((m = r.match(/^(pi|e|x)/))){
+						tok.push(['v', m[0]]);
+					}else if((m = r.match(/^[+\-*/^()]/))){
+						tok.push(['o', m[0]]);
+					}else{
+						throw new Error('simbolo sconosciuto: ' + r[0]);
+					}
+					i += m[0].length;
+				}
+				const out = [];
+				tok.forEach((t, k) => {
+					const p = tok[k - 1];
+					if(p && (p[0] === 'n' || p[0] === 'v' || p[1] === ')') && (t[0] !== 'o' || t[1] === '(')){
+						out.push('*');
+					}
+					if(t[1] === '-' && (!p || (p[0] === 'o' && p[1] !== ')' && p[1] !== '^'))){
+						out.push('(-1)*');
+						return;
+					}
+					if(t[1] === '+' && (!p || (p[0] === 'o' && p[1] !== ')'))){
+						return;
+					}
+					out.push(t[0] === 'n' ? t[1] : t[0] === 'v' ? (t[1] === 'pi' ? 'Math.PI' : t[1] === 'e' ? 'Math.E' : 'x') : t[0] === 'f' ? (t[1] === 'ln' ? 'Math.log' : t[1] === 'log' ? 'Math.log10' : 'Math.' + t[1]) : t[1] === '^' ? '**' : t[1]);
+				});
+				const js = out.join('');
+				const f = new Function('x', '"use strict"; return (' + js + ');');
+				f(1);
+				return f;
+			}
+
+			function plotFn(f, a, b, extra){
+				const N = 400, segs = [];
+				let cur = [], lo = Infinity, hi = -Infinity;
+				const ys = [];
+				for(let i = 0; i <= N; i++){
+					const x = a + (b - a)*i/N, y = f(x);
+					ys.push(y);
+					if(isFinite(y)){
+						lo = Math.min(lo, y);
+						hi = Math.max(hi, y);
+					}
+				}
+				const fin = ys.filter(isFinite).sort((p, q) => p - q);
+				if(fin.length){
+					lo = fin[Math.floor(fin.length*0.02)];
+					hi = fin[Math.ceil(fin.length*0.98) - 1];
+				}
+				if(hi - lo < 1e-9){
+					hi = lo + 1;
+					lo -= 1;
+				}
+				const pad = (hi - lo)*0.1;
+				lo -= pad;
+				hi += pad;
+				ys.forEach((y, i) => {
+					const x = a + (b - a)*i/N;
+					if(isFinite(y) && y >= lo - (hi - lo) && y <= hi + (hi - lo) && !(cur.length && Math.abs(y - cur[cur.length - 1][1]) > (hi - lo)*0.8)){
+						cur.push([x, Math.max(lo, Math.min(hi, y))]);
+					}else{
+						if(cur.length > 1){
+							segs.push(cur);
+						}
+						cur = isFinite(y) && y >= lo && y <= hi ? [[x, y]] : [];
+					}
+				});
+				if(cur.length > 1){
+					segs.push(cur);
+				}
+				const ser = segs.map(p => ({pts: p, c: '#2563eb'}));
+				if(lo < 0 && hi > 0){
+					ser.unshift({pts: [[a, 0], [b, 0]], c: '#94a3b8'});
+				}
+				if(a < 0 && b > 0){
+					ser.unshift({pts: [[0, lo], [0, hi]], c: '#94a3b8'});
+				}
+				return svgPlot(ser.concat(extra || []), {x0: a, x1: b, y0: lo, y1: hi, h: 300, label: 'grafico della funzione'});
+			}
+
+			function grafico(){
+				const el = id => document.getElementById(id), out = el('gfout');
+				try{
+					const f = parse(el('gff').value), a = parseFloat(el('gfa').value.replace(',', '.')), b = parseFloat(el('gfb').value.replace(',', '.'));
+					if(!(b > a)){
+						throw new Error('l\'estremo destro deve essere maggiore del sinistro');
+					}
+					const d = x => (f(x + 1e-5) - f(x - 1e-5))/2e-5;
+					let I = 0;
+					const n = 1000, h = (b - a)/n;
+					for(let i = 0; i <= n; i++){
+						const w = i === 0 || i === n ? 1 : i%2 ? 4 : 2;
+						I += w*f(a + i*h);
+					}
+					I *= h/3;
+					const zeri = [];
+					for(let i = 0; i < 2000; i++){
+						const x1 = a + (b - a)*i/2000, x2 = a + (b - a)*(i + 1)/2000, y1 = f(x1), y2 = f(x2);
+						if(isFinite(y1) && isFinite(y2) && (y1 === 0 || y1*y2 < 0) && Math.abs(y1 - y2) < 1e3){
+							let l = x1, r = x2;
+							for(let k = 0; k < 60; k++){
+								const m = (l + r)/2;
+								if(f(l)*f(m) <= 0){
+									r = m;
+								}else{
+									l = m;
+								}
+							}
+							const z = (l + r)/2;
+							if(!zeri.length || Math.abs(z - zeri[zeri.length - 1]) > (b - a)/1000){
+								zeri.push(z);
+							}
+						}
+					}
+					const x0 = parseFloat(el('gfx').value.replace(',', '.')), y0 = f(x0), m = d(x0);
+					const tan = isFinite(y0) && isFinite(m) ? [{pts: [[a, y0 + m*(a - x0)], [b, y0 + m*(b - x0)]], c: '#dc2626'}, {pts: [[x0, y0]], c: '#dc2626', dots: true, r: 4}] : [];
+					out.innerHTML = plotFn(f, a, b, tan) + '<p>f(' + fmt(x0, 4) + ') = <b>' + fmt(y0, 5) + '</b> · derivata f′(' + fmt(x0, 4) + ') ≈ <b>' + fmt(m, 5) + '</b> (in rosso la retta tangente)</p><p>Zeri in [' + fmt(a, 3) + '; ' + fmt(b, 3) + ']: <b>' + (zeri.length ? zeri.slice(0, 12).map(z => fmt(Math.abs(z) < 1e-9 ? 0 : z, 6)).join('; ') + (zeri.length > 12 ? '…' : '') : 'nessuno trovato') + '</b></p><p>Integrale definito ∫ f(x) dx da ' + fmt(a, 3) + ' a ' + fmt(b, 3) + ' ≈ <b>' + fmt(I, 6) + '</b>' + (isFinite(I) ? '' : ' (la funzione non è integrabile su tutto l\'intervallo)') + '</p>';
+				}catch(e){
+					out.innerHTML = '<p>⚠️ Espressione non valida: ' + (e instanceof SyntaxError ? 'controlla parentesi e operatori' : e.message) + '.</p>';
+				}
+			}
+
+			function stats(){
+				const el = document.getElementById('stout');
+				const v = document.getElementById('stin').value.split(/[;\s]+/).map(x => parseFloat(x.replace(',', '.'))).filter(isFinite);
+				if(!v.length){
+					el.innerHTML = 'Inserisci almeno un numero.';
+					return;
+				}
+				const n = v.length, s = v.slice().sort((a, b) => a - b), m = v.reduce((a, b) => a + b, 0)/n;
+				const med = n%2 ? s[(n - 1)/2] : (s[n/2 - 1] + s[n/2])/2;
+				const fq = {};
+				v.forEach(x => {
+					fq[x] = (fq[x] || 0) + 1;
+				});
+				const mx = Math.max(...Object.values(fq)), mo = Object.keys(fq).filter(k => fq[k] === mx).map(Number);
+				const va = v.reduce((a, x) => a + (x - m)*(x - m), 0)/n, q = p => {
+					const i = (n - 1)*p, lo = Math.floor(i);
+					return s[lo] + (s[Math.min(lo + 1, n - 1)] - s[lo])*(i - lo);
+				};
+				el.innerHTML = '<div class="kv"><b>Numero di dati</b><span>' + n + '</span><b>Somma</b><span>' + fmt(m*n, 6) + '</span><b>Media</b><span>' + fmt(m, 6) + '</span><b>Mediana</b><span>' + fmt(med, 6) + '</span><b>Moda</b><span>' + (mx === 1 ? 'nessuna (tutti i valori compaiono una volta)' : mo.map(x => fmt(x, 6)).join('; ') + ' (' + mx + ' volte)') + '</span><b>Minimo e massimo</b><span>' + fmt(s[0], 6) + ' e ' + fmt(s[n - 1], 6) + '</span><b>Campo di variazione</b><span>' + fmt(s[n - 1] - s[0], 6) + '</span><b>Quartili</b><span>Q1 = ' + fmt(q(0.25), 5) + ', Q3 = ' + fmt(q(0.75), 5) + '</span><b>Varianza</b><span>' + fmt(va, 6) + ' (campionaria: ' + (n > 1 ? fmt(va*n/(n - 1), 6) : '—') + ')</span><b>Deviazione standard</b><span>' + fmt(Math.sqrt(va), 6) + ' (campionaria: ' + (n > 1 ? fmt(Math.sqrt(va*n/(n - 1)), 6) : '—') + ')</span></div>';
+			}
+
+			const C = (n, k) => {
+				if(k < 0 || k > n){
+					return 0;
+				}
+				let r = 1;
+				for(let i = 1; i <= Math.min(k, n - k); i++){
+					r = r*(n - i + 1)/i;
+				}
+				return Math.round(r);
+			};
+			const FACT = n => {
+				let r = 1;
+				for(let i = 2; i <= n; i++){
+					r *= i;
+				}
+				return r;
+			};
+			const BIG = x => x < 1e15 ? Math.round(x).toLocaleString('it-IT').replace(/\./g, '\u00a0') : fmt(x, 6);
+			const TAB_TOOLS = card('<h3>📈 Grafico di una funzione</h3><p>Scrivi una funzione di x. Puoi usare + − * / ^, le parentesi, pi, e e le funzioni sin, cos, tan, asin, acos, atan, sqrt, cbrt, abs, exp, ln (naturale), log (decimale). La moltiplicazione può essere sottintesa: 2x, 3sin(x), (x+1)(x−1). Gli angoli sono in radianti.</p><div class="grid"><label>f(x) =<input id="gff" type="text" value="x^3 - 3x" autocomplete="off" spellcheck="false"></label><label>da x =<input id="gfa" type="number" step="any" value="-3"></label><label>a x =<input id="gfb" type="number" step="any" value="3"></label><label>tangente in x =<input id="gfx" type="number" step="any" value="1.5"></label></div><div class="filters" id="gfes">' + [['x^2 - 4', 'parabola'], ['1/x', 'iperbole'], ['sin(x)', 'seno'], ['e^x', 'esponenziale'], ['ln(x)', 'logaritmo'], ['abs(x)', 'valore assoluto'], ['sqrt(9 - x^2)', 'semicirconferenza'], ['x^4 - 5x^2 + 4', 'quartica'], ['sin(x)/x', 'sin x / x'], ['tan(x)', 'tangente']].map(([f, t]) => '<button class="btn" type="button" data-f="' + f + '">' + t + '</button>').join('') + '</div><div class="res" id="gfout"></div>') + card('<h3>📊 Statistica di una serie di dati</h3><p>Scrivi i numeri separati da spazi o punti e virgola (la virgola vale come separatore decimale).</p><textarea id="stin" class="search" rows="3">7 8 6 9 7 10 5 7 8 6</textarea><div class="res" id="stout"></div>') + calc({
+				title: 'Scomposizione in fattori primi, MCD e mcm',
+				inputs: [['a', 'Primo numero', 360, ''], ['b', 'Secondo numero', 84, '']],
+				fn: v => {
+					const a = Math.round(Math.abs(v.a)), b = Math.round(Math.abs(v.b));
+					if(!a || !b || a > 1e12 || b > 1e12){
+						return 'Inserisci due interi positivi fino a mille miliardi.';
+					}
+					const g = MCD(a, b), pr = n => Object.keys(fattori(n)).length === 1 && Object.values(fattori(n))[0] === 1 && n > 1;
+					return a + ' = <b>' + FTXT(fattori(a)) + '</b>' + (pr(a) ? ' (primo)' : '') + '<br>' + b + ' = <b>' + FTXT(fattori(b)) + '</b>' + (pr(b) ? ' (primo)' : '') + '<br>MCD = <b>' + g + '</b> · mcm = <b>' + BIG(a/g*b) + '</b>' + (g === 1 ? ' · sono primi tra loro' : '');
+				}
+			}) + calc({
+				title: 'Operazioni con le frazioni',
+				inputs: [['a', 'Numeratore 1', 3, ''], ['b', 'Denominatore 1', 4, ''], ['op', 'Operazione', '+', '', [['+', '+'], ['-', '−'], ['*', '·'], ['/', ':']]], ['c', 'Numeratore 2', 5, ''], ['d', 'Denominatore 2', 6, '']],
+				fn: v => {
+					const [a, b, c, d] = [v.a, v.b, v.c, v.d].map(Math.round);
+					if(!b || !d){
+						return 'Un denominatore non può essere zero.';
+					}
+					let n, m;
+					if(v.op === '+' || v.op === '-'){
+						const l = Math.abs(b/MCD(b, d)*d);
+						n = a*l/b + (v.op === '+' ? 1 : -1)*c*l/d;
+						m = l;
+					}else if(v.op === '*'){
+						n = a*c;
+						m = b*d;
+					}else{
+						if(!c){
+							return 'Non si può dividere per zero.';
+						}
+						n = a*d;
+						m = b*c;
+					}
+					return fr(a, b) + ' ' + {'+': '+', '-': '−', '*': '·', '/': ':'}[v.op] + ' ' + fr(c, d) + ' = <b>' + fr(n, m) + '</b> = ' + fmt(n/m, 6);
+				}
+			}) + calc({
+				title: 'Percentuali',
+				inputs: [['p', 'Percentuale', 20, '%'], ['x', 'Valore', 80, '']],
+				fn: v => 'Il ' + fmt(v.p, 4) + ' % di ' + fmt(v.x, 6) + ' è <b>' + fmt(v.x*v.p/100, 6) + '</b>. Con uno sconto del ' + fmt(v.p, 4) + ' % diventa <b>' + fmt(v.x*(1 - v.p/100), 6) + '</b>; con un aumento <b>' + fmt(v.x*(1 + v.p/100), 6) + '</b>. ' + fmt(v.x, 6) + ' è il ' + fmt(v.p, 4) + ' % di <b>' + fmt(v.x*100/v.p, 6) + '</b>.'
+			}) + calc({
+				title: 'Proporzione a : b = c : x',
+				inputs: [['a', 'a', 3, ''], ['b', 'b', 4, ''], ['c', 'c', 9, '']],
+				fn: v => v.a ? 'x = b · c : a = <b>' + fmt(v.b*v.c/v.a, 6) + '</b>' : 'a deve essere diverso da zero.'
+			}) + calc({
+				title: 'Equazione di secondo grado ax² + bx + c = 0',
+				inputs: [['a', 'a', 1, ''], ['b', 'b', -5, ''], ['c', 'c', 6, '']],
+				fn: v => {
+					const {a, b, c} = v;
+					if(!a){
+						return b ? 'È di primo grado: x = <b>' + fmt(-c/b, 6) + '</b>' : c ? 'Impossibile.' : 'Indeterminata: ogni x è soluzione.';
+					}
+					const D = b*b - 4*a*c, vx = -b/(2*a), vy = -D/(4*a);
+					const pts = [], r = Math.max(3, D > 0 ? Math.sqrt(D)/Math.abs(a) : 3);
+					for(let i = 0; i <= 100; i++){
+						const x = vx - r + 2*r*i/100;
+						pts.push([x, a*x*x + b*x + c]);
+					}
+					let t = 'Δ = b² − 4ac = <b>' + fmt(D, 6) + '</b>. ';
+					if(D > 0){
+						t += 'Due soluzioni reali: x₁ = <b>' + fmt((-b - Math.sqrt(D))/(2*a), 6) + '</b>, x₂ = <b>' + fmt((-b + Math.sqrt(D))/(2*a), 6) + '</b>.';
+					}else if(D === 0){
+						t += 'Due soluzioni coincidenti: x = <b>' + fmt(vx, 6) + '</b>.';
+					}else{
+						t += 'Nessuna soluzione reale; soluzioni complesse x = ' + fmt(vx, 6) + ' ± ' + fmt(Math.sqrt(-D)/(2*Math.abs(a)), 6) + ' i.';
+					}
+					return t + ' Vertice della parabola: (' + fmt(vx, 5) + '; ' + fmt(vy, 5) + ').' + svgPlot([{pts: [[vx - r, 0], [vx + r, 0]], c: '#94a3b8'}, {pts: pts, c: '#2563eb'}], {h: 200, label: 'parabola'});
+				}
+			}) + calc({
+				title: 'Sistema lineare di due equazioni',
+				text: 'a·x + b·y = c e d·x + e·y = f',
+				inputs: [['a', 'a', 1, ''], ['b', 'b', 1, ''], ['c', 'c', 10, ''], ['d', 'd', 1, ''], ['e', 'e', -1, ''], ['f', 'f', 4, '']],
+				fn: v => {
+					const D = v.a*v.e - v.b*v.d;
+					if(D === 0){
+						return 'Determinante nullo: il sistema è ' + (v.a*v.f - v.c*v.d === 0 && v.c*v.e - v.b*v.f === 0 ? '<b>indeterminato</b> (rette coincidenti).' : '<b>impossibile</b> (rette parallele).');
+					}
+					return 'D = ' + fmt(D, 6) + ' · x = <b>' + fmt((v.c*v.e - v.b*v.f)/D, 6) + '</b>, y = <b>' + fmt((v.a*v.f - v.c*v.d)/D, 6) + '</b>';
+				}
+			}) + calc({
+				title: 'Teorema di Pitagora',
+				text: 'Lascia a 0 il lato da calcolare.',
+				inputs: [['a', 'Cateto 1', 3, ''], ['b', 'Cateto 2', 4, ''], ['c', 'Ipotenusa', 0, '']],
+				fn: v => {
+					if(!v.c){
+						return 'Ipotenusa = √(' + fmt(v.a, 5) + '² + ' + fmt(v.b, 5) + '²) = <b>' + fmt(Math.hypot(v.a, v.b), 6) + '</b>';
+					}
+					const k = v.a || v.b;
+					return v.c > k ? 'Altro cateto = √(' + fmt(v.c, 5) + '² − ' + fmt(k, 5) + '²) = <b>' + fmt(Math.sqrt(v.c*v.c - k*k), 6) + '</b>' : 'L\'ipotenusa deve essere maggiore del cateto.';
+				}
+			}) + calc({
+				title: 'Figure piane',
+				inputs: [['f', 'Figura', 'ret', '', [['qua', 'Quadrato (a = lato)'], ['ret', 'Rettangolo (a, b)'], ['tri', 'Triangolo (tre lati a, b, c)'], ['rom', 'Rombo (diagonali a, b)'], ['tra', 'Trapezio (basi a, b, altezza c)'], ['cer', 'Cerchio (a = raggio)'], ['esa', 'Esagono regolare (a = lato)']]], ['a', 'a', 8, ''], ['b', 'b', 5, ''], ['c', 'c', 6, '']],
+				fn: v => {
+					const {a, b, c} = v;
+					const r = {qua: [4*a, a*a], ret: [2*(a + b), a*b], rom: [4*Math.hypot(a/2, b/2), a*b/2], cer: [2*Math.PI*a, Math.PI*a*a], esa: [6*a, 3*Math.sqrt(3)/2*a*a]};
+					if(v.f === 'tri'){
+						const p = (a + b + c)/2, A2 = p*(p - a)*(p - b)*(p - c);
+						return A2 > 0 ? 'Perimetro <b>' + fmt(2*p, 6) + '</b> · area (formula di Erone) <b>' + fmt(Math.sqrt(A2), 6) + '</b>' : 'Con questi lati il triangolo non esiste (disuguaglianza triangolare).';
+					}
+					if(v.f === 'tra'){
+						return 'Area <b>' + fmt((a + b)*c/2, 6) + '</b>' + (a !== b ? ' · se è isoscele, lato obliquo ' + fmt(Math.hypot(Math.abs(a - b)/2, c), 5) + ' e perimetro <b>' + fmt(a + b + 2*Math.hypot(Math.abs(a - b)/2, c), 6) + '</b>' : '');
+					}
+					return (v.f === 'cer' ? 'Circonferenza' : 'Perimetro') + ' <b>' + fmt(r[v.f][0], 6) + '</b> · area <b>' + fmt(r[v.f][1], 6) + '</b>';
+				}
+			}) + calc({
+				title: 'Solidi',
+				inputs: [['f', 'Solido', 'cil', '', [['cub', 'Cubo (a = spigolo)'], ['par', 'Parallelepipedo (a, b, c)'], ['cil', 'Cilindro (a = raggio, b = altezza)'], ['con', 'Cono (a = raggio, b = altezza)'], ['sfe', 'Sfera (a = raggio)'], ['pir', 'Piramide a base quadrata (a = lato, b = altezza)']]], ['a', 'a', 3, ''], ['b', 'b', 10, ''], ['c', 'c', 4, '']],
+				fn: v => {
+					const {a, b, c} = v, P = Math.PI;
+					const r = {cub: [6*a*a, a*a*a], par: [2*(a*b + b*c + a*c), a*b*c], cil: [2*P*a*b + 2*P*a*a, P*a*a*b], con: [P*a*Math.hypot(a, b) + P*a*a, P*a*a*b/3], sfe: [4*P*a*a, 4/3*P*a*a*a], pir: [2*a*Math.hypot(a/2, b) + a*a, a*a*b/3]}[v.f];
+					return 'Superficie totale <b>' + fmt(r[0], 6) + '</b> · volume <b>' + fmt(r[1], 6) + '</b>';
+				}
+			}) + calc({
+				title: 'Retta per due punti',
+				inputs: [['x1', 'x₁', 1, ''], ['y1', 'y₁', 2, ''], ['x2', 'x₂', 4, ''], ['y2', 'y₂', 8, '']],
+				fn: v => {
+					const dx = v.x2 - v.x1, dy = v.y2 - v.y1, d = 'Distanza <b>' + fmt(Math.hypot(dx, dy), 6) + '</b> · punto medio (' + fmt((v.x1 + v.x2)/2, 5) + '; ' + fmt((v.y1 + v.y2)/2, 5) + ')';
+					if(!dx){
+						return dy ? 'Retta verticale <b>x = ' + fmt(v.x1, 5) + '</b>. ' + d : 'I due punti coincidono.';
+					}
+					const m = dy/dx, q = v.y1 - m*v.x1;
+					return 'm = <b>' + fmt(m, 6) + '</b>, q = <b>' + fmt(q, 6) + '</b>: y = ' + fmt(m, 5) + 'x ' + (q < 0 ? '− ' : '+ ') + fmt(Math.abs(q), 5) + '. Inclinazione ' + fmt(Math.atan(m)*180/Math.PI, 5) + '°. ' + d;
+				}
+			}) + calc({
+				title: 'Funzioni goniometriche',
+				inputs: [['a', 'Angolo', 30, ''], ['u', 'Unità', 'g', '', [['g', 'gradi'], ['r', 'radianti']]]],
+				fn: v => {
+					const r = v.u === 'g' ? v.a*Math.PI/180 : v.a, c = x => Math.abs(x) < 1e-12 ? 0 : x;
+					return (v.u === 'g' ? fmt(v.a, 6) + '° = ' + fmt(r, 6) + ' rad' : fmt(v.a, 6) + ' rad = ' + fmt(r*180/Math.PI, 6) + '°') + ' · sin = <b>' + fmt(c(Math.sin(r)), 6) + '</b> · cos = <b>' + fmt(c(Math.cos(r)), 6) + '</b> · tan = <b>' + (Math.abs(Math.cos(r)) < 1e-12 ? 'non esiste' : fmt(c(Math.tan(r)), 6)) + '</b>';
+				}
+			}) + calc({
+				title: 'Risolvere un triangolo (due lati e l\'angolo compreso)',
+				inputs: [['b', 'Lato b', 7, ''], ['c', 'Lato c', 5, ''], ['al', 'Angolo α tra b e c', 60, '°']],
+				fn: v => {
+					const al = v.al*Math.PI/180, a = Math.sqrt(v.b*v.b + v.c*v.c - 2*v.b*v.c*Math.cos(al));
+					if(!(a > 0) || v.al <= 0 || v.al >= 180){
+						return 'Dati non validi.';
+					}
+					const be = Math.acos(Math.max(-1, Math.min(1, (a*a + v.c*v.c - v.b*v.b)/(2*a*v.c))))*180/Math.PI;
+					return 'Terzo lato (teorema del coseno) a = <b>' + fmt(a, 6) + '</b> · β = <b>' + fmt(be, 5) + '°</b> · γ = <b>' + fmt(180 - v.al - be, 5) + '°</b> · area = ½·b·c·sin α = <b>' + fmt(v.b*v.c*Math.sin(al)/2, 6) + '</b>';
+				}
+			}) + calc({
+				title: 'Potenze, radici e logaritmi',
+				inputs: [['a', 'Base a', 2, ''], ['x', 'Numero x', 10, '']],
+				fn: v => 'aˣ = <b>' + fmt(Math.pow(v.a, v.x), 6) + '</b> · ˣ√a = <b>' + fmt(Math.pow(v.a, 1/v.x), 6) + '</b> · log_a x = <b>' + (v.a > 0 && v.a !== 1 && v.x > 0 ? fmt(Math.log(v.x)/Math.log(v.a), 6) : '—') + '</b> · ln x = ' + (v.x > 0 ? fmt(Math.log(v.x), 6) : '—') + ' · log x = ' + (v.x > 0 ? fmt(Math.log10(v.x), 6) : '—')
+			}) + calc({
+				title: 'Calcolo combinatorio',
+				inputs: [['n', 'n (oggetti)', 10, ''], ['k', 'k (scelti)', 3, '']],
+				fn: v => {
+					const n = Math.round(v.n), k = Math.round(v.k);
+					if(n < 0 || k < 0 || n > 170){
+						return 'Usa interi tra 0 e 170.';
+					}
+					return 'n! = <b>' + BIG(FACT(n)) + '</b> · disposizioni D(n, k) = <b>' + (k <= n ? BIG(FACT(n)/FACT(n - k)) : 0) + '</b> · con ripetizione nᵏ = <b>' + BIG(Math.pow(n, k)) + '</b> · combinazioni C(n, k) = <b>' + BIG(C(n, k)) + '</b> · con ripetizione C(n + k − 1, k) = <b>' + BIG(C(n + k - 1, k)) + '</b>';
+				}
+			}) + calc({
+				title: 'Distribuzione binomiale',
+				text: 'Probabilità di ottenere esattamente k successi in n prove indipendenti, ciascuna con probabilità p.',
+				inputs: [['n', 'n prove', 10, ''], ['k', 'k successi', 3, ''], ['p', 'p', 0.5, '']],
+				fn: v => {
+					const n = Math.round(v.n), k = Math.round(v.k), p = v.p;
+					if(n < 0 || n > 1000 || p < 0 || p > 1){
+						return 'Dati non validi.';
+					}
+					const P = j => C(n, j)*Math.pow(p, j)*Math.pow(1 - p, n - j);
+					let cum = 0;
+					for(let j = 0; j <= Math.min(k, n); j++){
+						cum += P(j);
+					}
+					const pts = [];
+					for(let j = 0; j <= n; j++){
+						pts.push([j, P(j)]);
+					}
+					return 'P(X = ' + k + ') = <b>' + pct(P(k), 4) + '</b> · P(X ≤ ' + k + ') = ' + pct(cum, 4) + ' · media np = ' + fmt(n*p, 4) + ' · deviazione standard ' + fmt(Math.sqrt(n*p*(1 - p)), 4) + (n <= 200 ? svgPlot([{pts: pts, c: '#7c3aed', dots: true, r: 3}], {h: 180, y0: 0, xl: 'k', label: 'binomiale'}) : '');
+				}
+			}) + calc({
+				title: 'Progressioni',
+				inputs: [['t', 'Tipo', 'a', '', [['a', 'aritmetica (ragione d)'], ['g', 'geometrica (ragione q)']]], ['a', 'Primo termine a₁', 1, ''], ['r', 'Ragione', 2, ''], ['n', 'Numero di termini n', 10, '']],
+				fn: v => {
+					const n = Math.max(1, Math.round(v.n)), an = v.t === 'a' ? v.a + (n - 1)*v.r : v.a*Math.pow(v.r, n - 1), S = v.t === 'a' ? n*(v.a + an)/2 : v.r === 1 ? n*v.a : v.a*(1 - Math.pow(v.r, n))/(1 - v.r);
+					const pri = Array.from({length: Math.min(n, 8)}, (x, i) => fmt(v.t === 'a' ? v.a + i*v.r : v.a*Math.pow(v.r, i), 5)).join(', ');
+					return pri + (n > 8 ? ', …' : '') + ' · aₙ = <b>' + fmt(an, 6) + '</b> · somma Sₙ = <b>' + fmt(S, 6) + '</b>' + (v.t === 'g' && Math.abs(v.r) < 1 ? ' · somma infinita = ' + fmt(v.a/(1 - v.r), 6) : '');
+				}
+			}) + calc({
+				title: 'Numeri complessi',
+				inputs: [['a', 'Parte reale a', 1, ''], ['b', 'Parte immaginaria b', 1, ''], ['n', 'Potenza n', 2, '']],
+				fn: v => {
+					const r = Math.hypot(v.a, v.b), t = Math.atan2(v.b, v.a), n = Math.round(v.n), rn = Math.pow(r, n);
+					return 'z = ' + fmt(v.a, 5) + (v.b < 0 ? ' − ' : ' + ') + fmt(Math.abs(v.b), 5) + 'i · modulo <b>' + fmt(r, 6) + '</b> · argomento <b>' + fmt(t*180/Math.PI, 5) + '°</b> (' + fmt(t, 5) + ' rad) · coniugato ' + fmt(v.a, 5) + (v.b < 0 ? ' + ' : ' − ') + fmt(Math.abs(v.b), 5) + 'i · zⁿ = <b>' + fmt(rn*Math.cos(n*t), 6) + ' + (' + fmt(rn*Math.sin(n*t), 6) + ')i</b>';
+				}
+			}) + calc({
+				title: 'Conversioni di unità',
+				inputs: [['x', 'Valore', 1, ''], ['u', 'Grandezza', 'l', '', [['l', 'lunghezza (da metri)'], ['s', 'superficie (da m²)'], ['v', 'volume (da m³)'], ['m', 'massa (da kg)'], ['t', 'tempo (da ore)']]]],
+				fn: v => {
+					const x = v.x, T = {
+						l: [['km', 1e-3], ['m', 1], ['dm', 10], ['cm', 100], ['mm', 1000]],
+						s: [['km²', 1e-6], ['ha', 1e-4], ['m²', 1], ['dm²', 100], ['cm²', 1e4], ['mm²', 1e6]],
+						v: [['m³', 1], ['dm³ = litri', 1000], ['cm³ = ml', 1e6], ['ettolitri', 10]],
+						m: [['t', 1e-3], ['quintali', 0.01], ['kg', 1], ['hg', 10], ['g', 1000], ['mg', 1e6]],
+						t: [['giorni', 1/24], ['ore', 1], ['minuti', 60], ['secondi', 3600]]
+					}[v.u];
+					return T.map(([u, k]) => '<b>' + fmt(x*k, 6) + '</b> ' + u).join(' · ');
+				}
+			}) + calc({
+				title: 'Basi di numerazione',
+				inputs: [['n', 'Numero intero (in base 10)', 2026, '']],
+				fn: v => {
+					const n = Math.round(Math.abs(v.n));
+					const rom = k => {
+						if(k < 1 || k > 3999){
+							return '—';
+						}
+						let s = '';
+						[[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']].forEach(([q, l]) => {
+							while(k >= q){
+								s += l;
+								k -= q;
+							}
+						});
+						return s;
+					};
+					return 'Binario <b>' + n.toString(2) + '</b> · ottale <b>' + n.toString(8) + '</b> · esadecimale <b>' + n.toString(16).toUpperCase() + '</b> · romano <b>' + rom(n) + '</b>';
+				}
+			});
+			const POLY = [[3, 'triangolo equilatero'], [4, 'quadrato'], [5, 'pentagono'], [6, 'esagono'], [7, 'ettagono'], [8, 'ottagono'], [9, 'ennagono'], [10, 'decagono'], [12, 'dodecagono']];
+			const NF = n => 1/(2*Math.tan(Math.PI/n));
+			const MORE_EL = det('Pari e dispari, multipli e divisori', `<ul>
+<li>Un numero è <b>pari</b> se è divisibile per 2 (termina con 0, 2, 4, 6, 8), altrimenti è <b>dispari</b>. Pari + pari = pari; dispari + dispari = pari; pari + dispari = dispari; un prodotto è dispari solo se tutti i fattori sono dispari.</li>
+<li>I <b>multipli</b> di un numero si ottengono moltiplicandolo per 0, 1, 2, 3…: i multipli di 4 sono 0, 4, 8, 12… Sono infiniti.</li>
+<li>I <b>divisori</b> di un numero sono i numeri che lo dividono senza resto: i divisori di 12 sono 1, 2, 3, 4, 6, 12. Sono in numero finito.</li>
+</ul>`) + det('Le operazioni in colonna', `<ul>
+<li><b>Addizione</b>: si incolonnano unità sotto unità, decine sotto decine…, si somma da destra e si porta il riporto alla colonna successiva.</li>
+<li><b>Sottrazione</b>: quando la cifra in alto è minore si fa il «prestito» di una decina dalla colonna a sinistra.</li>
+<li><b>Moltiplicazione</b>: si moltiplica il primo fattore per ogni cifra del secondo, spostando ogni prodotto parziale di un posto a sinistra, poi si sommano.</li>
+<li><b>Divisione</b>: si prende la prima parte del dividendo che contiene il divisore, si scrive quante volte lo contiene, si sottrae e si abbassa la cifra successiva.</li>
+</ul>` + ex('325 : 5. Il 5 sta nel 32 sei volte (30), resta 2; si abbassa il 5: il 5 sta nel 25 cinque volte. Quoziente 65.')) + det('Calcolo mentale', `<ul>
+<li>Moltiplicare per 5 = moltiplicare per 10 e dividere per 2 (48 · 5 = 480 : 2 = 240).</li>
+<li>Moltiplicare per 9 = moltiplicare per 10 e togliere il numero (23 · 9 = 230 − 23 = 207).</li>
+<li>Moltiplicare per 11 un numero di due cifre: si scrive in mezzo la loro somma (34 · 11 = 3 | 3 + 4 | 4 = 374).</li>
+<li>Moltiplicare per 25 = moltiplicare per 100 e dividere per 4.</li>
+<li>Sommare per compensazione: 198 + 47 = 200 + 45 = 245.</li>
+<li>Il quadrato di un numero che termina con 5: (n5)² = n·(n + 1) seguito da 25 (35² = 3·4 = 12 → 1225).</li>
+</ul>`) + det('Il tempo e l\'orologio', `<p>1 minuto = 60 secondi, 1 ora = 60 minuti, 1 giorno = 24 ore, 1 settimana = 7 giorni, 1 anno = 365 giorni (366 nei bisestili, gli anni divisibili per 4 ma non per 100, salvo quelli divisibili per 400: il 2000 era bisestile, il 1900 no). Un secolo = 100 anni, un millennio = 1000 anni. Le misure di tempo non sono decimali: 1,5 ore sono 1 ora e 30 minuti, non 1 ora e 50 minuti.</p>`);
+			const MORE_ME = det('Poligoni regolari: angoli, apotema e area', `<p>Un poligono regolare di n lati ha tutti i lati uguali (l) e tutti gli angoli uguali; si può inscrivere e circoscrivere a una circonferenza con lo stesso centro. L'<b>apotema</b> (a) è il raggio della circonferenza inscritta: la distanza dal centro a un lato.</p><ul>
+<li><b>Perimetro</b>: 2p = n · l.</li>
+<li><b>Area</b>: A = (perimetro · apotema) / 2 = p · a, dove p è il semiperimetro. Il poligono si scompone in n triangoli uguali di base l e altezza a.</li>
+<li>Il rapporto apotema / lato è un numero fisso per ogni tipo di poligono: a = l · f.</li>
+<li>Angolo interno: (n − 2) · 180° / n. Angolo al centro: 360° / n.</li>
+<li>Numero di diagonali: n(n − 3) / 2.</li>
+<li>Formula generale (alle superiori): a = l / (2 tan(180°/n)); A = n l² / (4 tan(180°/n)); raggio della circoscritta R = l / (2 sin(180°/n)).</li>
+</ul>` + '<div class="tw"><table><tr><th>Poligono</th><th>Angolo interno</th><th>Numero fisso f (a = l · f)</th><th>Area = φ · l², φ =</th><th>Diagonali</th></tr>' + POLY.map(([n, t]) => '<tr><td><b>' + t + '</b> (' + n + ' lati)</td><td>' + fmt((n - 2)*180/n, 5) + '°</td><td>' + fmt(NF(n), 4) + '</td><td>' + fmt(n*NF(n)/2, 4) + '</td><td>' + n*(n - 3)/2 + '</td></tr>').join('') + '</table></div>' + ex('Esagono regolare di lato 10 cm: apotema 10 · 0,866 = 8,66 cm; area = (60 · 8,66) / 2 ≈ 259,8 cm². Nell\'esagono il lato è uguale al raggio della circonferenza circoscritta: è formato da sei triangoli equilateri.')) + det('Altre figure piane', `<ul>
+<li><b>Deltoide</b> (aquilone): area = D · d / 2, come il rombo.</li>
+<li><b>Trapezio rettangolo e isoscele</b>: il lato obliquo si trova con Pitagora usando l'altezza e la differenza delle basi (nell'isoscele, metà della differenza).</li>
+<li><b>Corona circolare</b>: A = π(R² − r²).</li>
+<li><b>Segmento circolare</b> (parte di cerchio tra una corda e l'arco): area del settore meno area del triangolo; con α in radianti A = r²(α − sin α)/2.</li>
+<li><b>Triangoli particolari</b>: nel triangolo rettangolo con angoli di 45° i cateti sono uguali e l'ipotenusa è c√2; in quello con angoli di 30° e 60° il cateto minore è metà dell'ipotenusa e il maggiore è il minore per √3.</li>
+<li>Raggio della circonferenza <b>inscritta</b> in un triangolo: r = A / p (p semiperimetro). Raggio della <b>circoscritta</b>: R = abc / (4A). In un triangolo rettangolo R è metà dell'ipotenusa.</li>
+<li>Altezza relativa all'ipotenusa: h = c₁ · c₂ / i.</li>
+</ul>`) + det('Altri solidi', '<div class="tw"><table><tr><th>Solido</th><th>Superficie</th><th>Volume</th></tr>' + [
+				['Tronco di piramide (basi B e b, altezza h)', 'somma dei trapezi laterali + B + b', 'h · (B + b + √(B · b)) / 3'],
+				['Tronco di cono (raggi R e r, apotema a)', 'π(R + r) · a + π(R² + r²)', 'πh(R² + R·r + r²) / 3'],
+				['Calotta e segmento sferico a una base (altezza h, sfera di raggio r)', 'calotta 2πrh', 'πh²(r − h/3)'],
+				['Zona sferica (altezza h)', '2πrh', '—'],
+				['Fuso e spicchio sferico (angolo α°)', 'fuso 4πr² · α/360', 'spicchio 4/3 πr³ · α/360'],
+				['Tetraedro regolare (spigolo l)', 'l²√3', 'l³√2 / 12'],
+				['Ottaedro regolare', '2l²√3', 'l³√2 / 3'],
+				['Dodecaedro regolare', '3l²√(25 + 10√5)', 'l³(15 + 7√5) / 4'],
+				['Icosaedro regolare', '5l²√3', '5l³(3 + √5) / 12'],
+				['Prisma obliquo', 'perimetro della sezione retta · spigolo laterale + 2B', 'B · h'],
+				['Solido di rotazione', 'teorema di Pappo-Guldino: superficie = lunghezza della linea · cammino del suo baricentro', 'area della figura · cammino del suo baricentro']
+			].map(r => '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>').join('') + '</table></div><p>Ruotando un rettangolo attorno a un lato si ottiene un cilindro, un triangolo rettangolo attorno a un cateto un cono, un semicerchio attorno al diametro una sfera, un trapezio rettangolo attorno al lato perpendicolare alle basi un tronco di cono.</p>') + det('Approssimazioni ed errori', `<ul>
+<li><b>Arrotondare</b> a una certa cifra: se la cifra successiva è 5 o più si aumenta di 1, altrimenti si lascia (3,1416 ≈ 3,14; 2,675 ≈ 2,68). <b>Troncare</b>: si tagliano le cifre successive.</li>
+<li><b>Cifre significative</b>: tutte le cifre di una misura tranne gli zeri iniziali (0,00340 ha tre cifre significative).</li>
+<li><b>Errore assoluto</b>: differenza tra valore approssimato e valore vero; <b>errore relativo</b>: errore assoluto / valore, spesso in percentuale.</li>
+<li>Nelle misure ripetute si prende la media e come errore la semidispersione (massimo − minimo) / 2.</li>
+</ul>`) + det('Medie diverse', `<ul>
+<li><b>Media ponderata</b>: ogni valore pesa in proporzione alla sua importanza: (x₁p₁ + x₂p₂ + …) / (p₁ + p₂ + …). Esempio: la media dei voti con coefficienti diversi.</li>
+<li><b>Media geometrica</b>: ⁿ√(x₁ · x₂ · … · xₙ); serve per tassi di crescita (due aumenti del 10 % e del 30 % equivalgono a due aumenti del 19,6 % circa, non del 20 %).</li>
+<li><b>Media armonica</b>: n / (1/x₁ + … + 1/xₙ); serve per le velocità medie su tratti uguali (andata a 60 km/h e ritorno a 40 km/h: media 48 km/h, non 50).</li>
+<li>Per numeri positivi: armonica ≤ geometrica ≤ aritmetica.</li>
+</ul>`) + det('Problemi con le equazioni', `<p>Schema: scegliere l'incognita (con la sua unità e i suoi limiti), tradurre il testo in equazione, risolvere, controllare che la soluzione sia accettabile.</p><ul>
+<li><b>Età</b>: «tra 5 anni il padre avrà il triplo degli anni del figlio»: p + 5 = 3(f + 5).</li>
+<li><b>Moto</b>: spazio = velocità · tempo. Due auto che si vengono incontro si avvicinano con la somma delle velocità.</li>
+<li><b>Miscele</b>: la quantità di sostanza si conserva: c₁V₁ + c₂V₂ = c(V₁ + V₂).</li>
+<li><b>Lavoro</b>: se un rubinetto riempie una vasca in a ore e un altro in b ore, insieme la riempiono in ab/(a + b) ore.</li>
+</ul>`);
+			const MORE_BI = det('Equazioni e disequazioni con il valore assoluto', `<ul>
+<li>|A(x)| = k con k &gt; 0 ⇔ A(x) = k oppure A(x) = −k.</li>
+<li>|A(x)| = B(x): si studiano i due casi A(x) ≥ 0 e A(x) &lt; 0, oppure si risolve A = ±B con la condizione B ≥ 0.</li>
+<li>|A(x)| &lt; k ⇔ −k &lt; A(x) &lt; k; |A(x)| &gt; k ⇔ A(x) &lt; −k o A(x) &gt; k.</li>
+<li>Con più valori assoluti si divide la retta in intervalli in cui ogni argomento ha segno costante.</li>
+</ul>`) + det('Equazioni e disequazioni irrazionali', `<ul>
+<li>√A(x) = B(x) ⇔ B(x) ≥ 0 e A(x) = B(x)². Elevando al quadrato si possono introdurre soluzioni estranee: bisogna sempre verificare o porre le condizioni.</li>
+<li>√A &lt; B ⇔ A ≥ 0, B &gt; 0, A &lt; B².</li>
+<li>√A &gt; B ⇔ (B &lt; 0 e A ≥ 0) oppure (B ≥ 0 e A &gt; B²).</li>
+<li>Con radici cubiche si eleva al cubo senza condizioni.</li>
+</ul>` + ex('√(x + 7) = x + 1: con x ≥ −1, x + 7 = x² + 2x + 1 ⇒ x² + x − 6 = 0 ⇒ x = 2 (accettabile) o x = −3 (da scartare).')) + det('Equazioni di grado superiore', `<ul>
+<li>Si scompone il polinomio (raccoglimenti, Ruffini) e si applica la <b>legge di annullamento del prodotto</b>: A · B = 0 ⇔ A = 0 o B = 0.</li>
+<li><b>Binomie</b> xⁿ = k; <b>trinomie</b> ax²ⁿ + bxⁿ + c = 0 (si pone t = xⁿ); <b>reciproche</b> (coefficienti simmetrici): si divide per xⁿ/² e si pone t = x + 1/x.</li>
+<li>Per le equazioni di terzo e quarto grado esistono formule generali (del Ferro, Tartaglia, Cardano e Ferrari, XVI secolo); per il quinto grado in generale non esistono formule con radicali (Abel e Galois, XIX secolo).</li>
+</ul>`) + det('Sistemi di tre equazioni e matrici', `<p>Un sistema lineare di tre equazioni in tre incognite si risolve per sostituzione, per riduzione o con la regola di Cramer usando i <b>determinanti</b> di ordine 3, calcolabili con la <b>regola di Sarrus</b>:</p><div class="eq">det [[a, b, c], [d, e, f], [g, h, i]] = aei + bfg + cdh − ceg − bdi − afh</div><p>Una <b>matrice</b> è una tabella di numeri. Si sommano elemento per elemento e si moltiplicano «righe per colonne»: il prodotto di matrici non è commutativo. Una matrice quadrata è invertibile se il suo determinante è diverso da zero. I sistemi di secondo grado e quelli simmetrici (in cui si conoscono x + y e x · y) si risolvono riconducendosi a un'equazione di secondo grado: x e y sono soluzioni di t² − st + p = 0.</p>`) + det('Trasformazioni dei grafici', `<p>Dal grafico di y = f(x) si ottengono:</p><ul>
+<li>y = f(x) + k: traslazione verticale di k; y = f(x − h): traslazione orizzontale di h (verso destra se h &gt; 0).</li>
+<li>y = −f(x): simmetria rispetto all'asse x; y = f(−x): rispetto all'asse y.</li>
+<li>y = k · f(x): dilatazione verticale; y = f(kx): compressione orizzontale.</li>
+<li>y = |f(x)|: le parti sotto l'asse x vengono ribaltate sopra; y = f(|x|): la parte per x ≥ 0 viene copiata simmetricamente a sinistra.</li>
+<li>Funzione <b>inversa</b>: grafico simmetrico rispetto alla bisettrice y = x. Funzione <b>composta</b> (g ∘ f)(x) = g(f(x)).</li>
+</ul>`) + det('Angolo tra due rette e fasci', `<ul>
+<li>m = tan θ: il coefficiente angolare è la <b>tangente</b> dell'angolo che la retta forma con il semiasse positivo delle x.</li>
+<li>Angolo tra due rette: tan θ = |(m₁ − m₂) / (1 + m₁m₂)|.</li>
+<li><b>Fascio proprio</b> di rette per un punto: y − y₀ = m(x − x₀), più la retta verticale x = x₀. <b>Fascio improprio</b> (rette parallele): y = mx + k.</li>
+<li>Area di un triangolo di vertici noti: ½ |x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂)|.</li>
+<li>Baricentro: G((x₁ + x₂ + x₃)/3; (y₁ + y₂ + y₃)/3).</li>
+</ul>`) + det('Teoremi di geometria piana', `<ul>
+<li><b>Teorema della bisettrice</b>: la bisettrice di un angolo di un triangolo divide il lato opposto in parti proporzionali agli altri due lati.</li>
+<li><b>Teorema della mediana</b>: m_a² = (2b² + 2c² − a²)/4.</li>
+<li>Il baricentro divide ogni mediana in due parti, di cui quella verso il vertice è doppia dell'altra.</li>
+<li><b>Teorema delle corde</b>: se due corde si incontrano in un punto, il prodotto dei segmenti dell'una è uguale al prodotto dei segmenti dell'altra. <b>Teorema della tangente e della secante</b>: il quadrato della tangente è uguale al prodotto della secante per la sua parte esterna.</li>
+<li><b>Retta di Eulero</b>: in ogni triangolo baricentro, circocentro e ortocentro sono allineati.</li>
+<li><b>Sezione aurea</b>: un segmento è diviso in due parti tali che il tutto sta alla parte maggiore come questa sta alla minore; il rapporto è φ ≈ 1,618. Il lato del decagono regolare è la sezione aurea del raggio.</li>
+</ul>`) + det('Aritmetica modulare e numeri primi', `<ul>
+<li>a ≡ b (mod n) se a e b hanno lo stesso resto nella divisione per n. Le congruenze si sommano e si moltiplicano come le uguaglianze. Esempio: le ore dell'orologio funzionano modulo 12.</li>
+<li><b>Crivello di Eratostene</b>: per trovare i primi fino a N si cancellano i multipli di 2, 3, 5, 7… fino a √N; i numeri rimasti sono primi.</li>
+<li><b>Piccolo teorema di Fermat</b>: se p è primo e non divide a, allora aᵖ⁻¹ ≡ 1 (mod p). È alla base della crittografia RSA.</li>
+<li><b>Identità di Bézout</b>: esistono interi x, y con ax + by = MCD(a, b); si trovano con l'algoritmo di Euclide esteso.</li>
+</ul>`) + det('√2 è irrazionale: la dimostrazione', `<p>Per assurdo, sia √2 = p/q con p e q interi primi tra loro. Allora p² = 2q², quindi p² è pari e anche p è pari: p = 2k. Sostituendo, 4k² = 2q², cioè q² = 2k²: anche q è pari. Ma allora p e q hanno il fattore comune 2, contro l'ipotesi. Quindi √2 non è razionale. Lo stesso ragionamento vale per la radice quadrata di qualsiasi intero che non sia un quadrato perfetto.</p>`);
+			const MORE_TR = det('Goniometria: le altre funzioni e la tangente', `<ul>
+<li><b>Cotangente</b> cot α = cos α / sin α = 1 / tan α; <b>secante</b> sec α = 1 / cos α; <b>cosecante</b> csc α = 1 / sin α.</li>
+<li>1 + tan²α = 1 / cos²α; 1 + cot²α = 1 / sin²α.</li>
+<li>Da tan α ad altre funzioni: sin α = ± tan α / √(1 + tan²α); cos α = ± 1 / √(1 + tan²α).</li>
+<li><b>Tangente della somma e della differenza</b>: tan(α ± β) = (tan α ± tan β) / (1 ∓ tan α · tan β).</li>
+<li><b>Tangente dell'angolo doppio</b>: tan 2α = 2 tan α / (1 − tan²α).</li>
+<li><b>Tangente dell'angolo metà</b>: tan(α/2) = ± √((1 − cos α)/(1 + cos α)) = sin α / (1 + cos α) = (1 − cos α) / sin α.</li>
+<li><b>Formule parametriche</b>, con t = tan(α/2): sin α = 2t / (1 + t²); cos α = (1 − t²) / (1 + t²); tan α = 2t / (1 − t²). Servono a trasformare equazioni in sin e cos in equazioni razionali in t.</li>
+<li>Duplicazione completa: cos 2α = 2cos²α − 1 = 1 − 2sin²α = (1 − tan²α)/(1 + tan²α); sin 2α = 2tan α / (1 + tan²α).</li>
+<li>Triplicazione: sin 3α = 3 sin α − 4 sin³α; cos 3α = 4 cos³α − 3 cos α; tan 3α = (3 tan α − tan³α) / (1 − 3 tan²α).</li>
+</ul>`) + det('Archi associati', '<p>Permettono di ricondurre ogni angolo al primo quadrante.</p><div class="tw"><table><tr><th>Angolo</th><th>sin</th><th>cos</th><th>tan</th></tr>' + [
+				['−α', '−sin α', 'cos α', '−tan α'],
+				['90° − α', 'cos α', 'sin α', 'cot α'],
+				['90° + α', 'cos α', '−sin α', '−cot α'],
+				['180° − α', 'sin α', '−cos α', '−tan α'],
+				['180° + α', '−sin α', '−cos α', 'tan α'],
+				['270° − α', '−cos α', '−sin α', 'cot α'],
+				['270° + α', '−cos α', 'sin α', '−cot α'],
+				['360° − α', '−sin α', 'cos α', '−tan α']
+			].map(r => '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td></tr>').join('') + '</table></div><p>Altri valori notevoli: sin 15° = (√6 − √2)/4, cos 15° = (√6 + √2)/4, tan 15° = 2 − √3, tan 75° = 2 + √3, sin 18° = (√5 − 1)/4, tan 22,5° = √2 − 1.</p>') + det('Prostaferesi e formule di Werner', `<ul>
+<li>sin p + sin q = 2 sin((p + q)/2) cos((p − q)/2); sin p − sin q = 2 cos((p + q)/2) sin((p − q)/2).</li>
+<li>cos p + cos q = 2 cos((p + q)/2) cos((p − q)/2); cos p − cos q = −2 sin((p + q)/2) sin((p − q)/2).</li>
+<li>tan p ± tan q = sin(p ± q) / (cos p · cos q).</li>
+<li><b>Werner</b>: sin α sin β = [cos(α − β) − cos(α + β)]/2; cos α cos β = [cos(α − β) + cos(α + β)]/2; sin α cos β = [sin(α + β) + sin(α − β)]/2.</li>
+</ul>`) + det('Equazioni e disequazioni goniometriche', `<ul>
+<li><b>Elementari</b>: sin x = k ⇒ x = arcsin k + 2kπ ∨ x = π − arcsin k + 2kπ; cos x = k ⇒ x = ± arccos k + 2kπ; tan x = k ⇒ x = arctan k + kπ (sempre risolubile).</li>
+<li><b>Lineari</b> a sin x + b cos x = c: con il metodo dell'<b>angolo aggiunto</b> si scrive a sin x + b cos x = R sin(x + φ), con R = √(a² + b²) e tan φ = b/a; oppure con le formule parametriche.</li>
+<li><b>Omogenee</b> di secondo grado a sin²x + b sin x cos x + c cos²x = 0: si divide per cos²x e si ottiene un'equazione di secondo grado in tan x.</li>
+<li>Disequazioni: si risolvono sulla circonferenza goniometrica o sul grafico, in un periodo, e si aggiunge la periodicità.</li>
+</ul>`) + det('Funzioni goniometriche inverse', `<ul>
+<li>y = arcsin x: dominio [−1; 1], immagine [−π/2; π/2].</li>
+<li>y = arccos x: dominio [−1; 1], immagine [0; π]. arcsin x + arccos x = π/2.</li>
+<li>y = arctan x: dominio ℝ, immagine (−π/2; π/2), asintoti orizzontali y = ±π/2.</li>
+</ul><p>Le funzioni sinusoidali y = A sin(ωx + φ) + k hanno ampiezza |A|, periodo 2π/ω, fase φ: descrivono onde, suoni, correnti alternate.</p>`) + det('Trigonometria: altri teoremi', `<ul>
+<li>Triangolo rettangolo: un cateto è uguale all'altro cateto per la <b>tangente</b> dell'angolo opposto al primo, o per la cotangente dell'angolo adiacente: b = c · tan β.</li>
+<li><b>Teorema della corda</b>: una corda è uguale al diametro per il seno di un angolo alla circonferenza che insiste su di essa: AB = 2R sin α.</li>
+<li><b>Teorema delle proiezioni</b>: a = b cos γ + c cos β.</li>
+<li><b>Formule di Briggs</b> (con p semiperimetro): tan(α/2) = √((p − b)(p − c) / (p(p − a))).</li>
+<li><b>Teorema delle tangenti</b> (di Nepero): (a − b)/(a + b) = tan((α − β)/2) / tan((α + β)/2).</li>
+<li>Area del parallelogramma: a · b · sin γ; area di un quadrilatero con diagonali d₁, d₂ che formano un angolo θ: ½ d₁ d₂ sin θ.</li>
+<li>Raggio della circonferenza inscritta: r = (p − a) tan(α/2).</li>
+<li>Area di un poligono regolare di n lati: n l² / (4 tan(π/n)).</li>
+<li>I casi di risoluzione: dati tre lati (coseno), due lati e l'angolo compreso (coseno), un lato e due angoli (seni), due lati e un angolo opposto a uno di essi (seni, con possibili due soluzioni).</li>
+</ul>`) + det('Parabola, circonferenza e tangenti', `<ul>
+<li>Parabola y = ax² + bx + c: asse x = −b/(2a), vertice V(−b/(2a); −Δ/(4a)), fuoco F(−b/(2a); (1 − Δ)/(4a)), direttrice y = −(1 + Δ)/(4a). Concavità verso l'alto se a &gt; 0. Parabola con asse orizzontale: x = ay² + by + c.</li>
+<li><b>Retta tangente</b> a una conica da un punto: si mette a sistema il fascio di rette per il punto con la conica e si impone Δ = 0 all'equazione risolvente (condizione di tangenza).</li>
+<li>Tangente alla circonferenza: è perpendicolare al raggio nel punto di contatto; oppure la distanza dal centro alla retta deve essere uguale al raggio.</li>
+<li>Formule di sdoppiamento: la tangente in (x₀; y₀) alla circonferenza x² + y² + ax + by + c = 0 è xx₀ + yy₀ + a(x + x₀)/2 + b(y + y₀)/2 + c = 0; all'ellisse x²/a² + y²/b² = 1 è xx₀/a² + yy₀/b² = 1.</li>
+<li>Area del <b>segmento parabolico</b> (Archimede): 2/3 dell'area del rettangolo circoscritto.</li>
+<li><b>Funzione omografica</b> y = (ax + b)/(cx + d): iperbole equilatera con asintoti x = −d/c e y = a/c.</li>
+<li>Ellisse e iperbole traslate: (x − x₀)²/a² ± (y − y₀)²/b² = 1. Area dell'ellisse: πab.</li>
+</ul>`) + det('Esponenziali e logaritmi: equazioni, disequazioni, applicazioni', `<ul>
+<li>aᶠ⁽ˣ⁾ = aᵍ⁽ˣ⁾ ⇔ f(x) = g(x). aᶠ⁽ˣ⁾ &gt; aᵍ⁽ˣ⁾ ⇔ f(x) &gt; g(x) se a &gt; 1, ⇔ f(x) &lt; g(x) se 0 &lt; a &lt; 1.</li>
+<li>log_a f(x) = log_a g(x) ⇔ f(x) = g(x) con f, g &gt; 0. Nelle disequazioni vale la stessa regola sul verso.</li>
+<li><b>Interesse composto</b>: M = C(1 + i)ⁿ; tempo per raddoppiare un capitale ≈ 72 / (tasso %) («regola del 72»).</li>
+<li><b>Decadimento radioattivo</b>: N = N₀ · (1/2)^(t/T), con T tempo di dimezzamento.</li>
+<li>Le scale <b>logaritmiche</b> misurano grandezze molto variabili: pH, decibel, magnitudo dei terremoti e delle stelle.</li>
+</ul>`) + det('Serie numeriche', `<p>Una <b>serie</b> è la somma degli infiniti termini di una successione; converge se la successione delle somme parziali ha limite finito.</p><ul>
+<li><b>Serie geometrica</b> Σ qⁿ: converge a 1/(1 − q) se |q| &lt; 1, diverge se q ≥ 1, è indeterminata se q ≤ −1.</li>
+<li><b>Serie armonica</b> Σ 1/n: diverge, anche se i termini tendono a zero (Oresme, XIV secolo). Σ 1/n² converge a π²/6 (Eulero, 1735).</li>
+<li><b>Serie di Mengoli</b> Σ 1/(n(n + 1)) = 1 (serie telescopica).</li>
+<li>Condizione necessaria per la convergenza: il termine generale tende a 0. Criteri: del confronto, del rapporto, della radice, di Leibniz per le serie a segni alterni.</li>
+</ul>`) + det('Derivate: tabella completa e approssimazioni', '<div class="tw"><table><tr><th>f(x)</th><th>f′(x)</th></tr>' + [
+				['cot x', '−1/sin²x = −(1 + cot²x)'], ['log_a x', '1/(x ln a)'], ['ln|f(x)|', 'f′(x)/f(x)'], ['arcsin x', '1/√(1 − x²)'], ['arccos x', '−1/√(1 − x²)'], ['arccot x', '−1/(1 + x²)'], ['f(x)^g(x)', 'f^g · (g′ ln f + g f′/f)'], ['1/x', '−1/x²'], ['ⁿ√x', '1/(n ⁿ√(xⁿ⁻¹))'], ['sinh x, cosh x', 'cosh x, sinh x']
+			].map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join('') + '</table></div><ul><li>Derivata della funzione inversa: (f⁻¹)′(y) = 1 / f′(x).</li><li><b>Differenziale</b>: dy = f′(x) dx, approssimazione lineare f(x + h) ≈ f(x) + f′(x) h.</li><li><b>Teorema di Cauchy</b> e <b>teorema di Fermat</b> (nei punti di massimo o minimo interni, se derivabile, f′ = 0).</li><li><b>Polinomio di Taylor</b>: f(x) ≈ f(x₀) + f′(x₀)(x − x₀) + f″(x₀)(x − x₀)²/2! + …</li><li>Sviluppi di Maclaurin: eˣ = 1 + x + x²/2! + x³/3! + …; sin x = x − x³/3! + x⁵/5! − …; cos x = 1 − x²/2! + x⁴/4! − …; ln(1 + x) = x − x²/2 + x³/3 − …; (1 + x)^α ≈ 1 + αx + α(α − 1)x²/2; tan x = x + x³/3 + 2x⁵/15 + …; arctan x = x − x³/3 + x⁵/5 − …</li><li>In fisica: velocità v = s′(t), accelerazione a = v′(t), intensità di corrente i = q′(t).</li></ul>') + det('Integrali: tabella completa e applicazioni', '<div class="tw"><table><tr><th>∫ f(x) dx</th><th>risultato</th></tr>' + [
+				['∫ aˣ dx', 'aˣ / ln a + C'], ['∫ 1/cos²x dx', 'tan x + C'], ['∫ 1/sin²x dx', '−cot x + C'], ['∫ tan x dx', '−ln|cos x| + C'], ['∫ cot x dx', 'ln|sin x| + C'], ['∫ 1/√(1 − x²) dx', 'arcsin x + C'], ['∫ 1/(a² + x²) dx', '(1/a) arctan(x/a) + C'], ['∫ 1/√(a² − x²) dx', 'arcsin(x/a) + C'], ['∫ ln x dx', 'x ln x − x + C'], ['∫ f′(x)/f(x) dx', 'ln|f(x)| + C'], ['∫ f(x)ⁿ f′(x) dx', 'f(x)ⁿ⁺¹/(n + 1) + C'], ['∫ sin²x dx', '(x − sin x cos x)/2 + C'], ['∫ cos²x dx', '(x + sin x cos x)/2 + C'], ['∫ √(a² − x²) dx', '(x√(a² − x²) + a² arcsin(x/a))/2 + C']
+			].map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join('') + '</table></div><ul><li>Area tra due curve: ∫ₐᵇ |f(x) − g(x)| dx.</li><li><b>Valor medio</b>: m = (1/(b − a)) ∫ₐᵇ f(x) dx (teorema della media integrale).</li><li>Volume con il <b>metodo dei gusci cilindrici</b> (rotazione attorno all\'asse y): V = 2π ∫ₐᵇ x f(x) dx.</li><li>Volume per sezioni: V = ∫ₐᵇ S(x) dx.</li><li><b>Lunghezza di un arco</b> di curva: L = ∫ₐᵇ √(1 + f′(x)²) dx.</li><li>Area della superficie di rotazione: S = 2π ∫ₐᵇ f(x) √(1 + f′(x)²) dx.</li><li><b>Funzione integrale</b> F(x) = ∫ₐˣ f(t) dt: la sua derivata è f(x) (teorema di Torricelli-Barrow).</li><li>In fisica: spazio = ∫ v dt, lavoro = ∫ F ds, carica = ∫ i dt.</li></ul>') + det('Distribuzioni di probabilità', `<ul>
+<li><b>Uniforme discreta</b> (un dado): ogni valore ha la stessa probabilità.</li>
+<li><b>Geometrica</b>: numero di prove fino al primo successo, P(X = k) = (1 − p)ᵏ⁻¹ p, media 1/p.</li>
+<li><b>Binomiale</b> e <b>di Poisson</b> (vedi sopra).</li>
+<li><b>Uniforme continua</b> su [a; b]: densità 1/(b − a), media (a + b)/2.</li>
+<li><b>Esponenziale</b>: tempi di attesa, densità λe^(−λx), media 1/λ.</li>
+<li><b>Normale</b> N(μ, σ): densità (1/(σ√(2π))) e^(−(x − μ)²/(2σ²)). Si riconduce alla normale standard con z = (x − μ)/σ e si usano le tavole.</li>
+<li><b>Teorema del limite centrale</b>: la somma (o la media) di molte variabili indipendenti tende ad avere distribuzione normale.</li>
+<li><b>Legge dei grandi numeri</b>: la frequenza relativa tende alla probabilità al crescere delle prove.</li>
+</ul>`) + det('Statistica a due variabili', `<ul>
+<li><b>Covarianza</b>: cov(x, y) = Σ(xᵢ − x̄)(yᵢ − ȳ)/n.</li>
+<li><b>Coefficiente di correlazione di Pearson</b>: r = cov(x, y)/(σₓσ_y), compreso tra −1 e 1; vicino a ±1 indica una forte relazione lineare.</li>
+<li><b>Retta di regressione</b> (metodo dei minimi quadrati): y = mx + q con m = cov(x, y)/σₓ² e q = ȳ − m x̄.</li>
+<li>Correlazione non significa causalità.</li>
+<li>Tabelle a doppia entrata, distribuzioni marginali e condizionate; test del χ² per l'indipendenza.</li>
+</ul>`) + det('Matematica finanziaria', `<ul>
+<li><b>Interesse semplice</b>: I = C · i · t; montante M = C(1 + it).</li>
+<li><b>Interesse composto</b>: M = C(1 + i)ⁿ; capitalizzazione continua M = C e^(it).</li>
+<li><b>Sconto</b>: valore attuale di una somma futura V = M / (1 + i)ⁿ.</li>
+<li><b>Rata costante</b> di un prestito (ammortamento francese): R = C · i / (1 − (1 + i)⁻ⁿ).</li>
+<li>Tasso equivalente: un tasso annuo i corrisponde a un tasso mensile (1 + i)^(1/12) − 1.</li>
+</ul>`) + det('Geometria analitica nello spazio e vettori', `<ul>
+<li>Vettori nello spazio: somma, prodotto per uno scalare, prodotto scalare a · b = a₁b₁ + a₂b₂ + a₃b₃, prodotto vettoriale a × b (perpendicolare a entrambi, modulo |a||b| sin θ).</li>
+<li>Piano per un punto con vettore normale (a; b; c): a(x − x₀) + b(y − y₀) + c(z − z₀) = 0.</li>
+<li>Retta in forma parametrica: (x; y; z) = (x₀; y₀; z₀) + t(l; m; n).</li>
+<li>Distanza punto-piano: |ax₀ + by₀ + cz₀ + d| / √(a² + b² + c²).</li>
+<li>Due piani sono paralleli se i vettori normali sono proporzionali, perpendicolari se il loro prodotto scalare è nullo.</li>
+</ul>`);
+			const FORM2 = [
+				['el', 'Aritmetica', 'Anni bisestili', 'divisibili per 4, ma non per 100 salvo se divisibili per 400'],
+				['me', 'Poligoni regolari', 'Area con l\'apotema', 'A = 2p · a / 2 = p · a'],
+				['me', 'Poligoni regolari', 'Apotema con il numero fisso', 'a = l · f (triangolo 0,289; quadrato 0,5; pentagono 0,688; esagono 0,866; ottagono 1,207)'],
+				['me', 'Poligoni regolari', 'Angolo interno e diagonali', 'angolo = (n − 2) · 180° / n; diagonali = n(n − 3)/2'],
+				['me', 'Geometria', 'Corona circolare', 'A = π(R² − r²)'],
+				['me', 'Geometria', 'Raggi inscritto e circoscritto al triangolo', 'r = A/p; R = abc/(4A)'],
+				['me', 'Geometria', 'Altezza relativa all\'ipotenusa', 'h = c₁ · c₂ / i'],
+				['me', 'Geometria', 'Area del deltoide', 'A = D · d / 2'],
+				['me', 'Solidi', 'Tronco di cono', 'V = πh(R² + Rr + r²)/3; S_lat = π(R + r)a'],
+				['me', 'Solidi', 'Tronco di piramide', 'V = h(B + b + √(Bb))/3'],
+				['me', 'Solidi', 'Calotta e segmento sferico', 'S = 2πrh; V = πh²(r − h/3)'],
+				['me', 'Solidi', 'Tetraedro regolare', 'S = l²√3; V = l³√2/12'],
+				['me', 'Statistica', 'Media ponderata', 'x̄ = Σxᵢpᵢ / Σpᵢ'],
+				['me', 'Statistica', 'Medie geometrica e armonica', 'G = ⁿ√(x₁ · … · xₙ); H = n / Σ(1/xᵢ)'],
+				['me', 'Misure', 'Errore relativo', 'errore relativo = errore assoluto / valore'],
+				['bi', 'Algebra', 'Quadrato di trinomio', '(a + b + c)² = a² + b² + c² + 2ab + 2ac + 2bc'],
+				['bi', 'Equazioni', 'Equazione irrazionale', '√A = B ⇔ B ≥ 0 ∧ A = B²'],
+				['bi', 'Equazioni', 'Valore assoluto', '|A| < k ⇔ −k < A < k; |A| > k ⇔ A < −k ∨ A > k'],
+				['bi', 'Equazioni', 'Sistema simmetrico', 'x + y = s, xy = p ⇒ t² − st + p = 0'],
+				['bi', 'Matrici', 'Determinante 2 × 2 e regola di Sarrus', 'ad − bc; aei + bfg + cdh − ceg − bdi − afh'],
+				['bi', 'Retta', 'Coefficiente angolare e tangente', 'm = tan θ'],
+				['bi', 'Retta', 'Angolo tra due rette', 'tan θ = |(m₁ − m₂)/(1 + m₁m₂)|'],
+				['bi', 'Geometria analitica', 'Area di un triangolo dai vertici', 'A = ½|x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂)|'],
+				['bi', 'Geometria analitica', 'Baricentro', 'G((x₁ + x₂ + x₃)/3; (y₁ + y₂ + y₃)/3)'],
+				['bi', 'Geometria', 'Teorema della mediana', 'mₐ² = (2b² + 2c² − a²)/4'],
+				['bi', 'Geometria', 'Teorema delle corde e della secante-tangente', 'AP · PB = CP · PD; t² = s · s_esterna'],
+				['bi', 'Geometria', 'Sezione aurea', 'φ = (1 + √5)/2 ≈ 1,618'],
+				['bi', 'Aritmetica', 'Piccolo teorema di Fermat', 'aᵖ⁻¹ ≡ 1 (mod p)'],
+				['tr', 'Goniometria', 'Cotangente, secante, cosecante', 'cot α = cos α/sin α; sec α = 1/cos α; csc α = 1/sin α'],
+				['tr', 'Goniometria', 'Tangente e coseno', '1 + tan²α = 1/cos²α'],
+				['tr', 'Goniometria', 'Seno e coseno dalla tangente', 'sin α = ±tan α/√(1 + tan²α); cos α = ±1/√(1 + tan²α)'],
+				['tr', 'Goniometria', 'Tangente della somma', 'tan(α ± β) = (tan α ± tan β)/(1 ∓ tan α tan β)'],
+				['tr', 'Goniometria', 'Tangente dell\'angolo doppio', 'tan 2α = 2 tan α/(1 − tan²α)'],
+				['tr', 'Goniometria', 'Tangente dell\'angolo metà', 'tan(α/2) = sin α/(1 + cos α) = (1 − cos α)/sin α'],
+				['tr', 'Goniometria', 'Formule parametriche', 't = tan(α/2): sin α = 2t/(1 + t²); cos α = (1 − t²)/(1 + t²); tan α = 2t/(1 − t²)'],
+				['tr', 'Goniometria', 'Triplicazione', 'sin 3α = 3 sin α − 4 sin³α; cos 3α = 4cos³α − 3 cos α'],
+				['tr', 'Goniometria', 'Prostaferesi', 'sin p + sin q = 2 sin((p + q)/2) cos((p − q)/2); cos p + cos q = 2 cos((p + q)/2) cos((p − q)/2)'],
+				['tr', 'Goniometria', 'Werner', 'sin α sin β = [cos(α − β) − cos(α + β)]/2'],
+				['tr', 'Goniometria', 'Archi associati', 'sin(180° − α) = sin α; cos(180° − α) = −cos α; tan(180° + α) = tan α'],
+				['tr', 'Goniometria', 'Angolo aggiunto', 'a sin x + b cos x = √(a² + b²) sin(x + φ), tan φ = b/a'],
+				['tr', 'Goniometria', 'Equazioni elementari', 'sin x = k: x = arcsin k + 2kπ ∨ π − arcsin k + 2kπ; tan x = k: x = arctan k + kπ'],
+				['tr', 'Trigonometria', 'Cateto e tangente', 'b = c · tan β'],
+				['tr', 'Trigonometria', 'Teorema della corda', 'AB = 2R sin α'],
+				['tr', 'Trigonometria', 'Teorema delle proiezioni', 'a = b cos γ + c cos β'],
+				['tr', 'Trigonometria', 'Formula di Briggs', 'tan(α/2) = √((p − b)(p − c)/(p(p − a)))'],
+				['tr', 'Trigonometria', 'Teorema delle tangenti', '(a − b)/(a + b) = tan((α − β)/2)/tan((α + β)/2)'],
+				['tr', 'Trigonometria', 'Area del poligono regolare', 'A = n l²/(4 tan(π/n))'],
+				['tr', 'Trigonometria', 'Area del parallelogramma', 'A = ab sin γ'],
+				['tr', 'Coniche', 'Fuoco e direttrice della parabola', 'F(−b/2a; (1 − Δ)/4a); y = −(1 + Δ)/4a'],
+				['tr', 'Coniche', 'Tangente per sdoppiamento all\'ellisse', 'xx₀/a² + yy₀/b² = 1'],
+				['tr', 'Coniche', 'Area dell\'ellisse e del segmento parabolico', 'A = πab; segmento parabolico = 2/3 del rettangolo'],
+				['tr', 'Coniche', 'Funzione omografica', 'y = (ax + b)/(cx + d), asintoti x = −d/c, y = a/c'],
+				['tr', 'Serie', 'Serie geometrica', 'Σqⁿ = 1/(1 − q) se |q| < 1'],
+				['tr', 'Serie', 'Serie notevoli', 'Σ1/n diverge; Σ1/n² = π²/6; Σ1/(n(n + 1)) = 1'],
+				['tr', 'Derivate', 'Derivate delle funzioni inverse', '(arcsin x)′ = 1/√(1 − x²); (arctan x)′ = 1/(1 + x²); (tan x)′ = 1 + tan²x'],
+				['tr', 'Derivate', 'Logaritmo e esponenziale in base a', '(aˣ)′ = aˣ ln a; (log_a x)′ = 1/(x ln a)'],
+				['tr', 'Derivate', 'Sviluppi di Maclaurin', 'eˣ = Σxⁿ/n!; sin x = x − x³/3! + …; cos x = 1 − x²/2! + …; ln(1 + x) = x − x²/2 + …'],
+				['tr', 'Integrali', 'Integrali con la tangente', '∫dx/cos²x = tan x + C; ∫tan x dx = −ln|cos x| + C'],
+				['tr', 'Integrali', 'Integrali con arcotangente e arcoseno', '∫dx/(a² + x²) = (1/a) arctan(x/a) + C; ∫dx/√(a² − x²) = arcsin(x/a) + C'],
+				['tr', 'Integrali', 'Integrale del logaritmo', '∫ln x dx = x ln x − x + C'],
+				['tr', 'Integrali', 'Valor medio', 'm = ∫ₐᵇ f(x)dx/(b − a)'],
+				['tr', 'Integrali', 'Lunghezza di un arco', 'L = ∫ₐᵇ √(1 + f′(x)²) dx'],
+				['tr', 'Integrali', 'Gusci cilindrici', 'V = 2π∫ₐᵇ x f(x) dx'],
+				['tr', 'Probabilità', 'Standardizzazione', 'z = (x − μ)/σ'],
+				['tr', 'Probabilità', 'Poisson e geometrica', 'P(k) = λᵏe^(−λ)/k!; P(k) = (1 − p)ᵏ⁻¹p'],
+				['tr', 'Statistica', 'Correlazione e regressione', 'r = cov/(σₓσ_y); m = cov/σₓ²; q = ȳ − m x̄'],
+				['tr', 'Finanza', 'Rata di un prestito', 'R = C · i/(1 − (1 + i)⁻ⁿ)'],
+				['tr', 'Finanza', 'Interesse semplice', 'I = C · i · t'],
+				['tr', 'Spazio', 'Distanza punto-piano', 'd = |ax₀ + by₀ + cz₀ + d|/√(a² + b² + c²)'],
+				['tr', 'Esponenziali', 'Decadimento', 'N = N₀ (1/2)^(t/T)']
+			];
+			const erf = x => {
+				const t = 1/(1 + 0.3275911*Math.abs(x)), y = 1 - (((((1.061405429*t - 1.453152027)*t) + 1.421413741)*t - 0.284496736)*t + 0.254829592)*t*Math.exp(-x*x);
+				return x >= 0 ? y : -y;
+			};
+			const PHI = z => (1 + erf(z/Math.SQRT2))/2;
+			const TOOLS2 = calc({
+				title: 'Poligono regolare',
+				inputs: [['n', 'Numero di lati n', 6, ''], ['l', 'Lato l', 10, '']],
+				fn: v => {
+					const n = Math.round(v.n), l = v.l;
+					if(n < 3 || n > 1000 || !(l > 0)){
+						return 'Servono almeno 3 lati e un lato positivo.';
+					}
+					const a = l/(2*Math.tan(Math.PI/n)), R = l/(2*Math.sin(Math.PI/n));
+					return 'Perimetro <b>' + fmt(n*l, 6) + '</b> · apotema <b>' + fmt(a, 6) + '</b> (numero fisso ' + fmt(a/l, 4) + ') · area <b>' + fmt(n*l*a/2, 6) + '</b> · raggio della circoscritta ' + fmt(R, 6) + ' · angolo interno ' + fmt((n - 2)*180/n, 6) + '° · diagonali ' + n*(n - 3)/2;
+				}
+			}) + calc({
+				title: 'Triangolo dai tre lati',
+				inputs: [['a', 'a', 5, ''], ['b', 'b', 6, ''], ['c', 'c', 7, '']],
+				fn: v => {
+					const {a, b, c} = v, p = (a + b + c)/2, A2 = p*(p - a)*(p - b)*(p - c);
+					if(!(A2 > 0)){
+						return 'Con questi lati il triangolo non esiste.';
+					}
+					const A = Math.sqrt(A2), ang = (x, y, z) => Math.acos((y*y + z*z - x*x)/(2*y*z))*180/Math.PI;
+					const al = ang(a, b, c), be = ang(b, a, c), ga = 180 - al - be, tipo = Math.max(al, be, ga);
+					return 'Angoli α = <b>' + fmt(al, 5) + '°</b>, β = <b>' + fmt(be, 5) + '°</b>, γ = <b>' + fmt(ga, 5) + '°</b> (' + (Math.abs(tipo - 90) < 1e-9 ? 'rettangolo' : tipo > 90 ? 'ottusangolo' : 'acutangolo') + ', ' + (a === b && b === c ? 'equilatero' : a === b || b === c || a === c ? 'isoscele' : 'scaleno') + ') · area <b>' + fmt(A, 6) + '</b> · altezze ' + [a, b, c].map(x => fmt(2*A/x, 5)).join(', ') + ' · mediane ' + [[a, b, c], [b, a, c], [c, a, b]].map(([x, y, z]) => fmt(Math.sqrt(2*y*y + 2*z*z - x*x)/2, 5)).join(', ') + ' · raggio inscritto <b>' + fmt(A/p, 5) + '</b> · circoscritto <b>' + fmt(a*b*c/(4*A), 5) + '</b>';
+				}
+			}) + calc({
+				title: 'Tronchi, calotte e segmenti',
+				inputs: [['f', 'Solido', 'tc', '', [['tc', 'Tronco di cono (a = R, b = r, c = altezza)'], ['tp', 'Tronco di piramide (a = area base maggiore, b = minore, c = altezza)'], ['ca', 'Calotta/segmento sferico (a = raggio sfera, c = altezza)'], ['co', 'Corona circolare (a = R, b = r)']]], ['a', 'a', 5, ''], ['b', 'b', 3, ''], ['c', 'c', 4, '']],
+				fn: v => {
+					const {a, b, c} = v, P = Math.PI;
+					if(v.f === 'tc'){
+						const ap = Math.hypot(a - b, c);
+						return 'Apotema ' + fmt(ap, 5) + ' · superficie laterale <b>' + fmt(P*(a + b)*ap, 6) + '</b> · totale <b>' + fmt(P*(a + b)*ap + P*(a*a + b*b), 6) + '</b> · volume <b>' + fmt(P*c*(a*a + a*b + b*b)/3, 6) + '</b>';
+					}
+					if(v.f === 'tp'){
+						return 'Volume <b>' + fmt(c*(a + b + Math.sqrt(a*b))/3, 6) + '</b>';
+					}
+					if(v.f === 'ca'){
+						return c > 2*a ? 'L\'altezza non può superare il diametro.' : 'Area della calotta <b>' + fmt(2*P*a*c, 6) + '</b> · volume del segmento <b>' + fmt(P*c*c*(a - c/3), 6) + '</b> · raggio della base ' + fmt(Math.sqrt(c*(2*a - c)), 5);
+					}
+					return a > b ? 'Area <b>' + fmt(P*(a*a - b*b), 6) + '</b>' : 'R deve essere maggiore di r.';
+				}
+			}) + calc({
+				title: 'Sistema lineare di tre equazioni',
+				text: 'a₁x + b₁y + c₁z = d₁, a₂x + b₂y + c₂z = d₂, a₃x + b₃y + c₃z = d₃',
+				inputs: [['a1', 'a₁', 1, ''], ['b1', 'b₁', 1, ''], ['c1', 'c₁', 1, ''], ['d1', 'd₁', 6, ''], ['a2', 'a₂', 2, ''], ['b2', 'b₂', -1, ''], ['c2', 'c₂', 1, ''], ['d2', 'd₂', 3, ''], ['a3', 'a₃', 1, ''], ['b3', 'b₃', 2, ''], ['c3', 'c₃', -1, ''], ['d3', 'd₃', 2, '']],
+				fn: v => {
+					const D3 = (a, b, c, d, e, f, g, h, i) => a*e*i + b*f*g + c*d*h - c*e*g - b*d*i - a*f*h;
+					const D = D3(v.a1, v.b1, v.c1, v.a2, v.b2, v.c2, v.a3, v.b3, v.c3);
+					if(Math.abs(D) < 1e-12){
+						return 'Determinante nullo: il sistema è impossibile o indeterminato.';
+					}
+					const x = D3(v.d1, v.b1, v.c1, v.d2, v.b2, v.c2, v.d3, v.b3, v.c3)/D, y = D3(v.a1, v.d1, v.c1, v.a2, v.d2, v.c2, v.a3, v.d3, v.c3)/D, z = D3(v.a1, v.b1, v.d1, v.a2, v.b2, v.d2, v.a3, v.b3, v.d3)/D;
+					return 'D = ' + fmt(D, 6) + ' · x = <b>' + fmt(x, 6) + '</b>, y = <b>' + fmt(y, 6) + '</b>, z = <b>' + fmt(z, 6) + '</b>';
+				}
+			}) + calc({
+				title: 'Interessi e prestiti',
+				inputs: [['C', 'Capitale', 10000, '€'], ['i', 'Tasso annuo', 3, '%'], ['n', 'Anni', 10, '']],
+				fn: v => {
+					const i = v.i/100, n = v.n, C = v.C, m = i/12, N = Math.round(n*12);
+					const rata = m ? C*m/(1 - Math.pow(1 + m, -N)) : C/N;
+					return 'Interesse semplice: montante <b>' + fmt(C*(1 + i*n), 7) + ' €</b> · interesse composto: montante <b>' + fmt(C*Math.pow(1 + i, n), 7) + ' €</b> · tempo di raddoppio ' + (i > 0 ? fmt(Math.log(2)/Math.log(1 + i), 4) + ' anni' : '—') + ' · prestito con rate mensili costanti: rata <b>' + fmt(rata, 6) + ' €</b>, interessi totali ' + fmt(rata*N - C, 6) + ' €';
+				}
+			}) + calc({
+				title: 'Distribuzione normale',
+				inputs: [['mu', 'Media μ', 170, ''], ['s', 'Deviazione standard σ', 7, ''], ['a', 'da x =', 163, ''], ['b', 'a x =', 177, '']],
+				fn: v => {
+					if(!(v.s > 0)){
+						return 'σ deve essere positiva.';
+					}
+					const za = (v.a - v.mu)/v.s, zb = (v.b - v.mu)/v.s, pts = [];
+					for(let k = 0; k <= 120; k++){
+						const x = v.mu - 4*v.s + 8*v.s*k/120;
+						pts.push([x, Math.exp(-(x - v.mu)*(x - v.mu)/(2*v.s*v.s))/(v.s*Math.sqrt(2*Math.PI))]);
+					}
+					const area = pts.filter(p => p[0] >= Math.min(v.a, v.b) && p[0] <= Math.max(v.a, v.b));
+					return 'z da ' + fmt(za, 4) + ' a ' + fmt(zb, 4) + ' · P(' + fmt(v.a, 5) + ' ≤ X ≤ ' + fmt(v.b, 5) + ') = <b>' + pct(Math.abs(PHI(zb) - PHI(za)), 4) + '</b> · P(X ≤ ' + fmt(v.b, 5) + ') = ' + pct(PHI(zb), 4) + svgPlot([{pts: pts, c: '#2563eb'}, {pts: area, c: '#dc2626', dots: true, r: 1.5}], {h: 180, y0: 0, label: 'curva normale'});
+				}
+			}) + calc({
+				title: 'Gradi, primi e secondi',
+				inputs: [['g', 'Gradi', 23, ''], ['p', 'Primi', 26, ''], ['s', 'Secondi', 21, '']],
+				fn: v => {
+					const d = v.g + v.p/60 + v.s/3600;
+					return fmt(v.g, 6) + '° ' + fmt(v.p, 4) + '′ ' + fmt(v.s, 4) + '″ = <b>' + fmt(d, 8) + '°</b> = <b>' + fmt(d*Math.PI/180, 7) + ' rad</b> · tan = ' + fmt(Math.tan(d*Math.PI/180), 6);
+				}
+			});
+			const QS2 = {
+				me: [
+					['Qual è l\'area di un esagono regolare di lato 2 (apotema ≈ 1,732)?', ['≈ 10,39', '≈ 12', '≈ 6,93', '≈ 20,78'], 0, 'Perimetro 12 · apotema 1,732 / 2.'],
+					['Quante diagonali ha un ottagono?', ['20', '16', '8', '24'], 0, 'n(n − 3)/2 = 8 · 5 / 2.'],
+					['L\'angolo interno di un pentagono regolare misura…', ['108°', '72°', '120°', '100°'], 0, '(5 − 2) · 180 / 5.'],
+					['Andata a 60 km/h e ritorno a 40 km/h: velocità media?', ['48 km/h', '50 km/h', '45 km/h', '52 km/h'], 0, 'Media armonica: 2/(1/60 + 1/40).']
+				],
+				bi: [
+					['Il coefficiente angolare di una retta è uguale a…', ['la tangente dell\'angolo con l\'asse x', 'il seno dell\'angolo con l\'asse x', 'l\'ordinata all\'origine', 'la lunghezza della retta'], 0, 'm = tan θ.'],
+					['Risolvi |x − 2| < 3.', ['−1 < x < 5', 'x < 5', 'x > −1', 'x < −1 o x > 5'], 0, '−3 < x − 2 < 3.']
+				],
+				tr: [
+					['tan(α + β) è uguale a…', ['(tan α + tan β)/(1 − tan α tan β)', 'tan α + tan β', '(tan α + tan β)/(1 + tan α tan β)', 'tan α tan β'], 0, 'Formula di addizione della tangente.'],
+					['tan 2α è uguale a…', ['2 tan α/(1 − tan²α)', '2 tan α', 'tan²α − 1', '2 tan α/(1 + tan²α)'], 0, 'Duplicazione della tangente.'],
+					['1 + tan²α è uguale a…', ['1/cos²α', '1/sin²α', 'sin²α', '2'], 0, 'Si divide sin²α + cos²α = 1 per cos²α.'],
+					['Con t = tan(α/2), sin α è uguale a…', ['2t/(1 + t²)', '(1 − t²)/(1 + t²)', '2t/(1 − t²)', 't/(1 + t)'], 0, 'Formula parametrica.'],
+					['La derivata di tan x è…', ['1/cos²x', '1/sin²x', '−1/cos²x', 'cot x'], 0, 'Oppure 1 + tan²x.'],
+					['∫ 1/(1 + x²) dx è…', ['arctan x + C', 'ln(1 + x²) + C', 'arcsin x + C', '1/x + C'], 0, 'Integrale immediato.'],
+					['Quanto vale tan 45°?', ['1', '√3', '√3/3', '0'], 0, 'Seno e coseno sono uguali.'],
+					['sin(180° − α) è uguale a…', ['sin α', '−sin α', 'cos α', '−cos α'], 0, 'Archi supplementari.']
+				]
+			};
+			const FORM = [
+				['el', 'Aritmetica', 'Proprietà invariantiva della sottrazione', '(a + k) − (b + k) = a − b'],
+				['el', 'Aritmetica', 'Proprietà distributiva', 'a · (b + c) = a · b + a · c'],
+				['el', 'Aritmetica', 'Prova della divisione', 'dividendo = quoziente · divisore + resto'],
+				['el', 'Geometria', 'Perimetro e area del quadrato', 'P = 4l; A = l²'],
+				['el', 'Geometria', 'Perimetro e area del rettangolo', 'P = 2(b + h); A = b · h'],
+				['el', 'Geometria', 'Area del triangolo', 'A = b · h / 2'],
+				['el', 'Geometria', 'Area del parallelogramma', 'A = b · h'],
+				['el', 'Geometria', 'Area del rombo', 'A = D · d / 2'],
+				['el', 'Geometria', 'Area del trapezio', 'A = (B + b) · h / 2'],
+				['el', 'Geometria', 'Circonferenza e cerchio', 'C = 2πr; A = πr²'],
+				['el', 'Problemi', 'Compravendita', 'ricavo = spesa + guadagno; costo totale = costo unitario · quantità'],
+				['el', 'Problemi', 'Peso', 'peso lordo = peso netto + tara'],
+				['me', 'Potenze', 'Prodotto e quoziente di potenze con la stessa base', 'aᵐ · aⁿ = aᵐ⁺ⁿ; aᵐ : aⁿ = aᵐ⁻ⁿ'],
+				['me', 'Potenze', 'Potenza di potenza', '(aᵐ)ⁿ = aᵐⁿ'],
+				['me', 'Potenze', 'Esponente zero e negativo', 'a⁰ = 1; a⁻ⁿ = 1/aⁿ'],
+				['me', 'Aritmetica', 'MCD e mcm', 'MCD(a, b) · mcm(a, b) = a · b'],
+				['me', 'Frazioni', 'Somma di frazioni', 'a/b + c/d = (ad + bc)/bd'],
+				['me', 'Frazioni', 'Divisione di frazioni', 'a/b : c/d = a/b · d/c'],
+				['me', 'Proporzioni', 'Proprietà fondamentale', 'a : b = c : d ⇔ a · d = b · c'],
+				['me', 'Percentuali', 'Percentuale', 'p % di x = x · p / 100'],
+				['me', 'Percentuali', 'Sconto e aumento', 'prezzo scontato = x(1 − p/100); aumentato = x(1 + p/100)'],
+				['me', 'Proporzionalità', 'Diretta e inversa', 'y = kx; x · y = k'],
+				['me', 'Radici', 'Proprietà delle radici', '√(ab) = √a · √b; √(a/b) = √a / √b'],
+				['me', 'Geometria', 'Teorema di Pitagora', 'i² = c₁² + c₂²'],
+				['me', 'Geometria', 'Diagonale del quadrato e altezza del triangolo equilatero', 'd = l√2; h = l√3/2'],
+				['me', 'Geometria', 'Somma degli angoli interni di un poligono', '(n − 2) · 180°'],
+				['me', 'Geometria', 'Teoremi di Euclide', 'c₁² = i · p₁; h² = p₁ · p₂'],
+				['me', 'Geometria', 'Arco e settore circolare', 'l = 2πr · α/360°; A = πr² · α/360°'],
+				['me', 'Solidi', 'Cubo', 'S = 6l²; V = l³'],
+				['me', 'Solidi', 'Parallelepipedo', 'S = 2(ab + bc + ac); V = abc; d = √(a² + b² + c²)'],
+				['me', 'Solidi', 'Prisma', 'S_lat = 2p · h; V = A_b · h'],
+				['me', 'Solidi', 'Piramide', 'S_lat = 2p · a / 2; V = A_b · h / 3'],
+				['me', 'Solidi', 'Cilindro', 'S_lat = 2πrh; V = πr²h'],
+				['me', 'Solidi', 'Cono', 'S_lat = πra; V = πr²h / 3'],
+				['me', 'Solidi', 'Sfera', 'S = 4πr²; V = 4/3 πr³'],
+				['me', 'Solidi', 'Relazione di Eulero', 'F + V − S = 2'],
+				['me', 'Piano cartesiano', 'Distanza tra due punti', 'd = √((x₂ − x₁)² + (y₂ − y₁)²)'],
+				['me', 'Piano cartesiano', 'Punto medio', 'M = ((x₁ + x₂)/2; (y₁ + y₂)/2)'],
+				['me', 'Statistica', 'Media aritmetica', 'x̄ = (x₁ + … + xₙ)/n'],
+				['me', 'Probabilità', 'Probabilità classica', 'P = casi favorevoli / casi possibili; P(non A) = 1 − P(A)'],
+				['me', 'Fisica', 'Densità', 'massa = densità · volume'],
+				['bi', 'Algebra', 'Quadrato di binomio', '(a ± b)² = a² ± 2ab + b²'],
+				['bi', 'Algebra', 'Somma per differenza', '(a + b)(a − b) = a² − b²'],
+				['bi', 'Algebra', 'Cubo di binomio', '(a ± b)³ = a³ ± 3a²b + 3ab² ± b³'],
+				['bi', 'Algebra', 'Somma e differenza di cubi', 'a³ ± b³ = (a ± b)(a² ∓ ab + b²)'],
+				['bi', 'Algebra', 'Trinomio speciale', 'x² + sx + p = (x + m)(x + n) con m + n = s, mn = p'],
+				['bi', 'Algebra', 'Teorema del resto', 'resto di P(x) : (x − a) = P(a)'],
+				['bi', 'Equazioni', 'Formula risolutiva di secondo grado', 'x = (−b ± √(b² − 4ac)) / 2a'],
+				['bi', 'Equazioni', 'Formula ridotta (b pari)', 'x = (−b/2 ± √((b/2)² − ac)) / a'],
+				['bi', 'Equazioni', 'Somma e prodotto delle soluzioni', 'x₁ + x₂ = −b/a; x₁x₂ = c/a'],
+				['bi', 'Equazioni', 'Regola di Cramer', 'x = Dₓ/D; y = D_y/D; D = ab′ − a′b'],
+				['bi', 'Radicali', 'Potenza con esponente frazionario', 'ⁿ√(aᵐ) = a^(m/n)'],
+				['bi', 'Radicali', 'Razionalizzazione', '1/√a = √a/a; 1/(√a − √b) = (√a + √b)/(a − b)'],
+				['bi', 'Retta', 'Equazione esplicita e implicita', 'y = mx + q; ax + by + c = 0'],
+				['bi', 'Retta', 'Coefficiente angolare per due punti', 'm = (y₂ − y₁)/(x₂ − x₁)'],
+				['bi', 'Retta', 'Retta per un punto', 'y − y₀ = m(x − x₀)'],
+				['bi', 'Retta', 'Parallelismo e perpendicolarità', 'm = m′; m · m′ = −1'],
+				['bi', 'Retta', 'Distanza punto-retta', 'd = |ax₀ + by₀ + c| / √(a² + b²)'],
+				['bi', 'Vettori', 'Prodotto scalare', 'a · b = a₁b₁ + a₂b₂ = |a||b| cos θ'],
+				['bi', 'Statistica', 'Varianza e deviazione standard', 'σ² = Σ(xᵢ − x̄)²/n; σ = √σ²'],
+				['bi', 'Logica', 'Leggi di De Morgan', '¬(p ∧ q) = ¬p ∨ ¬q; ¬(p ∨ q) = ¬p ∧ ¬q'],
+				['bi', 'Geometria', 'Formula di Erone', 'A = √(p(p − a)(p − b)(p − c)), p semiperimetro'],
+				['tr', 'Coniche', 'Circonferenza', '(x − x₀)² + (y − y₀)² = r²'],
+				['tr', 'Coniche', 'Parabola', 'y = ax² + bx + c; V(−b/2a; −Δ/4a)'],
+				['tr', 'Coniche', 'Ellisse', 'x²/a² + y²/b² = 1; c² = a² − b²'],
+				['tr', 'Coniche', 'Iperbole', 'x²/a² − y²/b² = 1; c² = a² + b²; asintoti y = ±(b/a)x'],
+				['tr', 'Logaritmi', 'Definizione', 'log_a b = c ⇔ aᶜ = b'],
+				['tr', 'Logaritmi', 'Proprietà', 'log(xy) = log x + log y; log(x/y) = log x − log y; log xⁿ = n log x'],
+				['tr', 'Logaritmi', 'Cambiamento di base', 'log_a x = log_b x / log_b a'],
+				['tr', 'Goniometria', 'Gradi e radianti', 'α_rad = α° · π / 180'],
+				['tr', 'Goniometria', 'Relazione fondamentale', 'sin²α + cos²α = 1; tan α = sin α / cos α'],
+				['tr', 'Goniometria', 'Addizione', 'sin(α ± β) = sin α cos β ± cos α sin β; cos(α ± β) = cos α cos β ∓ sin α sin β'],
+				['tr', 'Goniometria', 'Duplicazione', 'sin 2α = 2 sin α cos α; cos 2α = cos²α − sin²α'],
+				['tr', 'Goniometria', 'Bisezione', 'sin²(α/2) = (1 − cos α)/2; cos²(α/2) = (1 + cos α)/2'],
+				['tr', 'Trigonometria', 'Teorema dei seni', 'a / sin α = b / sin β = c / sin γ = 2R'],
+				['tr', 'Trigonometria', 'Teorema del coseno', 'a² = b² + c² − 2bc cos α'],
+				['tr', 'Trigonometria', 'Area di un triangolo', 'A = ½ ab sin γ'],
+				['tr', 'Successioni', 'Progressione aritmetica', 'aₙ = a₁ + (n − 1)d; Sₙ = n(a₁ + aₙ)/2'],
+				['tr', 'Successioni', 'Progressione geometrica', 'aₙ = a₁qⁿ⁻¹; Sₙ = a₁(1 − qⁿ)/(1 − q)'],
+				['tr', 'Limiti', 'Limiti notevoli', 'sin x / x → 1; (1 + 1/x)ˣ → e; (eˣ − 1)/x → 1; ln(1 + x)/x → 1'],
+				['tr', 'Derivate', 'Definizione', 'f′(x) = lim(h→0) (f(x + h) − f(x))/h'],
+				['tr', 'Derivate', 'Derivate fondamentali', '(xⁿ)′ = nxⁿ⁻¹; (eˣ)′ = eˣ; (ln x)′ = 1/x; (sin x)′ = cos x; (cos x)′ = −sin x'],
+				['tr', 'Derivate', 'Regole di derivazione', '(fg)′ = f′g + fg′; (f/g)′ = (f′g − fg′)/g²; (f∘g)′ = f′(g) · g′'],
+				['tr', 'Derivate', 'Retta tangente', 'y − f(x₀) = f′(x₀)(x − x₀)'],
+				['tr', 'Integrali', 'Integrali fondamentali', '∫xⁿdx = xⁿ⁺¹/(n + 1) + C; ∫dx/x = ln|x| + C; ∫eˣdx = eˣ + C'],
+				['tr', 'Integrali', 'Per parti', '∫f g′ dx = f g − ∫f′ g dx'],
+				['tr', 'Integrali', 'Teorema fondamentale', '∫ₐᵇ f(x)dx = F(b) − F(a)'],
+				['tr', 'Integrali', 'Volume di rotazione', 'V = π ∫ₐᵇ f(x)² dx'],
+				['tr', 'Combinatoria', 'Permutazioni e disposizioni', 'Pₙ = n!; D(n, k) = n!/(n − k)!'],
+				['tr', 'Combinatoria', 'Combinazioni', 'C(n, k) = n!/(k!(n − k)!)'],
+				['tr', 'Combinatoria', 'Binomio di Newton', '(a + b)ⁿ = Σ C(n, k) aⁿ⁻ᵏ bᵏ'],
+				['tr', 'Probabilità', 'Unione di eventi', 'P(A ∪ B) = P(A) + P(B) − P(A ∩ B)'],
+				['tr', 'Probabilità', 'Probabilità condizionata e Bayes', 'P(A|B) = P(A ∩ B)/P(B) = P(B|A)P(A)/P(B)'],
+				['tr', 'Probabilità', 'Binomiale', 'P(X = k) = C(n, k)pᵏ(1 − p)ⁿ⁻ᵏ; μ = np; σ² = np(1 − p)'],
+				['tr', 'Probabilità', 'Valore atteso e varianza', 'E(X) = Σxᵢpᵢ; Var(X) = E(X²) − E(X)²'],
+				['tr', 'Complessi', 'Forma trigonometrica ed esponenziale', 'z = ρ(cos θ + i sin θ) = ρe^(iθ)'],
+				['tr', 'Complessi', 'Formula di De Moivre', 'zⁿ = ρⁿ(cos nθ + i sin nθ)'],
+				['tr', 'Complessi', 'Identità di Eulero', 'e^(iπ) + 1 = 0'],
+				['tr', 'Equazioni differenziali', 'Crescita esponenziale', 'y′ = ky ⇒ y = Ceᵏˣ'],
+				['tr', 'Metodi numerici', 'Metodo di Newton', 'xₙ₊₁ = xₙ − f(xₙ)/f′(xₙ)'],
+				['tr', 'Finanza', 'Interesse composto', 'M = C(1 + i)ⁿ']
+			];
+
+			FORM.push(...FORM2);
+
+			FORM.sort((a, b) => Object.keys(L).indexOf(a[0]) - Object.keys(L).indexOf(b[0]) || a[1].localeCompare(b[1], 'it'));
+
+			let fl = '', fq = '';
+			const TAB_FORM = card('<div class="filters" id="ffl"></div><input id="ffq" class="search" type="search" placeholder="Cerca una formula o un argomento…"><div class="tw"><table><thead><tr><th>Livello</th><th>Argomento</th><th>Che cosa</th><th>Formula</th></tr></thead><tbody id="ffb"></tbody></table></div><p class="sub" id="ffn"></p>');
+
+			function renderForm(){
+				const q = fq.toLowerCase(), rows = FORM.filter(r => (!fl || r[0] === fl) && (!q || r.join(' ').toLowerCase().includes(q)));
+				document.getElementById('ffb').innerHTML = rows.map(r => '<tr><td>' + L[r[0]] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td class="v"><b>' + r[3] + '</b></td></tr>').join('');
+				document.getElementById('ffn').textContent = rows.length + ' formule su ' + FORM.length;
+				document.getElementById('ffl').innerHTML = [['', 'Tutti i livelli'], ...Object.entries(L)].map(([k, t]) => '<button class="btn' + (k === fl ? ' on' : '') + '" type="button" data-v="' + k + '">' + t + '</button>').join('');
+			}
+
+			const QS = {
+				el: [
+					['Quanto fa 7 · 8?', ['56', '54', '48', '64'], 0, 'Tabellina del 7: 7 · 8 = 56.'],
+					['Nel numero 4 728, quanto vale la cifra 7?', ['700', '70', '7', '7000'], 0, 'Il 7 è al posto delle centinaia.'],
+					['Quanto fa 3 + 4 · 2?', ['11', '14', '10', '24'], 0, 'Prima la moltiplicazione: 3 + 8 = 11.'],
+					['Quale frazione è equivalente a 1/2?', ['4/8', '2/3', '3/5', '5/8'], 0, 'Moltiplicando per 4 numeratore e denominatore.'],
+					['Quanti centimetri sono 2,5 metri?', ['250', '25', '2500', '0,25'], 0, '1 m = 100 cm.'],
+					['Qual è l\'area di un rettangolo 6 cm × 4 cm?', ['24 cm²', '20 cm²', '10 cm²', '24 cm'], 0, 'Base per altezza.'],
+					['Quanto misura la somma degli angoli interni di un triangolo?', ['180°', '360°', '90°', '270°'], 0, 'Vale per ogni triangolo nel piano.'],
+					['Quale numero è maggiore?', ['0,8', '0,75', '0,08', '0,709'], 0, '8 decimi superano 7 decimi e mezzo.'],
+					['Qual è il valore di MCMXCIV in numeri romani?', ['1994', '1996', '2094', '1494'], 0, 'M = 1000, CM = 900, XC = 90, IV = 4.'],
+					['Lanciando un dado, qual è la probabilità di ottenere 6?', ['1/6', '1/2', '1/3', '6'], 0, 'Un caso favorevole su sei possibili.']
+				],
+				me: [
+					['Quanto vale 2⁰?', ['1', '0', '2', 'non esiste'], 0, 'Ogni numero diverso da zero elevato a zero vale 1.'],
+					['Qual è il MCD di 12 e 18?', ['6', '36', '3', '2'], 0, '12 = 2²·3 e 18 = 2·3²: fattori comuni con esponente minore.'],
+					['Qual è il mcm di 4 e 6?', ['12', '24', '2', '10'], 0, 'Fattori comuni e non comuni con esponente maggiore: 2²·3.'],
+					['Quale di questi numeri è primo?', ['29', '27', '51', '91'], 0, '51 = 3·17, 91 = 7·13.'],
+					['Quanto fa 2/3 : 4/5?', ['5/6', '8/15', '10/12', '6/5'], 0, 'Si moltiplica per l\'inversa: 2/3 · 5/4 = 10/12 = 5/6.'],
+					['Il 25 % di 80 è…', ['20', '25', '32', '40'], 0, '80 · 25/100 = 20.'],
+					['In un triangolo rettangolo con cateti 6 e 8, l\'ipotenusa è…', ['10', '14', '12', '√14'], 0, '√(36 + 64) = 10.'],
+					['Quanto vale (−3)²?', ['9', '−9', '6', '−6'], 0, 'Esponente pari, risultato positivo.'],
+					['Risolvi 2x + 3 = 11.', ['x = 4', 'x = 7', 'x = 5,5', 'x = 8'], 0, '2x = 8.'],
+					['Qual è il volume di un cubo di spigolo 3 cm?', ['27 cm³', '9 cm³', '54 cm³', '18 cm³'], 0, '3³ = 27.'],
+					['Quale frazione genera 0,(3)?', ['1/3', '3/10', '3/100', '1/30'], 0, '3/9 = 1/3.'],
+					['Se 5 kg costano 15 €, quanto costano 8 kg?', ['24 €', '20 €', '30 €', '40 €'], 0, 'Proporzionalità diretta: 3 € al kg.']
+				],
+				bi: [
+					['(a + b)² è uguale a…', ['a² + 2ab + b²', 'a² + b²', 'a² + ab + b²', '2a + 2b'], 0, 'Quadrato di binomio.'],
+					['Scomponi x² − 9.', ['(x − 3)(x + 3)', '(x − 3)²', '(x − 9)(x + 1)', 'non si scompone'], 0, 'Differenza di quadrati.'],
+					['Quali sono le soluzioni di x² − 5x + 6 = 0?', ['2 e 3', '−2 e −3', '1 e 6', '−1 e 6'], 0, 'Somma 5, prodotto 6.'],
+					['Se il discriminante è negativo, l\'equazione di secondo grado…', ['non ha soluzioni reali', 'ha due soluzioni coincidenti', 'ha due soluzioni reali', 'è impossibile da scrivere'], 0, 'Δ < 0: nessuna soluzione reale.'],
+					['Risolvi −2x > 6.', ['x < −3', 'x > −3', 'x > 3', 'x < 3'], 0, 'Dividendo per un numero negativo il verso si inverte.'],
+					['Qual è il coefficiente angolare della retta per (0; 1) e (2; 5)?', ['2', '4', '1/2', '3'], 0, '(5 − 1)/(2 − 0) = 2.'],
+					['Due rette perpendicolari hanno coefficienti angolari m e m′ tali che…', ['m · m′ = −1', 'm = m′', 'm + m′ = 0', 'm · m′ = 1'], 0, 'Antireciproci.'],
+					['√12 è uguale a…', ['2√3', '3√2', '4√3', '6'], 0, '√(4·3) = 2√3.'],
+					['La negazione di «tutti i numeri sono pari» è…', ['esiste un numero che non è pari', 'nessun numero è pari', 'tutti i numeri sono dispari', 'esiste un numero pari'], 0, 'Si nega con «esiste… non».'],
+					['Quale terna è pitagorica?', ['5, 12, 13', '4, 5, 6', '2, 3, 4', '6, 7, 9'], 0, '25 + 144 = 169.'],
+					['Il sistema x + y = 2, 2x + 2y = 5 è…', ['impossibile', 'determinato', 'indeterminato', 'di secondo grado'], 0, 'Rette parallele: D = 0 ma le equazioni sono incompatibili.']
+				],
+				tr: [
+					['Quanto vale log₂ 32?', ['5', '16', '6', '2,5'], 0, '2⁵ = 32.'],
+					['Quanto vale sin 30°?', ['1/2', '√3/2', '√2/2', '1'], 0, 'Valore notevole.'],
+					['A quanti gradi corrispondono π/3 radianti?', ['60°', '30°', '120°', '90°'], 0, 'π = 180°.'],
+					['La derivata di x³ è…', ['3x²', 'x²', '3x³', 'x⁴/4'], 0, '(xⁿ)′ = n xⁿ⁻¹.'],
+					['La derivata di sin x è…', ['cos x', '−cos x', '−sin x', 'tan x'], 0, 'Derivata fondamentale.'],
+					['Quanto vale lim (x→0) sin x / x?', ['1', '0', '∞', 'non esiste'], 0, 'Limite notevole.'],
+					['∫ 2x dx è uguale a…', ['x² + C', '2 + C', '2x² + C', 'x + C'], 0, 'La derivata di x² è 2x.'],
+					['Quanto vale C(5, 2)?', ['10', '20', '25', '5'], 0, '5!/(2!·3!) = 10.'],
+					['Quante parole (anche senza senso) si ottengono anagrammando ROMA?', ['24', '12', '16', '4'], 0, '4! = 24.'],
+					['Quanto vale i²?', ['−1', '1', 'i', '0'], 0, 'Definizione dell\'unità immaginaria.'],
+					['Nell\'ellisse x²/25 + y²/9 = 1 la semidistanza focale c vale…', ['4', '3', '5', '√34'], 0, 'c² = 25 − 9 = 16.'],
+					['Se f′(x) > 0 in un intervallo, la funzione è…', ['crescente', 'decrescente', 'costante', 'concava'], 0, 'Il segno della derivata prima dà la monotonia.'],
+					['La probabilità di ottenere almeno una testa in due lanci di moneta è…', ['3/4', '1/2', '1/4', '2/3'], 0, '1 − P(nessuna testa) = 1 − 1/4.'],
+					['Qual è la somma 1 + 1/2 + 1/4 + 1/8 + … all\'infinito?', ['2', '1', '∞', '1,5'], 0, 'Serie geometrica di ragione 1/2: 1/(1 − 1/2).']
+				]
+			};
+
+			Object.keys(QS2).forEach(k => {
+				QS[k].push(...QS2[k]);
+			});
+
+			const TAB_QUIZ = card('<p>Scegli un livello. Ogni volta escono domande diverse in ordine casuale.</p>') + Object.entries(L).map(([k, t]) => det('Quiz: ' + t, quiz(QS[k]))).join('') + det('Quiz misto', quiz(Object.values(QS).flat()));
+
+			buildPage([
+				{title: 'Introduzione', html: TAB_INTRO},
+				{title: 'Elementari', html: TAB_EL + MORE_EL},
+				{title: 'Medie', html: TAB_ME + MORE_ME},
+				{title: 'Biennio', html: TAB_BI + MORE_BI},
+				{title: 'Triennio', html: TAB_TR + MORE_TR},
+				{title: 'Strumenti', html: TAB_TOOLS + TOOLS2},
+				{title: 'Formulario', html: TAB_FORM},
+				{title: 'Quiz', html: TAB_QUIZ}
+			]);
+
+			document.getElementById('pit').onclick = e => {
+				const c = e.target.closest('td');
+				if(!c){
+					return;
+				}
+				const i = +c.dataset.i, j = +c.dataset.j;
+				document.querySelectorAll('#pit td').forEach(t => {
+					t.classList.toggle('hl', +t.dataset.i === i || +t.dataset.j === j);
+					t.classList.toggle('sel', t === c);
+				});
+				document.getElementById('pitout').innerHTML = '<b>' + i + ' · ' + j + ' = ' + i*j + '</b>' + (i !== j ? ' e anche ' + j + ' · ' + i + ' = ' + i*j : ' (è un quadrato perfetto)') + '.';
+			};
+
+			['gff', 'gfa', 'gfb', 'gfx'].forEach(id => {
+				document.getElementById(id).addEventListener('input', grafico);
+			});
+
+			document.getElementById('gfes').onclick = e => {
+				const b = e.target.closest('[data-f]');
+				if(b){
+					document.getElementById('gff').value = b.dataset.f;
+					grafico();
+				}
+			};
+
+			document.getElementById('stin').addEventListener('input', stats);
+
+			document.getElementById('ffl').onclick = e => {
+				if(e.target.dataset.v !== undefined){
+					fl = e.target.dataset.v;
+					renderForm();
+				}
+			};
+
+			document.getElementById('ffq').oninput = e => {
+				fq = e.target.value;
+				renderForm();
+			};
+
+			grafico();
+
+			stats();
+
+			renderForm();
+		</script>
+	</body>
+</html>

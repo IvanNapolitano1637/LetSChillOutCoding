@@ -1,0 +1,4665 @@
+<!DOCTYPE html>
+<html lang="it"><!--U15#095 - Caterina - Calcolatrice scientifica-->
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Calcolatrice scientifica</title>
+		<style>
+			:root{
+				--bg: #f4f6fb;
+				--fg: #1c2230;
+				--card: #fff;
+				--ac: #2563eb;
+				--bd: #d5dae6;
+				--mut: #5b6478;
+				--ok: #15803d;
+				--warn: #b45309;
+			}
+			@media (prefers-color-scheme: dark){
+				:root{
+					--bg: #10141c;
+					--fg: #e6e9f0;
+					--card: #1a2030;
+					--ac: #7aa6ff;
+					--bd: #2c3550;
+					--mut: #9aa3b8;
+					--ok: #4ade80;
+					--warn: #fbbf24;
+				}
+			}
+			*{
+				box-sizing: border-box;
+				-webkit-tap-highlight-color: transparent;
+			}
+			body{
+				margin: 0;
+				font: 15px/1.55 system-ui, sans-serif;
+				background: var(--bg);
+				color: var(--fg);
+			}
+			header{
+				padding: 14px 16px 4px;
+				max-width: 1100px;
+				margin: auto;
+			}
+			h1{
+				margin: 0;
+				font-size: 22px;
+			}
+			.sub{
+				color: var(--mut);
+			}
+			nav{
+				display: flex;
+				gap: 6px;
+				padding: 8px 12px;
+				overflow-x: auto;
+				position: sticky;
+				top: 0;
+				background: var(--bg);
+				z-index: 5;
+				max-width: 1100px;
+				margin: auto;
+			}
+			nav button, .btn{
+				border: 1px solid var(--bd);
+				background: var(--card);
+				color: var(--fg);
+				padding: 7px 12px;
+				border-radius: 8px;
+				font: inherit;
+				cursor: pointer;
+				white-space: nowrap;
+			}
+			nav button.on{
+				background: var(--ac);
+				color: #fff;
+				border-color: var(--ac);
+			}
+			main{
+				padding: 8px 12px 40px;
+				max-width: 1100px;
+				margin: auto;
+			}
+			section[hidden]{
+				display: none;
+			}
+			.card{
+				background: var(--card);
+				border: 1px solid var(--bd);
+				border-radius: 12px;
+				padding: 12px 14px;
+				margin: 10px 0;
+			}
+			details{
+				border: 1px solid var(--bd);
+				background: var(--card);
+				border-radius: 10px;
+				margin: 8px 0;
+				padding: 8px 12px;
+			}
+			summary{
+				cursor: pointer;
+				display: flex;
+				flex-wrap: wrap;
+				align-items: baseline;
+				gap: 2px 10px;
+				list-style: none;
+			}
+			summary::-webkit-details-marker{
+				display: none;
+			}
+			summary::before{
+				content: "▸";
+				color: var(--ac);
+			}
+			details[open] > summary::before{
+				content: "▾";
+			}
+			.sym{
+				font: 700 18px Georgia, "Times New Roman", serif;
+				font-style: italic;
+				min-width: 34px;
+			}
+			.nm{
+				font-weight: 600;
+				flex: 1;
+				min-width: 160px;
+			}
+			.val{
+				font-family: ui-monospace, Consolas, monospace;
+				font-size: 13.5px;
+			}
+			.tag{
+				display: inline-block;
+				font-size: 11px;
+				font-weight: 700;
+				padding: 1px 7px;
+				border-radius: 999px;
+				border: 1px solid currentColor;
+				vertical-align: 1px;
+			}
+			.tag.ex{
+				color: var(--ok);
+			}
+			.tag.mis{
+				color: var(--warn);
+			}
+			.tag.conv{
+				color: var(--mut);
+			}
+			h3{
+				margin: 14px 0 4px;
+				font-size: 15px;
+				color: var(--ac);
+			}
+			ul{
+				margin: 6px 0;
+				padding-left: 22px;
+			}
+			li{
+				margin: 3px 0;
+			}
+			.note{
+				background: #2563eb14;
+				border-left: 3px solid var(--ac);
+				padding: 6px 10px;
+				margin: 8px 0;
+				border-radius: 4px;
+			}
+			.f{
+				font-family: Georgia, "Times New Roman", serif;
+				font-style: italic;
+				white-space: nowrap;
+			}
+			.calc{
+				border: 1px dashed var(--ac);
+				border-radius: 10px;
+				padding: 8px 12px 10px;
+				margin: 10px 0 4px;
+			}
+			.calc h3{
+				margin-top: 2px;
+			}
+			.grid{
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+				gap: 8px 12px;
+				margin: 6px 0;
+			}
+			.grid label{
+				display: flex;
+				flex-direction: column;
+				font-size: 13px;
+				color: var(--mut);
+			}
+			.grid input, .grid select{
+				margin-top: 2px;
+				padding: 7px;
+				border: 1px solid var(--bd);
+				border-radius: 8px;
+				background: var(--bg);
+				color: var(--fg);
+				font: inherit;
+				font-size: 16px;
+				width: 100%;
+			}
+			.res{
+				font-size: 15px;
+			}
+			.res b{
+				font-family: ui-monospace, Consolas, monospace;
+			}
+			.tw{
+				overflow-x: auto;
+				-webkit-overflow-scrolling: touch;
+			}
+			table{
+				border-collapse: collapse;
+				width: 100%;
+				font-size: 14px;
+			}
+			th, td{
+				padding: 5px 8px;
+				border-bottom: 1px solid var(--bd);
+				text-align: left;
+				vertical-align: top;
+			}
+			th{
+				white-space: nowrap;
+			}
+			td.v{
+				font-family: ui-monospace, Consolas, monospace;
+				font-size: 13px;
+				white-space: nowrap;
+			}
+			.filters{
+				display: flex;
+				flex-wrap: wrap;
+				gap: 6px;
+				margin: 6px 0;
+			}
+			.filters .on{
+				background: var(--ac);
+				color: #fff;
+				border-color: var(--ac);
+			}
+			.card{
+				background: var(--card);
+				border: 1px solid var(--bd);
+				border-radius: 12px;
+				padding: 10px 14px;
+			}
+			.card h3{
+				margin: 2px 0 6px;
+			}
+			.calcwrap{
+				display: grid;
+				grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+				gap: 12px;
+				align-items: start;
+			}
+			.modes{
+				display: flex;
+				flex-wrap: wrap;
+				gap: 6px;
+				margin-bottom: 8px;
+			}
+			.modes .btn{
+				padding: 4px 9px;
+				font-size: 13px;
+			}
+			.btn.on{
+				background: var(--ac);
+				color: #fff;
+				border-color: var(--ac);
+			}
+			.screen{
+				background: var(--bg);
+				border: 1px solid var(--bd);
+				border-radius: 10px;
+				padding: 8px 10px;
+				margin-bottom: 10px;
+			}
+			.screen input{
+				width: 100%;
+				border: 0;
+				background: transparent;
+				color: var(--fg);
+				font: 22px/1.4 ui-monospace, Consolas, monospace;
+				outline: none;
+			}
+			.prev{
+				min-height: 20px;
+				color: var(--mut);
+				font: 14px ui-monospace, Consolas, monospace;
+				text-align: right;
+			}
+			.out{
+				font: 600 30px/1.3 ui-monospace, Consolas, monospace;
+				text-align: right;
+				overflow-x: auto;
+				white-space: nowrap;
+			}
+			.out.err{
+				font-size: 16px;
+				color: #dc2626;
+				white-space: normal;
+			}
+			.alts{
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: flex-end;
+				gap: 4px;
+				margin-top: 4px;
+			}
+			.chip{
+				font: 13px ui-monospace, Consolas, monospace;
+				border: 1px solid var(--bd);
+				border-radius: 999px;
+				padding: 1px 8px;
+				color: var(--mut);
+				cursor: pointer;
+				background: var(--card);
+			}
+			.ind{
+				display: flex;
+				gap: 8px;
+				font-size: 11px;
+				color: var(--mut);
+				font-weight: 600;
+				letter-spacing: .05em;
+			}
+			.ind span{
+				visibility: hidden;
+			}
+			.ind .lit, .ind #iAng, .ind #iFmt{
+				visibility: visible;
+				color: var(--ac);
+			}
+			.keys{
+				display: grid;
+				grid-template-columns: repeat(6, minmax(0, 1fr));
+				gap: 6px;
+			}
+			.k{
+				position: relative;
+				border: 1px solid var(--bd);
+				background: var(--card);
+				color: var(--fg);
+				border-radius: 9px;
+				font: 16px system-ui, sans-serif;
+				padding: 14px 2px 6px;
+				cursor: pointer;
+				user-select: none;
+				touch-action: manipulation;
+				min-width: 0;
+			}
+			.k small{
+				position: absolute;
+				top: 1px;
+				left: 0;
+				right: 0;
+				font-size: 10px;
+				color: #d97706;
+				white-space: nowrap;
+				overflow: hidden;
+			}
+			.k:active{
+				transform: scale(.96);
+			}
+			.k.n{
+				background: var(--bg);
+				font-weight: 600;
+				font-size: 18px;
+			}
+			.k.op{
+				color: var(--ac);
+				font-weight: 700;
+				font-size: 18px;
+			}
+			.k.eq{
+				background: var(--ac);
+				color: #fff;
+				border-color: var(--ac);
+				font-size: 20px;
+			}
+			.k.sh{
+				background: #d97706;
+				color: #fff;
+				border-color: #d97706;
+			}
+			.k.del{
+				color: #dc2626;
+				font-weight: 700;
+			}
+			.shift .k small{
+				color: var(--fg);
+				font-weight: 700;
+			}
+			.hist{
+				max-height: 340px;
+				overflow-y: auto;
+				font: 14px ui-monospace, Consolas, monospace;
+			}
+			.hist div{
+				padding: 4px 2px;
+				border-bottom: 1px solid var(--bd);
+				cursor: pointer;
+				overflow-wrap: anywhere;
+			}
+			.hist div b{
+				float: right;
+				margin-left: 10px;
+			}
+			.vars span{
+				display: inline-block;
+				margin: 2px 6px 2px 0;
+				font: 13px ui-monospace, Consolas, monospace;
+			}
+			.vars button{
+				border: 0;
+				background: none;
+				color: #dc2626;
+				cursor: pointer;
+				padding: 0 2px;
+			}
+			.mono, textarea{
+				font-family: ui-monospace, Consolas, monospace;
+			}
+			textarea, .in{
+				width: 100%;
+				padding: 7px;
+				border: 1px solid var(--bd);
+				border-radius: 8px;
+				background: var(--bg);
+				color: var(--fg);
+				font-size: 15px;
+			}
+			select.in{
+				width: auto;
+			}
+			.row{
+				display: flex;
+				flex-wrap: wrap;
+				gap: 6px;
+				align-items: center;
+				margin: 6px 0;
+			}
+			.row > input.in{
+				flex: 1 1 140px;
+				width: auto;
+			}
+			.row label{
+				display: flex;
+				gap: 4px;
+				align-items: center;
+				font-size: 14px;
+				white-space: nowrap;
+			}
+			.row label input.in{
+				width: 110px;
+			}
+			.fx{
+				display: flex;
+				gap: 6px;
+				align-items: center;
+				margin: 4px 0;
+			}
+			.fx input.in{
+				flex: 1;
+				min-width: 0;
+			}
+			.dot{
+				width: 14px;
+				height: 14px;
+				border-radius: 50%;
+				flex: none;
+			}
+			.cv{
+				position: relative;
+				border: 1px solid var(--bd);
+				border-radius: 10px;
+				overflow: hidden;
+				background: var(--card);
+				touch-action: none;
+			}
+			.cv canvas{
+				display: block;
+				width: 100%;
+				height: 460px;
+			}
+			.res{
+				margin-top: 6px;
+				overflow-x: auto;
+			}
+			.mt td, .mt th{
+				text-align: right;
+				font-family: ui-monospace, Consolas, monospace;
+				border: 0;
+				padding: 2px 8px;
+			}
+			.mt{
+				width: auto;
+				display: inline-table;
+				vertical-align: middle;
+				border-left: 2px solid var(--fg);
+				border-right: 2px solid var(--fg);
+				border-radius: 6px;
+				margin: 4px 0;
+			}
+			.grid2{
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+				gap: 10px;
+			}
+			.grid2 .card{
+				margin: 0;
+			}
+			.bits{
+				display: grid;
+				grid-template-columns: repeat(16, minmax(0, 1fr));
+				gap: 2px;
+				font: 12px ui-monospace, Consolas, monospace;
+				text-align: center;
+			}
+			.bits span{
+				border: 1px solid var(--bd);
+				border-radius: 4px;
+				padding: 3px 0;
+				cursor: pointer;
+				background: var(--bg);
+			}
+			.bits span.b1{
+				background: var(--ac);
+				color: #fff;
+			}
+			.bits i{
+				font-size: 9px;
+				color: var(--mut);
+				font-style: normal;
+			}
+			.reps td.v{
+				white-space: normal;
+				overflow-wrap: anywhere;
+			}
+			.reps tr.on td{
+				color: var(--ac);
+				font-weight: 700;
+			}
+			.ieee span{
+				font: 13px ui-monospace, Consolas, monospace;
+				overflow-wrap: anywhere;
+			}
+			.ieee .s{
+				color: #dc2626;
+			}
+			.ieee .x{
+				color: #16a34a;
+			}
+			.ieee .m{
+				color: var(--ac);
+			}
+			kbd{
+				border: 1px solid var(--bd);
+				border-radius: 4px;
+				padding: 0 4px;
+				font-size: 12px;
+				background: var(--bg);
+			}
+			.warn{
+				color: var(--warn);
+			}
+			@media (max-width: 860px){
+				.calcwrap{
+					grid-template-columns: 1fr;
+				}
+			}
+			@media (max-width: 600px){
+				.cv canvas{
+					height: 330px;
+				}
+				.k{
+					padding: 13px 1px 5px;
+					font-size: 15px;
+				}
+				.k.n, .k.op{
+					font-size: 17px;
+				}
+				.out{
+					font-size: 24px;
+				}
+				.bits{
+					grid-template-columns: repeat(8, minmax(0, 1fr));
+				}
+			}
+			@media (max-width: 600px){
+				body{
+					font-size: 14px;
+				}
+				h1{
+					font-size: 19px;
+				}
+				.nm{
+					min-width: 0;
+				}
+				.val{
+					flex-basis: 100%;
+					padding-left: 18px;
+				}
+				table{
+					font-size: 13px;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<header>
+			<h1>🧮 Calcolatrice scientifica</h1>
+			<div class="sub">Espressioni con numeri reali e complessi, grafici, analisi, equazioni, matrici, statistica, aritmetica esatta, modalità programmatore, unità e costanti.</div>
+		</header>
+		<nav id="nav"></nav>
+		<main id="main"></main>
+		<script>
+			const SUP = {'0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻'};
+			const CALCS = [];
+			const QUIZZES = [];
+
+			function num(x, sig){
+				if(!isFinite(x)){
+					return '—';
+				}
+				const a = Math.abs(x);
+				if(a !== 0 && (a < 1e-3 || a >= 1e6)){
+					const [m, ex] = x.toExponential(sig - 1).split('e');
+					return m.replace('.', ',').replace('-', '−') + '·10' + String(+ex).split('').map(c => SUP[c]).join('');
+				}
+				return (+x.toPrecision(sig)).toLocaleString('it-IT', {minimumSignificantDigits: sig, maximumSignificantDigits: sig}).replace(/\./g, '\u00a0').replace('-', '−');
+			}
+
+			function pct(x, sig){
+				return num(x*100, sig || 3) + ' %';
+			}
+
+			function card(h){
+				return '<div class="card">' + h + '</div>';
+			}
+
+			function det(sum, body){
+				return '<details><summary><span class="nm">' + sum + '</span></summary>' + body + '</details>';
+			}
+
+			function calc(c){
+				CALCS.push(c);
+				return '<div class="calc" data-calc="' + (CALCS.length - 1) + '"><h3>🧪 ' + c.title + '</h3>' + (c.text ? '<p>' + c.text + '</p>' : '') + '<div class="grid">' + c.inputs.map(([id, label, val, unit, opts]) => '<label>' + label + (unit ? ' (' + unit + ')' : '') + (opts ? '<select data-k="' + id + '">' + opts.map(([k, t]) => '<option value="' + k + '"' + (k === val ? ' selected' : '') + '>' + t + '</option>').join('') + '</select>' : '<input type="number" step="any" data-k="' + id + '" value="' + val + '">') + '</label>').join('') + '</div>' + (c.rnd ? '<button class="btn rerun" type="button">↻ Ripeti</button>' : '') + '<div class="res"></div></div>';
+			}
+
+			function bindCalcs(root){
+				root.querySelectorAll('[data-calc]').forEach(box => {
+					const c = CALCS[+box.dataset.calc], out = box.querySelector('.res');
+					const run = () => {
+						const v = {};
+						box.querySelectorAll('[data-k]').forEach(el => {
+							v[el.dataset.k] = el.tagName === 'SELECT' ? el.value : parseFloat(el.value.replace(',', '.'));
+						});
+						out.innerHTML = '➜ ' + c.fn(v);
+					};
+					box.addEventListener('input', run);
+					const b = box.querySelector('.rerun');
+					if(b){
+						b.onclick = run;
+					}
+					run();
+				});
+			}
+
+			function quiz(qs){
+				QUIZZES.push(qs);
+				return '<div class="calc quiz" data-quiz="' + (QUIZZES.length - 1) + '"></div>';
+			}
+
+			function bindQuizzes(root){
+				root.querySelectorAll('[data-quiz]').forEach(box => {
+					const qs = QUIZZES[+box.dataset.quiz];
+					let order = [], i = 0, score = 0;
+					const shuffle = a => {
+						const b = a.slice();
+						for(let k = b.length - 1; k > 0; k--){
+							const j = Math.floor(Math.random()*(k + 1));
+							[b[k], b[j]] = [b[j], b[k]];
+						}
+						return b;
+					};
+					const start = () => {
+						order = shuffle(qs.map((q, k) => k)).slice(0, Math.min(10, qs.length));
+						i = 0;
+						score = 0;
+						show();
+					};
+					const show = () => {
+						if(i >= order.length){
+							box.innerHTML = '<h3>🏁 Risultato: ' + score + ' su ' + order.length + '</h3><p>' + (score === order.length ? 'Perfetto!' : score >= order.length*0.7 ? 'Ottimo lavoro.' : 'Rileggi le schede e riprova.') + '</p><button class="btn" type="button" data-q="again">↻ Nuove domande</button>';
+							return;
+						}
+						const [q, opts, ok, why] = qs[order[i]], sh = shuffle(opts.map((o, k) => [o, k === ok]));
+						box.innerHTML = '<div class="meta">Domanda ' + (i + 1) + ' di ' + order.length + ' · punti ' + score + '</div><h3>' + q + '</h3>' + sh.map(([o, c]) => '<button class="btn opt" type="button" data-ok="' + (c ? 1 : 0) + '">' + o + '</button>').join('') + '<div class="why" hidden>' + why + '</div>';
+					};
+					box.addEventListener('click', e => {
+						const b = e.target.closest('button');
+						if(!b){
+							return;
+						}
+						if(b.dataset.q === 'again'){
+							start();
+						}else if(b.dataset.q === 'next'){
+							i++;
+							show();
+						}else if(b.dataset.ok !== undefined && !box.querySelector('.opt.ok, .opt.no')){
+							const good = b.dataset.ok === '1';
+							if(good){
+								score++;
+							}
+							b.classList.add(good ? 'ok' : 'no');
+							box.querySelectorAll('.opt[data-ok="1"]').forEach(x => x.classList.add('ok'));
+							const w = box.querySelector('.why');
+							w.hidden = false;
+							w.innerHTML = (good ? '✅ ' : '❌ ') + w.innerHTML + '<br><button class="btn" type="button" data-q="next">Avanti ➜</button>';
+						}
+					});
+					start();
+				});
+			}
+
+			function svgPlot(series, opt){
+				const W = 600, H = opt.h || 240, P = 34;
+				const xs = series.flatMap(s => s.pts.map(p => p[0])), ys = series.flatMap(s => s.pts.map(p => p[1]));
+				const x0 = opt.x0 !== undefined ? opt.x0 : Math.min(...xs), x1 = opt.x1 !== undefined ? opt.x1 : Math.max(...xs);
+				const y0 = opt.y0 !== undefined ? opt.y0 : Math.min(...ys), y1 = opt.y1 !== undefined ? opt.y1 : Math.max(...ys);
+				const X = x => P + (x - x0)/(x1 - x0 || 1)*(W - P - 10), Y = y => H - P + 10 - (y - y0)/(y1 - y0 || 1)*(H - P - 10);
+				let s = '<svg class="plot" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + (opt.label || 'grafico') + '">';
+				s += '<line x1="' + P + '" y1="' + (H - P + 10) + '" x2="' + (W - 10) + '" y2="' + (H - P + 10) + '" stroke="currentColor" opacity=".4"/><line x1="' + P + '" y1="10" x2="' + P + '" y2="' + (H - P + 10) + '" stroke="currentColor" opacity=".4"/>';
+				s += '<text x="' + P + '" y="' + (H - P + 24) + '" font-size="11" text-anchor="start" fill="currentColor">' + num(x0, 3) + '</text><text x="' + (W - 10) + '" y="' + (H - P + 24) + '" font-size="11" text-anchor="end" fill="currentColor">' + num(x1, 3) + '</text>';
+				if(opt.xl){
+					s += '<text x="' + (W/2) + '" y="' + (H - 4) + '" font-size="12" text-anchor="middle" fill="currentColor">' + opt.xl + '</text>';
+				}
+				if(opt.yl){
+					s += '<text x="12" y="' + (H/2) + '" font-size="12" text-anchor="middle" fill="currentColor" transform="rotate(-90 12 ' + (H/2) + ')">' + opt.yl + '</text>';
+				}
+				(opt.hl || []).forEach(([y, t]) => {
+					s += '<line x1="' + P + '" x2="' + (W - 10) + '" y1="' + Y(y).toFixed(1) + '" y2="' + Y(y).toFixed(1) + '" stroke="currentColor" stroke-dasharray="4 4" opacity=".35"/><text x="' + (W - 12) + '" y="' + (Y(y) - 4).toFixed(1) + '" font-size="11" text-anchor="end" fill="currentColor">' + t + '</text>';
+				});
+				series.forEach(se => {
+					if(se.dots){
+						s += se.pts.map(p => '<circle cx="' + X(p[0]).toFixed(1) + '" cy="' + Y(p[1]).toFixed(1) + '" r="' + (se.r || 1.6) + '" fill="' + se.c + '"/>').join('');
+					}else{
+						s += '<polyline fill="none" stroke="' + se.c + '" stroke-width="2" points="' + se.pts.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ') + '"/>';
+					}
+				});
+				return s + '</svg>';
+			}
+
+			function buildPage(tabs){
+				const main = document.getElementById('main'), nav = document.getElementById('nav');
+				main.innerHTML = tabs.map((t, i) => '<section id="s' + i + '"' + (i ? ' hidden' : '') + '>' + t.html + '</section>').join('');
+				const go = i => {
+					tabs.forEach((t, j) => {
+						document.getElementById('s' + j).hidden = i !== j;
+						nav.children[j].classList.toggle('on', i === j);
+					});
+					scrollTo(0, 0);
+				};
+				tabs.forEach((t, i) => {
+					const b = document.createElement('button');
+					b.textContent = t.title;
+					b.onclick = () => go(i);
+					nav.append(b);
+				});
+				bindCalcs(main);
+				bindQuizzes(main);
+				go(0);
+			}
+
+			const ST = {ang: 'deg', fmt: 'auto', dig: 10, dec: ',', cplx: false, frac: false};
+			const VARS = {Ans: {re: 0, im: 0}, M: {re: 0, im: 0}};
+			const UFN = {};
+			const Z = (re, im) => ({re: re, im: im || 0});
+			const isR = z => Math.abs(z.im) <= 1e-14*Math.max(1, Math.abs(z.re));
+			const R = z => {
+				if(!isR(z)){
+					throw new Error('serve un numero reale');
+				}
+				return z.re;
+			};
+			const cadd = (a, b) => Z(a.re + b.re, a.im + b.im);
+			const csub = (a, b) => Z(a.re - b.re, a.im - b.im);
+			const cmul = (a, b) => Z(a.re*b.re - a.im*b.im, a.re*b.im + a.im*b.re);
+			const cdiv = (a, b) => {
+				const d = b.re*b.re + b.im*b.im;
+				if(d === 0){
+					throw new Error('divisione per zero');
+				}
+				return Z((a.re*b.re + a.im*b.im)/d, (a.im*b.re - a.re*b.im)/d);
+			};
+			const cabs = a => Math.hypot(a.re, a.im);
+			const carg = a => Math.atan2(a.im, a.re);
+			const cexp = a => Z(Math.exp(a.re)*Math.cos(a.im), Math.exp(a.re)*Math.sin(a.im));
+			const cln = a => {
+				if(a.re === 0 && a.im === 0){
+					throw new Error('logaritmo di zero');
+				}
+				return Z(Math.log(cabs(a)), carg(a));
+			};
+			const csqrt = a => {
+				const r = cabs(a), re = Math.sqrt((r + a.re)/2), im = Math.sqrt(Math.max(0, (r - a.re)/2));
+				return Z(re, a.im < 0 ? -im : im);
+			};
+			const I = Z(0, 1);
+			const snap = x => Math.abs(x) < 1e-15 ? 0 : x;
+			const csin = a => a.im === 0 ? Z(snap(Math.sin(a.re))) : Z(Math.sin(a.re)*Math.cosh(a.im), Math.cos(a.re)*Math.sinh(a.im));
+			const ccos = a => a.im === 0 ? Z(snap(Math.cos(a.re))) : Z(Math.cos(a.re)*Math.cosh(a.im), -Math.sin(a.re)*Math.sinh(a.im));
+			const csinh = a => Z(Math.sinh(a.re)*Math.cos(a.im), Math.cosh(a.re)*Math.sin(a.im));
+			const ccosh = a => Z(Math.cosh(a.re)*Math.cos(a.im), Math.sinh(a.re)*Math.sin(a.im));
+			const casin = a => cmul(Z(0, -1), cln(cadd(cmul(I, a), csqrt(csub(Z(1), cmul(a, a))))));
+			const cacos = a => csub(Z(Math.PI/2), casin(a));
+			const catan = a => cmul(Z(0, 0.5), csub(cln(csub(Z(1), cmul(I, a))), cln(cadd(Z(1), cmul(I, a)))));
+
+			function cpow(a, b){
+				if(isR(a) && isR(b)){
+					const x = a.re, y = b.re;
+					if(x >= 0 || Number.isInteger(y)){
+						return Z(Math.pow(x, y));
+					}
+					const q = 1/y;
+					if(!ST.cplx && Number.isInteger(Math.round(q)) && Math.abs(q - Math.round(q)) < 1e-12 && Math.round(q)%2){
+						return Z(-Math.pow(-x, y));
+					}
+				}
+				if(a.re === 0 && a.im === 0){
+					return Z(b.re > 0 ? 0 : Infinity);
+				}
+				return cexp(cmul(b, cln(a)));
+			}
+
+			const toRad = x => ST.ang === 'deg' ? x*Math.PI/180 : ST.ang === 'grad' ? x*Math.PI/200 : x;
+			const fromRad = x => ST.ang === 'deg' ? x*180/Math.PI : ST.ang === 'grad' ? x*200/Math.PI : x;
+			const cTo = z => Z(toRad(z.re), toRad(z.im));
+			const cFrom = z => Z(fromRad(z.re), fromRad(z.im));
+			const GC = [57.1562356658629235, -59.5979603554754912, 14.1360979747417471, -0.491913816097620199, 0.339946499848118887e-4, 0.465236289270485756e-4, -0.983744753048795646e-4, 0.158088703224912494e-3, -0.210264441724104883e-3, 0.217439618115212643e-3, -0.164318106536763890e-3, 0.844182239838527433e-4, -0.261908384015814087e-4, 0.368991826595316234e-5];
+
+			function lgamma(x){
+				let y = x, tmp = x + 5.2421875, ser = 0.999999999999997092;
+				tmp = (x + 0.5)*Math.log(tmp) - tmp;
+				for(const c of GC){
+					ser += c/++y;
+				}
+				return tmp + Math.log(2.5066282746310005*ser/x);
+			}
+
+			function gamma(x){
+				if(Number.isInteger(x) && x <= 0){
+					throw new Error('Γ non definita negli interi non positivi');
+				}
+				if(x < 0.5){
+					return Math.PI/(Math.sin(Math.PI*x)*gamma(1 - x));
+				}
+				if(Number.isInteger(x) && x <= 171){
+					let f = 1;
+					for(let k = 2; k < x; k++){
+						f *= k;
+					}
+					return f;
+				}
+				return x > 171.7 ? Infinity : Math.exp(lgamma(x));
+			}
+
+			const gcd2 = (a, b) => {
+				a = Math.abs(Math.round(a));
+				b = Math.abs(Math.round(b));
+				while(b){
+					[a, b] = [b, a%b];
+				}
+				return a;
+			};
+
+			function isPrimeN(n){
+				if(!Number.isInteger(n) || n < 2){
+					return false;
+				}
+				if(n%2 === 0){
+					return n === 2;
+				}
+				for(let d = 3; d*d <= n; d += 2){
+					if(n%d === 0){
+						return false;
+					}
+				}
+				return true;
+			}
+
+			function erf(x){
+				const t = 1/(1 + 0.5*Math.abs(x));
+				const y = 1 - t*Math.exp(-x*x - 1.26551223 + t*(1.00002368 + t*(0.37409196 + t*(0.09678418 + t*(-0.18628806 + t*(0.27886807 + t*(-1.13520398 + t*(1.48851587 + t*(-0.82215223 + t*0.17087277)))))))));
+				return x >= 0 ? y : -y;
+			}
+
+			const ncdf = z => 0.5*(1 + erf(z/Math.SQRT2));
+
+			function ninv(p){
+				if(p <= 0 || p >= 1){
+					throw new Error('probabilità tra 0 e 1 esclusi');
+				}
+				let lo = -40, hi = 40;
+				for(let k = 0; k < 200; k++){
+					const m = (lo + hi)/2;
+					if(ncdf(m) < p){
+						lo = m;
+					}else{
+						hi = m;
+					}
+				}
+				return (lo + hi)/2;
+			}
+
+			const r1 = f => (...a) => Z(f(...a.map(R)));
+			const FN = {
+				sin: [1, a => csin(cTo(a))], cos: [1, a => ccos(cTo(a))], tan: [1, a => cdiv(csin(cTo(a)), ccos(cTo(a)))],
+				cot: [1, a => cdiv(ccos(cTo(a)), csin(cTo(a)))], sec: [1, a => cdiv(Z(1), ccos(cTo(a)))], csc: [1, a => cdiv(Z(1), csin(cTo(a)))],
+				asin: [1, a => cFrom(casin(a))], acos: [1, a => cFrom(cacos(a))], atan: [1, a => cFrom(catan(a))], acot: [1, a => cFrom(catan(cdiv(Z(1), a)))],
+				atan2: [2, r1((y, x) => fromRad(Math.atan2(y, x)))],
+				sinh: [1, csinh], cosh: [1, ccosh], tanh: [1, a => cdiv(csinh(a), ccosh(a))],
+				asinh: [1, a => cln(cadd(a, csqrt(cadd(cmul(a, a), Z(1)))))], acosh: [1, a => cln(cadd(a, cmul(csqrt(cadd(a, Z(1))), csqrt(csub(a, Z(1))))))], atanh: [1, a => cmul(Z(0.5), cln(cdiv(cadd(Z(1), a), csub(Z(1), a))))],
+				sqrt: [1, a => csqrt(a)], cbrt: [1, a => isR(a) ? Z(Math.cbrt(a.re)) : cpow(a, Z(1/3))], root: [2, (a, n) => cpow(a, cdiv(Z(1), n))],
+				exp: [1, cexp], ln: [1, cln], log: [[1, 2], (a, b) => cdiv(cln(a), cln(b || Z(10)))], log2: [1, a => cdiv(cln(a), Z(Math.LN2))],
+				abs: [1, a => Z(cabs(a))], sign: [1, r1(Math.sign)], floor: [1, r1(Math.floor)], ceil: [1, r1(Math.ceil)], trunc: [1, r1(Math.trunc)], frac: [1, r1(x => x - Math.trunc(x))],
+				round: [[1, 2], (a, n) => {
+					const k = n ? Math.pow(10, R(n)) : 1;
+					return Z(Math.round(R(a)*k)/k);
+				}],
+				mod: [2, r1((a, b) => {
+					if(b === 0){
+						throw new Error('modulo zero');
+					}
+					return a - b*Math.floor(a/b);
+				})],
+				gcd: [-1, (...a) => Z(a.map(R).reduce(gcd2))], lcm: [-1, (...a) => Z(a.map(R).reduce((x, y) => Math.abs(x*y)/gcd2(x, y)))],
+				gamma: [1, r1(gamma)], lgamma: [1, r1(lgamma)], beta: [2, r1((a, b) => Math.exp(lgamma(a) + lgamma(b) - lgamma(a + b)))], fact: [1, r1(x => gamma(x + 1))],
+				nCr: [2, r1((n, k) => Number.isInteger(n) && Number.isInteger(k) ? (k < 0 || k > n ? 0 : Math.round(gamma(n + 1)/gamma(k + 1)/gamma(n - k + 1))) : gamma(n + 1)/(gamma(k + 1)*gamma(n - k + 1)))],
+				nPr: [2, r1((n, k) => k < 0 || k > n ? 0 : Math.round(gamma(n + 1)/gamma(n - k + 1)))],
+				min: [-1, (...a) => Z(Math.min(...a.map(R)))], max: [-1, (...a) => Z(Math.max(...a.map(R)))],
+				sum: [-1, (...a) => a.reduce(cadd, Z(0))], avg: [-1, (...a) => cdiv(a.reduce(cadd, Z(0)), Z(a.length))],
+				hypot: [-1, (...a) => Z(Math.hypot(...a.map(R)))],
+				re: [1, a => Z(a.re)], im: [1, a => Z(a.im)], conj: [1, a => Z(a.re, -a.im)], arg: [1, a => Z(fromRad(carg(a)))],
+				deg: [1, r1(x => x*180/Math.PI)], rad: [1, r1(x => x*Math.PI/180)],
+				rand: [0, () => Z(Math.random())], randint: [2, r1((a, b) => Math.floor(a + Math.random()*(b - a + 1)))],
+				isprime: [1, r1(x => isPrimeN(x) ? 1 : 0)],
+				fib: [1, r1(n => Math.round((Math.pow((1 + Math.sqrt(5))/2, n) - Math.pow((1 - Math.sqrt(5))/2, n))/Math.sqrt(5)))],
+				erf: [1, r1(erf)], normcdf: [[1, 3], (x, m, s) => Z(ncdf((R(x) - (m ? R(m) : 0))/(s ? R(s) : 1)))], norminv: [[1, 3], (p, m, s) => Z((m ? R(m) : 0) + (s ? R(s) : 1)*ninv(R(p)))]
+			};
+			const CONST = {pi: Z(Math.PI), e: Z(Math.E), phi: Z((1 + Math.sqrt(5))/2), euler: Z(0.5772156649015329), i: I, inf: Z(Infinity)};
+
+			function tokenize(src){
+				let s = src.replace(/×|·/g, '*').replace(/÷|:/g, '/').replace(/−/g, '-').replace(/π/g, 'pi').replace(/φ/g, 'phi').replace(/γ/g, 'euler').replace(/∞/g, 'inf').replace(/√/g, 'sqrt').replace(/∛/g, 'cbrt').replace(/²/g, '^2').replace(/³/g, '^3').replace(/⁻¹/g, '^(-1)').replace(/\*\*/g, '^');
+				if(ST.dec === ','){
+					s = s.replace(/;/g, '\u0001').replace(/,/g, '.').replace(/\u0001/g, ',');
+				}
+				const t = [];
+				let i = 0;
+				while(i < s.length){
+					const r = s.slice(i);
+					let m;
+					if(/^\s/.test(r)){
+						i++;
+						continue;
+					}
+					if((m = r.match(/^0x[0-9a-f]+|^0b[01]+|^0o[0-7]+/i))){
+						t.push({t: 'n', v: parseInt(m[0].slice(2), {x: 16, b: 2, o: 8}[m[0][1].toLowerCase()])});
+					}else if((m = r.match(/^(\d+\.?\d*|\.\d+)(E[+-]?\d+)?/i))){
+						t.push({t: 'n', v: parseFloat(m[0])});
+					}else if((m = r.match(/^[A-Za-z_][A-Za-z_0-9]*/))){
+						const rest = s.slice(i + m[0].length).trimStart();
+						const parts = known(m[0]) || rest[0] === '=' && rest[1] !== '=' || /^\(\s*[A-Za-z_]\w*\s*\)\s*=/.test(rest) ? null : splitId(m[0]);
+						(parts || [m[0]]).forEach(v => t.push(/^\d/.test(v) ? {t: 'n', v: parseFloat(v)} : {t: 'id', v: v}));
+					}else if((m = r.match(/^(==|[-+*/^(),!%|=°′″])/))){
+						t.push({t: 'op', v: m[0]});
+					}else{
+						throw new Error('simbolo non riconosciuto «' + r[0] + '»');
+					}
+					i += m[0].length;
+				}
+				return t;
+			}
+
+			const known = w => w in FN || w in UFN || w in VARS || w in CONST || w === 'mod' || w === 'nCr' || w === 'nPr';
+
+			function splitId(w){
+				if(w === ''){
+					return [];
+				}
+				if(/^\d+$/.test(w)){
+					return [w];
+				}
+				for(let k = w.length; k > 0; k--){
+					const h = w.slice(0, k);
+					if(known(h) && !/^\d/.test(h)){
+						const r = splitId(w.slice(k));
+						if(r){
+							return [h].concat(r);
+						}
+					}
+				}
+				const d = w.match(/^\d+/);
+				if(d){
+					const r = splitId(w.slice(d[0].length));
+					return r ? [d[0]].concat(r) : null;
+				}
+				return null;
+			}
+
+			function parse(src){
+				const t = tokenize(src);
+				let p = 0;
+				const pk = () => t[p], is = v => t[p] && t[p].t === 'op' && t[p].v === v;
+				const eat = v => {
+					if(is(v)){
+						p++;
+						return true;
+					}
+					return false;
+				};
+				const need = v => {
+					if(!eat(v)){
+						throw new Error('manca «' + v + '»');
+					}
+				};
+				const startsPrimary = () => {
+					const k = pk();
+					return k && (k.t === 'n' || k.t === 'id' || (k.t === 'op' && k.v === '('));
+				};
+				function primary(){
+					const k = pk();
+					if(!k){
+						throw new Error('espressione incompleta');
+					}
+					if(k.t === 'n'){
+						p++;
+						return {k: 'num', v: Z(k.v)};
+					}
+					if(eat('(')){
+						const e = expr();
+						need(')');
+						return e;
+					}
+					if(eat('|')){
+						const e = expr();
+						need('|');
+						return {k: 'call', f: 'abs', a: [e]};
+					}
+					if(k.t === 'id'){
+						p++;
+						if(FN[k.v] || UFN[k.v]){
+							if(eat('(')){
+								const a = [];
+								if(!is(')')){
+									do{
+										a.push(expr());
+									}while(eat(','));
+								}
+								need(')');
+								return {k: 'call', f: k.v, a: a};
+							}
+							return {k: 'call', f: k.v, a: [power()]};
+						}
+						return {k: 'var', v: k.v};
+					}
+					throw new Error('simbolo inatteso «' + k.v + '»');
+				}
+				function postfix(){
+					let e = primary();
+					for(;;){
+						if(eat('!')){
+							e = {k: 'call', f: 'fact', a: [e]};
+						}else if(eat('%')){
+							e = {k: 'pct', a: e};
+						}else if(eat('°')){
+							e = {k: 'deg', a: e};
+						}else if(is('′') || is('″')){
+							const sec = pk().v === '″';
+							p++;
+							e = {k: 'dms', a: e, d: sec ? 3600 : 60};
+						}else{
+							return e;
+						}
+					}
+				}
+				function power(){
+					const b = postfix();
+					if(eat('^')){
+						return {k: 'pow', a: b, b: unary()};
+					}
+					return b;
+				}
+				function unary(){
+					if(eat('-')){
+						return {k: 'neg', a: unary()};
+					}
+					if(eat('+')){
+						return unary();
+					}
+					return power();
+				}
+				function term(){
+					let e = unary();
+					for(;;){
+						if(eat('*')){
+							e = {k: 'mul', a: e, b: unary()};
+						}else if(eat('/')){
+							e = {k: 'div', a: e, b: unary()};
+						}else if(pk() && pk().t === 'id' && (pk().v === 'mod' || ((pk().v === 'nCr' || pk().v === 'nPr') && !is2(t, p + 1, '(')))){
+							const f = pk().v;
+							p++;
+							e = {k: 'call', f: f, a: [e, unary()]};
+						}else if(startsPrimary()){
+							e = {k: 'mul', a: e, b: power()};
+						}else{
+							return e;
+						}
+					}
+				}
+				function expr(){
+					let e = term();
+					for(;;){
+						if(eat('+')){
+							e = {k: 'add', a: e, b: term()};
+						}else if(eat('-')){
+							e = {k: 'sub', a: e, b: term()};
+						}else{
+							return e;
+						}
+					}
+				}
+				let res;
+				if(t.length > 2 && t[0].t === 'id' && t[1].t === 'op' && t[1].v === '='){
+					p = 2;
+					res = {k: 'set', name: t[0].v, e: expr()};
+				}else if(t.length > 4 && t[0].t === 'id' && is2(t, 1, '(') && t[2].t === 'id' && is2(t, 3, ')') && is2(t, 4, '=')){
+					p = 5;
+					res = {k: 'def', name: t[0].v, par: t[2].v, e: expr()};
+				}else{
+					res = expr();
+				}
+				if(p < t.length){
+					throw new Error('simbolo inatteso «' + t[p].v + '»');
+				}
+				return res;
+			}
+
+			const is2 = (t, i, v) => t[i] && t[i].t === 'op' && t[i].v === v;
+
+			function ev(n, env){
+				switch(n.k){
+					case 'num':
+						return n.v;
+					case 'var':
+						if(env && n.v in env){
+							return env[n.v];
+						}
+						if(n.v in VARS){
+							return VARS[n.v];
+						}
+						if(n.v in CONST){
+							if(n.v === 'i' && !ST.cplx){
+								throw new Error('i richiede la modalità complessa (CPLX)');
+							}
+							return CONST[n.v];
+						}
+						throw new Error('variabile «' + n.v + '» non definita');
+					case 'add':
+						return cadd(ev(n.a, env), ev(n.b, env));
+					case 'sub':
+						return csub(ev(n.a, env), ev(n.b, env));
+					case 'mul':
+						return cmul(ev(n.a, env), ev(n.b, env));
+					case 'div':
+						return cdiv(ev(n.a, env), ev(n.b, env));
+					case 'neg':
+						return cmul(Z(-1), ev(n.a, env));
+					case 'pow':
+						return cpow(ev(n.a, env), ev(n.b, env));
+					case 'pct':
+						return cdiv(ev(n.a, env), Z(100));
+					case 'deg':
+						return Z(fromRad(R(ev(n.a, env))*Math.PI/180));
+					case 'dms':
+						return Z(fromRad(R(ev(n.a, env))/n.d*Math.PI/180));
+					case 'call':{
+						if(UFN[n.f]){
+							const u = UFN[n.f];
+							if(n.a.length !== 1){
+								throw new Error(n.f + ' vuole un argomento');
+							}
+							return ev(u.e, Object.assign({}, env, {[u.par]: ev(n.a[0], env)}));
+						}
+						const [ar, f] = FN[n.f], args = n.a.map(x => ev(x, env));
+						if(ar === 0 && args.length || ar > 0 && args.length !== ar || Array.isArray(ar) && (args.length < ar[0] || args.length > ar[1]) || ar === -1 && !args.length){
+							throw new Error('numero di argomenti errato per ' + n.f);
+						}
+						return f(...args);
+					}
+					case 'set':{
+						if(n.name in CONST || FN[n.name]){
+							throw new Error('«' + n.name + '» è un nome riservato');
+						}
+						const v = ev(n.e, env);
+						VARS[n.name] = v;
+						return v;
+					}
+					case 'def':
+						UFN[n.name] = {par: n.par, e: n.e};
+						return null;
+				}
+				throw new Error('nodo sconosciuto');
+			}
+
+			function check(z){
+				if(z === null){
+					return z;
+				}
+				if(!isFinite(z.re) || !isFinite(z.im)){
+					if(z.re === Infinity || z.re === -Infinity){
+						return z;
+					}
+					throw new Error('risultato non definito');
+				}
+				if(!ST.cplx && !isR(z)){
+					throw new Error('risultato non reale (attiva CPLX per i complessi)');
+				}
+				return z;
+			}
+
+			function compute(src, env){
+				const n = parse(src), v = check(ev(n, env));
+				if(n.k === 'def'){
+					UFN[n.name].src = src.slice(src.indexOf('=') + 1).trim();
+				}
+				return v;
+			}
+
+			function fnOf(src, v){
+				const n = parse(src);
+				return x => {
+					const z = ev(n, {[v || 'x']: Z(x)});
+					return isR(z) ? z.re : NaN;
+				};
+			}
+
+			function fmtR(x){
+				if(x === Infinity){
+					return '∞';
+				}
+				if(x === -Infinity){
+					return '−∞';
+				}
+				if(Object.is(x, -0) || Math.abs(x) < 1e-300){
+					x = 0;
+				}
+				const d = ST.dig, a = Math.abs(x);
+				let s;
+				if(ST.fmt === 'fix'){
+					s = a < 1e15 ? x.toFixed(d) : x.toExponential(d);
+				}else if(ST.fmt === 'sci'){
+					s = x.toExponential(d);
+				}else if(ST.fmt === 'eng'){
+					if(x === 0){
+						s = '0';
+					}else{
+						const e = Math.floor(Math.log10(a)/3)*3;
+						s = (x/Math.pow(10, e)).toPrecision(d + 1).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '') + 'e' + e;
+					}
+				}else{
+					if(x !== 0 && (a >= 1e12 || a < 1e-9)){
+						s = x.toExponential(Math.min(d + 2, 14)).replace(/\.?0+e/, 'e');
+					}else{
+						s = String(+x.toPrecision(12));
+					}
+				}
+				s = s.replace(/e\+?(-?)(\d+)/, (m, sg, ex) => '×10' + (sg ? '⁻' : '') + ex.split('').map(c => SUP[c]).join(''));
+				if(ST.dec === ','){
+					s = s.replace('.', ',');
+				}
+				return s.replace('-', '−');
+			}
+
+			function fmtZ(z){
+				if(z === null){
+					return 'funzione definita';
+				}
+				if(isR(z)){
+					return fmtR(z.re);
+				}
+				const re = Math.abs(z.re) < 1e-14*Math.abs(z.im) ? 0 : z.re, im = z.im;
+				const ims = Math.abs(im) === 1 ? '' : fmtR(Math.abs(im));
+				return (re ? fmtR(re) + (im < 0 ? ' − ' : ' + ') : im < 0 ? '−' : '') + ims + 'i';
+			}
+
+			function toFrac(x, maxD, tol){
+				if(!isFinite(x) || Number.isInteger(x)){
+					return null;
+				}
+				let [h0, h1, k0, k1] = [0, 1, 1, 0], y = x;
+				for(let it = 0; it < 40; it++){
+					const a = Math.floor(y);
+					[h0, h1] = [h1, a*h1 + h0];
+					[k0, k1] = [k1, a*k1 + k0];
+					if(k1 > maxD){
+						return null;
+					}
+					if(Math.abs(h1/k1 - x) <= (tol || 4e-15)*Math.max(1, Math.abs(x))){
+						return [h1, k1];
+					}
+					y = 1/(y - a);
+					if(!isFinite(y)){
+						break;
+					}
+				}
+				return null;
+			}
+
+			function toDms(x){
+				const sg = x < 0 ? '−' : '', a = Math.abs(x);
+				let d = Math.floor(a), m = Math.floor((a - d)*60), s = ((a - d)*60 - m)*60;
+				s = Math.round(s*1000)/1000;
+				if(s >= 60){
+					s -= 60;
+					m++;
+				}
+				if(m >= 60){
+					m -= 60;
+					d++;
+				}
+				return sg + d + '° ' + m + '′ ' + String(s).replace('.', ST.dec) + '″';
+			}
+
+			const KEYS = [
+				['2nd', 'SHIFT', '', '', 'sh'], ['ANG', 'ANG', 'FMT', 'FMT', ''], ['π', 'π', 'φ', 'φ', ''], ['e', 'e', 'γ', 'γ', ''], ['(', '(', '', '', ''], [')', ')', '', '', ''],
+				['sin', 'sin(', 'sin⁻¹', 'asin(', ''], ['cos', 'cos(', 'cos⁻¹', 'acos(', ''], ['tan', 'tan(', 'tan⁻¹', 'atan(', ''], ['ln', 'ln(', 'eˣ', 'e^(', ''], ['log', 'log(', '10ˣ', '10^(', ''], ['⌫', 'DEL', 'AC', 'AC', 'del'],
+				['sinh', 'sinh(', 'sinh⁻¹', 'asinh(', ''], ['cosh', 'cosh(', 'cosh⁻¹', 'acosh(', ''], ['tanh', 'tanh(', 'tanh⁻¹', 'atanh(', ''], ['x²', '²', 'x³', '³', ''], ['xʸ', '^', 'ʸ√x', 'root(', ''], ['√', '√(', '∛', '∛(', ''],
+				['x⁻¹', '⁻¹', 'Γ', 'gamma(', ''], ['x!', '!', 'nPr', ' nPr ', ''], ['nCr', ' nCr ', 'mod', ' mod ', ''], ['%', '%', 'i', 'i', ''], ['|x|', 'abs(', 'rand', 'rand()', ''], ['EXP', 'E', 'log₂', 'log2(', ''],
+				['7', '7', '', '', 'n'], ['8', '8', '', '', 'n'], ['9', '9', '', '', 'n'], ['÷', '÷', '', '', 'op'], ['x', 'x', 'y', 'y', ''], ['S⇔D', 'SD', '→DMS', 'DMS', ''],
+				['4', '4', '', '', 'n'], ['5', '5', '', '', 'n'], ['6', '6', '', '', 'n'], ['×', '×', '', '', 'op'], ['M+', 'M+', 'M−', 'M-', ''], ['MR', 'MR', 'MC', 'MC', ''],
+				['1', '1', '', '', 'n'], ['2', '2', '', '', 'n'], ['3', '3', '', '', 'n'], ['−', '−', '', '', 'op'], ['Ans', 'Ans', 'STO', '=', ''], ['SEP', 'SEP', '°', '°', ''],
+				['0', '0', '', '', 'n'], ['DEC', 'DEC', '', '', 'n'], ['(−)', '−', 'x10ⁿ', '×10^', ''], ['+', '+', '', '', 'op'], ['AC', 'AC', '', '', 'del'], ['=', 'EQ', '', '', 'eq']
+			];
+			const CS = {shift: false, last: null, show: 'dec', hist: [], done: false};
+
+			function calcHTML(){
+				return '<div class="calcwrap"><div class="card"><div class="modes"><button class="btn" data-m="ang"></button><button class="btn" data-m="fmt"></button><button class="btn" data-m="dig"></button><button class="btn" data-m="cplx">CPLX</button><button class="btn" data-m="dec"></button><button class="btn" data-m="kb" title="Tastiera del dispositivo">⌨</button></div><div class="screen"><div class="ind"><span id="iSh">2nd</span><span id="iAng"></span><span id="iFmt"></span><span id="iCx">CPLX</span><span id="iM">M</span></div><input id="cin" autocomplete="off" spellcheck="false" aria-label="Espressione" placeholder="Scrivi un\'espressione…"><div class="prev" id="cprev"></div><div class="out" id="cout">0</div><div class="alts" id="calts"></div></div><div class="keys" id="keys">' + KEYS.map((k, i) => '<button class="k ' + k[4] + '" type="button" data-i="' + i + '">' + (k[2] ? '<small>' + k[2] + '</small>' : '') + '<span>' + k[0] + '</span></button>').join('') + '</div></div><div><div class="card"><h3>📜 Storico</h3><div class="hist" id="hist"><div class="note">Ancora vuoto: tocca una riga per riusarla.</div></div><div class="row"><button class="btn" id="hclr" type="button">Svuota storico</button><button class="btn" id="ccopy" type="button">📋 Copia risultato</button></div></div><div class="card"><h3>🔤 Variabili e funzioni</h3><div class="vars" id="vars"></div><p class="note">Assegna con <code>a = 2,5</code>, definisci con <code>f(x) = x² + 1</code> e usa <code>f(3)</code>. Le funzioni definite qui valgono anche in Grafici e Analisi.</p></div></div></div>';
+			}
+
+			function sepArg(){
+				return ST.dec === ',' ? ';' : ',';
+			}
+
+			function insertText(t){
+				const el = $('cin');
+				if(CS.done){
+					if(/^[+\-−×÷*/^²³!%⁻]|^ (nCr|nPr|mod) $/.test(t)){
+						el.value = 'Ans';
+					}else{
+						el.value = '';
+					}
+					CS.done = false;
+				}
+				const a = el.selectionStart === null ? el.value.length : el.selectionStart, b = el.selectionEnd === null ? a : el.selectionEnd;
+				el.value = el.value.slice(0, a) + t + el.value.slice(b);
+				const p = a + t.length;
+				el.setSelectionRange(p, p);
+				preview();
+			}
+
+			function press(i){
+				const k = KEYS[i], el = $('cin');
+				let act = CS.shift && k[3] ? k[3] : k[1];
+				if(act !== 'SHIFT'){
+					setShift(false);
+				}
+				switch(act){
+					case 'SHIFT':
+						setShift(!CS.shift);
+						return;
+					case 'ANG':
+						ST.ang = {deg: 'rad', rad: 'grad', grad: 'deg'}[ST.ang];
+						break;
+					case 'FMT':
+						ST.fmt = {auto: 'fix', fix: 'sci', sci: 'eng', eng: 'auto'}[ST.fmt];
+						break;
+					case 'DEL':{
+						CS.done = false;
+						const a = el.selectionStart, b = el.selectionEnd;
+						if(a !== b){
+							el.value = el.value.slice(0, a) + el.value.slice(b);
+							el.setSelectionRange(a, a);
+						}else if(a > 0){
+							const m = el.value.slice(0, a).match(/(asinh|acosh|atanh|asin|acos|atan|sinh|cosh|tanh|sin|cos|tan|log2|log|ln|sqrt|root|gamma|abs|Ans| nCr | nPr | mod |rand\(\)|⁻¹|×10\^|√\(|∛\(|e\^\(|10\^\()$/);
+							const n = m ? m[0].length : 1;
+							el.value = el.value.slice(0, a - n) + el.value.slice(a);
+							el.setSelectionRange(a - n, a - n);
+						}
+						preview();
+						break;
+					}
+					case 'AC':
+						el.value = '';
+						CS.done = false;
+						$('cout').textContent = '0';
+						$('cout').classList.remove('err');
+						$('calts').innerHTML = '';
+						preview();
+						break;
+					case 'EQ':
+						evaluate();
+						break;
+					case 'SD':
+						CS.show = CS.show === 'frac' ? 'dec' : 'frac';
+						break;
+					case 'DMS':
+						CS.show = CS.show === 'dms' ? 'dec' : 'dms';
+						break;
+					case 'M+':
+					case 'M-':{
+						const v = CS.last || evalSilent();
+						if(v){
+							VARS.M = act === 'M+' ? cadd(VARS.M, v) : csub(VARS.M, v);
+							showVars();
+						}
+						break;
+					}
+					case 'MR':
+						insertText('M');
+						break;
+					case 'MC':
+						VARS.M = Z(0);
+						showVars();
+						break;
+					case 'SEP':
+						insertText(sepArg());
+						break;
+					case 'DEC':
+						insertText(ST.dec);
+						break;
+					default:
+						insertText(act);
+				}
+				refresh();
+				if(!matchMedia('(pointer: coarse)').matches){
+					el.focus();
+				}
+			}
+
+			function setShift(v){
+				CS.shift = v;
+				$('keys').classList.toggle('shift', v);
+				$('iSh').classList.toggle('lit', v);
+			}
+
+			function evalSilent(){
+				try{
+					const v = compute($('cin').value);
+					return v && v.re !== undefined ? v : null;
+				}catch(e){
+					return null;
+				}
+			}
+
+			function preview(){
+				const s = $('cin').value.trim(), p = $('cprev');
+				if(!s || /=/.test(s) || /rand/.test(s)){
+					p.textContent = '';
+					return;
+				}
+				try{
+					const v = compute(s);
+					p.textContent = v ? '= ' + fmtZ(v) : '';
+				}catch(e){
+					p.textContent = '';
+				}
+			}
+
+			function evaluate(){
+				const el = $('cin'), s = el.value.trim(), out = $('cout');
+				if(!s){
+					return;
+				}
+				try{
+					const v = compute(s);
+					out.classList.remove('err');
+					if(v === null){
+						out.textContent = 'funzione definita ✓';
+						CS.last = null;
+						$('calts').innerHTML = '';
+					}else{
+						VARS.Ans = v;
+						CS.last = v;
+						showResult();
+					}
+					CS.hist.unshift([s, v === null ? '✓' : fmtZ(v)]);
+					CS.hist = CS.hist.slice(0, 100);
+					CS.done = true;
+					showHist();
+					showVars();
+					save();
+				}catch(e){
+					out.classList.add('err');
+					out.textContent = '⚠ ' + e.message;
+					$('calts').innerHTML = '';
+				}
+				$('cprev').textContent = '';
+			}
+
+			function showResult(){
+				const v = CS.last, out = $('cout');
+				if(!v){
+					return;
+				}
+				let main = fmtZ(v);
+				if(isR(v)){
+					const fr = toFrac(v.re, 1e6);
+					if(CS.show === 'frac' && fr){
+						main = fracStr(fr);
+					}else if(CS.show === 'dms'){
+						main = toDms(v.re);
+					}
+				}else if(CS.show === 'dms'){
+					main = fmtR(cabs(v)) + ' ∠ ' + fmtR(fromRad(carg(v))) + angUnit();
+				}
+				out.textContent = main;
+				const alts = altForms(v);
+				$('calts').innerHTML = alts.map(a => '<span class="chip" title="Tocca per copiare">' + a + '</span>').join('');
+				$('calts').querySelectorAll('.chip').forEach((c, i) => {
+					c.onclick = () => navigator.clipboard && navigator.clipboard.writeText(c.textContent).catch(() => 0);
+				});
+			}
+
+			const angUnit = () => ST.ang === 'deg' ? '°' : ST.ang === 'grad' ? ' gon' : ' rad';
+
+			function fracStr([p, q]){
+				return (p < 0 ? '−' : '') + Math.abs(p) + (q === 1 ? '' : '/' + q);
+			}
+
+			function sqrtForm(x){
+				const y = x*x, fr = toFrac(y, 10000);
+				if(!fr){
+					return null;
+				}
+				let [p, q] = fr, n = p*q, out = 1;
+				if(n > 1e12 || n < 2){
+					return null;
+				}
+				for(let d = 2; d*d <= n; d++){
+					while(n%(d*d) === 0){
+						n /= d*d;
+						out *= d;
+					}
+				}
+				if(n === 1){
+					return null;
+				}
+				const g = gcd2(out, q);
+				const a = out/g, b = q/g;
+				return (x < 0 ? '−' : '') + (a === 1 ? '' : a) + '√' + n + (b === 1 ? '' : '/' + b);
+			}
+
+			function altForms(v){
+				const r = [];
+				if(!isR(v)){
+					r.push('|z| = ' + fmtR(cabs(v)));
+					r.push('arg = ' + fmtR(fromRad(carg(v))) + angUnit());
+					r.push(fmtR(cabs(v)) + '·e^(' + fmtR(carg(v)) + 'i)');
+					return r;
+				}
+				let x = v.re;
+				if(!isFinite(x)){
+					return r;
+				}
+				const fr = toFrac(x, 1e6);
+				if(fr && fr[1] === 1){
+					x = fr[0];
+				}else if(fr){
+					r.push(fracStr(fr));
+					if(Math.abs(fr[0]) > fr[1]){
+						const w = Math.trunc(fr[0]/fr[1]), rest = Math.abs(fr[0]%fr[1]);
+						r.push(w + ' ' + rest + '/' + fr[1]);
+					}
+				}
+				const fp = toFrac(x/Math.PI, 1000);
+				if(fp && Math.abs(x) > 1e-12){
+					r.push((fp[0] === 1 ? '' : fp[0] === -1 ? '−' : fp[0] < 0 ? '−' + -fp[0] : fp[0]) + 'π' + (fp[1] === 1 ? '' : '/' + fp[1]));
+				}
+				if(!fr || fr[1] > 1){
+					const sf = sqrtForm(x);
+					if(sf){
+						r.push(sf);
+					}
+				}
+				if(Number.isInteger(x) && Math.abs(x) < 2**53 && x !== 0){
+					const n = Math.abs(x);
+					if(n < 1e15 && n > 1){
+						const fs = factorStr(n);
+						r.push(fs === 'primo' ? 'numero primo' : '= ' + (x < 0 ? '−' : '') + fs);
+					}
+					if(x > 0){
+						r.push('0x' + x.toString(16).toUpperCase());
+						if(x < 2**32){
+							r.push('0b' + x.toString(2));
+						}
+					}
+				}
+				if(ST.fmt !== 'eng' && x !== 0 && (Math.abs(x) >= 1e3 || Math.abs(x) < 1e-2)){
+					const sv = ST.fmt;
+					ST.fmt = 'eng';
+					r.push(fmtR(x));
+					ST.fmt = sv;
+				}
+				return r;
+			}
+
+			function factorStr(n){
+				const f = [];
+				let m = n;
+				for(let d = 2; d*d <= m; d += d === 2 ? 1 : 2){
+					let k = 0;
+					while(m%d === 0){
+						m /= d;
+						k++;
+					}
+					if(k){
+						f.push(d + (k > 1 ? String(k).split('').map(c => SUP[c]).join('') : ''));
+					}
+					if(d > 1e6){
+						break;
+					}
+				}
+				if(m > 1){
+					f.push(m);
+				}
+				return f.length === 1 && !/[⁰-⁹²³¹]/.test(f[0]) ? 'primo' : f.join(' · ');
+			}
+
+			function showHist(){
+				const h = $('hist');
+				if(!CS.hist.length){
+					h.innerHTML = '<div class="note">Ancora vuoto: tocca una riga per riusarla.</div>';
+					return;
+				}
+				h.innerHTML = CS.hist.map(([s, r]) => '<div><b>' + esc(r) + '</b>' + esc(s) + '</div>').join('');
+				h.querySelectorAll('div').forEach((d, i) => {
+					d.onclick = () => {
+						$('cin').value = CS.hist[i][0];
+						CS.done = false;
+						preview();
+					};
+				});
+			}
+
+			function showVars(){
+				const names = Object.keys(VARS), f = Object.keys(UFN);
+				$('vars').innerHTML = names.map(n => '<span>' + n + ' = ' + esc(fmtZ(VARS[n])) + (n === 'Ans' || n === 'M' ? '' : '<button data-v="' + n + '" title="Elimina">✕</button>') + '</span>').join('') + f.map(n => '<span>' + n + '(' + UFN[n].par + ') = ' + esc(UFN[n].src) + '<button data-f="' + n + '" title="Elimina">✕</button></span>').join('');
+				$('vars').querySelectorAll('button').forEach(b => {
+					b.onclick = () => {
+						if(b.dataset.v){
+							delete VARS[b.dataset.v];
+						}else{
+							delete UFN[b.dataset.f];
+						}
+						showVars();
+						save();
+					};
+				});
+				$('iM').classList.toggle('lit', VARS.M.re !== 0 || VARS.M.im !== 0);
+			}
+
+			function refresh(){
+				const lab = {deg: 'DEG', rad: 'RAD', grad: 'GRAD'}[ST.ang], fl = {auto: 'AUTO', fix: 'FIX', sci: 'SCI', eng: 'ENG'}[ST.fmt];
+				document.querySelector('[data-m="ang"]').textContent = lab;
+				document.querySelector('[data-m="fmt"]').textContent = fl;
+				document.querySelector('[data-m="dig"]').textContent = ST.dig + ' cifre';
+				document.querySelector('[data-m="dec"]').textContent = 'decimale «' + ST.dec + '»';
+				document.querySelector('[data-m="cplx"]').classList.toggle('on', ST.cplx);
+				$('iAng').textContent = lab;
+				$('iFmt').textContent = fl === 'AUTO' ? '' : fl + ' ' + ST.dig;
+				$('iCx').classList.toggle('lit', ST.cplx);
+				$('iCx').style.visibility = ST.cplx ? 'visible' : 'hidden';
+				const sep = document.querySelector('[data-i="41"] span'), dec = document.querySelector('[data-i="43"] span');
+				sep.textContent = sepArg();
+				dec.textContent = ST.dec;
+				if(CS.last){
+					showResult();
+				}
+				preview();
+				save();
+			}
+
+			function save(){
+				try{
+					localStorage.setItem('calcSci', JSON.stringify({st: ST, hist: CS.hist, vars: VARS, fn: Object.keys(UFN).map(k => [k, UFN[k].par, UFN[k].src])}));
+				}catch(e){
+				}
+			}
+
+			function load(){
+				try{
+					const d = JSON.parse(localStorage.getItem('calcSci'));
+					if(!d){
+						return;
+					}
+					Object.assign(ST, d.st);
+					CS.hist = d.hist || [];
+					Object.assign(VARS, d.vars || {});
+					(d.fn || []).forEach(([k, par, src]) => {
+						try{
+							compute(k + '(' + par + ') = ' + src);
+						}catch(e){
+						}
+					});
+				}catch(e){
+				}
+			}
+
+			function bindCalc(){
+				load();
+				const el = $('cin');
+				document.querySelectorAll('#keys .k').forEach(b => {
+					b.onclick = () => press(+b.dataset.i);
+				});
+				document.querySelectorAll('[data-m]').forEach(b => {
+					b.onclick = () => {
+						const m = b.dataset.m;
+						if(m === 'ang'){
+							ST.ang = {deg: 'rad', rad: 'grad', grad: 'deg'}[ST.ang];
+						}else if(m === 'fmt'){
+							ST.fmt = {auto: 'fix', fix: 'sci', sci: 'eng', eng: 'auto'}[ST.fmt];
+						}else if(m === 'dig'){
+							ST.dig = ST.dig >= 14 ? 0 : ST.dig + 1;
+						}else if(m === 'cplx'){
+							ST.cplx = !ST.cplx;
+						}else if(m === 'dec'){
+							ST.dec = ST.dec === ',' ? '.' : ',';
+						}else if(m === 'kb'){
+							const on = el.getAttribute('inputmode') === 'none';
+							el.setAttribute('inputmode', on ? 'text' : 'none');
+							b.classList.toggle('on', on);
+							el.blur();
+							el.focus();
+							return;
+						}
+						refresh();
+					};
+				});
+				if(matchMedia('(pointer: coarse)').matches){
+					el.setAttribute('inputmode', 'none');
+				}
+				el.addEventListener('input', () => {
+					CS.done = false;
+					preview();
+				});
+				el.addEventListener('keydown', e => {
+					if(e.key === 'Enter'){
+						e.preventDefault();
+						evaluate();
+					}else if(e.key === 'Escape'){
+						press(KEYS.findIndex(k => k[1] === 'AC' && k[0] === 'AC'));
+					}else if(e.key === 'ArrowUp' && CS.hist.length){
+						e.preventDefault();
+						CS.hi = Math.min((CS.hi === undefined ? -1 : CS.hi) + 1, CS.hist.length - 1);
+						el.value = CS.hist[CS.hi][0];
+						CS.done = false;
+					}else if(e.key === 'ArrowDown' && CS.hi !== undefined){
+						e.preventDefault();
+						CS.hi = Math.max(CS.hi - 1, -1);
+						el.value = CS.hi < 0 ? '' : CS.hist[CS.hi][0];
+						CS.done = false;
+					}else if(CS.done && e.key.length === 1){
+						if(/[+\-*/^!%]/.test(e.key)){
+							el.value = 'Ans';
+						}else{
+							el.value = '';
+						}
+						CS.done = false;
+					}
+				});
+				$('hclr').onclick = () => {
+					CS.hist = [];
+					showHist();
+					save();
+				};
+				$('ccopy').onclick = () => {
+					const t = $('cout').textContent;
+					if(navigator.clipboard){
+						navigator.clipboard.writeText(t).catch(() => 0);
+					}
+				};
+				showHist();
+				showVars();
+				refresh();
+			}
+
+			function valOr(id, d){
+				try{
+					const s = $(id).value.trim();
+					return s ? R(compute(s)) : d;
+				}catch(e){
+					return d;
+				}
+			}
+
+			function brent(f, a, b, fa, fb){
+				let c = a, fc = fa, d = b - a, e = d;
+				for(let it = 0; it < 200; it++){
+					if(fb*fc > 0){
+						c = a;
+						fc = fa;
+						d = e = b - a;
+					}
+					if(Math.abs(fc) < Math.abs(fb)){
+						[a, b, c] = [b, c, b];
+						[fa, fb, fc] = [fb, fc, fb];
+					}
+					const tol = 2e-16*Math.abs(b) + 1e-300, m = (c - b)/2;
+					if(Math.abs(m) <= tol || fb === 0){
+						return b;
+					}
+					if(Math.abs(e) >= tol && Math.abs(fa) > Math.abs(fb)){
+						let p, q, r;
+						const s = fb/fa;
+						if(a === c){
+							p = 2*m*s;
+							q = 1 - s;
+						}else{
+							q = fa/fc;
+							r = fb/fc;
+							p = s*(2*m*q*(q - r) - (b - a)*(r - 1));
+							q = (q - 1)*(r - 1)*(s - 1);
+						}
+						if(p > 0){
+							q = -q;
+						}else{
+							p = -p;
+						}
+						if(2*p < Math.min(3*m*q - Math.abs(tol*q), Math.abs(e*q))){
+							e = d;
+							d = p/q;
+						}else{
+							d = m;
+							e = m;
+						}
+					}else{
+						d = m;
+						e = m;
+					}
+					a = b;
+					fa = fb;
+					b += Math.abs(d) > tol ? d : m > 0 ? tol : -tol;
+					fb = f(b);
+				}
+				return b;
+			}
+
+			function findRoots(f, a, b, n){
+				n = n || 4000;
+				const r = [], h = (b - a)/n;
+				let xp = a, yp = f(a), ypp = NaN;
+				const push = x => {
+					if(!r.length || Math.abs(x - r[r.length - 1]) > Math.abs(h)*.5){
+						r.push(Math.abs(x) < 1e-13*(Math.abs(b - a)) ? 0 : x);
+					}
+				};
+				if(yp === 0){
+					push(a);
+				}
+				for(let k = 1; k <= n; k++){
+					const x = a + h*k, y = f(x);
+					if(isFinite(y) && isFinite(yp)){
+						if(y === 0){
+							push(x);
+						}else if(yp*y < 0){
+							const z = brent(f, xp, x, yp, y), fz = f(z), sc = Math.max(Math.abs(yp), Math.abs(y));
+							if(Math.abs(fz) <= sc){
+								push(z);
+							}
+						}else if(isFinite(ypp) && Math.abs(yp) < Math.abs(ypp) && Math.abs(yp) <= Math.abs(y) && Math.sign(yp) === Math.sign(y) && Math.sign(ypp) === Math.sign(yp)){
+							const m = golden(t => Math.abs(f(t)), x - 2*h, x);
+							if(Math.abs(f(m)) < 1e-10*Math.max(1, Math.abs(ypp))){
+								push(m);
+							}
+						}
+					}
+					ypp = yp;
+					xp = x;
+					yp = y;
+				}
+				return r;
+			}
+
+			function golden(f, a, b){
+				const g = (Math.sqrt(5) - 1)/2;
+				let c = b - g*(b - a), d = a + g*(b - a), fc = f(c), fd = f(d);
+				for(let k = 0; k < 120 && Math.abs(b - a) > 1e-15*(Math.abs(a) + Math.abs(b)) + 1e-300; k++){
+					if(fc < fd){
+						b = d;
+						d = c;
+						fd = fc;
+						c = b - g*(b - a);
+						fc = f(c);
+					}else{
+						a = c;
+						c = d;
+						fc = fd;
+						d = a + g*(b - a);
+						fd = f(d);
+					}
+				}
+				return (a + b)/2;
+			}
+
+			function findExtrema(f, a, b, n){
+				n = n || 4000;
+				const r = [], h = (b - a)/n;
+				let y0 = f(a), y1 = f(a + h);
+				for(let k = 2; k <= n; k++){
+					const x = a + h*k, y2 = f(x);
+					if([y0, y1, y2].every(isFinite)){
+						if(y1 > y0 && y1 >= y2 || y1 < y0 && y1 <= y2){
+							const mx = y1 > y0, m = golden(t => mx ? -f(t) : f(t), x - 2*h, x);
+							r.push([m, f(m), mx ? 'max' : 'min']);
+						}
+					}
+					y0 = y1;
+					y1 = y2;
+				}
+				return r;
+			}
+
+			function deriv(f, x, ord){
+				ord = ord || 1;
+				let h = 1e-2*Math.max(1, Math.abs(x));
+				const T = [];
+				for(let i = 0; i < 6; i++){
+					const v = ord === 1 ? (f(x + h) - f(x - h))/(2*h) : (f(x + h) - 2*f(x) + f(x - h))/(h*h);
+					T.push([v]);
+					for(let j = 1; j <= i; j++){
+						const p = Math.pow(4, j);
+						T[i].push((p*T[i][j - 1] - T[i - 1][j - 1])/(p - 1));
+					}
+					h /= 2;
+				}
+				let best = T[5][5], err = Infinity;
+				for(let i = 1; i < 6; i++){
+					const e = Math.abs(T[i][i] - T[i - 1][i - 1]);
+					if(e < err){
+						err = e;
+						best = T[i][i];
+					}
+				}
+				return best;
+			}
+
+			const deriv2 = (f, x) => deriv(f, x, 2);
+
+			function integrate(f, a, b){
+				if(a === b){
+					return {v: 0, ok: true};
+				}
+				if(a > b){
+					const r = integrate(f, b, a);
+					return {v: -r.v, ok: r.ok};
+				}
+				let g;
+				if(isFinite(a) && isFinite(b)){
+					const c = (a + b)/2, d = (b - a)/2;
+					g = t => {
+						const u = Math.PI/2*Math.sinh(t), ch = Math.cosh(u), w = d*Math.PI/2*Math.cosh(t)/(ch*ch);
+						const q = 2*d/(Math.exp(2*Math.abs(u)) + 1), x = t > 0 ? b - q : a + q;
+						if(x <= a || x >= b || !isFinite(w)){
+							return 0;
+						}
+						return w*f(x);
+					};
+				}else if(isFinite(a)){
+					g = t => {
+						const e = Math.exp(Math.PI/2*Math.sinh(t));
+						return e === Infinity || e === 0 ? 0 : Math.PI/2*Math.cosh(t)*e*f(a + e);
+					};
+				}else if(isFinite(b)){
+					g = t => {
+						const e = Math.exp(Math.PI/2*Math.sinh(t));
+						return e === Infinity || e === 0 ? 0 : Math.PI/2*Math.cosh(t)*e*f(b - e);
+					};
+				}else{
+					g = t => {
+						const u = Math.PI/2*Math.sinh(t), x = Math.sinh(u), w = Math.PI/2*Math.cosh(t)*Math.cosh(u);
+						return !isFinite(x) ? 0 : w*f(x);
+					};
+				}
+				const safe = t => {
+					const v = g(t);
+					return isFinite(v) ? v : 0;
+				};
+				let h = 1, s = safe(0), prev = NaN, ok = false;
+				for(let k = 1; k <= 60; k++){
+					s += safe(k*h) + safe(-k*h);
+				}
+				let est = s*h;
+				for(let lev = 0; lev < 9; lev++){
+					h /= 2;
+					let add = 0;
+					for(let k = 1; k*h <= 6.5; k += 2){
+						add += safe(k*h) + safe(-k*h);
+					}
+					s += add;
+					prev = est;
+					est = s*h;
+					if(lev > 2 && Math.abs(est - prev) <= 1e-12*Math.max(1, Math.abs(est))){
+						ok = true;
+						break;
+					}
+				}
+				return {v: est, ok: ok || Math.abs(est - prev) <= 1e-9*Math.max(1, Math.abs(est))};
+			}
+
+			function richardson(S, r){
+				const T = [];
+				let best = S[S.length - 1], err = Infinity;
+				S.forEach((s, i) => {
+					T.push([s]);
+					for(let m = 1; m <= i; m++){
+						const p = Math.pow(r, m);
+						T[i].push((p*T[i][m - 1] - T[i - 1][m - 1])/(p - 1));
+					}
+					if(i > 0){
+						const e = Math.abs(T[i][i] - T[i - 1][i - 1]);
+						if(e < err){
+							err = e;
+							best = T[i][i];
+						}
+					}
+				});
+				return [best, err];
+			}
+
+			function limitAt(f, a, side){
+				const pts = [];
+				for(let k = 1; k <= 9; k++){
+					const x = a === Infinity ? Math.pow(10, k) : a === -Infinity ? -Math.pow(10, k) : a + side*Math.pow(10, -k)*Math.max(1, Math.abs(a));
+					pts.push(f(x));
+				}
+				const l = pts[8], m = pts[6];
+				if(Math.abs(l) > 1e6 && Math.abs(l) > 5*Math.abs(m) && Math.sign(l) === Math.sign(m)){
+					return l > 0 ? Infinity : -Infinity;
+				}
+				const fin = pts.slice(0, 7).filter(isFinite);
+				if(fin.length < 7){
+					return isFinite(l) && Math.abs(l - pts[7]) < 1e-6*Math.max(1, Math.abs(l)) ? l : NaN;
+				}
+				let [v, e] = richardson(fin, 10);
+				if(!(e <= 1e-6*Math.max(1, Math.abs(v)))){
+					if(isFinite(l) && Math.abs(l - pts[7]) < 1e-6*Math.max(1, Math.abs(l))){
+						v = l;
+					}else{
+						return NaN;
+					}
+				}
+				const fr = toFrac(v, 1000, 1e-9);
+				return Math.abs(v) < 1e-7 ? 0 : fr && Math.abs(fr[0]/fr[1] - v) < 1e-9*Math.max(1, Math.abs(v)) ? fr[0]/fr[1] : v;
+			}
+
+			function seriesSum(f, a){
+				let s = 0, c = 0, k = a, n = 0, tl = 0;
+				const S = [];
+				for(let j = 4; j <= 21; j++){
+					const N = Math.pow(2, j);
+					for(; n < N; n++, k++){
+						const t = f(k);
+						if(!isFinite(t)){
+							throw new Error('termine non definito per k = ' + k);
+						}
+						const y = t - c, u = s + y;
+						c = u - s - y;
+						s = u;
+						tl = t;
+					}
+					S.push(s);
+					if(j > 6 && Math.abs(tl) <= 1e-17*Math.abs(s) && S[S.length - 1] === S[S.length - 2]){
+						return {v: s, how: 'somma diretta di ' + n + ' termini'};
+					}
+				}
+				const d = S.slice(1).map((x, i) => Math.abs(x - S[i])), q = d[d.length - 1]/d[d.length - 2];
+				if(!(q < 0.8)){
+					return {v: NaN, how: 'la serie diverge o converge troppo lentamente'};
+				}
+				const [v, e] = richardson(S.slice(-10), 2);
+				return {v: v, how: 'estrapolazione di Richardson su 2²¹ termini, incertezza ≈ ' + fmtR(e), ok: e < 1e-8*Math.max(1, Math.abs(v))};
+			}
+
+			function solveNear(f, x0){
+				let x = x0;
+				for(let it = 0; it < 60; it++){
+					const y = f(x), d = deriv(f, x);
+					if(!isFinite(y) || !isFinite(d) || d === 0){
+						break;
+					}
+					const nx = x - y/d;
+					if(Math.abs(nx - x) <= 1e-15*Math.max(1, Math.abs(x))){
+						return nx;
+					}
+					x = nx;
+				}
+				if(isFinite(f(x)) && Math.abs(f(x)) < 1e-10){
+					return x;
+				}
+				for(let w = 1; w < 1e7; w *= 2){
+					const r = findRoots(f, x0 - w, x0 + w, 2000);
+					if(r.length){
+						return r.reduce((p, q) => Math.abs(q - x0) < Math.abs(p - x0) ? q : p);
+					}
+				}
+				return NaN;
+			}
+
+			const GCOL = ['#2563eb', '#dc2626', '#16a34a', '#d97706', '#9333ea', '#0891b2'];
+			const GV = {x0: -10, x1: 10, y0: -7, y1: 7, marks: [], shade: null, trace: null};
+			const GF = [];
+
+			function graphHTML(){
+				let h = '<div class="card"><h3>📈 Grafici di funzioni</h3><p class="note">Fino a sei curve: cartesiane y = f(x), polari r = f(θ) (scrivi <code>t</code> per θ) o parametriche x(t)' + '; y(t). Trascina per spostare, rotella o due dita per lo zoom, passa sopra il grafico per leggere le coordinate.</p>';
+				for(let i = 0; i < 6; i++){
+					h += '<div class="fx"><input type="checkbox" class="gon" checked aria-label="Mostra"><span class="dot" style="background:' + GCOL[i] + '"></span><select class="in gty"><option value="y">y =</option><option value="r">r(t) =</option><option value="p">x(t); y(t) =</option></select><input class="in gfx mono" placeholder="f' + (i + 1) + '" value="' + ['x^3/20 - x', 'x^2/4 - 2', '', '', '', ''][i] + '"></div>';
+				}
+				h += '<div class="row"><button class="btn" id="gzi" type="button">＋ Zoom</button><button class="btn" id="gzo" type="button">－ Zoom</button><button class="btn" id="gsq" type="button">Assi uguali</button><button class="btn" id="gtr" type="button">Trigonometrico</button><button class="btn" id="grs" type="button">Ripristina</button><button class="btn" id="gfit" type="button">Adatta y</button><button class="btn" id="gpng" type="button">💾 PNG</button></div><div class="row"><label>x da <input class="in mono" id="gx0"></label><label>a <input class="in mono" id="gx1"></label><label>y da <input class="in mono" id="gy0"></label><label>a <input class="in mono" id="gy1"></label><label>t da <input class="in mono" id="gt0" placeholder="0"></label><label>a <input class="in mono" id="gt1" placeholder="giro completo"></label><button class="btn" id="gset" type="button">Applica</button></div><div class="cv"><canvas id="gcv"></canvas></div><div class="prev mono" id="gpos" style="text-align:left">&nbsp;</div></div>';
+				h += '<div class="card"><h3>🔍 Analisi del grafico</h3><div class="row"><label>Curva <select class="in" id="gsel">' + GCOL.map((c, i) => '<option value="' + i + '">f' + (i + 1) + '</option>').join('') + '</select></label><label>con <select class="in" id="gsel2">' + GCOL.map((c, i) => '<option value="' + i + '"' + (i === 1 ? ' selected' : '') + '>f' + (i + 1) + '</option>').join('') + '</select></label><label>a = <input class="in mono" id="ga" value="0"></label><label>b = <input class="in mono" id="gb" value="3"></label></div><div class="row"><button class="btn" data-ga="zeri" type="button">Zeri</button><button class="btn" data-ga="ext" type="button">Massimi e minimi</button><button class="btn" data-ga="fl" type="button">Flessi</button><button class="btn" data-ga="int" type="button">Intersezioni</button><button class="btn" data-ga="area" type="button">∫ da a a b</button><button class="btn" data-ga="tab" type="button">Tabella</button><button class="btn" data-ga="clr" type="button">Pulisci</button></div><div class="res" id="gres"></div></div>';
+				return h;
+			}
+
+			function gReadFns(){
+				GF.length = 0;
+				document.querySelectorAll('.fx').forEach((row, i) => {
+					const src = row.querySelector('.gfx').value.trim(), ty = row.querySelector('.gty').value, on = row.querySelector('.gon').checked;
+					let f = null, err = '';
+					if(src){
+						try{
+							if(ty === 'p'){
+								const parts = splitTop(src);
+								if(parts.length !== 2){
+									throw new Error('servono x(t)' + sepArg() + ' y(t)');
+								}
+								const fx = fnOf(parts[0], 't'), fy = fnOf(parts[1], 't');
+								f = t => [fx(t), fy(t)];
+							}else{
+								f = fnOf(src, ty === 'r' ? 't' : 'x');
+								f(1);
+							}
+						}catch(e){
+							err = e.message;
+							f = null;
+						}
+					}
+					row.querySelector('.gfx').style.borderColor = err ? '#dc2626' : '';
+					row.querySelector('.gfx').title = err;
+					GF.push({f: f, ty: ty, on: on && !!f, src: src});
+				});
+			}
+
+			function splitTop(s){
+				const sep = ST.dec === ',' ? ';' : ',', out = [];
+				let d = 0, cur = '';
+				for(const ch of s){
+					if(ch === '('){
+						d++;
+					}else if(ch === ')'){
+						d--;
+					}
+					if(ch === sep && d === 0){
+						out.push(cur);
+						cur = '';
+					}else{
+						cur += ch;
+					}
+				}
+				out.push(cur);
+				return out;
+			}
+
+			function niceStep(r, n){
+				const raw = r/n, p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw/p;
+				return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10)*p;
+			}
+
+			function gLabel(v, st){
+				const d = Math.max(0, -Math.floor(Math.log10(st) + 1e-9));
+				let s = Math.abs(v) < st/1e6 ? '0' : Math.abs(v) >= 1e6 || (Math.abs(v) < 1e-4 && v !== 0) ? v.toExponential(1) : v.toFixed(d);
+				return s.replace('.', ST.dec).replace('-', '−');
+			}
+
+			function gDraw(){
+				const cv = $('gcv');
+				if(!cv || !cv.offsetWidth){
+					return;
+				}
+				const dpr = window.devicePixelRatio || 1, W = cv.offsetWidth, H = cv.offsetHeight;
+				cv.width = W*dpr;
+				cv.height = H*dpr;
+				const c = cv.getContext('2d');
+				c.setTransform(dpr, 0, 0, dpr, 0, 0);
+				const st = getComputedStyle(document.body), fg = st.color, mut = getComputedStyle(document.documentElement).getPropertyValue('--bd').trim();
+				const X = x => (x - GV.x0)/(GV.x1 - GV.x0)*W, Y = y => H - (y - GV.y0)/(GV.y1 - GV.y0)*H;
+				c.clearRect(0, 0, W, H);
+				c.font = '11px system-ui, sans-serif';
+				const sx = niceStep(GV.x1 - GV.x0, W/80), sy = niceStep(GV.y1 - GV.y0, H/60);
+				c.strokeStyle = mut;
+				c.lineWidth = 1;
+				c.beginPath();
+				for(let x = Math.ceil(GV.x0/sx)*sx; x <= GV.x1; x += sx){
+					c.moveTo(Math.round(X(x)) + .5, 0);
+					c.lineTo(Math.round(X(x)) + .5, H);
+				}
+				for(let y = Math.ceil(GV.y0/sy)*sy; y <= GV.y1; y += sy){
+					c.moveTo(0, Math.round(Y(y)) + .5);
+					c.lineTo(W, Math.round(Y(y)) + .5);
+				}
+				c.stroke();
+				const ax = Math.min(Math.max(X(0), 0), W - 1), ay = Math.min(Math.max(Y(0), 0), H - 1);
+				c.strokeStyle = fg;
+				c.globalAlpha = .7;
+				c.beginPath();
+				c.moveTo(0, ay);
+				c.lineTo(W, ay);
+				c.moveTo(ax, 0);
+				c.lineTo(ax, H);
+				c.stroke();
+				c.globalAlpha = 1;
+				c.fillStyle = fg;
+				c.textAlign = 'center';
+				c.textBaseline = 'top';
+				for(let x = Math.ceil(GV.x0/sx)*sx; x <= GV.x1; x += sx){
+					if(Math.abs(x) > sx/2 && X(x) > 14 && X(x) < W - 14){
+						c.fillText(gLabel(x, sx), X(x), Math.min(ay + 3, H - 14));
+					}
+				}
+				c.textAlign = 'left';
+				c.textBaseline = 'middle';
+				for(let y = Math.ceil(GV.y0/sy)*sy; y <= GV.y1; y += sy){
+					if(Math.abs(y) > sy/2 && Y(y) > 8 && Y(y) < H - 8){
+						c.fillText(gLabel(y, sy), Math.min(ax + 4, W - 40), Y(y));
+					}
+				}
+				if(GV.shade){
+					const g = GF[GV.shade.i];
+					if(g && g.f){
+						c.fillStyle = GCOL[GV.shade.i];
+						c.globalAlpha = .2;
+						c.beginPath();
+						const a = GV.shade.a, b = GV.shade.b, n = 400;
+						c.moveTo(X(a), Y(0));
+						for(let k = 0; k <= n; k++){
+							const x = a + (b - a)*k/n, y = g.f(x);
+							c.lineTo(X(x), Y(isFinite(y) ? Math.max(Math.min(y, GV.y1*2 - GV.y0), GV.y0*2 - GV.y1) : 0));
+						}
+						c.lineTo(X(b), Y(0));
+						c.fill();
+						c.globalAlpha = 1;
+					}
+				}
+				c.lineWidth = 2.2;
+				GF.forEach((g, i) => {
+					if(!g.on){
+						return;
+					}
+					c.strokeStyle = GCOL[i];
+					c.beginPath();
+					let pen = false, py = 0;
+					const brk = (GV.y1 - GV.y0)*3;
+					if(g.ty === 'y'){
+						const n = W*2;
+						for(let k = 0; k <= n; k++){
+							const x = GV.x0 + (GV.x1 - GV.x0)*k/n;
+							let y;
+							try{
+								y = g.f(x);
+							}catch(e){
+								y = NaN;
+							}
+							if(!isFinite(y) || pen && Math.abs(y - py) > brk){
+								pen = false;
+								if(!isFinite(y)){
+									continue;
+								}
+							}
+							const cy = Math.max(Math.min(Y(y), H + 1e4), -1e4);
+							if(pen){
+								c.lineTo(X(x), cy);
+							}else{
+								c.moveTo(X(x), cy);
+							}
+							pen = true;
+							py = y;
+						}
+					}else{
+						const t0 = valOr('gt0', 0), t1 = valOr('gt1', fromRad(2*Math.PI)), n = 3000;
+						for(let k = 0; k <= n; k++){
+							const t = t0 + (t1 - t0)*k/n;
+							let x, y;
+							try{
+								if(g.ty === 'r'){
+									const r = g.f(t), th = toRad(t);
+									x = r*Math.cos(th);
+									y = r*Math.sin(th);
+								}else{
+									[x, y] = g.f(t);
+								}
+							}catch(e){
+								x = NaN;
+							}
+							if(!isFinite(x) || !isFinite(y)){
+								pen = false;
+								continue;
+							}
+							if(pen){
+								c.lineTo(X(x), Y(y));
+							}else{
+								c.moveTo(X(x), Y(y));
+							}
+							pen = true;
+						}
+					}
+					c.stroke();
+				});
+				GV.marks.forEach(([x, y, col, lab]) => {
+					c.fillStyle = col;
+					c.beginPath();
+					c.arc(X(x), Y(y), 4.5, 0, 2*Math.PI);
+					c.fill();
+					if(lab){
+						c.fillStyle = fg;
+						c.textAlign = 'left';
+						c.textBaseline = 'bottom';
+						c.fillText(lab, X(x) + 6, Y(y) - 3);
+					}
+				});
+				if(GV.trace){
+					const [x, y, col] = GV.trace;
+					c.strokeStyle = col;
+					c.lineWidth = 1;
+					c.setLineDash([4, 4]);
+					c.beginPath();
+					c.moveTo(X(x), 0);
+					c.lineTo(X(x), H);
+					c.moveTo(0, Y(y));
+					c.lineTo(W, Y(y));
+					c.stroke();
+					c.setLineDash([]);
+					c.fillStyle = col;
+					c.beginPath();
+					c.arc(X(x), Y(y), 5, 0, 2*Math.PI);
+					c.fill();
+				}
+				$('gx0').value = gLabel(GV.x0, 1e-4*(GV.x1 - GV.x0)).replace(/([,.]\d*?)0+$/, '$1').replace(/[,.]$/, '');
+				$('gx1').value = gLabel(GV.x1, 1e-4*(GV.x1 - GV.x0)).replace(/([,.]\d*?)0+$/, '$1').replace(/[,.]$/, '');
+				$('gy0').value = gLabel(GV.y0, 1e-4*(GV.y1 - GV.y0)).replace(/([,.]\d*?)0+$/, '$1').replace(/[,.]$/, '');
+				$('gy1').value = gLabel(GV.y1, 1e-4*(GV.y1 - GV.y0)).replace(/([,.]\d*?)0+$/, '$1').replace(/[,.]$/, '');
+			}
+
+			function gZoom(k, cx, cy){
+				const mx = cx === undefined ? (GV.x0 + GV.x1)/2 : cx, my = cy === undefined ? (GV.y0 + GV.y1)/2 : cy;
+				GV.x0 = mx + (GV.x0 - mx)*k;
+				GV.x1 = mx + (GV.x1 - mx)*k;
+				GV.y0 = my + (GV.y0 - my)*k;
+				GV.y1 = my + (GV.y1 - my)*k;
+				gDraw();
+			}
+
+			function gSquare(){
+				const cv = $('gcv'), r = (GV.x1 - GV.x0)/cv.offsetWidth*cv.offsetHeight, m = (GV.y0 + GV.y1)/2;
+				GV.y0 = m - r/2;
+				GV.y1 = m + r/2;
+				gDraw();
+			}
+
+			function gBind(){
+				const cv = $('gcv'), pts = new Map();
+				let last = null, pinch = 0;
+				const toXY = e => {
+					const r = cv.getBoundingClientRect();
+					return [GV.x0 + (e.clientX - r.left)/r.width*(GV.x1 - GV.x0), GV.y1 - (e.clientY - r.top)/r.height*(GV.y1 - GV.y0)];
+				};
+				cv.addEventListener('pointerdown', e => {
+					cv.setPointerCapture(e.pointerId);
+					pts.set(e.pointerId, [e.clientX, e.clientY]);
+					last = [e.clientX, e.clientY];
+					if(pts.size === 2){
+						const [a, b] = [...pts.values()];
+						pinch = Math.hypot(a[0] - b[0], a[1] - b[1]);
+					}
+				});
+				cv.addEventListener('pointermove', e => {
+					const r = cv.getBoundingClientRect();
+					if(pts.has(e.pointerId)){
+						const prev = pts.get(e.pointerId);
+						pts.set(e.pointerId, [e.clientX, e.clientY]);
+						if(pts.size === 2){
+							const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+							if(pinch && d){
+								const [mx, my] = toXY({clientX: (a[0] + b[0])/2, clientY: (a[1] + b[1])/2});
+								gZoom(pinch/d, mx, my);
+							}
+							pinch = d;
+							return;
+						}
+						const dx = (e.clientX - prev[0])/r.width*(GV.x1 - GV.x0), dy = (e.clientY - prev[1])/r.height*(GV.y1 - GV.y0);
+						GV.x0 -= dx;
+						GV.x1 -= dx;
+						GV.y0 += dy;
+						GV.y1 += dy;
+						if(Math.hypot(e.clientX - last[0], e.clientY - last[1]) > 4){
+							GV.trace = null;
+						}
+						gDraw();
+						return;
+					}
+					gTrace(...toXY(e));
+				});
+				const up = e => {
+					const moved = last && Math.hypot(e.clientX - last[0], e.clientY - last[1]) < 5;
+					pts.delete(e.pointerId);
+					if(pts.size < 2){
+						pinch = 0;
+					}
+					if(moved && e.pointerType !== 'mouse'){
+						gTrace(...toXY(e));
+					}
+				};
+				cv.addEventListener('pointerup', up);
+				cv.addEventListener('pointercancel', up);
+				cv.addEventListener('wheel', e => {
+					e.preventDefault();
+					const [mx, my] = toXY(e);
+					gZoom(e.deltaY > 0 ? 1.15 : 1/1.15, mx, my);
+				}, {passive: false});
+				document.querySelectorAll('.fx input, .fx select, #gt0, #gt1').forEach(el => {
+					el.addEventListener('input', () => {
+						gReadFns();
+						gDraw();
+					});
+				});
+				$('gzi').onclick = () => gZoom(1/1.5);
+				$('gzo').onclick = () => gZoom(1.5);
+				$('gsq').onclick = gSquare;
+				$('grs').onclick = () => {
+					Object.assign(GV, {x0: -10, x1: 10, y0: -7, y1: 7});
+					gDraw();
+				};
+				$('gtr').onclick = () => {
+					const k = ST.ang === 'deg' ? 180 : ST.ang === 'grad' ? 200 : Math.PI;
+					Object.assign(GV, {x0: -2*k, x1: 2*k, y0: -4, y1: 4});
+					gDraw();
+				};
+				$('gfit').onclick = () => {
+					const ys = [];
+					GF.forEach(g => {
+						if(g.on && g.ty === 'y'){
+							for(let k = 0; k <= 400; k++){
+								const y = g.f(GV.x0 + (GV.x1 - GV.x0)*k/400);
+								if(isFinite(y)){
+									ys.push(y);
+								}
+							}
+						}
+					});
+					if(ys.length){
+						ys.sort((a, b) => a - b);
+						let lo = ys[Math.floor(ys.length*.02)], hi = ys[Math.ceil(ys.length*.98) - 1];
+						if(hi - lo < 1e-9){
+							lo -= 1;
+							hi += 1;
+						}
+						const m = (hi - lo)*.08;
+						GV.y0 = lo - m;
+						GV.y1 = hi + m;
+						gDraw();
+					}
+				};
+				$('gset').onclick = () => {
+					try{
+						const v = ['gx0', 'gx1', 'gy0', 'gy1'].map(id => R(compute($(id).value)));
+						if(v[0] >= v[1] || v[2] >= v[3]){
+							throw new Error('intervalli non validi');
+						}
+						[GV.x0, GV.x1, GV.y0, GV.y1] = v;
+						gDraw();
+					}catch(e){
+						$('gres').innerHTML = '⚠ ' + e.message;
+					}
+				};
+				$('gpng').onclick = () => {
+					const a = document.createElement('a');
+					a.download = 'grafico.png';
+					a.href = cv.toDataURL('image/png');
+					a.click();
+				};
+				document.querySelectorAll('[data-ga]').forEach(b => {
+					b.onclick = () => gAnalyze(b.dataset.ga);
+				});
+				window.addEventListener('resize', gDraw);
+				gReadFns();
+			}
+
+			function gTrace(x, y){
+				let best = null;
+				GF.forEach((g, i) => {
+					if(g.on && g.ty === 'y'){
+						const v = g.f(x);
+						if(isFinite(v) && (!best || Math.abs(v - y) < Math.abs(best[1] - y))){
+							best = [x, v, GCOL[i], i];
+						}
+					}
+				});
+				GV.trace = best;
+				$('gpos').textContent = best ? 'f' + (best[3] + 1) + ': x = ' + fmtR(best[0]) + '   y = ' + fmtR(best[1]) : 'x = ' + fmtR(x) + '   y = ' + fmtR(y);
+				gDraw();
+			}
+
+			function gAnalyze(what){
+				gReadFns();
+				const i = +$('gsel').value, g = GF[i], out = $('gres');
+				if(what === 'clr'){
+					GV.marks = [];
+					GV.shade = null;
+					out.innerHTML = '';
+					gDraw();
+					return;
+				}
+				if(!g || !g.f || g.ty !== 'y'){
+					out.innerHTML = '⚠ Scegli una curva cartesiana y = f(x) non vuota.';
+					return;
+				}
+				const f = g.f, col = GCOL[i], a = GV.x0, b = GV.x1;
+				try{
+					if(what === 'zeri'){
+						const z = findRoots(f, a, b);
+						GV.marks = z.map(x => [x, 0, col, '']);
+						out.innerHTML = z.length ? 'Zeri di f' + (i + 1) + ' nella finestra: ' + z.map(x => '<b>' + fmtR(x) + '</b>').join(', ') : 'Nessuno zero nella finestra visibile.';
+					}else if(what === 'ext'){
+						const e = findExtrema(f, a, b);
+						GV.marks = e.map(([x, y, t]) => [x, y, col, t === 'max' ? 'max' : 'min']);
+						out.innerHTML = e.length ? e.map(([x, y, t]) => (t === 'max' ? 'massimo' : 'minimo') + ' relativo in x = <b>' + fmtR(x) + '</b>, y = <b>' + fmtR(y) + '</b>').join('<br>') : 'Nessun massimo o minimo relativo nella finestra.';
+					}else if(what === 'fl'){
+						const d2 = x => deriv2(f, x), h = 1e-3*(b - a);
+						const z = findRoots(d2, a, b).filter(x => Math.sign(d2(x - h)) !== Math.sign(d2(x + h)));
+						GV.marks = z.map(x => [x, f(x), col, 'F']);
+						out.innerHTML = z.length ? 'Punti di flesso: ' + z.map(x => '(<b>' + fmtR(x) + '</b>; ' + fmtR(f(x)) + ')').join(', ') : 'Nessun flesso nella finestra.';
+					}else if(what === 'int'){
+						const j = +$('gsel2').value, h = GF[j];
+						if(j === i || !h || !h.f || h.ty !== 'y'){
+							throw new Error('scegli una seconda curva cartesiana diversa');
+						}
+						const z = findRoots(x => f(x) - h.f(x), a, b);
+						GV.marks = z.map(x => [x, f(x), col, '']);
+						out.innerHTML = z.length ? 'Intersezioni tra f' + (i + 1) + ' e f' + (j + 1) + ': ' + z.map(x => '(<b>' + fmtR(x) + '</b>; ' + fmtR(f(x)) + ')').join(', ') : 'Nessuna intersezione nella finestra.';
+					}else if(what === 'area'){
+						const A = R(compute($('ga').value)), B = R(compute($('gb').value)), r = integrate(f, A, B);
+						GV.shade = {i: i, a: A, b: B};
+						const ab = integrate(x => Math.abs(f(x)), A, B);
+						out.innerHTML = '∫ f' + (i + 1) + '(x) dx da ' + fmtR(A) + ' a ' + fmtR(B) + ' = <b>' + fmtR(r.v) + '</b>' + (r.ok ? '' : ' <span class="warn">(stima poco affidabile)</span>') + ' · area geometrica ∫|f| = ' + fmtR(ab.v) + ' · valor medio = ' + fmtR(r.v/(B - A));
+					}else if(what === 'tab'){
+						const A = R(compute($('ga').value)), B = R(compute($('gb').value)), n = 10, rows = [];
+						for(let k = 0; k <= n; k++){
+							const x = A + (B - A)*k/n;
+							rows.push('<tr><td class="v">' + fmtR(x) + '</td>' + GF.map(h => h.on && h.ty === 'y' ? '<td class="v">' + fmtR(h.f(x)) + '</td>' : '').join('') + '</tr>');
+						}
+						out.innerHTML = '<div class="tw"><table><tr><th>x</th>' + GF.map((h, j) => h.on && h.ty === 'y' ? '<th style="color:' + GCOL[j] + '">f' + (j + 1) + '(x)</th>' : '').join('') + '</tr>' + rows.join('') + '</table></div>';
+					}
+				}catch(e){
+					out.innerHTML = '⚠ ' + e.message;
+				}
+				gDraw();
+			}
+
+			const TOOLS = [];
+
+			function tool(t){
+				TOOLS.push(t);
+				return '<div class="card" data-tool="' + (TOOLS.length - 1) + '"><h3>' + t.title + '</h3>' + (t.note ? '<p class="note">' + t.note + '</p>' : '') + '<div class="row">' + t.fields.map(([k, l, d, w]) => '<label' + (w ? ' style="flex:1 1 220px"' : '') + '>' + l + ' <input class="in mono" data-k="' + k + '" value="' + d + '"' + (w ? ' style="width:100%"' : '') + '></label>').join('') + '</div><div class="row">' + t.btns.map(([k, l]) => '<button class="btn" type="button" data-b="' + k + '">' + l + '</button>').join('') + '</div><div class="res"></div></div>';
+			}
+
+			function bindTools(root){
+				root.querySelectorAll('[data-tool]').forEach(box => {
+					const t = TOOLS[+box.dataset.tool], out = box.querySelector('.res');
+					const run = b => {
+						const v = {};
+						box.querySelectorAll('[data-k]').forEach(el => {
+							v[el.dataset.k] = el.value;
+						});
+						try{
+							out.innerHTML = t.run(v, b);
+						}catch(e){
+							out.innerHTML = '⚠ ' + e.message;
+						}
+					};
+					box.querySelectorAll('[data-b]').forEach(b => {
+						b.onclick = () => run(b.dataset.b);
+					});
+					box.querySelectorAll('[data-k]').forEach(el => {
+						el.addEventListener('keydown', e => {
+							if(e.key === 'Enter'){
+								run(t.btns[0][0]);
+							}
+						});
+					});
+				});
+			}
+
+			const V = s => R(compute(s));
+			const VX = s => {
+				const t = s.trim().replace(/^\+/, '');
+				if(/^(inf|∞|\+∞|\+inf)$/i.test(t)){
+					return Infinity;
+				}
+				if(/^(-|−)(inf|∞)$/i.test(t)){
+					return -Infinity;
+				}
+				return V(t);
+			};
+
+			function eqFn(src, v){
+				const k = src.search(/(?<![<>=!])=(?!=)/);
+				if(k >= 0){
+					const l = fnOf(src.slice(0, k), v), r = fnOf(src.slice(k + 1), v);
+					return x => l(x) - r(x);
+				}
+				return fnOf(src, v);
+			}
+
+			function anaHTML(){
+				return '<div class="grid2">' + tool({
+					title: '∂ Derivate',
+					note: 'Derivata prima e seconda in un punto (differenze centrali con estrapolazione di Richardson) e retta tangente.',
+					fields: [['f', 'f(x) =', 'x^3 - 2x', 1], ['x', 'x₀ =', '1']],
+					btns: [['d', 'Calcola']],
+					run: v => {
+						const f = fnOf(v.f), x = V(v.x), y = f(x), d1 = deriv(f, x), d2 = deriv2(f, x);
+						const q = y - d1*x, ln = (m, c) => 'y = ' + polyStr([m, c], 'x');
+						return 'f(x₀) = <b>' + fmtR(y) + '</b><br>f′(x₀) = <b>' + fmtR(d1) + '</b><br>f″(x₀) = <b>' + fmtR(d2) + '</b><br>tangente: ' + ln(d1, q) + (Math.abs(d1) > 1e-12 ? '<br>normale: ' + ln(-1/d1, y + x/d1) : '');
+					}
+				}) + tool({
+					title: '∫ Integrali',
+					note: 'Quadratura doppio-esponenziale (tanh-sinh): regge singolarità agli estremi e intervalli infiniti (scrivi inf o −inf).',
+					fields: [['f', 'f(x) =', '1/(1 + x^2)', 1], ['a', 'a =', '-inf'], ['b', 'b =', 'inf']],
+					btns: [['i', '∫ f dx'], ['m', 'Valor medio'], ['l', 'Lunghezza d\'arco'], ['vx', 'Volume (rotazione asse x)'], ['vy', 'Volume (rotazione asse y)']],
+					run: (v, b) => {
+						const f = fnOf(v.f), a = VX(v.a), c = VX(v.b);
+						const w = r => '<b>' + fmtR(r.v) + '</b>' + (r.ok ? '' : ' <span class="warn">(convergenza incerta)</span>');
+						if(b === 'i'){
+							const r = integrate(f, a, c), fr = toFrac(r.v/Math.PI, 1000);
+							return '∫ = ' + w(r) + (fr && r.ok && Math.abs(r.v) > 1e-12 ? ' ≈ ' + (fr[0] === 1 ? '' : fr[0]) + 'π' + (fr[1] > 1 ? '/' + fr[1] : '') : '');
+						}
+						if(!isFinite(a) || !isFinite(c)){
+							throw new Error('qui servono estremi finiti');
+						}
+						if(b === 'm'){
+							return 'valor medio = ' + w({v: integrate(f, a, c).v/(c - a), ok: integrate(f, a, c).ok});
+						}
+						if(b === 'l'){
+							return 'lunghezza = ∫√(1 + f′²) dx = ' + w(integrate(x => Math.sqrt(1 + deriv(f, x)**2), a, c));
+						}
+						if(b === 'vx'){
+							return 'V = π∫f² dx = ' + w({v: Math.PI*integrate(x => f(x)**2, a, c).v, ok: true});
+						}
+						return 'V = 2π∫|x|·f dx = ' + w({v: 2*Math.PI*integrate(x => Math.abs(x)*f(x), a, c).v, ok: true});
+					}
+				}) + tool({
+					title: '→ Limiti',
+					note: 'Stima numerica del limite da sinistra e da destra (anche x → inf). È una stima: per forme molto lente può sbagliare. Le funzioni trigonometriche usano l\'unità angolare scelta (sin(x)/x → 1 solo in RAD).',
+					fields: [['f', 'f(x) =', 'sin(x)/x', 1], ['a', 'x → ', '0']],
+					btns: [['l', 'Calcola']],
+					run: v => {
+						const f = fnOf(v.f), a = VX(v.a);
+						const L = side => {
+							const l = limitAt(f, a, side);
+							return isNaN(l) ? 'non esiste o non stimabile' : fmtR(l);
+						};
+						if(!isFinite(a)){
+							return 'lim = <b>' + L(1) + '</b>';
+						}
+						const l = limitAt(f, a, -1), r = limitAt(f, a, 1);
+						return 'da sinistra: <b>' + L(-1) + '</b><br>da destra: <b>' + L(1) + '</b><br>' + (!isNaN(l) && !isNaN(r) && (l === r || Math.abs(l - r) < 1e-6*Math.max(1, Math.abs(l))) ? 'il limite esiste: <b>' + fmtR(r) + '</b>' : 'il limite (bilaterale) non esiste');
+					}
+				}) + tool({
+					title: 'Σ Somme e Π prodotti',
+					note: 'Usa k come indice. Per la somma l\'estremo superiore può essere inf (somma fino alla convergenza).',
+					fields: [['f', 'termine(k) =', '1/k^2', 1], ['a', 'da k =', '1'], ['b', 'a k =', 'inf']],
+					btns: [['s', 'Σ'], ['p', 'Π']],
+					run: (v, b) => {
+						const f = fnOf(v.f, 'k'), a = V(v.a), c = VX(v.b);
+						if(!Number.isInteger(a) || isFinite(c) && !Number.isInteger(c)){
+							throw new Error('servono estremi interi');
+						}
+						if(b === 'p'){
+							if(!isFinite(c) || c - a > 1e7){
+								throw new Error('prodotto: al massimo 10 milioni di fattori');
+							}
+							let p = 1;
+							for(let k = a; k <= c; k++){
+								p *= f(k);
+							}
+							return 'Π = <b>' + fmtR(p) + '</b>';
+						}
+						if(!isFinite(c)){
+							const r = seriesSum(f, a);
+							if(isNaN(r.v)){
+								return '⚠ ' + r.how;
+							}
+							const fp = toFrac(r.v/Math.PI**2, 1000, 1e-10), fl = toFrac(r.v, 1000, 1e-10);
+							return 'Σ = <b>' + fmtR(r.v) + '</b>' + (fl ? ' ≈ ' + fracStr(fl) : fp && Math.abs(r.v) > 1e-9 ? ' ≈ ' + fracStr([fp[0], 1]).replace(/^1$/, '') + 'π²' + (fp[1] > 1 ? '/' + fp[1] : '') : Math.abs(r.v - Math.LN2) < 1e-9 ? ' ≈ ln 2' : '') + '<br><span class="note">' + r.how + '</span>';
+						}
+						if(c - a > 2e7){
+							throw new Error('al massimo 20 milioni di termini');
+						}
+						let s = 0, cmp = 0;
+						for(let k = a; k <= c; k++){
+							const t = f(k), y = t - cmp, u = s + y;
+							if(!isFinite(t)){
+								throw new Error('termine non definito per k = ' + k);
+							}
+							cmp = u - s - y;
+							s = u;
+						}
+						return 'Σ = <b>' + fmtR(s) + '</b>';
+					}
+				}) + tool({
+					title: '⚖ Risolvi un\'equazione',
+					note: 'Scrivi un\'equazione in x (es. cos(x) = x) o un\'espressione da uguagliare a zero.',
+					fields: [['f', 'equazione', 'e^x = 3x', 1], ['x0', 'vicino a x₀ =', '0'], ['a', 'oppure tutte tra', '-10'], ['b', 'e', '10']],
+					btns: [['n', 'Vicino a x₀'], ['t', 'Tutte le soluzioni nell\'intervallo']],
+					run: (v, b) => {
+						const f = eqFn(v.f, 'x');
+						if(b === 'n'){
+							const x = solveNear(f, V(v.x0));
+							return isNaN(x) ? 'Nessuna soluzione trovata.' : 'x = <b>' + fmtR(x) + '</b> (residuo ' + fmtR(f(x)) + ')';
+						}
+						const r = findRoots(f, V(v.a), V(v.b), 20000);
+						return r.length ? r.length + ' soluzioni: ' + r.map(x => '<b>' + fmtR(x) + '</b>').join(', ') : 'Nessuna soluzione nell\'intervallo.';
+					}
+				}) + tool({
+					title: '⛰ Massimo e minimo assoluti',
+					note: 'Su un intervallo chiuso, confrontando estremi e punti stazionari.',
+					fields: [['f', 'f(x) =', 'x^3 - 3x', 1], ['a', 'a =', '-2,5'], ['b', 'b =', '2']],
+					btns: [['m', 'Calcola']],
+					run: v => {
+						const f = fnOf(v.f), a = V(v.a), b = V(v.b);
+						const c = [[a, f(a)], [b, f(b)]].concat(findExtrema(f, a, b).map(([x, y]) => [x, y])).filter(p => isFinite(p[1]));
+						const mx = c.reduce((p, q) => q[1] > p[1] ? q : p), mn = c.reduce((p, q) => q[1] < p[1] ? q : p);
+						return 'massimo: f(' + fmtR(mx[0]) + ') = <b>' + fmtR(mx[1]) + '</b><br>minimo: f(' + fmtR(mn[0]) + ') = <b>' + fmtR(mn[1]) + '</b>';
+					}
+				}) + tool({
+					title: 'ODE: y′ = f(x, y)',
+					note: 'Runge-Kutta del 4° ordine con il grafico della soluzione.',
+					fields: [['f', 'y′ =', 'x - y', 1], ['x0', 'x₀ =', '0'], ['y0', 'y(x₀) =', '1'], ['x1', 'fino a x =', '5'], ['n', 'passi', '1000']],
+					btns: [['r', 'Risolvi']],
+					run: v => {
+						const n0 = parse(v.f), F = (x, y) => R(ev(n0, {x: Z(x), y: Z(y)}));
+						const x0 = V(v.x0), x1 = V(v.x1), n = Math.min(Math.max(Math.round(V(v.n)), 1), 200000), h = (x1 - x0)/n;
+						let x = x0, y = V(v.y0);
+						const pts = [[x, y]], rows = [];
+						for(let k = 0; k < n; k++){
+							const k1 = F(x, y), k2 = F(x + h/2, y + h*k1/2), k3 = F(x + h/2, y + h*k2/2), k4 = F(x + h, y + h*k3);
+							y += h*(k1 + 2*k2 + 2*k3 + k4)/6;
+							x = x0 + h*(k + 1);
+							if(!isFinite(y)){
+								break;
+							}
+							if((k + 1)%Math.max(1, Math.round(n/200)) === 0){
+								pts.push([x, y]);
+							}
+							if((k + 1)%Math.max(1, Math.round(n/10)) === 0){
+								rows.push('<tr><td class="v">' + fmtR(x) + '</td><td class="v">' + fmtR(y) + '</td></tr>');
+							}
+						}
+						return 'y(' + fmtR(x) + ') ≈ <b>' + fmtR(y) + '</b>' + svgPlot([{pts: pts, c: '#2563eb'}], {xl: 'x', yl: 'y', h: 200}) + '<div class="tw"><table><tr><th>x</th><th>y</th></tr>' + rows.join('') + '</table></div>';
+					}
+				}) + '</div>';
+			}
+
+			function polyRoots(c){
+				c = c.slice();
+				while(c.length > 1 && c[0] === 0){
+					c.shift();
+				}
+				const roots = [];
+				while(c.length > 1 && c[c.length - 1] === 0){
+					roots.push(Z(0));
+					c.pop();
+				}
+				const n = c.length - 1;
+				if(n < 1){
+					return roots;
+				}
+				const a = c.map(x => x/c[0]);
+				const ev = z => {
+					let p = Z(1), d = Z(0);
+					for(let k = 1; k <= n; k++){
+						d = cadd(cmul(d, z), p);
+						p = cadd(cmul(p, z), Z(a[k]));
+					}
+					return [p, d];
+				};
+				const rad = 1 + Math.max(...a.slice(1).map(Math.abs));
+				let z = [];
+				for(let k = 0; k < n; k++){
+					const t = 2*Math.PI*k/n + 0.4;
+					z.push(Z(rad*.7*Math.cos(t), rad*.7*Math.sin(t)));
+				}
+				for(let it = 0; it < 500; it++){
+					let mv = 0;
+					const nz = z.slice();
+					for(let i = 0; i < n; i++){
+						const [p, d] = ev(z[i]);
+						if(cabs(p) === 0){
+							continue;
+						}
+						const r = cdiv(p, d);
+						let s = Z(0);
+						for(let j = 0; j < n; j++){
+							if(j !== i){
+								s = cadd(s, cdiv(Z(1), csub(z[i], z[j])));
+							}
+						}
+						const w = cdiv(r, csub(Z(1), cmul(r, s)));
+						nz[i] = csub(z[i], w);
+						mv = Math.max(mv, cabs(w)/Math.max(1, cabs(z[i])));
+						z[i] = nz[i];
+					}
+					if(mv < 1e-16){
+						break;
+					}
+				}
+				z = z.map(r => {
+					for(let k = 0; k < 3; k++){
+						const [p, d] = ev(r);
+						if(cabs(d) > 0){
+							r = csub(r, cdiv(p, d));
+						}
+					}
+					const tol = 1e-9*Math.max(1, cabs(r));
+					if(Math.abs(r.im) < tol){
+						r = Z(r.re);
+					}
+					if(Math.abs(r.re) < tol*1e-3){
+						r = Z(0, r.im);
+					}
+					return r;
+				});
+				const hor = (cf, x) => cf.reduce((p, q) => cadd(cmul(p, x), Z(q)), Z(0));
+				const der = cf => cf.slice(0, -1).map((q, i) => q*(cf.length - 1 - i));
+				const used = z.map(() => false), out = [];
+				z.forEach((r, i) => {
+					if(used[i]){
+						return;
+					}
+					const grp = [];
+					z.forEach((s, j) => {
+						if(!used[j] && cabs(csub(r, s)) < 2e-3*Math.max(1, cabs(r))){
+							used[j] = true;
+							grp.push(s);
+						}
+					});
+					let m = cdiv(grp.reduce(cadd, Z(0)), Z(grp.length));
+					if(grp.length > 1){
+						let d = a;
+						for(let k = 1; k < grp.length; k++){
+							d = der(d);
+						}
+						const dd = der(d);
+						for(let k = 0; k < 20; k++){
+							const q = hor(dd, m);
+							if(cabs(q) === 0){
+								break;
+							}
+							const st = cdiv(hor(d, m), q);
+							m = csub(m, st);
+							if(cabs(st) < 1e-16*Math.max(1, cabs(m))){
+								break;
+							}
+						}
+					}
+					const tol = 1e-9*Math.max(1, cabs(m));
+					if(Math.abs(m.im) < tol){
+						m = Z(m.re);
+					}
+					if(Math.abs(m.re) < tol*1e-3){
+						m = Z(0, m.im);
+					}
+					grp.forEach(() => out.push(m));
+				});
+				return roots.concat(out).sort((p, q) => p.re - q.re || p.im - q.im);
+			}
+
+			function parseMat(src){
+				const rows = src.trim().split(/\n+/).map(l => l.trim()).filter(l => l).map(l => {
+					const sep = ST.dec === ',' ? /[\s;]+/ : /[\s;,]+/;
+					return l.split(sep).filter(x => x).map(x => R(compute(x)));
+				});
+				if(!rows.length){
+					throw new Error('matrice vuota');
+				}
+				if(rows.some(r => r.length !== rows[0].length)){
+					throw new Error('le righe hanno lunghezze diverse');
+				}
+				return rows;
+			}
+
+			const clean = x => Math.abs(x) < 1e-12 ? 0 : x;
+
+			function cell(x){
+				x = clean(x);
+				const f = toFrac(x, 10000);
+				return f && Math.abs(x) < 1e9 ? fracStr(f) : fmtR(x);
+			}
+
+			function matHTML(A){
+				if(typeof A === 'number'){
+					return '<b>' + cell(A) + '</b>';
+				}
+				return '<table class="mt">' + A.map(r => '<tr>' + r.map(x => '<td>' + cell(x) + '</td>').join('') + '</tr>').join('') + '</table>';
+			}
+
+			const mcopy = A => A.map(r => r.slice());
+			const mT = A => A[0].map((x, j) => A.map(r => r[j]));
+			const mId = n => Array.from({length: n}, (x, i) => Array.from({length: n}, (y, j) => i === j ? 1 : 0));
+
+			function madd(A, B, s){
+				if(A.length !== B.length || A[0].length !== B[0].length){
+					throw new Error('dimensioni diverse');
+				}
+				return A.map((r, i) => r.map((x, j) => x + s*B[i][j]));
+			}
+
+			function mmul(A, B){
+				if(A[0].length !== B.length){
+					throw new Error('colonne di A ≠ righe di B');
+				}
+				return A.map(r => B[0].map((x, j) => r.reduce((s, a, k) => s + a*B[k][j], 0)));
+			}
+
+			function rref(A){
+				const M = mcopy(A), m = M.length, n = M[0].length, piv = [];
+				const tol = 1e-11*Math.max(1, ...M.flat().map(Math.abs));
+				let r = 0;
+				for(let c = 0; c < n && r < m; c++){
+					let p = r;
+					for(let i = r + 1; i < m; i++){
+						if(Math.abs(M[i][c]) > Math.abs(M[p][c])){
+							p = i;
+						}
+					}
+					if(Math.abs(M[p][c]) <= tol){
+						continue;
+					}
+					[M[r], M[p]] = [M[p], M[r]];
+					const d = M[r][c];
+					M[r] = M[r].map(x => x/d);
+					for(let i = 0; i < m; i++){
+						if(i !== r && M[i][c] !== 0){
+							const k = M[i][c];
+							M[i] = M[i].map((x, j) => x - k*M[r][j]);
+						}
+					}
+					piv.push(c);
+					r++;
+				}
+				return {M: M.map(row => row.map(x => Math.abs(x) <= tol ? 0 : x)), piv: piv};
+			}
+
+			function mdet(A){
+				const n = A.length;
+				if(n !== A[0].length){
+					throw new Error('serve una matrice quadrata');
+				}
+				const M = mcopy(A);
+				let d = 1;
+				for(let c = 0; c < n; c++){
+					let p = c;
+					for(let i = c + 1; i < n; i++){
+						if(Math.abs(M[i][c]) > Math.abs(M[p][c])){
+							p = i;
+						}
+					}
+					if(M[p][c] === 0){
+						return 0;
+					}
+					if(p !== c){
+						[M[p], M[c]] = [M[c], M[p]];
+						d = -d;
+					}
+					d *= M[c][c];
+					for(let i = c + 1; i < n; i++){
+						const k = M[i][c]/M[c][c];
+						for(let j = c; j < n; j++){
+							M[i][j] -= k*M[c][j];
+						}
+					}
+				}
+				return d;
+			}
+
+			function minv(A){
+				const n = A.length;
+				if(n !== A[0].length){
+					throw new Error('serve una matrice quadrata');
+				}
+				const r = rref(A.map((row, i) => row.concat(mId(n)[i])));
+				if(r.piv.length < n || r.piv[n - 1] !== n - 1){
+					throw new Error('matrice singolare: non è invertibile');
+				}
+				return r.M.map(row => row.slice(n));
+			}
+
+			function mpow(A, k){
+				if(!Number.isInteger(k)){
+					throw new Error('esponente intero');
+				}
+				let B = k < 0 ? minv(A) : A, R0 = mId(A.length);
+				k = Math.abs(k);
+				while(k){
+					if(k&1){
+						R0 = mmul(R0, B);
+					}
+					B = mmul(B, B);
+					k >>= 1;
+				}
+				return R0;
+			}
+
+			function charPoly(A){
+				const n = A.length;
+				let M = mId(n).map(r => r.map(() => 0));
+				const c = [1];
+				for(let k = 1; k <= n; k++){
+					M = madd(mmul(A, M), mId(n).map(r => r.map(x => x*c[k - 1])), 1);
+					const AM = mmul(A, M);
+					c.push(-AM.reduce((s, r, i) => s + r[i], 0)/k);
+				}
+				return c;
+			}
+
+			function nullSpace(A){
+				const {M, piv} = rref(A), n = A[0].length, free = [];
+				for(let j = 0; j < n; j++){
+					if(!piv.includes(j)){
+						free.push(j);
+					}
+				}
+				return free.map(f => {
+					const v = Array(n).fill(0);
+					v[f] = 1;
+					piv.forEach((p, i) => {
+						v[p] = -M[i][f];
+					});
+					const big = v.reduce((a, x) => Math.abs(x) > Math.abs(a) ? x : a, 0);
+					return v.map(x => clean(x/big));
+				});
+			}
+
+			function polyStr(c, v){
+				const n = c.length - 1;
+				let s = '';
+				c.forEach((a, i) => {
+					a = clean(a);
+					if(!a){
+						return;
+					}
+					const e = n - i, ab = Math.abs(a);
+					s += (s ? (a < 0 ? ' − ' : ' + ') : a < 0 ? '−' : '') + (ab === 1 && e ? '' : cell(ab)) + (e ? v + (e > 1 ? String(e).split('').map(d => SUP[d]).join('') : '') : '');
+				});
+				return s || '0';
+			}
+
+			function eqHTML(){
+				return '<div class="grid2">' + tool({
+					title: '📐 Equazioni polinomiali',
+					note: 'Coefficienti dal grado più alto, separati da spazi o «;» (es. 1 0 −2 per x² − 2). Radici reali e complesse con il metodo di Aberth-Ehrlich; per il grado 2 e 3 anche il discriminante.',
+					fields: [['c', 'coefficienti', '1 -6 11 -6', 1]],
+					btns: [['r', 'Trova le radici']],
+					run: v => {
+						const c = v.c.trim().split(ST.dec === ',' ? /[\s;]+/ : /[\s;,]+/).filter(x => x).map(x => R(compute(x)));
+						if(c.length < 2){
+							throw new Error('servono almeno due coefficienti');
+						}
+						if(c.length > 41){
+							throw new Error('grado massimo 40');
+						}
+						const r = polyRoots(c), d = c.length - 1;
+						let h = 'P(x) = ' + polyStr(c, 'x') + '<br>';
+						if(d === 2){
+							const D = c[1]*c[1] - 4*c[0]*c[2];
+							h += 'Δ = b² − 4ac = <b>' + cell(D) + '</b> → ' + (D > 0 ? 'due radici reali distinte' : D === 0 ? 'due radici reali coincidenti' : 'due radici complesse coniugate') + '<br>';
+						}else if(d === 3){
+							const [a, b, cc, dd] = c, D = 18*a*b*cc*dd - 4*b**3*dd + b*b*cc*cc - 4*a*cc**3 - 27*a*a*dd*dd;
+							h += 'Δ = <b>' + cell(D) + '</b> → ' + (D > 0 ? 'tre radici reali distinte' : Math.abs(D) < 1e-12 ? 'radice multipla' : 'una radice reale e due complesse') + '<br>';
+						}
+						const sv = ST.cplx;
+						ST.cplx = true;
+						const shown = [];
+						r.forEach(z => {
+							const s = shown.find(q => q[0].re === z.re && q[0].im === z.im);
+							if(s){
+								s[1]++;
+							}else{
+								shown.push([z, 1]);
+							}
+						});
+						h += shown.map(([z, m], i) => 'x<sub>' + (i + 1) + '</sub> = <b>' + (isR(z) ? cell(z.re) : fmtZ(z)) + '</b>' + (isR(z) && sqrtForm(z.re) && !toFrac(z.re, 1e4) ? ' = ' + sqrtForm(z.re) : '') + (m > 1 ? ' (molteplicità ' + m + ')' : '')).join('<br>');
+						ST.cplx = sv;
+						const sum = r.reduce(cadd, Z(0)), pr = r.reduce(cmul, Z(1));
+						return h + '<br><span class="note">Somma delle radici ' + fmtR(sum.re) + ' · prodotto ' + fmtR(pr.re) + ' (Viète)</span>';
+					}
+				}) + tool({
+					title: '🧮 Sistemi lineari',
+					note: 'Una riga per equazione: coefficienti delle incognite e termine noto in fondo (es. «2 1 −1 8»). Gauss-Jordan con pivot parziale: dice anche se il sistema è impossibile o indeterminato.',
+					fields: [],
+					btns: [['s', 'Risolvi']],
+					run: (v, b, box) => {
+						const A = parseMat($('lsys').value), m = A.length, n = A[0].length - 1;
+						if(n < 1){
+							throw new Error('almeno un\'incognita e il termine noto');
+						}
+						const {M, piv} = rref(A), names = n <= 6 ? ['x', 'y', 'z', 'w', 'u', 'v'].slice(0, n) : Array.from({length: n}, (x, i) => 'x' + (i + 1));
+						if(piv.includes(n)){
+							return 'Sistema <b>impossibile</b>: rango(A) = ' + (piv.length - 1) + ' < rango(A|b) = ' + piv.length + ' (la matrice ridotta contiene 0 = 1).' + '<br>' + matHTML(M);
+						}
+						const free = names.filter((x, j) => !piv.includes(j));
+						let h = '';
+						if(!free.length){
+							h = 'Soluzione unica:<br>' + piv.map((p, i) => names[p] + ' = <b>' + cell(M[i][n]) + '</b>').join('<br>');
+						}else{
+							h = 'Sistema <b>indeterminato</b> (∞<sup>' + free.length + '</sup> soluzioni), parametri liberi ' + free.join(', ') + ':<br>' + piv.map((p, i) => names[p] + ' = ' + cell(M[i][n]) + names.map((x, j) => !piv.includes(j) && j < n && clean(M[i][j]) ? (M[i][j] > 0 ? ' − ' : ' + ') + (Math.abs(M[i][j]) === 1 ? '' : cell(Math.abs(M[i][j]))) + x : '').join('')).join('<br>');
+						}
+						const sq = m === n ? ' · det = ' + cell(mdet(A.map(r => r.slice(0, n)))) : '';
+						return h + '<br><span class="note">rango = ' + piv.length + sq + '</span>';
+					}
+				}).replace('<div class="row"></div>', '<textarea id="lsys" rows="4">2 1 -1 8\n-3 -1 2 -11\n-2 1 2 -3</textarea>') + '</div>';
+			}
+
+			function matHTMLtab(){
+				const ops = [['add', 'A + B'], ['sub', 'A − B'], ['mul', 'A · B'], ['kA', 'k · A'], ['tA', 'Aᵀ'], ['det', 'det A'], ['inv', 'A⁻¹'], ['pow', 'Aᵏ'], ['rank', 'rango A'], ['rref', 'riduzione di A'], ['tr', 'traccia A'], ['eig', 'autovalori e autovettori di A'], ['cp', 'polinomio caratteristico'], ['lu', 'LU di A'], ['nrm', 'norma di A']];
+				return '<div class="card"><h3>▦ Matrici</h3><p class="note">Una riga per riga della matrice, elementi separati da spazi o «;». Gli elementi possono essere espressioni (√2, 1/3, pi…).</p><div class="grid2"><label>A<textarea id="mA" rows="4">2 1 0\n1 3 1\n0 1 4</textarea></label><label>B<textarea id="mB" rows="4">1 0 2\n0 1 0\n3 0 1</textarea></label></div><div class="row"><label>k = <input class="in mono" id="mk" value="2"></label></div><div class="row">' + ops.map(([k, l]) => '<button class="btn" type="button" data-mo="' + k + '">' + l + '</button>').join('') + '</div><div class="res" id="mres"></div></div><div class="card"><h3>➚ Vettori</h3><div class="row"><label style="flex:1 1 200px">u <input class="in mono" id="vu" value="1 2 3" style="width:100%"></label><label style="flex:1 1 200px">v <input class="in mono" id="vv" value="4 -5 6" style="width:100%"></label></div><div class="row"><button class="btn" type="button" id="vgo">Calcola tutto</button></div><div class="res" id="vres"></div></div>';
+			}
+
+			function matOp(op){
+				const A = parseMat($('mA').value), get = () => parseMat($('mB').value), k = V($('mk').value);
+				switch(op){
+					case 'add':
+						return matHTML(madd(A, get(), 1));
+					case 'sub':
+						return matHTML(madd(A, get(), -1));
+					case 'mul':
+						return matHTML(mmul(A, get()));
+					case 'kA':
+						return matHTML(A.map(r => r.map(x => k*x)));
+					case 'tA':
+						return matHTML(mT(A));
+					case 'det':
+						return 'det A = ' + matHTML(mdet(A));
+					case 'inv':
+						return 'A⁻¹ = ' + matHTML(minv(A)) + '<br><span class="note">det A = ' + cell(mdet(A)) + '</span>';
+					case 'pow':
+						return 'A<sup>' + k + '</sup> = ' + matHTML(mpow(A, k));
+					case 'rank':
+						return 'rango A = <b>' + rref(A).piv.length + '</b>';
+					case 'rref':
+						return matHTML(rref(A).M);
+					case 'tr':{
+						if(A.length !== A[0].length){
+							throw new Error('serve una matrice quadrata');
+						}
+						return 'tr A = ' + matHTML(A.reduce((s, r, i) => s + r[i], 0));
+					}
+					case 'nrm':
+						return '‖A‖<sub>F</sub> = <b>' + fmtR(Math.sqrt(A.flat().reduce((s, x) => s + x*x, 0))) + '</b> · ‖A‖<sub>1</sub> = <b>' + fmtR(Math.max(...mT(A).map(c => c.reduce((s, x) => s + Math.abs(x), 0)))) + '</b> · ‖A‖<sub>∞</sub> = <b>' + fmtR(Math.max(...A.map(r => r.reduce((s, x) => s + Math.abs(x), 0)))) + '</b>';
+					case 'cp':{
+						if(A.length !== A[0].length){
+							throw new Error('serve una matrice quadrata');
+						}
+						return 'p(λ) = det(λI − A) = <b>' + polyStr(charPoly(A), 'λ') + '</b>';
+					}
+					case 'lu':{
+						const n = A.length;
+						if(n !== A[0].length){
+							throw new Error('serve una matrice quadrata');
+						}
+						const U = mcopy(A), L = mId(n), P = mId(n);
+						for(let c = 0; c < n; c++){
+							let p = c;
+							for(let i = c + 1; i < n; i++){
+								if(Math.abs(U[i][c]) > Math.abs(U[p][c])){
+									p = i;
+								}
+							}
+							if(p !== c){
+								[U[p], U[c]] = [U[c], U[p]];
+								[P[p], P[c]] = [P[c], P[p]];
+								for(let j = 0; j < c; j++){
+									[L[p][j], L[c][j]] = [L[c][j], L[p][j]];
+								}
+							}
+							if(U[c][c] === 0){
+								continue;
+							}
+							for(let i = c + 1; i < n; i++){
+								const f = U[i][c]/U[c][c];
+								L[i][c] = f;
+								for(let j = c; j < n; j++){
+									U[i][j] -= f*U[c][j];
+								}
+							}
+						}
+						return 'PA = LU<br>P = ' + matHTML(P) + ' L = ' + matHTML(L) + ' U = ' + matHTML(U);
+					}
+					case 'eig':{
+						const n = A.length;
+						if(n !== A[0].length){
+							throw new Error('serve una matrice quadrata');
+						}
+						if(n > 10){
+							throw new Error('al massimo 10×10');
+						}
+						const sv = ST.cplx, ev = polyRoots(charPoly(A));
+						ST.cplx = true;
+						const seen = [];
+						let h = '';
+						ev.forEach(z => {
+							if(isR(z)){
+								const x = z.re, dup = seen.find(s => Math.abs(s[0] - x) < 1e-7*Math.max(1, Math.abs(x)));
+								if(dup){
+									dup[1]++;
+									return;
+								}
+								seen.push([x, 1]);
+							}else{
+								seen.push([z, 1]);
+							}
+						});
+						seen.forEach(([x, m]) => {
+							if(typeof x === 'number'){
+								const tolA = 1e-7*Math.max(1, ...A.flat().map(Math.abs));
+								const B = A.map((r, i) => r.map((y, j) => y - (i === j ? x : 0))), ns = nullSpaceTol(B, tolA);
+								h += 'λ = <b>' + cell(x) + '</b>' + (m > 1 ? ' (molteplicità ' + m + ')' : '') + (ns.length ? ' → autovettori: ' + ns.map(v => '(' + v.map(cell).join('; ') + ')').join(', ') : '') + '<br>';
+							}else{
+								h += 'λ = <b>' + fmtZ(x) + '</b> (complesso)<br>';
+							}
+						});
+						ST.cplx = sv;
+						return h;
+					}
+				}
+			}
+
+			function nullSpaceTol(B, tol){
+				const {M, piv} = rrefTol(B, tol), n = B[0].length, out = [];
+				for(let f = 0; f < n; f++){
+					if(piv.includes(f)){
+						continue;
+					}
+					const v = Array(n).fill(0);
+					v[f] = 1;
+					piv.forEach((p, i) => {
+						v[p] = -M[i][f];
+					});
+					const big = v.reduce((a, x) => Math.abs(x) > Math.abs(a) ? x : a, 0);
+					out.push(v.map(x => clean(x/big)));
+				}
+				return out;
+			}
+
+			function rrefTol(A, tol){
+				const M = mcopy(A), m = M.length, n = M[0].length, piv = [];
+				let r = 0;
+				for(let c = 0; c < n && r < m; c++){
+					let p = r;
+					for(let i = r + 1; i < m; i++){
+						if(Math.abs(M[i][c]) > Math.abs(M[p][c])){
+							p = i;
+						}
+					}
+					if(Math.abs(M[p][c]) <= tol){
+						continue;
+					}
+					[M[r], M[p]] = [M[p], M[r]];
+					const d = M[r][c];
+					M[r] = M[r].map(x => x/d);
+					for(let i = 0; i < m; i++){
+						if(i !== r){
+							const k = M[i][c];
+							M[i] = M[i].map((x, j) => x - k*M[r][j]);
+						}
+					}
+					piv.push(c);
+					r++;
+				}
+				return {M: M, piv: piv};
+			}
+
+			function vecAll(){
+				const P = s => s.trim().split(ST.dec === ',' ? /[\s;]+/ : /[\s;,]+/).filter(x => x).map(V);
+				const u = P($('vu').value), v = P($('vv').value);
+				if(u.length !== v.length){
+					throw new Error('vettori di lunghezze diverse');
+				}
+				const dot = u.reduce((s, x, i) => s + x*v[i], 0), nu = Math.hypot(...u), nv = Math.hypot(...v);
+				let h = 'u + v = (' + u.map((x, i) => cell(x + v[i])).join('; ') + ') · u − v = (' + u.map((x, i) => cell(x - v[i])).join('; ') + ')<br>u · v = <b>' + cell(dot) + '</b> · |u| = <b>' + fmtR(nu) + '</b> · |v| = <b>' + fmtR(nv) + '</b>';
+				if(nu && nv){
+					const ang = Math.acos(Math.max(-1, Math.min(1, dot/(nu*nv))));
+					h += '<br>angolo = <b>' + fmtR(fromRad(ang)) + angUnit() + '</b> · proiezione di u su v = (' + v.map(x => cell(x*dot/(nv*nv))).join('; ') + ')';
+				}
+				if(u.length === 3){
+					const c = [u[1]*v[2] - u[2]*v[1], u[2]*v[0] - u[0]*v[2], u[0]*v[1] - u[1]*v[0]];
+					h += '<br>u × v = (<b>' + c.map(cell).join('; ') + '</b>) · area del parallelogramma = ' + fmtR(Math.hypot(...c));
+				}
+				if(u.length === 2){
+					h += '<br>u × v (scalare) = <b>' + cell(u[0]*v[1] - u[1]*v[0]) + '</b>';
+				}
+				return h;
+			}
+
+			function gammaP(a, x){
+				if(x <= 0){
+					return 0;
+				}
+				if(x < a + 1){
+					let s = 1/a, t = s;
+					for(let n = 1; n < 1000; n++){
+						t *= x/(a + n);
+						s += t;
+						if(Math.abs(t) < Math.abs(s)*1e-16){
+							break;
+						}
+					}
+					return s*Math.exp(-x + a*Math.log(x) - lgamma(a));
+				}
+				return 1 - gammaQcf(a, x);
+			}
+
+			function gammaQcf(a, x){
+				let b = x + 1 - a, c = 1e300, d = 1/b, h = d;
+				for(let i = 1; i < 1000; i++){
+					const an = -i*(i - a);
+					b += 2;
+					d = an*d + b;
+					if(Math.abs(d) < 1e-300){
+						d = 1e-300;
+					}
+					c = b + an/c;
+					if(Math.abs(c) < 1e-300){
+						c = 1e-300;
+					}
+					d = 1/d;
+					const del = d*c;
+					h *= del;
+					if(Math.abs(del - 1) < 1e-16){
+						break;
+					}
+				}
+				return Math.exp(-x + a*Math.log(x) - lgamma(a))*h;
+			}
+
+			function betacf(a, b, x){
+				let c = 1, d = 1 - (a + b)*x/(a + 1);
+				if(Math.abs(d) < 1e-300){
+					d = 1e-300;
+				}
+				d = 1/d;
+				let h = d;
+				for(let m = 1; m < 1000; m++){
+					const m2 = 2*m;
+					let aa = m*(b - m)*x/((a - 1 + m2)*(a + m2));
+					d = 1 + aa*d;
+					d = Math.abs(d) < 1e-300 ? 1e300 : 1/d;
+					c = 1 + aa/c;
+					if(Math.abs(c) < 1e-300){
+						c = 1e-300;
+					}
+					h *= d*c;
+					aa = -(a + m)*(a + b + m)*x/((a + m2)*(a + 1 + m2));
+					d = 1 + aa*d;
+					d = Math.abs(d) < 1e-300 ? 1e300 : 1/d;
+					c = 1 + aa/c;
+					if(Math.abs(c) < 1e-300){
+						c = 1e-300;
+					}
+					const del = d*c;
+					h *= del;
+					if(Math.abs(del - 1) < 1e-16){
+						break;
+					}
+				}
+				return h;
+			}
+
+			function betaI(a, b, x){
+				if(x <= 0){
+					return 0;
+				}
+				if(x >= 1){
+					return 1;
+				}
+				const bt = Math.exp(lgamma(a + b) - lgamma(a) - lgamma(b) + a*Math.log(x) + b*Math.log(1 - x));
+				return x < (a + 1)/(a + b + 2) ? bt*betacf(a, b, x)/a : 1 - bt*betacf(b, a, 1 - x)/b;
+			}
+
+			const lchoose = (n, k) => lgamma(n + 1) - lgamma(k + 1) - lgamma(n - k + 1);
+			const DIST = {
+				norm: {n: 'Normale N(μ, σ)', p: [['μ', 0], ['σ', 1]], c: true, pdf: (x, m, s) => Math.exp(-(((x - m)/s)**2)/2)/(s*Math.sqrt(2*Math.PI)), cdf: (x, m, s) => ncdf((x - m)/s), r: (m, s) => [m - 4*s, m + 4*s]},
+				t: {n: 'Student t(ν)', p: [['ν', 10]], c: true, pdf: (x, v) => Math.exp(lgamma((v + 1)/2) - lgamma(v/2))/Math.sqrt(v*Math.PI)*Math.pow(1 + x*x/v, -(v + 1)/2), cdf: (x, v) => {
+					const b = betaI(v/2, 0.5, v/(v + x*x))/2;
+					return x > 0 ? 1 - b : b;
+				}, r: v => [-5, 5]},
+				chi: {n: 'Chi quadro χ²(k)', p: [['k', 4]], c: true, pdf: (x, k) => x <= 0 ? 0 : Math.exp((k/2 - 1)*Math.log(x) - x/2 - k/2*Math.LN2 - lgamma(k/2)), cdf: (x, k) => gammaP(k/2, x/2), r: k => [0, k + 5*Math.sqrt(2*k)]},
+				f: {n: 'Fisher F(d₁, d₂)', p: [['d₁', 5], ['d₂', 10]], c: true, pdf: (x, a, b) => x <= 0 ? 0 : Math.exp((a/2)*Math.log(a*x/(a*x + b)) + (b/2)*Math.log(b/(a*x + b)) - Math.log(x) - (lgamma(a/2) + lgamma(b/2) - lgamma(a/2 + b/2))), cdf: (x, a, b) => x <= 0 ? 0 : betaI(a/2, b/2, a*x/(a*x + b)), r: () => [0, 6]},
+				exp: {n: 'Esponenziale (λ)', p: [['λ', 1]], c: true, pdf: (x, l) => x < 0 ? 0 : l*Math.exp(-l*x), cdf: (x, l) => x < 0 ? 0 : 1 - Math.exp(-l*x), r: l => [0, 6/l]},
+				uni: {n: 'Uniforme [a, b]', p: [['a', 0], ['b', 1]], c: true, pdf: (x, a, b) => x < a || x > b ? 0 : 1/(b - a), cdf: (x, a, b) => x < a ? 0 : x > b ? 1 : (x - a)/(b - a), r: (a, b) => [a - (b - a)*.2, b + (b - a)*.2]},
+				bin: {n: 'Binomiale B(n, p)', p: [['n', 20], ['p', 0.3]], c: false, pdf: (k, n, p) => k < 0 || k > n || !Number.isInteger(k) ? 0 : Math.exp(lchoose(n, k) + k*Math.log(p) + (n - k)*Math.log(1 - p)), r: n => [0, n]},
+				poi: {n: 'Poisson (λ)', p: [['λ', 4]], c: false, pdf: (k, l) => k < 0 || !Number.isInteger(k) ? 0 : Math.exp(k*Math.log(l) - l - lgamma(k + 1)), r: l => [0, Math.ceil(l + 6*Math.sqrt(l) + 5)]},
+				geo: {n: 'Geometrica (p), primo successo alla prova k', p: [['p', 0.2]], c: false, pdf: (k, p) => k < 1 || !Number.isInteger(k) ? 0 : p*Math.pow(1 - p, k - 1), r: p => [1, Math.ceil(5/p)]},
+				hyp: {n: 'Ipergeometrica (N, K, n)', p: [['N', 50], ['K', 10], ['n', 8]], c: false, pdf: (k, N, K, n) => k < Math.max(0, n - N + K) || k > Math.min(n, K) || !Number.isInteger(k) ? 0 : Math.exp(lchoose(K, k) + lchoose(N - K, n - k) - lchoose(N, n)), r: (N, K, n) => [0, Math.min(n, K)]}
+			};
+
+			function dcdf(d, x, p){
+				if(d.c){
+					return d.cdf(x, ...p);
+				}
+				let s = 0;
+				const [lo] = d.r(...p);
+				for(let k = Math.max(0, Math.floor(lo) - 1); k <= Math.floor(x + 1e-9); k++){
+					s += d.pdf(k, ...p);
+					if(k > 1e6){
+						break;
+					}
+				}
+				return Math.min(s, 1);
+			}
+
+			function dquant(d, q, p){
+				if(!(q > 0 && q < 1)){
+					throw new Error('probabilità tra 0 e 1 esclusi');
+				}
+				if(!d.c){
+					let s = 0, k = Math.max(0, Math.floor(d.r(...p)[0]) - 1);
+					for(; k < 1e7; k++){
+						s += d.pdf(k, ...p);
+						if(s >= q - 1e-12){
+							return k;
+						}
+					}
+					return NaN;
+				}
+				let [lo, hi] = d.r(...p);
+				while(d.cdf(lo, ...p) > q){
+					lo -= (hi - lo);
+				}
+				while(d.cdf(hi, ...p) < q){
+					hi += (hi - lo);
+				}
+				for(let i = 0; i < 200; i++){
+					const m = (lo + hi)/2;
+					if(d.cdf(m, ...p) < q){
+						lo = m;
+					}else{
+						hi = m;
+					}
+				}
+				return (lo + hi)/2;
+			}
+
+			function parseList(s){
+				return s.trim().split(ST.dec === ',' ? /[\s;]+/ : /[\s;,]+/).filter(x => x).map(V);
+			}
+
+			function quant(xs, p){
+				const h = (xs.length - 1)*p, lo = Math.floor(h);
+				return xs[lo] + (h - lo)*((xs[lo + 1] === undefined ? xs[lo] : xs[lo + 1]) - xs[lo]);
+			}
+
+			function stat1(){
+				let xs = parseList($('sx').value);
+				const fs = $('sf').value.trim() ? parseList($('sf').value) : null;
+				if(fs){
+					if(fs.length !== xs.length){
+						throw new Error('valori e frequenze in numero diverso');
+					}
+					xs = xs.flatMap((x, i) => Array(Math.round(fs[i])).fill(x));
+				}
+				const n = xs.length;
+				if(!n){
+					throw new Error('nessun dato');
+				}
+				const s = xs.slice().sort((a, b) => a - b), sum = xs.reduce((a, b) => a + b, 0), m = sum/n;
+				const ss = xs.reduce((a, x) => a + (x - m)**2, 0), vp = ss/n, vs = n > 1 ? ss/(n - 1) : NaN;
+				const m3 = xs.reduce((a, x) => a + (x - m)**3, 0)/n, m4 = xs.reduce((a, x) => a + (x - m)**4, 0)/n;
+				const cnt = new Map();
+				xs.forEach(x => cnt.set(x, (cnt.get(x) || 0) + 1));
+				const mx = Math.max(...cnt.values()), modes = [...cnt].filter(([x, c]) => c === mx).map(([x]) => x);
+				const q1 = quant(s, .25), q2 = quant(s, .5), q3 = quant(s, .75);
+				const pos = xs.every(x => x > 0);
+				const rows = [['n', n], ['Σx', sum], ['Σx²', xs.reduce((a, x) => a + x*x, 0)], ['media aritmetica x̄', m], ['media geometrica', pos ? Math.exp(xs.reduce((a, x) => a + Math.log(x), 0)/n) : NaN], ['media armonica', pos ? n/xs.reduce((a, x) => a + 1/x, 0) : NaN], ['media quadratica', Math.sqrt(xs.reduce((a, x) => a + x*x, 0)/n)], ['mediana', q2], ['moda', mx > 1 ? modes.slice(0, 6).map(fmtR).join(', ') : 'nessuna'], ['minimo', s[0]], ['massimo', s[n - 1]], ['campo di variazione', s[n - 1] - s[0]], ['Q₁ · Q₃', fmtR(q1) + ' · ' + fmtR(q3)], ['scarto interquartile', q3 - q1], ['varianza (popolazione) σ²', vp], ['deviazione standard σ', Math.sqrt(vp)], ['varianza campionaria s²', vs], ['deviazione standard campionaria s', Math.sqrt(vs)], ['errore standard della media', Math.sqrt(vs/n)], ['scarto medio assoluto', xs.reduce((a, x) => a + Math.abs(x - m), 0)/n], ['coefficiente di variazione', m ? Math.sqrt(vp)/Math.abs(m)*100 : NaN, ' %'], ['asimmetria (skewness)', vp ? m3/vp**1.5 : NaN], ['curtosi in eccesso', vp ? m4/(vp*vp) - 3 : NaN]];
+				let h = '<div class="tw"><table>' + rows.map(([k, v, u]) => '<tr><td>' + k + '</td><td class="v"><b>' + (typeof v === 'number' ? (isNaN(v) ? '—' : fmtR(v)) : v) + (u || '') + '</b></td></tr>').join('') + '</table></div>';
+				const bins = Math.max(1, Math.min(30, Math.ceil(Math.log2(n) + 1))), w = (s[n - 1] - s[0])/bins || 1, hist = Array(bins).fill(0);
+				s.forEach(x => hist[Math.min(bins - 1, Math.floor((x - s[0])/w))]++);
+				const top = Math.max(...hist), W = 600, H = 170;
+				let svg = '<svg class="plot" viewBox="0 0 ' + W + ' ' + (H + 70) + '" role="img" aria-label="istogramma e box plot">';
+				hist.forEach((c, i) => {
+					const bh = c/top*(H - 20);
+					svg += '<rect x="' + (30 + i*(W - 40)/bins).toFixed(1) + '" y="' + (H - bh).toFixed(1) + '" width="' + ((W - 40)/bins - 2).toFixed(1) + '" height="' + bh.toFixed(1) + '" fill="#2563eb" opacity=".75"><title>' + fmtR(s[0] + i*w) + ' – ' + fmtR(s[0] + (i + 1)*w) + ': ' + c + '</title></rect>';
+				});
+				const X = x => 30 + (x - s[0])/((s[n - 1] - s[0]) || 1)*(W - 42), yb = H + 35;
+				svg += '<line x1="' + X(s[0]) + '" x2="' + X(s[n - 1]) + '" y1="' + yb + '" y2="' + yb + '" stroke="currentColor"/><rect x="' + X(q1) + '" y="' + (yb - 14) + '" width="' + Math.max(1, X(q3) - X(q1)) + '" height="28" fill="var(--card)" stroke="currentColor"/><line x1="' + X(q2) + '" x2="' + X(q2) + '" y1="' + (yb - 14) + '" y2="' + (yb + 14) + '" stroke="#dc2626" stroke-width="2"/>';
+				svg += '<text x="30" y="' + (H + 66) + '" font-size="11" fill="currentColor">' + fmtR(s[0]) + '</text><text x="' + (W - 10) + '" y="' + (H + 66) + '" font-size="11" text-anchor="end" fill="currentColor">' + fmtR(s[n - 1]) + '</text></svg>';
+				return h + svg;
+			}
+
+			function stat2(){
+				const lines = $('sxy').value.trim().split(/\n+/).filter(l => l.trim());
+				const pts = lines.map(l => {
+					const p = parseList(l);
+					if(p.length !== 2){
+						throw new Error('ogni riga deve avere due numeri: x y');
+					}
+					return p;
+				});
+				const n = pts.length;
+				if(n < 3){
+					throw new Error('servono almeno 3 coppie');
+				}
+				const model = $('smod').value, X = pts.map(p => p[0]), Y = pts.map(p => p[1]);
+				const lsq = (fx, deg) => {
+					const A = X.map(x => Array.from({length: deg + 1}, (z, j) => Math.pow(fx(x), j))), At = mT(A);
+					return mmul(minv(mmul(At, A)), mmul(At, Y.map(y => [y]))).map(r => r[0]);
+				};
+				let f, eq;
+				if(model === 'lin' || model === 'q' || model === 'c'){
+					const d = model === 'lin' ? 1 : model === 'q' ? 2 : 3, c = lsq(x => x, d);
+					f = x => c.reduce((s, a, j) => s + a*Math.pow(x, j), 0);
+					eq = 'y = ' + polyStr(c.slice().reverse(), 'x');
+				}else if(model === 'exp'){
+					if(Y.some(y => y <= 0)){
+						throw new Error('servono y > 0');
+					}
+					const c = linFit(X, Y.map(Math.log));
+					f = x => Math.exp(c[0])*Math.exp(c[1]*x);
+					eq = 'y = ' + fmtR(Math.exp(c[0])) + '·e^(' + fmtR(c[1]) + 'x)';
+				}else if(model === 'log'){
+					if(X.some(x => x <= 0)){
+						throw new Error('servono x > 0');
+					}
+					const c = linFit(X.map(Math.log), Y);
+					f = x => c[0] + c[1]*Math.log(x);
+					eq = 'y = ' + fmtR(c[0]) + ' + ' + fmtR(c[1]) + '·ln x';
+				}else{
+					if(X.some(x => x <= 0) || Y.some(y => y <= 0)){
+						throw new Error('servono x > 0 e y > 0');
+					}
+					const c = linFit(X.map(Math.log), Y.map(Math.log));
+					f = x => Math.exp(c[0])*Math.pow(x, c[1]);
+					eq = 'y = ' + fmtR(Math.exp(c[0])) + '·x^' + fmtR(c[1]);
+				}
+				const my = Y.reduce((a, b) => a + b, 0)/n, mx = X.reduce((a, b) => a + b, 0)/n;
+				const sst = Y.reduce((a, y) => a + (y - my)**2, 0), sse = pts.reduce((a, [x, y]) => a + (y - f(x))**2, 0);
+				const sxy = pts.reduce((a, [x, y]) => a + (x - mx)*(y - my), 0), sxx = X.reduce((a, x) => a + (x - mx)**2, 0);
+				const r = sxy/Math.sqrt(sxx*sst), r2 = 1 - sse/sst;
+				const x0 = Math.min(...X), x1 = Math.max(...X), curve = [];
+				for(let k = 0; k <= 200; k++){
+					const x = x0 + (x1 - x0)*k/200, y = f(x);
+					if(isFinite(y)){
+						curve.push([x, y]);
+					}
+				}
+				let h = eq.replace('y = ', 'y = <b>') + '</b><br>R² = <b>' + fmtR(r2) + '</b> · r di Pearson (lineare) = <b>' + fmtR(r) + '</b> · covarianza = ' + fmtR(sxy/n) + ' · x̄ = ' + fmtR(mx) + ' · ȳ = ' + fmtR(my);
+				const xp = $('spx').value.trim();
+				if(xp){
+					h += '<br>previsione: ŷ(' + fmtR(V(xp)) + ') = <b>' + fmtR(f(V(xp))) + '</b>';
+				}
+				return h + svgPlot([{pts: pts, c: '#dc2626', dots: 1, r: 3.5}, {pts: curve, c: '#2563eb'}], {xl: 'x', yl: 'y', h: 240});
+			}
+
+			function linFit(X, Y){
+				const n = X.length, mx = X.reduce((a, b) => a + b, 0)/n, my = Y.reduce((a, b) => a + b, 0)/n;
+				const b = X.reduce((a, x, i) => a + (x - mx)*(Y[i] - my), 0)/X.reduce((a, x) => a + (x - mx)**2, 0);
+				return [my - b*mx, b];
+			}
+
+			function distRun(){
+				const d = DIST[$('dsel').value], p = d.p.map((x, i) => V($('dp' + i).value)), a = $('da').value.trim(), b = $('db').value.trim(), q = $('dq').value.trim();
+				if(d.n.startsWith('Normale') && p[1] <= 0 || p.some(x => !isFinite(x))){
+					throw new Error('parametri non validi');
+				}
+				let h = '';
+				const mean = {norm: p[0], t: p[0] > 1 ? 0 : NaN, chi: p[0], f: p[1] > 2 ? p[1]/(p[1] - 2) : NaN, exp: 1/p[0], uni: (p[0] + p[1])/2, bin: p[0]*p[1], poi: p[0], geo: 1/p[0], hyp: p[2]*p[1]/p[0]}[$('dsel').value];
+				const vr = {norm: p[1]**2, t: p[0] > 2 ? p[0]/(p[0] - 2) : NaN, chi: 2*p[0], f: NaN, exp: 1/p[0]**2, uni: (p[1] - p[0])**2/12, bin: p[0]*p[1]*(1 - p[1]), poi: p[0], geo: (1 - p[0])/p[0]**2, hyp: p[2]*p[1]/p[0]*(1 - p[1]/p[0])*(p[0] - p[2])/(p[0] - 1)}[$('dsel').value];
+				h += 'media = <b>' + (isNaN(mean) ? '—' : fmtR(mean)) + '</b> · varianza = <b>' + (isNaN(vr) ? '—' : fmtR(vr)) + '</b>';
+				if(a){
+					const x = V(a);
+					h += '<br>' + (d.c ? 'f(' : 'P(X = ') + fmtR(x) + (d.c ? ')' : ')') + ' = <b>' + fmtR(d.pdf(x, ...p)) + '</b> · P(X ≤ ' + fmtR(x) + ') = <b>' + fmtR(dcdf(d, x, p)) + '</b> · P(X ' + (d.c ? '>' : '>') + ' ' + fmtR(x) + ') = <b>' + fmtR(1 - dcdf(d, x, p)) + '</b>';
+					if(b){
+						const y = V(b), pa = d.c ? dcdf(d, x, p) : dcdf(d, x - 1, p);
+						h += '<br>P(' + fmtR(x) + ' ≤ X ≤ ' + fmtR(y) + ') = <b>' + fmtR(dcdf(d, y, p) - pa) + '</b>';
+					}
+				}
+				if(q){
+					h += '<br>quantile: x tale che P(X ≤ x) = ' + fmtR(V(q)) + ' → <b>' + fmtR(dquant(d, V(q), p)) + '</b>';
+				}
+				const [lo, hi] = d.r(...p), pts = [];
+				if(d.c){
+					for(let k = 0; k <= 300; k++){
+						const x = lo + (hi - lo)*k/300, y = d.pdf(x, ...p);
+						if(isFinite(y)){
+							pts.push([x, y]);
+						}
+					}
+					h += svgPlot([{pts: pts, c: '#2563eb'}], {xl: 'x', yl: 'densità', h: 200, y0: 0});
+				}else{
+					for(let k = Math.max(0, Math.floor(lo)); k <= hi && pts.length < 400; k++){
+						pts.push([k, d.pdf(k, ...p)]);
+					}
+					h += svgPlot([{pts: pts, c: '#2563eb', dots: 1, r: 3}], {xl: 'k', yl: 'P(X = k)', h: 200, y0: 0});
+				}
+				return h;
+			}
+
+			function statHTML(){
+				return '<div class="grid2"><div class="card"><h3>📊 Statistica a una variabile</h3><label>Dati (spazi, a capo o «;»)<textarea id="sx" rows="4">12 15 11 18 15 14 20 15 13 17 16 19 10 15 14</textarea></label><label>Frequenze (facoltative, una per valore)<input class="in mono" id="sf"></label><div class="row"><button class="btn" id="s1go" type="button">Calcola</button></div><div class="res" id="s1res"></div></div><div class="card"><h3>📉 Regressione a due variabili</h3><label>Coppie «x y», una per riga<textarea id="sxy" rows="5">1 2,1\n2 3,9\n3 6,2\n4 7,8\n5 10,1\n6 12,2</textarea></label><div class="row"><label>Modello <select class="in" id="smod"><option value="lin">lineare y = a + bx</option><option value="q">quadratico</option><option value="c">cubico</option><option value="exp">esponenziale y = a·eᵇˣ</option><option value="log">logaritmico y = a + b·ln x</option><option value="pow">potenza y = a·xᵇ</option></select></label><label>prevedi ŷ per x = <input class="in mono" id="spx"></label><button class="btn" id="s2go" type="button">Calcola</button></div><div class="res" id="s2res"></div></div></div><div class="card"><h3>🎲 Distribuzioni di probabilità</h3><div class="row"><select class="in" id="dsel">' + Object.keys(DIST).map(k => '<option value="' + k + '">' + DIST[k].n + '</option>').join('') + '</select><span id="dpar" class="row" style="margin:0"></span></div><div class="row"><label>x (o a) = <input class="in mono" id="da" value="1"></label><label>b = <input class="in mono" id="db"></label><label>quantile p = <input class="in mono" id="dq" value="0,975"></label><button class="btn" id="dgo" type="button">Calcola</button></div><div class="res" id="dres"></div></div>';
+			}
+
+			function bindStat(){
+				const run = (f, id) => {
+					try{
+						$(id).innerHTML = f();
+					}catch(e){
+						$(id).innerHTML = '⚠ ' + e.message;
+					}
+				};
+				$('s1go').onclick = () => run(stat1, 's1res');
+				$('s2go').onclick = () => run(stat2, 's2res');
+				$('dgo').onclick = () => run(distRun, 'dres');
+				const par = () => {
+					const d = DIST[$('dsel').value];
+					$('dpar').innerHTML = d.p.map(([n, v], i) => '<label>' + n + ' = <input class="in mono" id="dp' + i + '" value="' + String(v).replace('.', ST.dec) + '"></label>').join('');
+					$('db').value = '';
+					$('da').value = d.c ? '1' : '3';
+				};
+				$('dsel').onchange = par;
+				par();
+			}
+
+			const B = x => BigInt(x);
+			const babs = x => x < 0n ? -x : x;
+
+			function parseBig(src){
+				const s = String(src).replace(/[\s\u00a0'.]/g, '').replace(/[·×]/g, '*').replace(/−/g, '-').replace(/\*\*/g, '^');
+				let i = 0;
+				const peek = () => s[i], eat = c => {
+					if(s[i] === c){
+						i++;
+						return true;
+					}
+					return false;
+				};
+				const atom = () => {
+					let v;
+					if(eat('(')){
+						v = expr();
+						if(!eat(')')){
+							throw new Error('parentesi non chiusa');
+						}
+					}else{
+						const m = s.slice(i).match(/^\d+/);
+						if(!m){
+							throw new Error('numero atteso in posizione ' + (i + 1));
+						}
+						i += m[0].length;
+						v = BigInt(m[0]);
+					}
+					while(eat('!')){
+						if(v > 5000n){
+							throw new Error('fattoriale troppo grande');
+						}
+						let f = 1n;
+						for(let k = 2n; k <= v; k++){
+							f *= k;
+						}
+						v = f;
+					}
+					return v;
+				};
+				const unary = () => eat('-') ? -unary() : (eat('+'), power());
+				const power = () => {
+					const b = atom();
+					if(eat('^')){
+						const e = unary();
+						if(e < 0n){
+							throw new Error('esponente negativo');
+						}
+						if(e > 200000n){
+							throw new Error('esponente troppo grande');
+						}
+						return b**e;
+					}
+					return b;
+				};
+				const term = () => {
+					let v = unary();
+					for(;;){
+						if(eat('*')){
+							v *= unary();
+						}else if(eat('/')){
+							const d = unary();
+							if(d === 0n){
+								throw new Error('divisione per zero');
+							}
+							v /= d;
+						}else if(eat('%')){
+							v %= unary();
+						}else{
+							return v;
+						}
+					}
+				};
+				const expr = () => {
+					let v = term();
+					for(;;){
+						if(eat('+')){
+							v += term();
+						}else if(eat('-')){
+							v -= term();
+						}else{
+							return v;
+						}
+					}
+				};
+				if(!s){
+					throw new Error('campo vuoto');
+				}
+				const v = expr();
+				if(i < s.length){
+					throw new Error('simbolo inatteso «' + peek() + '»');
+				}
+				return v;
+			}
+
+			function big(x){
+				const s = x.toString();
+				const neg = s[0] === '-', d = neg ? s.slice(1) : s;
+				const g = d.length > 4 ? d.replace(/\B(?=(\d{3})+(?!\d))/g, '\u2009') : d;
+				return (neg ? '−' : '') + g;
+			}
+
+			const digits = x => babs(x).toString().length;
+
+			function gcd(a, b){
+				a = babs(a);
+				b = babs(b);
+				while(b){
+					[a, b] = [b, a%b];
+				}
+				return a;
+			}
+
+			function egcd(a, b){
+				let [r0, r1, x0, x1, y0, y1] = [a, b, 1n, 0n, 0n, 1n];
+				while(r1){
+					const q = r0/r1;
+					[r0, r1] = [r1, r0 - q*r1];
+					[x0, x1] = [x1, x0 - q*x1];
+					[y0, y1] = [y1, y0 - q*y1];
+				}
+				return r0 < 0n ? [-r0, -x0, -y0] : [r0, x0, y0];
+			}
+
+			const mod = (a, m) => ((a%m) + m)%m;
+
+			function powmod(b, e, m){
+				let r = 1n;
+				b = mod(b, m);
+				while(e > 0n){
+					if(e&1n){
+						r = r*b%m;
+					}
+					b = b*b%m;
+					e >>= 1n;
+				}
+				return m === 1n ? 0n : r;
+			}
+
+			function inv(a, m){
+				const [g, x] = egcd(mod(a, m), m);
+				if(g !== 1n){
+					throw new Error('non invertibile: MCD = ' + big(g));
+				}
+				return mod(x, m);
+			}
+
+			const SMALL = (() => {
+				const N = 20000, c = new Uint8Array(N + 1), p = [];
+				for(let i = 2; i <= N; i++){
+					if(!c[i]){
+						p.push(i);
+						for(let j = i*i; j <= N; j += i){
+							c[j] = 1;
+						}
+					}
+				}
+				return p;
+			})();
+			const MRB = [2n, 3n, 5n, 7n, 11n, 13n, 17n, 19n, 23n, 29n, 31n, 37n, 41n];
+			const MRLIM = 3317044064679887385961981n;
+
+			function isPrime(n){
+				if(n < 2n){
+					return false;
+				}
+				for(const p of SMALL.slice(0, 60)){
+					const q = B(p);
+					if(n === q){
+						return true;
+					}
+					if(n%q === 0n){
+						return false;
+					}
+				}
+				let d = n - 1n, s = 0;
+				while(!(d&1n)){
+					d >>= 1n;
+					s++;
+				}
+				const bases = n < MRLIM ? MRB : MRB.concat([43n, 47n, 53n, 59n, 61n, 67n, 71n, 73n, 79n, 83n, 89n, 97n]);
+				for(const a of bases){
+					let x = powmod(a, d, n);
+					if(x === 1n || x === n - 1n){
+						continue;
+					}
+					let ok = false;
+					for(let r = 1; r < s; r++){
+						x = x*x%n;
+						if(x === n - 1n){
+							ok = true;
+							break;
+						}
+					}
+					if(!ok){
+						return false;
+					}
+				}
+				return true;
+			}
+
+			function isqrt(n){
+				if(n < 2n){
+					return n;
+				}
+				let x = B(Math.floor(Math.sqrt(Number(n))));
+				if(n > 2n**100n){
+					x = 1n<<B(Math.ceil(n.toString(2).length/2));
+				}
+				for(;;){
+					const y = (x + n/x)>>1n;
+					if(y >= x){
+						break;
+					}
+					x = y;
+				}
+				while(x*x > n){
+					x--;
+				}
+				while((x + 1n)*(x + 1n) <= n){
+					x++;
+				}
+				return x;
+			}
+
+			function rho(n, budget){
+				if(!(n&1n)){
+					return 2n;
+				}
+				for(let c = 1n; c < 40n; c++){
+					let y = 2n, x = 2n, g = 1n, r = 1, q = 1n, ys = 2n;
+					const f = v => (v*v + c)%n;
+					while(g === 1n){
+						x = y;
+						for(let i = 0; i < r; i++){
+							y = f(y);
+						}
+						let k = 0;
+						while(k < r && g === 1n){
+							ys = y;
+							for(let i = 0; i < Math.min(128, r - k); i++){
+								y = f(y);
+								q = q*babs(x - y)%n;
+							}
+							g = gcd(q, n);
+							k += 128;
+							budget.left -= 128;
+							if(budget.left < 0){
+								return null;
+							}
+						}
+						r *= 2;
+					}
+					if(g === n){
+						do{
+							ys = f(ys);
+							g = gcd(babs(x - ys), n);
+						}while(g === 1n);
+					}
+					if(g !== n){
+						return g;
+					}
+				}
+				return null;
+			}
+
+			function factor(n){
+				n = babs(n);
+				const f = new Map(), add = (p, k) => f.set(p, (f.get(p) || 0) + k);
+				let rest = n;
+				if(n < 2n){
+					return {f: f, rest: 1n};
+				}
+				for(const p0 of SMALL){
+					const p = B(p0);
+					if(p*p > rest){
+						break;
+					}
+					while(rest%p === 0n){
+						add(p, 1);
+						rest /= p;
+					}
+				}
+				const budget = {left: 3e6}, stack = [rest], hard = [];
+				while(stack.length){
+					const m = stack.pop();
+					if(m === 1n){
+						continue;
+					}
+					if(isPrime(m)){
+						add(m, 1);
+						continue;
+					}
+					const r = isqrt(m);
+					if(r*r === m){
+						stack.push(r, r);
+						continue;
+					}
+					const d = rho(m, budget);
+					if(!d){
+						hard.push(m);
+						continue;
+					}
+					stack.push(d, m/d);
+				}
+				return {f: new Map([...f.entries()].sort((a, b) => a[0] < b[0] ? -1 : 1)), rest: hard.reduce((a, b) => a*b, 1n)};
+			}
+
+			const SUPB = n => String(n).split('').map(c => SUP[c]).join('');
+			const ftxt = f => [...f.entries()].map(([p, k]) => big(p) + (k > 1 ? SUPB(k) : '')).join(' · ');
+
+			function arith(f){
+				let phi = 1n, tau = 1n, sig = 1n, mu = 1, om = 0, Om = 0;
+				for(const [p, k] of f){
+					const K = B(k);
+					phi *= (p - 1n)*p**(K - 1n);
+					tau *= K + 1n;
+					sig *= (p**(K + 1n) - 1n)/(p - 1n);
+					mu = k > 1 ? 0 : -mu;
+					om++;
+					Om += k;
+				}
+				return {phi: phi, tau: tau, sig: sig, mu: mu, om: om, Om: Om};
+			}
+
+			function divisors(f){
+				let d = [1n];
+				for(const [p, k] of f){
+					const cur = [];
+					d.forEach(x => {
+						let pw = 1n;
+						for(let i = 0; i <= k; i++){
+							cur.push(x*pw);
+							pw *= p;
+						}
+					});
+					d = cur;
+				}
+				return d.sort((a, b) => a < b ? -1 : a > b ? 1 : 0);
+			}
+
+			function ratEval(src){
+				const t = src.replace(/\s+/g, '').replace(/[×·]/g, '*').replace(/[÷:]/g, '/').replace(/−/g, '-');
+				let p = 0;
+				const Q = (n, d) => {
+					if(d === 0n){
+						throw new Error('divisione per zero');
+					}
+					if(d < 0n){
+						n = -n;
+						d = -d;
+					}
+					const g = gcd(n, d) || 1n;
+					return [n/g, d/g];
+				};
+				const add = (a, b, s) => Q(a[0]*b[1] + s*b[0]*a[1], a[1]*b[1]);
+				const expr = () => {
+					let a = term();
+					while(t[p] === '+' || t[p] === '-'){
+						const s = t[p++] === '+' ? 1n : -1n;
+						a = add(a, term(), s);
+					}
+					return a;
+				};
+				const term = () => {
+					let a = un();
+					while(t[p] === '*' || t[p] === '/'){
+						const o = t[p++], b = un();
+						a = o === '*' ? Q(a[0]*b[0], a[1]*b[1]) : Q(a[0]*b[1], a[1]*b[0]);
+					}
+					return a;
+				};
+				const un = () => {
+					if(t[p] === '-'){
+						p++;
+						const a = un();
+						return [-a[0], a[1]];
+					}
+					if(t[p] === '+'){
+						p++;
+						return un();
+					}
+					let a = atom();
+					if(t[p] === '^'){
+						p++;
+						const e = un();
+						if(e[1] !== 1n){
+							throw new Error('esponente intero richiesto');
+						}
+						if(e[0] > 10000n || e[0] < -10000n){
+							throw new Error('esponente troppo grande');
+						}
+						a = e[0] >= 0n ? [a[0]**e[0], a[1]**e[0]] : Q(a[1]**-e[0], a[0]**-e[0]);
+					}
+					return a;
+				};
+				const atom = () => {
+					if(t[p] === '('){
+						p++;
+						const a = expr();
+						if(t[p] !== ')'){
+							throw new Error('manca «)»');
+						}
+						p++;
+						return a;
+					}
+					const m = t.slice(p).match(/^(\d+)(?:[.,](\d+))?/);
+					if(!m){
+						throw new Error('numero atteso');
+					}
+					p += m[0].length;
+					const fr = m[2] || '';
+					return Q(BigInt(m[1] + fr), 10n**BigInt(fr.length));
+				};
+				const r = expr();
+				if(p < t.length){
+					throw new Error('simbolo inatteso «' + t[p] + '»');
+				}
+				return r;
+			}
+
+			function ratDec(n, d, maxd){
+				const neg = n < 0n;
+				n = babs(n);
+				const ip = n/d;
+				let r = n%d, s = '';
+				const seen = new Map();
+				while(r && s.length < maxd){
+					if(seen.has(r)){
+						const k = seen.get(r);
+						return (neg ? '−' : '') + big(ip) + ST.dec + s.slice(0, k) + '<span style="text-decoration:overline">' + s.slice(k) + '</span>';
+					}
+					seen.set(r, s.length);
+					r *= 10n;
+					s += (r/d).toString();
+					r %= d;
+				}
+				return (neg ? '−' : '') + big(ip) + (s ? ST.dec + s + (r ? '…' : '') : '');
+			}
+
+			function numHTML(){
+				return '<div class="grid2">' + tool({
+					title: '🔢 Fattorizzazione e divisori',
+					note: 'Interi grandi a piacere (BigInt): si possono scrivere espressioni come 2^64+1 o 30!.',
+					fields: [['n', 'n =', '2^32 + 1', 1]],
+					btns: [['f', 'Fattorizza'], ['d', 'Divisori']],
+					run: (v, b) => {
+						const n = parseBig(v.n);
+						if(n === 0n){
+							throw new Error('n deve essere diverso da 0');
+						}
+						const r = factor(n), a = arith(r.f);
+						if(b === 'd'){
+							if(r.rest !== 1n || a.tau > 5000n){
+								throw new Error('troppi divisori o fattorizzazione incompleta');
+							}
+							return a.tau + ' divisori: ' + divisors(r.f).map(big).join(', ');
+						}
+						return big(n) + ' = <b>' + (r.f.size ? ftxt(r.f) : '1') + (r.rest !== 1n ? ' · ' + big(r.rest) + ' (composto non scomposto)' : '') + '</b>' + (r.rest === 1n ? '<br>' + (isPrime(babs(n)) ? 'è <b>primo</b> · ' : '') + 'φ(n) = ' + big(a.phi) + ' · numero di divisori τ(n) = ' + big(a.tau) + ' · somma dei divisori σ(n) = ' + big(a.sig) + ' · μ(n) = ' + a.mu + (a.sig === 2n*babs(n) ? ' · <b>numero perfetto</b>' : '') : '');
+					}
+				}) + tool({
+					title: '➗ MCD e mcm',
+					note: 'Due o più interi separati da spazi; per due numeri anche i coefficienti di Bézout.',
+					fields: [['l', 'numeri', '84 126 210', 1]],
+					btns: [['g', 'Calcola']],
+					run: v => {
+						const xs = v.l.trim().split(/[\s;]+/).filter(x => x).map(parseBig);
+						if(xs.length < 2){
+							throw new Error('almeno due numeri');
+						}
+						const g = xs.reduce(gcd), l = xs.reduce((a, b) => a && b ? babs(a*b)/gcd(a, b) : 0n);
+						let h = 'MCD = <b>' + big(g) + '</b> · mcm = <b>' + big(l) + '</b>';
+						if(xs.length === 2){
+							const [d, x, y] = egcd(xs[0], xs[1]);
+							h += '<br>Bézout: ' + big(d) + ' = ' + big(xs[0]) + '·(' + big(x) + ') + ' + big(xs[1]) + '·(' + big(y) + ')';
+						}
+						return h;
+					}
+				}) + tool({
+					title: '½ Frazioni esatte',
+					note: 'Aritmetica razionale esatta con + − × ÷ ^ e parentesi; i decimali finiti diventano frazioni. Mostra anche il periodo del decimale.',
+					fields: [['e', 'espressione', '1/3 + 2/7 - 0,25', 1]],
+					btns: [['q', 'Calcola']],
+					run: v => {
+						const [n, d] = ratEval(v.e);
+						const w = n/d, r = babs(n%d);
+						return '= <b>' + (d === 1n ? big(n) : big(n) + '/' + big(d)) + '</b>' + (d !== 1n && babs(n) > d ? ' = ' + big(w) + ' ' + (n < 0n && w === 0n ? '−' : '') + big(r) + '/' + big(d) : '') + '<br>= ' + ratDec(n, d, 600);
+					}
+				}) + tool({
+					title: '％ Percentuali',
+					note: 'Quanto è il p% di x, variazione percentuale da a a b, sconto e IVA.',
+					fields: [['p', 'p =', '22'], ['x', 'x (o a) =', '150'], ['y', 'b =', '180']],
+					btns: [['a', 'p% di x'], ['v', 'variazione da a a b'], ['s', 'x scontato del p%'], ['i', 'x + IVA al p%'], ['n', 'scorporo IVA'], ['q', 'x è il ?% di b']],
+					run: (v, b) => {
+						const p = V(v.p), x = V(v.x), y = v.y.trim() ? V(v.y) : NaN;
+						switch(b){
+							case 'a':
+								return fmtR(p) + '% di ' + fmtR(x) + ' = <b>' + fmtR(x*p/100) + '</b>';
+							case 'v':
+								return 'da ' + fmtR(x) + ' a ' + fmtR(y) + ': <b>' + (y >= x ? '+' : '') + fmtR((y - x)/x*100) + '%</b> (differenza ' + fmtR(y - x) + ')';
+							case 's':
+								return fmtR(x) + ' − ' + fmtR(p) + '% = <b>' + fmtR(x*(1 - p/100)) + '</b> (risparmio ' + fmtR(x*p/100) + ')';
+							case 'i':
+								return fmtR(x) + ' + IVA ' + fmtR(p) + '% = <b>' + fmtR(x*(1 + p/100)) + '</b> (imposta ' + fmtR(x*p/100) + ')';
+							case 'n':
+								return 'imponibile = <b>' + fmtR(x/(1 + p/100)) + '</b> · IVA = <b>' + fmtR(x - x/(1 + p/100)) + '</b>';
+							default:
+								return fmtR(x) + ' è il <b>' + fmtR(x/y*100) + '%</b> di ' + fmtR(y);
+						}
+					}
+				}) + tool({
+					title: '∷ Proporzioni',
+					note: 'a : b = c : x. Lascia vuoto il termine incognito.',
+					fields: [['a', 'a =', '3'], ['b', 'b =', '4'], ['c', 'c =', '15'], ['d', 'x =', '']],
+					btns: [['p', 'Risolvi']],
+					run: v => {
+						const k = ['a', 'b', 'c', 'd'], e = k.filter(x => !v[x].trim());
+						if(e.length !== 1){
+							throw new Error('lascia vuoto esattamente un termine');
+						}
+						const g = x => V(v[x]);
+						const r = {a: () => g('b')*g('c')/g('d'), b: () => g('a')*g('d')/g('c'), c: () => g('a')*g('d')/g('b'), d: () => g('b')*g('c')/g('a')}[e[0]]();
+						return 'termine mancante = <b>' + fmtR(r) + '</b>';
+					}
+				}) + tool({
+					title: '🕒 Ore e angoli sessagesimali',
+					note: 'Somma e differenza in ore:minuti:secondi (o gradi primi secondi), separati da «:» o spazi.',
+					fields: [['a', 'primo', '7:45:30'], ['b', 'secondo', '2:30:45']],
+					btns: [['s', 'Somma'], ['d', 'Differenza'], ['c', 'In decimale']],
+					run: (v, b) => {
+						const P2 = s => {
+							const p = s.trim().split(/[:\s°′″'"hms]+/).filter(x => x).map(x => V(x)), sg = /^[-−]/.test(s.trim()) ? -1 : 1;
+							return sg*(Math.abs(p[0] || 0) + (p[1] || 0)/60 + (p[2] || 0)/3600);
+						};
+						const hms = x => {
+							const sg = x < 0 ? '−' : '', t = Math.round(Math.abs(x)*3600*1000)/1000, h = Math.floor(t/3600), m = Math.floor((t - h*3600)/60), s = t - h*3600 - m*60;
+							return sg + h + ':' + String(m).padStart(2, '0') + ':' + (s < 10 ? '0' : '') + String(+s.toFixed(3)).replace('.', ST.dec);
+						};
+						const a = P2(v.a), c = P2(v.b);
+						if(b === 'c'){
+							return fmtR(a) + ' e ' + fmtR(c) + ' (in ore o gradi decimali)';
+						}
+						const r = b === 's' ? a + c : a - c;
+						return '<b>' + hms(r) + '</b> = ' + fmtR(r) + (Math.abs(r) >= 24 ? ' (' + Math.floor(r/24) + ' g ' + hms(r - 24*Math.floor(r/24)) + ')' : '');
+					}
+				}) + '</div>';
+			}
+
+			const PG = {v: 255n, w: 32, sg: false, base: 16};
+
+			function pMask(){
+				return (1n<<BigInt(PG.w)) - 1n;
+			}
+
+			function pNorm(v){
+				return v&pMask();
+			}
+
+			function pSigned(v){
+				const u = pNorm(v);
+				return PG.sg && u>>BigInt(PG.w - 1) ? u - (1n<<BigInt(PG.w)) : u;
+			}
+
+			function pParse(src){
+				const t = [], s = src.replace(/\s+/g, '');
+				let i = 0;
+				while(i < s.length){
+					const r = s.slice(i);
+					let m;
+					if((m = r.match(/^0x[0-9a-f]+|^0b[01]+|^0o[0-7]+/i))){
+						t.push({n: BigInt(m[0].toLowerCase())});
+					}else if((m = r.match(PG.base === 16 ? /^[0-9a-f]+/i : PG.base === 8 ? /^[0-7]+/ : PG.base === 2 ? /^[01]+/ : /^\d+/))){
+						t.push({n: BigInt((PG.base === 16 ? '0x' : PG.base === 8 ? '0o' : PG.base === 2 ? '0b' : '') + m[0])});
+					}else if((m = r.match(/^(<<|>>|[-+*/%&|^~()])/))){
+						t.push({o: m[0]});
+					}else{
+						throw new Error('simbolo non valido «' + r[0] + '» in base ' + PG.base);
+					}
+					i += m[0].length;
+				}
+				let p = 0;
+				const is = o => t[p] && t[p].o === o;
+				const prec = [['|'], ['^'], ['&'], ['<<', '>>'], ['+', '-'], ['*', '/', '%']];
+				const lvl = k => {
+					if(k === prec.length){
+						return un();
+					}
+					let a = lvl(k + 1);
+					while(t[p] && prec[k].includes(t[p].o)){
+						const o = t[p++].o, b = lvl(k + 1);
+						switch(o){
+							case '|':
+								a = a|b;
+								break;
+							case '^':
+								a = a^b;
+								break;
+							case '&':
+								a = a&b;
+								break;
+							case '<<':
+								a = a<<b;
+								break;
+							case '>>':
+								a = pSigned(a)>>b;
+								break;
+							case '+':
+								a = a + b;
+								break;
+							case '-':
+								a = a - b;
+								break;
+							case '*':
+								a = a*b;
+								break;
+							case '/':
+							case '%':
+								if(b === 0n){
+									throw new Error('divisione per zero');
+								}
+								a = o === '/' ? pSigned(a)/pSigned(b) : pSigned(a)%pSigned(b);
+								break;
+						}
+						a = pNorm(a);
+					}
+					return a;
+				};
+				const un = () => {
+					if(is('~')){
+						p++;
+						return pNorm(~un());
+					}
+					if(is('-')){
+						p++;
+						return pNorm(-un());
+					}
+					if(is('(')){
+						p++;
+						const v = lvl(0);
+						if(!is(')')){
+							throw new Error('manca «)»');
+						}
+						p++;
+						return v;
+					}
+					if(t[p] && t[p].n !== undefined){
+						return pNorm(t[p++].n);
+					}
+					throw new Error('espressione incompleta');
+				};
+				const v = lvl(0);
+				if(p < t.length){
+					throw new Error('simbolo inatteso');
+				}
+				return v;
+			}
+
+			function grp(s, k, sep){
+				const out = [];
+				for(let i = s.length; i > 0; i -= k){
+					out.unshift(s.slice(Math.max(0, i - k), i));
+				}
+				return out.join(sep);
+			}
+
+			function pShow(){
+				const u = pNorm(PG.v), s = pSigned(PG.v);
+				const reps = [[16, 'HEX', grp(u.toString(16).toUpperCase(), 4, ' ')], [10, 'DEC', (s < 0n ? '−' : '') + grp((s < 0n ? -s : s).toString(), 3, ' ')], [8, 'OCT', u.toString(8)], [2, 'BIN', grp(u.toString(2).padStart(PG.w, '0'), 4, ' ')]];
+				$('preps').innerHTML = reps.map(([b, n, v]) => '<tr' + (b === PG.base ? ' class="on"' : '') + '><th>' + n + '</th><td class="v">' + v + '</td></tr>').join('') + '<tr><th>ASCII</th><td class="v">' + esc(u < 0x110000n && u >= 32n ? String.fromCodePoint(Number(u)) : '—') + '</td></tr>';
+				let b = '';
+				for(let i = PG.w - 1; i >= 0; i--){
+					const on = (u>>BigInt(i))&1n;
+					b += '<span class="' + (on ? 'b1' : '') + '" data-bit="' + i + '">' + on + '<br><i>' + i + '</i></span>';
+				}
+				$('pbits').innerHTML = b;
+				$('pbits').querySelectorAll('span').forEach(el => {
+					el.onclick = () => {
+						PG.v = pNorm(PG.v^(1n<<BigInt(el.dataset.bit)));
+						pShow();
+					};
+				});
+				document.querySelectorAll('[data-pb]').forEach(x => x.classList.toggle('on', +x.dataset.pb === PG.base));
+				document.querySelectorAll('[data-pw]').forEach(x => x.classList.toggle('on', +x.dataset.pw === PG.w));
+				$('psg').classList.toggle('on', PG.sg);
+				const cnt = u.toString(2).split('').filter(c => c === '1').length;
+				$('pinfo').textContent = 'bit a 1: ' + cnt + ' · intervallo ' + (PG.sg ? '−2' + SUPB(PG.w - 1) + ' … 2' + SUPB(PG.w - 1) + ' − 1' : '0 … 2' + SUPB(PG.w) + ' − 1');
+			}
+
+			function ieee(x, bits){
+				const buf = new ArrayBuffer(8), dv = new DataView(buf);
+				let h, e, mlen;
+				if(bits === 32){
+					dv.setFloat32(0, x);
+					h = dv.getUint32(0).toString(2).padStart(32, '0');
+					e = 8;
+					mlen = 23;
+				}else{
+					dv.setFloat64(0, x);
+					h = (BigInt(dv.getUint32(0))<<32n|BigInt(dv.getUint32(4))).toString(2).padStart(64, '0');
+					e = 11;
+					mlen = 52;
+				}
+				const sb = h[0], eb = h.slice(1, 1 + e), mb = h.slice(1 + e), ex = parseInt(eb, 2), bias = (1<<(e - 1)) - 1;
+				const stored = bits === 32 ? dv.getFloat32(0) : dv.getFloat64(0);
+				const hex = BigInt('0b' + h).toString(16).toUpperCase().padStart(bits/4, '0');
+				const kind = ex === 0 ? (/1/.test(mb) ? 'subnormale' : 'zero') : ex === (1<<e) - 1 ? (/1/.test(mb) ? 'NaN' : 'infinito') : 'normale';
+				return '<b>' + bits + ' bit</b> (' + kind + ') · 0x' + hex + '<br><span class="ieee"><span class="s">' + sb + '</span> <span class="x">' + eb + '</span> <span class="m">' + mb + '</span></span><br>segno ' + sb + ' · esponente ' + ex + (kind === 'normale' ? ' − ' + bias + ' = ' + String(ex - bias).replace('-', '−') : '') + ' · valore memorizzato <b>' + (isFinite(stored) ? stored.toPrecision(bits === 32 ? 9 : 17).replace('.', ST.dec) : stored) + '</b>' + (isFinite(x) && stored !== x ? ' · errore ' + fmtR(stored - x) : '');
+			}
+
+			function progHTML(){
+				return '<div class="grid2"><div class="card"><h3>💻 Modalità programmatore</h3><div class="modes">' + [[16, 'HEX'], [10, 'DEC'], [8, 'OCT'], [2, 'BIN']].map(([b, n]) => '<button class="btn" type="button" data-pb="' + b + '">' + n + '</button>').join('') + [8, 16, 32, 64, 128].map(w => '<button class="btn" type="button" data-pw="' + w + '">' + w + ' bit</button>').join('') + '<button class="btn" type="button" id="psg">con segno</button></div><div class="row"><input class="in mono" id="pin" value="FF" aria-label="Espressione intera"><button class="btn" id="pgo" type="button">=</button></div><p class="note">Operatori: + − * / % &amp; | ^ ~ &lt;&lt; &gt;&gt; e parentesi; i numeri si scrivono nella base scelta (oppure con 0x, 0b, 0o).</p><div class="row">' + [['not', 'NOT'], ['neg', '−x (compl. a 2)'], ['rol', 'ROL'], ['ror', 'ROR'], ['shl', '≪ 1'], ['shr', '≫ 1'], ['bsw', 'scambia byte'], ['rev', 'inverti bit']].map(([k, l]) => '<button class="btn" type="button" data-po="' + k + '">' + l + '</button>').join('') + '</div><div class="tw"><table class="reps" id="preps"></table></div><div class="bits" id="pbits"></div><p class="note" id="pinfo"></p></div><div class="card"><h3>🔣 Virgola mobile IEEE 754</h3><div class="row"><input class="in mono" id="fin" value="0,1"><button class="btn" id="fgo" type="button">Codifica</button></div><div class="res" id="fres"></div><div class="row"><input class="in mono" id="fhex" value="40490FDB" placeholder="esadecimale a 8 o 16 cifre"><button class="btn" id="fdec" type="button">Decodifica</button></div><div class="res" id="fres2"></div><h3>🔤 Testo ↔ codici</h3><div class="row"><input class="in" id="tin" value="Ciao è €"><button class="btn" id="tgo" type="button">Codici</button></div><div class="res" id="tres"></div></div></div>';
+			}
+
+			function bindProg(){
+				const go = () => {
+					try{
+						PG.v = pParse($('pin').value);
+						$('pin').style.borderColor = '';
+						pShow();
+					}catch(e){
+						$('pin').style.borderColor = '#dc2626';
+						$('pinfo').textContent = '⚠ ' + e.message;
+					}
+				};
+				$('pgo').onclick = go;
+				$('pin').addEventListener('keydown', e => {
+					if(e.key === 'Enter'){
+						go();
+					}
+				});
+				document.querySelectorAll('[data-pb]').forEach(b => {
+					b.onclick = () => {
+						PG.base = +b.dataset.pb;
+						const u = PG.base === 10 ? pSigned(PG.v) : pNorm(PG.v);
+						$('pin').value = (u < 0n ? '-' + (-u).toString(10) : u.toString(PG.base)).toUpperCase();
+						pShow();
+					};
+				});
+				document.querySelectorAll('[data-pw]').forEach(b => {
+					b.onclick = () => {
+						PG.w = +b.dataset.pw;
+						PG.v = pNorm(PG.v);
+						pShow();
+					};
+				});
+				$('psg').onclick = () => {
+					PG.sg = !PG.sg;
+					pShow();
+				};
+				document.querySelectorAll('[data-po]').forEach(b => {
+					b.onclick = () => {
+						const w = BigInt(PG.w), u = pNorm(PG.v);
+						switch(b.dataset.po){
+							case 'not':
+								PG.v = pNorm(~u);
+								break;
+							case 'neg':
+								PG.v = pNorm(-u);
+								break;
+							case 'rol':
+								PG.v = pNorm(u<<1n|u>>(w - 1n));
+								break;
+							case 'ror':
+								PG.v = pNorm(u>>1n|(u&1n)<<(w - 1n));
+								break;
+							case 'shl':
+								PG.v = pNorm(u<<1n);
+								break;
+							case 'shr':
+								PG.v = u>>1n;
+								break;
+							case 'bsw':{
+								let r = 0n;
+								for(let i = 0n; i < w/8n; i++){
+									r = r<<8n|(u>>8n*i)&255n;
+								}
+								PG.v = r;
+								break;
+							}
+							case 'rev':{
+								let r = 0n;
+								for(let i = 0n; i < w; i++){
+									r = r<<1n|(u>>i)&1n;
+								}
+								PG.v = r;
+								break;
+							}
+						}
+						const v = PG.base === 10 ? pSigned(PG.v) : PG.v;
+						$('pin').value = (v < 0n ? '-' + (-v).toString(10) : v.toString(PG.base)).toUpperCase();
+						pShow();
+					};
+				});
+				$('fgo').onclick = () => {
+					try{
+						const x = V($('fin').value);
+						$('fres').innerHTML = ieee(x, 32) + '<br><br>' + ieee(x, 64);
+					}catch(e){
+						$('fres').innerHTML = '⚠ ' + e.message;
+					}
+				};
+				$('fdec').onclick = () => {
+					const h = $('fhex').value.trim().replace(/^0x/i, '');
+					if(!/^[0-9a-f]{8}$|^[0-9a-f]{16}$/i.test(h)){
+						$('fres2').innerHTML = '⚠ servono 8 o 16 cifre esadecimali';
+						return;
+					}
+					const dv = new DataView(new ArrayBuffer(8));
+					let x;
+					if(h.length === 8){
+						dv.setUint32(0, parseInt(h, 16));
+						x = dv.getFloat32(0);
+					}else{
+						dv.setUint32(0, parseInt(h.slice(0, 8), 16));
+						dv.setUint32(4, parseInt(h.slice(8), 16));
+						x = dv.getFloat64(0);
+					}
+					$('fres2').innerHTML = 'valore = <b>' + (isFinite(x) ? String(x).replace('.', ST.dec) : x) + '</b>';
+				};
+				$('tgo').onclick = () => {
+					const s = $('tin').value, enc = new TextEncoder().encode(s);
+					$('tres').innerHTML = '<div class="tw"><table><tr><th>car.</th><th>Unicode</th><th>dec</th><th>UTF-8</th></tr>' + [...s].map(ch => {
+						const cp = ch.codePointAt(0);
+						return '<tr><td>' + esc(ch === ' ' ? '␠' : ch) + '</td><td class="v">U+' + cp.toString(16).toUpperCase().padStart(4, '0') + '</td><td class="v">' + cp + '</td><td class="v">' + [...new TextEncoder().encode(ch)].map(b => b.toString(16).toUpperCase().padStart(2, '0')).join(' ') + '</td></tr>';
+					}).join('') + '</table></div>' + enc.length + ' byte in UTF-8';
+				};
+				pShow();
+				$('fgo').onclick();
+				$('fdec').onclick();
+				$('tgo').onclick();
+			}
+
+			const UNITS = {
+				'Lunghezza': [['m', 'metro', 1], ['km', 'chilometro', 1e3], ['cm', 'centimetro', 1e-2], ['mm', 'millimetro', 1e-3], ['µm', 'micrometro', 1e-6], ['nm', 'nanometro', 1e-9], ['Å', 'ångström', 1e-10], ['in', 'pollice', 0.0254], ['ft', 'piede', 0.3048], ['yd', 'iarda', 0.9144], ['mi', 'miglio terrestre', 1609.344], ['nmi', 'miglio nautico', 1852], ['ua', 'unità astronomica', 149597870700], ['al', 'anno luce', 9460730472580800], ['pc', 'parsec', 3.0856775814913673e16]],
+				'Area': [['m²', 'metro quadrato', 1], ['km²', 'chilometro quadrato', 1e6], ['cm²', 'centimetro quadrato', 1e-4], ['mm²', 'millimetro quadrato', 1e-6], ['ha', 'ettaro', 1e4], ['a', 'ara', 100], ['in²', 'pollice quadrato', 6.4516e-4], ['ft²', 'piede quadrato', 0.09290304], ['ac', 'acro', 4046.8564224], ['mi²', 'miglio quadrato', 2589988.110336]],
+				'Volume': [['m³', 'metro cubo', 1], ['L', 'litro', 1e-3], ['dL', 'decilitro', 1e-4], ['cL', 'centilitro', 1e-5], ['mL', 'millilitro', 1e-6], ['cm³', 'centimetro cubo', 1e-6], ['gal', 'gallone USA', 3.785411784e-3], ['gal UK', 'gallone imperiale', 4.54609e-3], ['qt', 'quarto USA', 9.46352946e-4], ['pt', 'pinta USA', 4.73176473e-4], ['fl oz', 'oncia liquida USA', 2.95735295625e-5], ['cup', 'tazza USA', 2.365882365e-4], ['ft³', 'piede cubo', 0.028316846592], ['in³', 'pollice cubo', 1.6387064e-5], ['bbl', 'barile di petrolio', 0.158987294928]],
+				'Massa': [['kg', 'chilogrammo', 1], ['g', 'grammo', 1e-3], ['mg', 'milligrammo', 1e-6], ['µg', 'microgrammo', 1e-9], ['t', 'tonnellata', 1e3], ['q', 'quintale', 100], ['lb', 'libbra', 0.45359237], ['oz', 'oncia', 0.028349523125], ['st', 'stone', 6.35029318], ['ct', 'carato', 2e-4], ['Da', 'dalton', 1.6605390666e-27]],
+				'Tempo': [['s', 'secondo', 1], ['ms', 'millisecondo', 1e-3], ['µs', 'microsecondo', 1e-6], ['ns', 'nanosecondo', 1e-9], ['min', 'minuto', 60], ['h', 'ora', 3600], ['d', 'giorno', 86400], ['sett', 'settimana', 604800], ['a', 'anno giuliano', 31557600]],
+				'Velocità': [['m/s', 'metri al secondo', 1], ['km/h', 'chilometri orari', 1/3.6], ['mph', 'miglia orarie', 0.44704], ['kn', 'nodo', 1852/3600], ['ft/s', 'piedi al secondo', 0.3048], ['c', 'velocità della luce', 299792458], ['Mach', 'Mach (aria a 15 °C)', 340.29]],
+				'Accelerazione': [['m/s²', 'metri al secondo quadrato', 1], ['g', 'accelerazione di gravità standard', 9.80665], ['Gal', 'gal', 0.01], ['ft/s²', 'piedi al secondo quadrato', 0.3048]],
+				'Forza': [['N', 'newton', 1], ['kN', 'chilonewton', 1e3], ['dyn', 'dina', 1e-5], ['kgf', 'chilogrammo-forza', 9.80665], ['lbf', 'libbra-forza', 4.4482216152605]],
+				'Pressione': [['Pa', 'pascal', 1], ['hPa', 'ettopascal', 100], ['kPa', 'chilopascal', 1e3], ['MPa', 'megapascal', 1e6], ['bar', 'bar', 1e5], ['mbar', 'millibar', 100], ['atm', 'atmosfera', 101325], ['mmHg', 'millimetro di mercurio', 133.322387415], ['Torr', 'torr', 101325/760], ['psi', 'libbra per pollice quadrato', 6894.757293168]],
+				'Energia': [['J', 'joule', 1], ['kJ', 'chilojoule', 1e3], ['MJ', 'megajoule', 1e6], ['cal', 'caloria', 4.184], ['kcal', 'chilocaloria', 4184], ['Wh', 'wattora', 3600], ['kWh', 'chilowattora', 3.6e6], ['eV', 'elettronvolt', 1.602176634e-19], ['BTU', 'BTU', 1055.05585262], ['erg', 'erg', 1e-7], ['tep', 'tonnellata equivalente di petrolio', 4.1868e10]],
+				'Potenza': [['W', 'watt', 1], ['kW', 'chilowatt', 1e3], ['MW', 'megawatt', 1e6], ['CV', 'cavallo vapore', 735.49875], ['hp', 'horsepower', 745.69987158227022], ['BTU/h', 'BTU all\'ora', 0.29307107017]],
+				'Angolo': [['°', 'grado sessagesimale', Math.PI/180], ['rad', 'radiante', 1], ['gon', 'grado centesimale', Math.PI/200], ['′', 'primo d\'arco', Math.PI/10800], ['″', 'secondo d\'arco', Math.PI/648000], ['giro', 'giro', 2*Math.PI]],
+				'Dati': [['bit', 'bit', 1], ['B', 'byte', 8], ['kB', 'kilobyte', 8e3], ['MB', 'megabyte', 8e6], ['GB', 'gigabyte', 8e9], ['TB', 'terabyte', 8e12], ['KiB', 'kibibyte', 8192], ['MiB', 'mebibyte', 8*2**20], ['GiB', 'gibibyte', 8*2**30], ['TiB', 'tebibyte', 8*2**40]],
+				'Frequenza': [['Hz', 'hertz', 1], ['kHz', 'chilohertz', 1e3], ['MHz', 'megahertz', 1e6], ['GHz', 'gigahertz', 1e9], ['rpm', 'giri al minuto', 1/60], ['rad/s', 'radianti al secondo', 1/(2*Math.PI)]],
+				'Temperatura': [['°C', 'grado Celsius', 'C'], ['K', 'kelvin', 'K'], ['°F', 'grado Fahrenheit', 'F'], ['°R', 'grado Rankine', 'R']],
+				'Consumo': [['L/100 km', 'litri per 100 km', 'L'], ['km/L', 'chilometri al litro', 'K'], ['mpg', 'miglia per gallone USA', 'M'], ['mpg UK', 'miglia per gallone imperiale', 'U']]
+			};
+
+			function toBase(cat, u, x){
+				if(cat === 'Temperatura'){
+					return {C: x + 273.15, K: x, F: (x - 32)*5/9 + 273.15, R: x*5/9}[u[2]];
+				}
+				if(cat === 'Consumo'){
+					return {L: x, K: 100/x, M: 100/(x*1.609344/3.785411784), U: 100/(x*1.609344/4.54609)}[u[2]];
+				}
+				return x*u[2];
+			}
+
+			function fromBase(cat, u, b){
+				if(cat === 'Temperatura'){
+					return {C: b - 273.15, K: b, F: (b - 273.15)*9/5 + 32, R: b*9/5}[u[2]];
+				}
+				if(cat === 'Consumo'){
+					return {L: b, K: 100/b, M: 100/b*3.785411784/1.609344, U: 100/b*4.54609/1.609344}[u[2]];
+				}
+				return b/u[2];
+			}
+
+			function unitsHTML(){
+				return '<div class="card"><h3>📏 Conversioni di unità</h3><div class="row"><select class="in" id="ucat">' + Object.keys(UNITS).map(k => '<option>' + k + '</option>').join('') + '</select></div><div class="row"><input class="in mono" id="uval" value="1"><select class="in" id="ufrom"></select><span>→</span><select class="in" id="uto"></select><button class="btn" id="uswap" type="button">⇄</button></div><div class="out" id="ures" style="text-align:left;font-size:22px"></div><div class="tw"><table id="utab"></table></div></div>';
+			}
+
+			function bindUnits(){
+				const fill = () => {
+					const u = UNITS[$('ucat').value], o = u.map((x, i) => '<option value="' + i + '">' + x[0] + ' — ' + x[1] + '</option>').join('');
+					$('ufrom').innerHTML = o;
+					$('uto').innerHTML = o;
+					$('uto').value = '1';
+					conv();
+				};
+				const conv = () => {
+					const cat = $('ucat').value, u = UNITS[cat];
+					try{
+						const x = V($('uval').value), b = toBase(cat, u[+$('ufrom').value], x), t = u[+$('uto').value];
+						$('ures').textContent = fmtR(x) + ' ' + u[+$('ufrom').value][0] + ' = ' + fmtR(fromBase(cat, t, b)) + ' ' + t[0];
+						$('utab').innerHTML = u.map(w => '<tr><td>' + w[1] + '</td><td class="v"><b>' + fmtR(fromBase(cat, w, b)) + '</b> ' + w[0] + '</td></tr>').join('');
+					}catch(e){
+						$('ures').textContent = '⚠ ' + e.message;
+					}
+				};
+				$('ucat').onchange = fill;
+				$('ufrom').onchange = conv;
+				$('uto').onchange = conv;
+				$('uval').addEventListener('input', conv);
+				$('uswap').onclick = () => {
+					const a = $('ufrom').value;
+					$('ufrom').value = $('uto').value;
+					$('uto').value = a;
+					conv();
+				};
+				fill();
+			}
+
+			const CONSTS = [
+				['Velocità della luce nel vuoto', 'c', 299792458, 'm/s', 1], ['Costante di Planck', 'h', 6.62607015e-34, 'J·s', 1], ['Costante di Planck ridotta', 'ħ', 1.054571817e-34, 'J·s', 1], ['Carica elementare', 'e', 1.602176634e-19, 'C', 1], ['Costante di Boltzmann', 'k<sub>B</sub>', 1.380649e-23, 'J/K', 1], ['Costante di Avogadro', 'N<sub>A</sub>', 6.02214076e23, 'mol⁻¹', 1], ['Costante dei gas', 'R', 8.314462618, 'J/(mol·K)', 1], ['Costante di Faraday', 'F', 96485.33212, 'C/mol', 1], ['Costante di Stefan-Boltzmann', 'σ', 5.670374419e-8, 'W/(m²·K⁴)', 1],
+				['Costante di gravitazione universale', 'G', 6.67430e-11, 'm³/(kg·s²)', 0], ['Accelerazione di gravità standard', 'g<sub>n</sub>', 9.80665, 'm/s²', 1], ['Permittività del vuoto', 'ε₀', 8.8541878128e-12, 'F/m', 0], ['Permeabilità del vuoto', 'μ₀', 1.25663706212e-6, 'N/A²', 0], ['Costante di Coulomb', 'k<sub>e</sub>', 8.9875517923e9, 'N·m²/C²', 0], ['Impedenza del vuoto', 'Z₀', 376.730313668, 'Ω', 0],
+				['Massa dell\'elettrone', 'm<sub>e</sub>', 9.1093837015e-31, 'kg', 0], ['Massa del protone', 'm<sub>p</sub>', 1.67262192369e-27, 'kg', 0], ['Massa del neutrone', 'm<sub>n</sub>', 1.67492749804e-27, 'kg', 0], ['Unità di massa atomica', 'u', 1.66053906660e-27, 'kg', 0], ['Costante di struttura fine', 'α', 7.2973525693e-3, '', 0], ['Inverso della struttura fine', '1/α', 137.035999084, '', 0], ['Costante di Rydberg', 'R<sub>∞</sub>', 10973731.568160, 'm⁻¹', 0], ['Raggio di Bohr', 'a₀', 5.29177210903e-11, 'm', 0], ['Raggio classico dell\'elettrone', 'r<sub>e</sub>', 2.8179403262e-15, 'm', 0], ['Lunghezza d\'onda Compton', 'λ<sub>C</sub>', 2.42631023867e-12, 'm', 0], ['Magnetone di Bohr', 'μ<sub>B</sub>', 9.2740100783e-24, 'J/T', 0], ['Magnetone nucleare', 'μ<sub>N</sub>', 5.0507837461e-27, 'J/T', 0], ['Quanto di flusso magnetico', 'Φ₀', 2.067833848e-15, 'Wb', 1], ['Quanto di conduttanza', 'G₀', 7.748091729e-5, 'S', 1], ['Costante di Josephson', 'K<sub>J</sub>', 483597.8484e9, 'Hz/V', 1], ['Costante di von Klitzing', 'R<sub>K</sub>', 25812.80745, 'Ω', 1], ['Costante di Wien', 'b', 2.897771955e-3, 'm·K', 1],
+				['Lunghezza di Planck', 'ℓ<sub>P</sub>', 1.616255e-35, 'm', 0], ['Massa di Planck', 'm<sub>P</sub>', 2.176434e-8, 'kg', 0], ['Tempo di Planck', 't<sub>P</sub>', 5.391247e-44, 's', 0], ['Temperatura di Planck', 'T<sub>P</sub>', 1.416784e32, 'K', 0],
+				['Volume molare (0 °C, 101,325 kPa)', 'V<sub>m</sub>', 22.41396954e-3, 'm³/mol', 1], ['Atmosfera standard', 'atm', 101325, 'Pa', 1], ['Zero assoluto', 'T₀', -273.15, '°C', 1], ['Elettronvolt', 'eV', 1.602176634e-19, 'J', 1],
+				['Unità astronomica', 'ua', 149597870700, 'm', 1], ['Anno luce', 'al', 9460730472580800, 'm', 1], ['Parsec', 'pc', 3.0856775814913673e16, 'm', 1], ['Massa del Sole', 'M<sub>☉</sub>', 1.98847e30, 'kg', 0], ['Raggio del Sole (nominale)', 'R<sub>☉</sub>', 6.957e8, 'm', 0], ['Luminosità del Sole (nominale)', 'L<sub>☉</sub>', 3.828e26, 'W', 0], ['Massa della Terra', 'M<sub>⊕</sub>', 5.9722e24, 'kg', 0], ['Raggio equatoriale della Terra', 'R<sub>⊕</sub>', 6.3781e6, 'm', 0], ['Massa della Luna', 'M<sub>☾</sub>', 7.342e22, 'kg', 0],
+				['Pi greco', 'π', Math.PI, '', 1], ['Numero di Nepero', 'e', Math.E, '', 1], ['Sezione aurea', 'φ', (1 + Math.sqrt(5))/2, '', 1], ['Costante di Eulero-Mascheroni', 'γ', 0.5772156649015329, '', 1], ['Radice di 2', '√2', Math.SQRT2, '', 1], ['Costante di Catalan', 'G', 0.915965594177219, '', 1], ['Costante di Apéry ζ(3)', 'ζ(3)', 1.2020569031595942, '', 1], ['Costante di Feigenbaum δ', 'δ', 4.66920160910299, '', 1]
+			];
+
+			function constHTML(){
+				return '<div class="card"><h3>🔬 Costanti fisiche e matematiche</h3><p class="note">Valori CODATA 2018; «esatta» indica le costanti fissate per definizione dal SI del 2019 (o derivate solo da esse). Tocca «inserisci» per portare il valore nella calcolatrice.</p><div class="row"><input class="in" id="cflt" placeholder="Cerca…"></div><div class="tw"><table id="ctab"><tr><th>Grandezza</th><th>Simbolo</th><th>Valore</th><th></th></tr>' + CONSTS.map(([n, s, v, u, ex], i) => '<tr data-n="' + n.toLowerCase() + '"><td>' + n + (ex ? ' <span class="tag ex">esatta</span>' : '') + '</td><td>' + s + '</td><td class="v">' + num(v, 10).replace(/(,\d*?)0+(·|$)/, '$1$2').replace(/,(·|$)/, '$1') + ' ' + u + '</td><td><button class="btn" type="button" data-ci="' + i + '">inserisci</button></td></tr>').join('') + '</table></div></div>';
+			}
+
+			function bindConst(){
+				$('cflt').addEventListener('input', () => {
+					const q = $('cflt').value.toLowerCase();
+					document.querySelectorAll('#ctab tr[data-n]').forEach(r => {
+						r.hidden = q && !r.dataset.n.includes(q) && !r.textContent.toLowerCase().includes(q);
+					});
+				});
+				document.querySelectorAll('[data-ci]').forEach(b => {
+					b.onclick = () => {
+						const v = CONSTS[+b.dataset.ci][2];
+						let s = String(v);
+						if(ST.dec === ','){
+							s = s.replace('.', ',');
+						}
+						if(/e/.test(s) || v < 0){
+							s = '(' + s.replace('e+', 'E').replace('e', 'E') + ')';
+						}
+						$('nav').children[0].click();
+						insertText(s);
+					};
+				});
+			}
+
+			const $ = id => document.getElementById(id);
+			const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+			function guideHTML(){
+				const F = [
+					['Operatori', '+ − × ÷ ^ (anche * / **), moltiplicazione implicita: 2π, 3(x + 1), 2sin(30)'], ['Potenze e radici', 'x², x³, x⁻¹, x^y, √x, ∛x, root(x; n), sqrt, cbrt'], ['Esponenziali e logaritmi', 'exp, e^x, ln, log (base 10), log(x; b), log2'], ['Trigonometria', 'sin, cos, tan, cot, sec, csc, asin, acos, atan, acot, atan2(y; x) — nell\'unità angolare scelta (DEG, RAD, GRAD)'], ['Iperboliche', 'sinh, cosh, tanh, asinh, acosh, atanh'], ['Angoli', '30° (gradi anche in RAD), 12°30′15″, deg(x), rad(x), →DMS mostra il risultato in gradi primi secondi'], ['Combinatoria', 'n!, gamma(x), lgamma, beta(a; b), nCr, nPr (anche infissi: 10 nCr 3)'], ['Arrotondamenti', 'abs, |x|, sign, floor, ceil, trunc, frac, round(x; cifre)'], ['Aritmetica', 'mod (anche infisso: 17 mod 5), gcd, lcm, isprime, fib, %'], ['Statistica rapida', 'min, max, sum, avg, hypot, erf, normcdf(x; μ; σ), norminv(p; μ; σ)'], ['Casuali', 'rand() in [0, 1), randint(a; b)'], ['Complessi (CPLX)', 'i, re, im, conj, arg, abs; tutte le funzioni accettano argomenti complessi: √(−4), e^(iπ), ln(−1), i^i'], ['Costanti', 'π (pi), e, φ (phi), γ (euler), inf'], ['Basi', '0xFF, 0b1011, 0o17 dentro le espressioni'], ['Variabili', 'a = 2,5 · Ans (ultimo risultato) · M (memoria: M+, M−, MR, MC)'], ['Funzioni proprie', 'f(x) = x² − 3x + 1, poi f(2); valgono anche in Grafici e Analisi'], ['Notazione scientifica', '6,02E23 oppure 6,02×10^23 (tasto x10ⁿ)']
+				];
+				return '<div class="card"><h3>📖 Guida</h3><div class="tw"><table>' + F.map(([a, b]) => '<tr><th>' + a + '</th><td>' + b + '</td></tr>').join('') + '</table></div></div><div class="card"><h3>⌨ Tastiera e comandi</h3><ul><li><kbd>Invio</kbd> calcola, <kbd>Esc</kbd> cancella tutto, <kbd>↑</kbd> <kbd>↓</kbd> scorrono lo storico.</li><li>Dopo un risultato, se inizi con un operatore (+, ×, ^…) il calcolo continua da <code>Ans</code>.</li><li><b>2nd</b> attiva le funzioni scritte in arancione sopra i tasti.</li><li>Con la virgola come separatore decimale gli argomenti delle funzioni si separano con «;» (es. <code>log(8; 2)</code>); con il punto si usa la virgola.</li><li><b>S⇔D</b> alterna frazione e decimale; sotto il risultato compaiono le forme esatte riconosciute (frazione, multipli di π, radici, fattorizzazione, esadecimale…): toccale per copiarle.</li><li>Su smartphone e tablet la tastiera del dispositivo resta nascosta: il tasto ⌨ la riattiva.</li><li>Impostazioni, storico, variabili e funzioni restano salvati nel browser.</li></ul></div><div class="card"><h3>ℹ Precisione</h3><p>I calcoli usano numeri in virgola mobile a 64 bit (circa 15–16 cifre significative): 0,1 + 0,2 viene mostrato come 0,3 perché il risultato è arrotondato a 12 cifre in AUTO. Fattorizzazione, MCD, frazioni esatte e modalità programmatore lavorano invece con interi esatti di lunghezza arbitraria. Derivate, integrali, limiti e radici sono metodi numerici: molto precisi nei casi regolari, ma da interpretare con giudizio vicino a singolarità o funzioni che oscillano.</p></div>';
+			}
+
+			buildPage([
+				{title: '🧮 Calcolatrice', html: calcHTML()},
+				{title: '📈 Grafici', html: graphHTML()},
+				{title: '∫ Analisi', html: anaHTML()},
+				{title: '📐 Equazioni', html: eqHTML()},
+				{title: '▦ Matrici', html: matHTMLtab()},
+				{title: '📊 Statistica', html: statHTML()},
+				{title: '🔢 Numeri', html: numHTML()},
+				{title: '💻 Programmatore', html: progHTML()},
+				{title: '📏 Unità', html: unitsHTML()},
+				{title: '🔬 Costanti', html: constHTML()},
+				{title: '📖 Guida', html: guideHTML()}
+			]);
+
+			bindCalc();
+
+			gBind();
+
+			bindTools(document);
+
+			bindStat();
+
+			bindProg();
+
+			bindUnits();
+
+			bindConst();
+
+			document.querySelectorAll('[data-mo]').forEach(b => {
+				b.onclick = () => {
+					try{
+						$('mres').innerHTML = matOp(b.dataset.mo);
+					}catch(e){
+						$('mres').innerHTML = '⚠ ' + e.message;
+					}
+				};
+			});
+
+			$('vgo').onclick = () => {
+				try{
+					$('vres').innerHTML = vecAll();
+				}catch(e){
+					$('vres').innerHTML = '⚠ ' + e.message;
+				}
+			};
+
+			$('nav').children[1].addEventListener('click', () => {
+				gReadFns();
+				gDraw();
+			});
+
+			$('dq').value = '0' + ST.dec + '975';
+		</script>
+	</body>
+</html>
