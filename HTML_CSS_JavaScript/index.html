@@ -106616,7 +106616,7 @@ document.addEventListener('click', function(e){
 					requestAnimationFrame(step);
 				}
 
-				let moveCount = 0, history = [], startTime = null, timerInt = null, bestMs = null;
+				let moveCount = 0, history = [], startTime = null, timerInt = null, bestMs = null, finished = false;
 
 				function setText(id, text){
 					const el = document.getElementById(id);
@@ -106654,6 +106654,9 @@ document.addEventListener('click', function(e){
 							return;
 						}
 						if(logical){
+							if(finished){
+								clearGame();
+							}
 							history.push({move, inv, snap: snapBeforeMove, seq, view0});
 							moveCount++;
 							setText('mc', moveCount);
@@ -106974,6 +106977,7 @@ document.addEventListener('click', function(e){
 						return;
 					}
 					stopTimer();
+					finished = true;
 					const e = startTime ? Date.now() - startTime : 0;
 					if(e > 0 && (!bestMs || e < bestMs)){
 						bestMs = e;
@@ -106998,31 +107002,31 @@ document.addEventListener('click', function(e){
 					});
 				}
 
+				function clearGame(){
+					stopTimer();
+					startTime = null;
+					finished = false;
+					moveCount = 0;
+					history = [];
+					setText('mc', '0');
+					setText('tm', '00:00');
+					refreshLog();
+					updateUndoBtn();
+					const ban = document.getElementById('ban');
+					if(ban){
+						ban.classList.remove('show');
+					}
+				}
+
 				function resetCube(){
 					animGen++;
 					animQ = [];
 					isCubeAnim = false;
 					setGuideBusy(false);
 					setScrambleState(false);
-					stopTimer();
-					startTime = null;
-					moveCount = 0;
-					history = [];
-					setText('mc', '0');
-					setText('tm', '00:00');
-					['mlog', 'mlog-d'].forEach(id => {
-						const el = document.getElementById(id);
-						if(el){
-							el.innerHTML = '';
-						}
-					});
-					const ban = document.getElementById('ban');
-					if(ban){
-						ban.classList.remove('show');
-					}
+					clearGame();
 					buildCube();
 					refreshMoveBtns();
-					updateUndoBtn();
 				}
 
 				function scramble(){
@@ -107032,10 +107036,7 @@ document.addEventListener('click', function(e){
 					animGen++;
 					animQ = [];
 					setScrambleState(true);
-					const ban = document.getElementById('ban');
-					if(ban){
-						ban.classList.remove('show');
-					}
+					clearGame();
 					const bs = ['U', 'D', 'R', 'L', 'F', 'B'];
 					const n = 22 + Math.floor(Math.random()*6);
 					let prev = '';
@@ -130456,7 +130457,7 @@ document.addEventListener('click', function(e){
 				{number: "031", code: "L06", name_1: "Marcella", name_2: "Image editor.html", size: "19960", rows: "482"},
 				{number: "032", code: "L07", name_1: "Rosa", name_2: "Centomila miliardi di poesie.html", size: "13622", rows: "324"},
 				{number: "033", code: "P02", name_1: "Patrizio", name_2: "Puzzle.html", size: "112696", rows: "3092"},
-				{number: "034", code: "P03", name_1: "Ernesto", name_2: "Rubik's Cube.html", size: "1472476", rows: "35402"},
+				{number: "034", code: "P03", name_1: "Ernesto", name_2: "Rubik's Cube.html", size: "1472429", rows: "35403"},
 				{number: "035", code: "A02", name_1: "Daniele", name_2: "Klondike.html", size: "49209", rows: "1687"},
 				{number: "036", code: "B07", name_1: "Flavia", name_2: "Gioco dell'oca.html", size: "32270", rows: "1155"},
 				{number: "037", code: "A03", name_1: "Davide", name_2: "Spider.html", size: "41914", rows: "1424"},

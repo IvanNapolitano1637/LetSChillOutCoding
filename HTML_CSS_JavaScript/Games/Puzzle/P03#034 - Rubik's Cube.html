@@ -34170,7 +34170,7 @@
 					requestAnimationFrame(step);
 				}
 
-				let moveCount = 0, history = [], startTime = null, timerInt = null, bestMs = null;
+				let moveCount = 0, history = [], startTime = null, timerInt = null, bestMs = null, finished = false;
 
 				function setText(id, text){
 					const el = document.getElementById(id);
@@ -34208,6 +34208,9 @@
 							return;
 						}
 						if(logical){
+							if(finished){
+								clearGame();
+							}
 							history.push({move, inv, snap: snapBeforeMove, seq, view0});
 							moveCount++;
 							setText('mc', moveCount);
@@ -34528,6 +34531,7 @@
 						return;
 					}
 					stopTimer();
+					finished = true;
 					const e = startTime ? Date.now() - startTime : 0;
 					if(e > 0 && (!bestMs || e < bestMs)){
 						bestMs = e;
@@ -34552,31 +34556,31 @@
 					});
 				}
 
+				function clearGame(){
+					stopTimer();
+					startTime = null;
+					finished = false;
+					moveCount = 0;
+					history = [];
+					setText('mc', '0');
+					setText('tm', '00:00');
+					refreshLog();
+					updateUndoBtn();
+					const ban = document.getElementById('ban');
+					if(ban){
+						ban.classList.remove('show');
+					}
+				}
+
 				function resetCube(){
 					animGen++;
 					animQ = [];
 					isCubeAnim = false;
 					setGuideBusy(false);
 					setScrambleState(false);
-					stopTimer();
-					startTime = null;
-					moveCount = 0;
-					history = [];
-					setText('mc', '0');
-					setText('tm', '00:00');
-					['mlog', 'mlog-d'].forEach(id => {
-						const el = document.getElementById(id);
-						if(el){
-							el.innerHTML = '';
-						}
-					});
-					const ban = document.getElementById('ban');
-					if(ban){
-						ban.classList.remove('show');
-					}
+					clearGame();
 					buildCube();
 					refreshMoveBtns();
-					updateUndoBtn();
 				}
 
 				function scramble(){
@@ -34586,10 +34590,7 @@
 					animGen++;
 					animQ = [];
 					setScrambleState(true);
-					const ban = document.getElementById('ban');
-					if(ban){
-						ban.classList.remove('show');
-					}
+					clearGame();
 					const bs = ['U', 'D', 'R', 'L', 'F', 'B'];
 					const n = 22 + Math.floor(Math.random()*6);
 					let prev = '';
