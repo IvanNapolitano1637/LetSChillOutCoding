@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="it"><!--B08#101 - Valentino - Roulette-->
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Roulette</title>
+		<style>
+			:root{
+				color-scheme: dark;
+				--panno: #0c5a3c;
+				--scuro: #063323;
+				--legno: #3a1710;
+				--oro: #d9b566;
+				--avorio: #f6eedb;
+				--rosso: #b81d24;
+				--nero: #17181a;
+				--verde: #0f8a4f;
+			}
+			*{
+				box-sizing: border-box;
+				min-width: 0;
+				-webkit-user-select: none;
+				user-select: none;
+				-webkit-tap-highlight-color: transparent;
+			}
+			html, body{
+				height: 100%;
+				margin: 0;
+				overflow: hidden;
+			}
+			body{
+				display: flex;
+				flex-direction: column;
+				background: radial-gradient(ellipse at 50% 40%, var(--panno), var(--scuro) 85%);
+				color: var(--avorio);
+				font: 16px/1.4 "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+			}
+			h1, h2, h3{
+				margin: 0;
+				font-family: Georgia, "Times New Roman", serif;
+				line-height: 1.1;
+			}
+			button{
+				min-height: 44px;
+				padding: 0 14px;
+				border: 1px solid rgba(217, 181, 102, .55);
+				border-radius: 8px;
+				background: rgba(0, 0, 0, .32);
+				color: var(--avorio);
+				font: inherit;
+				cursor: pointer;
+			}
+			button:hover{
+				background: rgba(0, 0, 0, .55);
+			}
+			button:active{
+				transform: translateY(1px);
+			}
+			button:focus-visible{
+				outline: 3px solid var(--oro);
+				outline-offset: 2px;
+			}
+			button:disabled{
+				opacity: .4;
+				cursor: default;
+			}
+			header{
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 6px 18px;
+				padding: 6px 14px;
+				background: linear-gradient(#54241a, var(--legno));
+				border-bottom: 2px solid var(--oro);
+			}
+			h1{
+				font-size: 28px;
+				color: var(--oro);
+			}
+			#conti{
+				display: flex;
+				gap: 18px;
+			}
+			#conti div{
+				font-size: 13px;
+				line-height: 1.15;
+				white-space: nowrap;
+			}
+			#conti b{
+				display: block;
+				font-size: 19px;
+				font-variant-numeric: tabular-nums;
+			}
+			#storia{
+				display: flex;
+				flex: 1;
+				gap: 4px;
+				height: 30px;
+				overflow: hidden;
+			}
+			.uscito{
+				flex: none;
+				width: 30px;
+				height: 30px;
+				border-radius: 4px;
+				font: bold 15px/30px Georgia, serif;
+				text-align: center;
+				color: #fff;
+			}
+			.uscito:first-child{
+				box-shadow: inset 0 0 0 2px var(--oro);
+			}
+			.r{
+				background: var(--rosso);
+			}
+			.n{
+				background: var(--nero);
+			}
+			.v{
+				background: var(--verde);
+			}
+			#menu{
+				display: flex;
+				gap: 6px;
+			}
+			#menu button{
+				width: 44px;
+				padding: 0;
+			}
+			#menu svg{
+				width: 22px;
+				height: 22px;
+				vertical-align: middle;
+				fill: none;
+				stroke: currentColor;
+				stroke-width: 2;
+				stroke-linecap: round;
+			}
+			main{
+				display: flex;
+				flex: 1;
+				min-height: 0;
+				gap: 12px;
+				padding: 10px 14px 0;
+			}
+			#cilindro{
+				position: relative;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				min-height: 0;
+			}
+			#ruota{
+				display: block;
+			}
+			#esito{
+				position: absolute;
+				left: 50%;
+				top: 50%;
+				display: none;
+				width: 132px;
+				height: 132px;
+				margin: -66px 0 0 -66px;
+				border: 3px solid var(--oro);
+				border-radius: 50%;
+				box-shadow: 0 6px 22px rgba(0, 0, 0, .6);
+				color: #fff;
+				text-align: center;
+			}
+			#esito.vedi{
+				display: block;
+			}
+			#esito b{
+				display: block;
+				margin-top: 16px;
+				font: bold 56px/1 Georgia, serif;
+			}
+			#esito span{
+				font-size: 18px;
+				font-weight: 600;
+			}
+			#gioco{
+				display: flex;
+				flex-direction: column;
+				gap: 8px;
+				min-height: 0;
+			}
+			#tappeto, #pista{
+				position: relative;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				min-height: 0;
+				overflow: hidden;
+			}
+			#tappeto{
+				flex: 1.5;
+			}
+			#tappeto svg{
+				display: block;
+				touch-action: none;
+				cursor: pointer;
+			}
+			#corsa{
+				display: flex;
+				flex: 1;
+				flex-direction: column;
+				min-height: 0;
+			}
+			#pista{
+				flex: 1;
+			}
+			#pista svg{
+				display: block;
+				touch-action: manipulation;
+			}
+			#pista [data-v], #pista [data-s]{
+				cursor: pointer;
+			}
+			#pista [data-v]:hover, #pista [data-s]:hover{
+				filter: brightness(1.35);
+			}
+			svg text{
+				pointer-events: none;
+				text-anchor: middle;
+				dominant-baseline: central;
+				fill: #fff;
+				font-family: Georgia, "Times New Roman", serif;
+				font-weight: bold;
+			}
+			#vicini{
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				gap: 10px;
+				font-size: 14px;
+			}
+			#vicini button{
+				width: 44px;
+				min-height: 36px;
+				padding: 0;
+				font-size: 20px;
+			}
+			#messaggio{
+				height: 30px;
+				padding: 0 14px;
+				overflow: hidden;
+				font-size: 16px;
+				line-height: 30px;
+				text-align: center;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+			footer{
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				justify-content: center;
+				gap: 8px 24px;
+				padding: 6px 14px 10px;
+			}
+			#fiches, #azioni{
+				display: flex;
+				align-items: center;
+				gap: 8px;
+			}
+			#fiches button{
+				width: 48px;
+				height: 48px;
+				padding: 0;
+				border: 0;
+				border-radius: 50%;
+				background: none;
+				opacity: .8;
+			}
+			#fiches button.scelta{
+				opacity: 1;
+				box-shadow: 0 0 0 3px var(--oro), 0 4px 12px rgba(0, 0, 0, .5);
+			}
+			#fiches svg{
+				display: block;
+				width: 48px;
+				height: 48px;
+			}
+			#gira{
+				min-width: 110px;
+				background: var(--oro);
+				color: #2b120c;
+				font-weight: 700;
+				font-size: 18px;
+			}
+			#gira:hover{
+				background: #ecd08c;
+			}
+			.vincente{
+				animation: lampo .5s ease-in-out infinite alternate;
+			}
+			@keyframes lampo{
+				to{
+					opacity: .45;
+				}
+			}
+			#popup{
+				position: fixed;
+				inset: 0;
+				z-index: 20;
+				display: none;
+				align-items: center;
+				justify-content: center;
+				padding: 12px;
+				background: rgba(0, 0, 0, .65);
+			}
+			#popup.vedi{
+				display: flex;
+			}
+			#finestra{
+				width: 100%;
+				max-width: 680px;
+				max-height: 100%;
+				overflow-y: auto;
+				padding: 18px 20px 20px;
+				border: 2px solid var(--oro);
+				border-radius: 12px;
+				background: #0a3c29;
+			}
+			#testa{
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				margin-bottom: 10px;
+			}
+			#finestra h3{
+				margin: 18px 0 6px;
+				font-size: 19px;
+				color: var(--oro);
+			}
+			#finestra p{
+				margin: 6px 0;
+			}
+			table{
+				width: 100%;
+				border-collapse: collapse;
+			}
+			td, th{
+				padding: 5px 6px;
+				border-bottom: 1px solid rgba(246, 238, 219, .2);
+				text-align: left;
+				vertical-align: top;
+			}
+			.scelte{
+				display: flex;
+				flex-wrap: wrap;
+				gap: 8px;
+			}
+			.scelte .attiva{
+				background: var(--oro);
+				color: #2b120c;
+				font-weight: 600;
+			}
+			#barre{
+				display: grid;
+				grid-template-columns: repeat(19, minmax(0, 1fr));
+				gap: 8px 2px;
+			}
+			.barra{
+				display: flex;
+				flex-direction: column;
+				justify-content: flex-end;
+				height: 92px;
+				font-size: 13px;
+				line-height: 18px;
+				text-align: center;
+			}
+			.barra div{
+				border-radius: 2px 2px 0 0;
+			}
+			.desk #cilindro{
+				flex: 0 0 38%;
+			}
+			.desk #gioco{
+				flex: 1;
+			}
+			.tab main{
+				flex-direction: column;
+			}
+			.tab #cilindro{
+				flex: 1;
+			}
+			.tab #gioco{
+				flex: 1.5;
+			}
+			.port h1, .land h1{
+				display: none;
+			}
+			.port header, .land header{
+				gap: 4px 12px;
+				padding: 4px 8px;
+			}
+			.port #conti, .land #conti{
+				gap: 14px;
+			}
+			.port #conti b, .land #conti b{
+				font-size: 17px;
+			}
+			.port #conti{
+				flex: 1;
+			}
+			.port #storia{
+				flex: 0 0 100%;
+				order: 3;
+			}
+			.port main, .land main{
+				padding: 6px 8px 0;
+			}
+			.port #gioco, .land #gioco{
+				flex: 1;
+			}
+			.port #messaggio, .land #messaggio{
+				height: 24px;
+				padding: 0 6px;
+				font-size: 14px;
+				line-height: 24px;
+			}
+			.port footer, .land footer{
+				gap: 6px 10px;
+				padding: 4px 6px 8px;
+			}
+			.land footer{
+				flex-wrap: nowrap;
+			}
+			.port #fiches, .port #azioni{
+				justify-content: space-between;
+				width: 100%;
+				gap: 4px;
+			}
+			.port #azioni button{
+				flex: 1 1 auto;
+				min-width: 0;
+				padding: 0 4px;
+				font-size: 13px;
+			}
+			.port #azioni #gira{
+				flex-grow: 2;
+				font-size: 17px;
+			}
+			.port #fiches button, .port #fiches svg{
+				width: 44px;
+				height: 44px;
+			}
+			.land #fiches, .land #azioni{
+				gap: 5px;
+			}
+			.land #fiches button, .land #fiches svg{
+				width: 40px;
+				height: 40px;
+			}
+			.land #azioni button{
+				min-height: 40px;
+				padding: 0 7px;
+				font-size: 13px;
+			}
+			.land #azioni #gira{
+				min-width: 62px;
+				font-size: 16px;
+			}
+			.port #cilindro, .land #cilindro{
+				position: fixed;
+				inset: 0;
+				z-index: 10;
+				display: none;
+				background: rgba(3, 24, 16, .93);
+			}
+			.port #cilindro.vedi, .land #cilindro.vedi{
+				display: flex;
+			}
+			.port #corsa, .land #corsa{
+				display: none;
+			}
+			.port.annunci #corsa, .land.annunci #corsa{
+				display: flex;
+			}
+			.port.annunci #tappeto, .land.annunci #tappeto{
+				display: none;
+			}
+			.desk #annunci, .tab #annunci, .usa #annunci, .usa #corsa{
+				display: none;
+			}
+			@media (max-width: 520px){
+				#barre{
+					grid-template-columns: repeat(13, minmax(0, 1fr));
+				}
+			}
+			@media (prefers-reduced-motion: reduce){
+				.vincente{
+					animation: none;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<header>
+			<h1>Roulette</h1>
+			<div id="conti">
+				<div>Credito<b id="credito"></b></div>
+				<div>Puntata<b id="puntata"></b></div>
+				<div>Ultimo netto<b id="netto"></b></div>
+			</div>
+			<div id="storia" aria-label="Ultimi numeri usciti"></div>
+			<div id="menu">
+				<button id="b_statistiche" title="Statistiche" aria-label="Statistiche">
+					<svg viewBox="0 0 24 24">
+						<path d="M5 20V11M12 20V4M19 20V14"/>
+					</svg>
+				</button>
+				<button id="b_regole" title="Regole e pagamenti" aria-label="Regole e pagamenti">
+					<svg viewBox="0 0 24 24">
+						<path d="M8.5 9a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1.2-1.5 2.3M12 18.5v.1"/>
+					</svg>
+				</button>
+				<button id="b_opzioni" title="Opzioni" aria-label="Opzioni">
+					<svg viewBox="0 0 24 24">
+						<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/>
+						<circle cx="16" cy="7" r="2.5"/>
+						<circle cx="8" cy="17" r="2.5"/>
+					</svg>
+				</button>
+			</div>
+		</header>
+		<main>
+			<section id="cilindro">
+				<canvas id="ruota"></canvas>
+				<div id="esito">
+					<b></b>
+					<span></span>
+				</div>
+			</section>
+			<section id="gioco">
+				<div id="tappeto"></div>
+				<div id="corsa">
+					<div id="pista"></div>
+					<div id="vicini">
+						<span>Vicini per lato</span>
+						<button id="meno" aria-label="Meno vicini">−</button>
+						<b id="quanti">2</b>
+						<button id="piu" aria-label="Più vicini">+</button>
+					</div>
+				</div>
+			</section>
+		</main>
+		<div id="messaggio" aria-live="polite"></div>
+		<footer>
+			<div id="fiches"></div>
+			<div id="azioni">
+				<button id="annunci">Annunci</button>
+				<button id="annulla">Annulla</button>
+				<button id="pulisci">Pulisci</button>
+				<button id="raddoppia">Raddoppia</button>
+				<button id="ripeti">Ripeti</button>
+				<button id="gira">Gira</button>
+			</div>
+		</footer>
+		<div id="popup">
+			<div id="finestra" role="dialog" aria-modal="true">
+				<div id="testa">
+					<h2 id="titolo"></h2>
+					<button id="chiudi">Chiudi</button>
+				</div>
+				<div id="corpo"></div>
+			</div>
+		</div>
+		<script>
+			const EUROPEA = [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26];
+			const AMERICANA = [0, 28, 9, 26, 30, 11, 7, 20, 32, 17, 5, 22, 34, 15, 3, 24, 36, 13, 1, 37, 27, 10, 25, 29, 12, 8, 19, 31, 18, 6, 21, 33, 16, 4, 23, 35, 14, 2];
+			const ROSSI = [1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36];
+			const TAGLI = [[1, '#e9e4d6', '#222'], [5, '#c2272d', '#fff'], [10, '#2458a6', '#fff'], [25, '#17834b', '#fff'], [100, '#1c1c1f', '#fff'], [500, '#6d2f91', '#fff']];
+			const COLORI = {r: '#b81d24', n: '#17181a', v: '#0f8a4f'};
+			const NOMI = {r: 'rosso', n: 'nero', v: 'verde'};
+			const SERIE = {
+				voisins: ['Voisins du zéro', [[2, 0, 2, 3], [1, 4, 7], [1, 12, 15], [1, 18, 21], [1, 19, 22], [2, 25, 26, 28, 29], [1, 32, 35]]],
+				zero: ['Jeu zéro', [[1, 26], [1, 0, 3], [1, 12, 15], [1, 32, 35]]],
+				orphelins: ['Orphelins', [[1, 1], [1, 6, 9], [1, 14, 17], [1, 17, 20], [1, 31, 34]]],
+				tiers: ['Tiers du cylindre', [[1, 5, 8], [1, 10, 11], [1, 13, 16], [1, 23, 24], [1, 27, 30], [1, 33, 36]]]
+			};
+			const LUNGO = 14;
+			const ALTO = 4.6;
+			const PRESA = .26;
+			const PARTENZA = 1000;
+			const CHIAVE = 'Roulette_partita';
+			const TAU = 2*Math.PI;
+			const $ = id => document.getElementById(id);
+			let stato = {credito: PARTENZA, giri: 0, ricariche: 0, variante: 'europea', suono: true, voce: false, rapida: false, storia: {europea: [], francese: [], americana: []}};
+			let puntate = {};
+			let passi = [];
+			let ultime = {};
+			let vincenti = null;
+			let catalogo = {};
+			let taglio = 5;
+			let vicini = 2;
+			let modo = '';
+			let inGiro = false;
+			let lancio = null;
+			let rotore = 0;
+			let velocita = .25;
+			let biglia = null;
+			let prima = 0;
+			let numeroUscito = null;
+			let ultimoNetto = 0;
+			let misura = {u: 1, v: 1, dritto: true};
+			let dimensione = 0;
+			let fondo = null;
+			let disco = null;
+			let audio = null;
+			let rotolio = null;
+			let timer = 0;
+
+			function colore(n){
+				return n === 0 || n === 37 ? 'v' : ROSSI.includes(n) ? 'r' : 'n';
+			}
+
+			function nome(n){
+				return n === 37 ? '00' : String(n);
+			}
+
+			function cifra(n){
+				return n.toLocaleString('it-IT', {maximumFractionDigits: 2, useGrouping: true});
+			}
+
+			function segno(n){
+				return (n > 0 ? '+' : n < 0 ? '−' : '') + cifra(Math.abs(n));
+			}
+
+			function americana(){
+				return stato.variante === 'americana';
+			}
+
+			function ordine(){
+				return americana() ? AMERICANA : EUROPEA;
+			}
+
+			function totale(){
+				return Object.values(puntate).reduce((s, q) => s + q, 0);
+			}
+
+			function casuale(n){
+				const dado = new Uint32Array(1);
+				const limite = 4294967296 - 4294967296%n;
+				do{
+					crypto.getRandomValues(dado);
+				}while(dado[0] >= limite);
+				return dado[0]%n;
+			}
+
+			function carica(){
+				try{
+					const letto = JSON.parse(localStorage.getItem(CHIAVE));
+					if(letto){
+						Object.keys(stato).forEach(k => stato[k] = k in letto ? letto[k] : stato[k]);
+					}
+				}catch(e){
+					console.log('Partita non leggibile: si riparte da capo');
+				}
+			}
+
+			function salva(sulTavolo){
+				try{
+					localStorage.setItem(CHIAVE, JSON.stringify({...stato, credito: stato.credito + sulTavolo}));
+				}catch(e){
+					console.log('Salvataggio non disponibile');
+				}
+			}
+
+			function etichette(){
+				return stato.variante === 'francese' ? ['Manque', 'Pair', 'Rouge', 'Noir', 'Impair', 'Passe'] : ['1-18', 'Pari', 'Rosso', 'Nero', 'Dispari', '19-36'];
+			}
+
+			function semplice(i){
+				const prove = [n => n < 19, n => n%2 === 0, n => colore(n) === 'r', n => colore(n) === 'n', n => n%2 === 1, n => n > 18];
+				return Array.from({length: 36}, (_, k) => k + 1).filter(prove[i]);
+			}
+
+			function paga(numeri){
+				return numeri.length === 5 ? 6 : 36/numeri.length - 1;
+			}
+
+			function posta(numeri, x, y, titolo){
+				numeri.sort((a, b) => a - b);
+				const tipi = {1: 'Pieno', 2: 'Cavallo', 3: 'Terzina', 4: 'Carré', 5: 'Cinquina', 6: 'Sestina'};
+				const testo = titolo || tipi[numeri.length] + ' ' + numeri.map(nome).join('-');
+				return {chiave: numeri.join('-'), numeri, x, y, testo};
+			}
+
+			function postaZero(gy, r){
+				const usa = [[37, 3], [0, 37, 2], [0, 1]];
+				const incroci = [null, [37, 2, 3], [0, 1, 2], [0, 37, 1, 2, 3]];
+				const righe = gy === 3 ? [1, 2, 3] : gy ? [3 - gy, 4 - gy] : [3 - r];
+				return posta(americana() ? gy ? incroci[gy] : usa[r] : [0, ...righe], 1, gy ? gy : r + .5);
+			}
+
+			function trova(x, y){
+				if(x < 0 || y < 0 || x >= LUNGO || y >= ALTO || (y > 3 && (x < 1 - PRESA || x >= 13))){
+					return null;
+				}
+				if(x < 1 - PRESA){
+					return !americana() ? posta([0], .5, 1.5) : Math.abs(y - 1.5) < PRESA ? posta([0, 37], .5, 1.5) : y < 1.5 ? posta([37], .5, .75) : posta([0], .5, 2.25);
+				}
+				if(x >= 13){
+					const r = Math.min(2, Math.floor(y));
+					return posta(Array.from({length: 12}, (_, k) => 3*k + 3 - r), 13.5, r + .5, (3 - r) + 'ª colonna');
+				}
+				if(y > 3.2){
+					const d = Math.max(0, Math.floor((x - 1)/4));
+					const s = Math.max(0, Math.floor((x - 1)/2));
+					return x < 1 ? null : y < 3.8 ? posta(Array.from({length: 12}, (_, k) => 12*d + k + 1), 4*d + 3, 3.4, (d + 1) + 'ª dozzina') : posta(semplice(s), 2*s + 2, 4.2, etichette()[s]);
+				}
+				const c = Math.max(0, Math.min(11, Math.floor(x - 1)));
+				const r = Math.min(2, Math.floor(y));
+				const kx = Math.round(x);
+				const ky = Math.round(y);
+				const gx = Math.abs(x - kx) <= PRESA && kx <= 12 ? kx : 0;
+				const gy = Math.abs(y - ky) <= PRESA && ky >= 1 ? ky : 0;
+				if(gx === 1){
+					return postaZero(gy, r);
+				}
+				const colonne = gx ? [gx - 2, gx - 1] : [c];
+				const righe = gy === 3 ? [0, 1, 2] : gy ? [gy - 1, gy] : [r];
+				return posta(colonne.flatMap(a => righe.map(b => 3*a + 3 - b)), gx ? gx : c + 1.5, gy ? gy : r + .5);
+			}
+
+			function creaCatalogo(){
+				catalogo = {};
+				for(let x = .5; x < LUNGO; x += .5){
+					for(const y of [.5, 1, 1.5, 2, 2.5, 3, 3.4, 4.2]){
+						const p = trova(x, y);
+						if(p){
+							catalogo[p.chiave] = p;
+						}
+					}
+				}
+			}
+
+			function nuovaMano(){
+				vincenti = null;
+				numeroUscito = null;
+				$('esito').classList.remove('vedi');
+			}
+
+			function punta(elenco, testo){
+				const costo = elenco.reduce((s, e) => s + e[1], 0);
+				if(inGiro){
+					return false;
+				}
+				if(costo > stato.credito){
+					avviso('Credito insufficiente: servono ' + cifra(costo) + ' fiches');
+					return false;
+				}
+				nuovaMano();
+				passi.push({...puntate});
+				elenco.forEach(([k, q]) => puntate[k] = (puntate[k] || 0) + q);
+				stato.credito -= costo;
+				tic(1900, .05, .16);
+				aggiorna();
+				avviso(testo);
+				return true;
+			}
+
+			function togli(k){
+				if(inGiro || !puntate[k]){
+					return;
+				}
+				passi.push({...puntate});
+				stato.credito += puntate[k];
+				delete puntate[k];
+				tic(1200, .05, .12);
+				aggiorna();
+				avviso('Puntata tolta: ' + catalogo[k].testo);
+			}
+
+			function cambia(nuove){
+				stato.credito += totale();
+				puntate = nuove;
+				stato.credito -= totale();
+				aggiorna();
+			}
+
+			function annulla(){
+				if(!inGiro && passi.length){
+					cambia(passi.pop());
+					avviso('Ultima mossa annullata');
+				}
+			}
+
+			function pulisci(){
+				if(inGiro || !totale()){
+					return;
+				}
+				passi.push({...puntate});
+				cambia({});
+				avviso('Tavolo ripulito');
+			}
+
+			function raddoppia(){
+				if(totale()){
+					punta(Object.entries(puntate), 'Puntate raddoppiate');
+				}
+			}
+
+			function ripeti(){
+				if(Object.keys(ultime).length){
+					punta(Object.entries(ultime), "Puntate dell'ultimo giro ripetute");
+				}
+			}
+
+			function puntaSerie(s){
+				punta(SERIE[s][1].map(([q, ...n]) => [n.join('-'), q*taglio]), SERIE[s][0] + ': ' + cifra(SERIE[s][1].reduce((t, e) => t + e[0], 0)*taglio) + ' fiches');
+			}
+
+			function elencoVicini(n){
+				const giro = ordine();
+				const i = giro.indexOf(n);
+				return Array.from({length: 2*vicini + 1}, (_, k) => giro[(i + k - vicini + giro.length)%giro.length]);
+			}
+
+			function punto(x, y){
+				return misura.dritto ? [x*misura.u, y*misura.v] : [(ALTO - y)*misura.v, x*misura.u];
+			}
+
+			function riquadro(x, y, w, h, altro){
+				const [ax, ay] = punto(x, misura.dritto ? y : y + h);
+				const largo = misura.dritto ? w*misura.u : h*misura.v;
+				const alto = misura.dritto ? h*misura.v : w*misura.u;
+				return `<rect x="${ax}" y="${ay}" width="${largo}" height="${alto}" ${altro}/>`;
+			}
+
+			function scritta(x, y, testo, grande, girata){
+				const [px, py] = punto(x, y);
+				return `<text x="${px}" y="${py}" font-size="${grande}" ${girata ? `transform="rotate(-90 ${px} ${py})"` : ''}>${testo}</text>`;
+			}
+
+			function fiche(cx, cy, r, valore, testo, classe){
+				const t = [...TAGLI].reverse().find(e => e[0] <= valore) || TAGLI[0];
+				const passo = TAU*r*.86/12;
+				const corpo = r*(testo.length > 4 ? .5 : testo.length > 3 ? .6 : testo.length > 2 ? .72 : .9);
+				return `<g class="${classe || ''}" pointer-events="none"><circle cx="${cx}" cy="${cy + r*.1}" r="${r}" fill="rgba(0,0,0,.45)"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="${t[1]}"/><circle cx="${cx}" cy="${cy}" r="${r*.86}" fill="none" stroke="${t[0] === 1 ? '#8a8371' : '#f6eedb'}" stroke-width="${r*.26}" stroke-dasharray="${passo}"/><circle cx="${cx}" cy="${cy}" r="${r*.68}" fill="${t[1]}" stroke="rgba(255,255,255,.45)" stroke-width="${r*.05}"/><text x="${cx}" y="${cy}" font-size="${corpo}" style="fill:${t[2]};font-family:Arial,sans-serif">${testo}</text></g>`;
+			}
+
+			function breve(q){
+				return q < 10000 ? String(q) : q < 1e6 ? Math.floor(q/1000) + 'k' : Math.floor(q/1e6) + 'M';
+			}
+
+			function disegnaTappeto(){
+				const casa = $('tappeto');
+				const largo = casa.clientWidth - 4;
+				const alto = casa.clientHeight - 4;
+				if(largo < 40 || alto < 40){
+					return;
+				}
+				const dritto = modo !== 'port';
+				const u = dritto ? Math.min(largo/LUNGO, alto/ALTO*1.1) : Math.min(alto/LUNGO, largo/ALTO);
+				const v = dritto ? Math.min(alto/ALTO, u*1.3) : largo/ALTO;
+				misura = {u, v, dritto};
+				const w = dritto ? LUNGO*u : ALTO*v;
+				const h = dritto ? ALTO*v : LUNGO*u;
+				const base = Math.min(u, v);
+				const bordo = `stroke="#f6eedb" stroke-width="1.5"`;
+				let s = '';
+				s += americana() ? riquadro(0, 0, 1, 1.5, `fill="${COLORI.v}" ${bordo}`) + riquadro(0, 1.5, 1, 1.5, `fill="${COLORI.v}" ${bordo}`) + scritta(.5, .75, '00', base*.5) + scritta(.5, 2.25, '0', base*.5) : riquadro(0, 0, 1, 3, `fill="${COLORI.v}" ${bordo}`) + scritta(.5, 1.5, '0', base*.6);
+				for(let n = 1; n <= 36; n++){
+					const c = Math.floor((n - 1)/3);
+					const r = 2 - (n - 1)%3;
+					s += riquadro(c + 1, r, 1, 1, `fill="${COLORI[colore(n)]}" ${bordo}`) + scritta(c + 1.5, r + .5, n, base*.5);
+				}
+				for(let i = 0; i < 3; i++){
+					s += riquadro(13, i, 1, 1, `fill="rgba(0,0,0,.12)" ${bordo}`) + scritta(13.5, i + .5, '2:1', base*.36);
+					s += riquadro(4*i + 1, 3, 4, .8, `fill="rgba(0,0,0,.12)" ${bordo}`) + scritta(4*i + 3, 3.4, (i + 1) + 'ª dozzina', base*.36, !dritto);
+				}
+				etichette().forEach((e, i) => {
+					s += riquadro(2*i + 1, 3.8, 2, .8, `fill="${i === 2 ? COLORI.r : i === 3 ? COLORI.n : 'rgba(0,0,0,.12)'}" ${bordo}`) + scritta(2*i + 2, 4.2, e, base*.36, !dritto);
+				});
+				casa.innerHTML = `<svg id="panno" width="${w + 4}" height="${h + 4}" viewBox="-2 -2 ${w + 4} ${h + 4}">${s}<g id="luce" pointer-events="none"></g><g id="pile" pointer-events="none"></g></svg>`;
+				const panno = $('panno');
+				panno.addEventListener('pointerdown', e => {
+					e.preventDefault();
+					panno.setPointerCapture(e.pointerId);
+					mostra(sotto(e));
+				});
+				panno.addEventListener('pointermove', e => mostra(sotto(e)));
+				panno.addEventListener('pointerleave', () => mostra(null));
+				panno.addEventListener('pointercancel', () => mostra(null));
+				panno.addEventListener('contextmenu', e => e.preventDefault());
+				panno.addEventListener('pointerup', e => {
+					const p = sotto(e);
+					if(p){
+						e.button === 2 || !taglio ? togli(p.chiave) : punta([[p.chiave, taglio]], descrizione(p));
+					}
+					if(e.pointerType !== 'mouse'){
+						illumina([]);
+					}
+				});
+				disegnaPile();
+			}
+
+			function sotto(e){
+				const q = $('panno').getBoundingClientRect();
+				const px = e.clientX - q.left - 2;
+				const py = e.clientY - q.top - 2;
+				return misura.dritto ? trova(px/misura.u, py/misura.v) : trova(py/misura.u, ALTO - px/misura.v);
+			}
+
+			function descrizione(p){
+				const q = puntate[p.chiave];
+				return p.testo + ', paga ' + paga(p.numeri) + ':1' + (q ? ', puntati ' + cifra(q) : '');
+			}
+
+			function mostra(p){
+				if(inGiro){
+					return;
+				}
+				illumina(p ? p.numeri : []);
+				if(p){
+					avviso(descrizione(p));
+				}
+			}
+
+			function illumina(numeri){
+				const luce = $('luce');
+				if(luce){
+					luce.innerHTML = numeri.map(n => cella(n, `fill="rgba(255,255,255,.38)"`)).join('');
+				}
+			}
+
+			function cella(n, altro){
+				return n === 37 ? riquadro(0, 0, 1, 1.5, altro) : n === 0 ? riquadro(0, americana() ? 1.5 : 0, 1, americana() ? 1.5 : 3, altro) : riquadro(Math.floor((n - 1)/3) + 1, 2 - (n - 1)%3, 1, 1, altro);
+			}
+
+			function disegnaPile(){
+				const pile = $('pile');
+				if(!pile){
+					return;
+				}
+				const r = Math.max(10, Math.min(misura.u, misura.v)*.3);
+				const segnale = numeroUscito === null ? '' : cella(numeroUscito, `fill="none" stroke="#ffd86b" stroke-width="5"`);
+				pile.innerHTML = segnale + Object.entries(vincenti || puntate).map(([k, q]) => {
+					const [x, y] = punto(catalogo[k].x, catalogo[k].y);
+					return fiche(x, y, r, q, breve(q), vincenti ? 'vincente' : '');
+				}).join('');
+			}
+
+			function disegnaPista(){
+				const casa = $('pista');
+				const largo = casa.clientWidth - 4;
+				const alto = casa.clientHeight - 4;
+				if(largo < 40 || alto < 40 || americana()){
+					return;
+				}
+				const dritto = modo !== 'port';
+				const lungo = dritto ? largo : alto;
+				const corto = Math.min(dritto ? alto : largo, lungo*.62);
+				const spesso = Math.min(corto*.25, 46);
+				const raggio = corto/2;
+				const medio = raggio - spesso/2;
+				const retta = lungo - corto;
+				const arco = Math.PI*medio;
+				const giro = 2*(retta + arco);
+				const via = (i, r) => {
+					const d = ((i/37*giro + arco/2)%giro + giro)%giro;
+					const a = d < arco ? d/medio - Math.PI/2 : d < arco + retta ? Math.PI/2 : d < 2*arco + retta ? (d - arco - retta)/medio + Math.PI/2 : -Math.PI/2;
+					const cx = d < arco ? raggio + retta : d < arco + retta ? raggio + retta - (d - arco) : d < 2*arco + retta ? raggio : raggio + d - 2*arco - retta;
+					const x = cx + r*Math.cos(a);
+					const y = raggio + r*Math.sin(a);
+					return dritto ? [x, y] : [corto - y, x];
+				};
+				const tratto = (da, a, r) => Array.from({length: Math.round(Math.abs(a - da)*8) + 1}, (_, k) => via(da + Math.sign(a - da)*k/8, r));
+				const dentro = raggio - spesso;
+				const zone = {voisins: [[27.5, 32.5], [39.5, 44.5]], zero: [[32.5, 39.5]], orphelins: [[7.5, 10.5], [22.5, 27.5]], tiers: [[10.5, 22.5]]};
+				const brevi = {voisins: 'Voisins', zero: 'Zéro', orphelins: 'Orphelins', tiers: 'Tiers'};
+				let s = '';
+				Object.entries(zone).forEach(([k, parti]) => {
+					const punti = parti.flatMap(([a, b]) => tratto(a, b, dentro));
+					const estremi = parti.length > 1 ? parti.flatMap(([a, b]) => [via(a, dentro), via(b, dentro)]) : [via(parti[0][0], dentro), via(parti[0][1], dentro), via((parti[0][0] + parti[0][1])/2, dentro), via((parti[0][0] + parti[0][1])/2, dentro)];
+					const mx = estremi.reduce((t, p) => t + p[0], 0)/estremi.length;
+					const my = estremi.reduce((t, p) => t + p[1], 0)/estremi.length;
+					s += `<polygon data-s="${k}" points="${punti.join(' ')}" fill="#0a4a32" stroke="#f6eedb" stroke-width="1.5"/><text x="${mx}" y="${my}" font-size="${Math.max(13, Math.min(20, corto*.1)*(k === 'zero' ? .8 : 1))}">${brevi[k]}</text>`;
+				});
+				EUROPEA.forEach((n, i) => {
+					const [tx, ty] = via(i, medio);
+					s += `<polygon data-v="${n}" points="${tratto(i - .5, i + .5, raggio).concat(tratto(i + .5, i - .5, dentro)).join(' ')}" fill="${COLORI[colore(n)]}" stroke="#f6eedb" stroke-width="1.2"/><text x="${tx}" y="${ty}" font-size="${Math.min(spesso*.5, giro/37*.6)}">${n}</text>`;
+				});
+				const w = dritto ? lungo : corto;
+				const h = dritto ? corto : lungo;
+				casa.innerHTML = `<svg width="${w + 4}" height="${h + 4}" viewBox="-2 -2 ${w + 4} ${h + 4}">${s}</svg>`;
+			}
+
+			function mostraPista(e){
+				const d = e.target.dataset;
+				if(inGiro || !(d.v || d.s)){
+					return;
+				}
+				illumina(d.v ? elencoVicini(+d.v) : SERIE[d.s][1].flatMap(q => q.slice(1)));
+				avviso(d.v ? d.v + ' e vicini: ' + elencoVicini(+d.v).join(', ') : SERIE[d.s][0] + ', ' + SERIE[d.s][1].reduce((t, q) => t + q[0], 0) + ' fiches');
+			}
+
+			function toccaPista(e){
+				const d = e.target.dataset;
+				if(!(d.v || d.s)){
+					return;
+				}
+				if(!taglio){
+					avviso('Scegli il valore di una fiche per puntare gli annunci');
+					return;
+				}
+				d.s ? puntaSerie(d.s) : punta(elencoVicini(+d.v).map(n => [String(n), taglio]), d.v + ' e vicini: ' + elencoVicini(+d.v).join(', '));
+			}
+
+			function tela(lato){
+				const c = document.createElement('canvas');
+				c.width = lato;
+				c.height = lato;
+				const g = c.getContext('2d');
+				g.translate(lato/2, lato/2);
+				g.scale(lato/2, lato/2);
+				return [c, g];
+			}
+
+			function cerchio(g, r, tinta){
+				g.beginPath();
+				g.arc(0, 0, r, 0, TAU);
+				g.fillStyle = tinta;
+				g.fill();
+			}
+
+			function sfumatura(g, r0, r1, tinte){
+				const f = g.createRadialGradient(0, 0, r0, 0, 0, r1);
+				tinte.forEach((t, i) => f.addColorStop(i/(tinte.length - 1), t));
+				return f;
+			}
+
+			function metallo(g, r){
+				const f = g.createLinearGradient(-r, -r, r, r);
+				['#fff3c9', '#c99a43', '#7a5417', '#e8c778', '#8b6320'].forEach((t, i) => f.addColorStop(i/4, t));
+				return f;
+			}
+
+			function creaRuota(lato){
+				let g;
+				[fondo, g] = tela(lato);
+				cerchio(g, .995, '#1d0a06');
+				cerchio(g, .985, sfumatura(g, .84, .985, ['#4a1c10', '#8b3f22', '#6a2a17', '#3a130a']));
+				cerchio(g, .895, metallo(g, .895));
+				cerchio(g, .885, sfumatura(g, .68, .885, ['#5d2a18', '#7d3c22', '#4b1f12', '#24100a']));
+				cerchio(g, .8, sfumatura(g, .68, .8, ['#8b4a2a', '#a3623a', '#6b3219']));
+				for(let i = 0; i < 8; i++){
+					const lungo = i%2 ? .034 : .016;
+					const largo = i%2 ? .014 : .03;
+					g.save();
+					g.rotate(TAU*(i + .5)/8);
+					g.translate(.755, 0);
+					g.beginPath();
+					g.moveTo(-lungo, 0);
+					g.lineTo(0, -largo);
+					g.lineTo(lungo, 0);
+					g.lineTo(0, largo);
+					g.closePath();
+					g.shadowColor = 'rgba(0,0,0,.6)';
+					g.shadowBlur = lato*.008;
+					g.fillStyle = '#f0d48c';
+					g.fill();
+					g.restore();
+				}
+				[disco, g] = tela(lato);
+				const giro = ordine();
+				const passo = TAU/giro.length;
+				cerchio(g, .71, metallo(g, .71));
+				giro.forEach((n, i) => {
+					const a = i*passo - Math.PI/2;
+					const spicchio = (r0, r1, tinta) => {
+						g.beginPath();
+						g.arc(0, 0, r1, a - passo/2, a + passo/2);
+						g.arc(0, 0, r0, a + passo/2, a - passo/2, true);
+						g.closePath();
+						g.fillStyle = tinta;
+						g.fill();
+					};
+					const scuri = {r: '#7d1016', n: '#08090a', v: '#085a32'};
+					spicchio(.575, .697, COLORI[colore(n)]);
+					spicchio(.43, .575, scuri[colore(n)]);
+					g.save();
+					g.rotate(a + Math.PI/2);
+					g.fillStyle = '#fff';
+					g.textAlign = 'center';
+					g.textBaseline = 'middle';
+					g.scale(.01, .01);
+					g.font = 'bold 7.6px Georgia, serif';
+					g.fillText(nome(n), 0, -63.4);
+					g.restore();
+				});
+				g.strokeStyle = '#e6c98a';
+				g.lineWidth = .007;
+				giro.forEach((_, i) => {
+					const a = (i + .5)*passo - Math.PI/2;
+					g.beginPath();
+					g.moveTo(.43*Math.cos(a), .43*Math.sin(a));
+					g.lineTo(.697*Math.cos(a), .697*Math.sin(a));
+					g.stroke();
+				});
+				g.beginPath();
+				g.arc(0, 0, .575, 0, TAU);
+				g.stroke();
+				cerchio(g, .437, metallo(g, .437));
+				cerchio(g, .427, sfumatura(g, 0, .427, ['#a45a33', '#7c3a20', '#8f4a29', '#4a1c10']));
+				g.strokeStyle = 'rgba(30,8,3,.35)';
+				g.lineWidth = .004;
+				for(let i = 0; i < 16; i++){
+					g.beginPath();
+					g.moveTo(.12*Math.cos(TAU*i/16), .12*Math.sin(TAU*i/16));
+					g.lineTo(.42*Math.cos(TAU*i/16), .42*Math.sin(TAU*i/16));
+					g.stroke();
+				}
+				g.shadowColor = 'rgba(0,0,0,.55)';
+				g.shadowBlur = lato*.012;
+				for(let i = 0; i < 4; i++){
+					g.save();
+					g.rotate(TAU*i/4);
+					g.fillStyle = metallo(g, .25);
+					g.beginPath();
+					g.moveTo(0, -.03);
+					g.lineTo(.22, -.014);
+					g.lineTo(.22, .014);
+					g.lineTo(0, .03);
+					g.fill();
+					g.beginPath();
+					g.arc(.235, 0, .03, 0, TAU);
+					g.fill();
+					g.restore();
+				}
+				cerchio(g, .1, metallo(g, .1));
+				cerchio(g, .06, metallo(g, -.06));
+				cerchio(g, .025, '#fff3c9');
+			}
+
+			function dipingi(){
+				if(!dimensione || !disco){
+					return;
+				}
+				const c = $('ruota');
+				const g = c.getContext('2d');
+				const m = c.width/2;
+				g.setTransform(1, 0, 0, 1, 0, 0);
+				g.clearRect(0, 0, c.width, c.height);
+				g.drawImage(fondo, 0, 0);
+				g.translate(m, m);
+				g.rotate(rotore);
+				g.drawImage(disco, -m, -m);
+				g.setTransform(m, 0, 0, m, m, m);
+				const riflesso = g.createLinearGradient(-.7, -.7, .7, .7);
+				riflesso.addColorStop(0, 'rgba(255,255,255,.2)');
+				riflesso.addColorStop(.45, 'rgba(255,255,255,0)');
+				riflesso.addColorStop(1, 'rgba(0,0,0,.28)');
+				cerchio(g, .985, riflesso);
+				if(biglia){
+					const a = rotore + biglia.angolo - Math.PI/2;
+					const x = biglia.raggio*Math.cos(a);
+					const y = biglia.raggio*Math.sin(a);
+					g.beginPath();
+					g.arc(x + .012, y + .016, .027, 0, TAU);
+					g.fillStyle = 'rgba(0,0,0,.5)';
+					g.fill();
+					const luce = g.createRadialGradient(x - .009, y - .01, .002, x, y, .027);
+					luce.addColorStop(0, '#fff');
+					luce.addColorStop(.6, '#ece9e2');
+					luce.addColorStop(1, '#9d998f');
+					g.beginPath();
+					g.arc(x, y, .027, 0, TAU);
+					g.fillStyle = luce;
+					g.fill();
+				}
+			}
+
+			function volo(s){
+				const p = Math.max(0, (s - .6)/.4);
+				const q = Math.max(0, Math.min(1, (p - .42)/.58));
+				return p < .42 ? .842 - .342*Math.pow(p/.42, 2) : .5 + .15*Math.abs(Math.sin(3*Math.PI*q))*Math.pow(1 - q, 1.4);
+			}
+
+			function fotogramma(ora){
+				const dt = Math.min(.05, (ora - prima)/1000);
+				prima = ora;
+				velocita += ((inGiro ? 1.1 : .22) - velocita)*Math.min(1, dt*1.5);
+				rotore = (rotore + velocita*dt)%TAU;
+				if(lancio){
+					const s = Math.max(0, Math.min(1, (ora - lancio.inizio)/lancio.durata));
+					biglia = {angolo: lancio.meta - lancio.strada*Math.pow(1 - s, 2.2), raggio: volo(s)};
+					if(rotolio){
+						rotolio.gain.setTargetAtTime(s < .6 ? .11*(1 - s) : 0, audio.currentTime, .05);
+					}
+					while(lancio.colpi.length && s >= lancio.colpi[0]){
+						lancio.colpi.shift();
+						tic(2600 + casuale(900), .035, .22);
+					}
+					if(s >= 1){
+						fermata();
+					}
+				}
+				if(modo === 'desk' || modo === 'tab' || $('cilindro').classList.contains('vedi')){
+					dipingi();
+				}
+				requestAnimationFrame(fotogramma);
+			}
+
+			function calcola(n){
+				let incasso = 0;
+				const vinte = {};
+				Object.entries(puntate).forEach(([k, q]) => {
+					const p = catalogo[k];
+					const meta = stato.variante === 'francese' && n === 0 && p.numeri.length === 18;
+					const premio = p.numeri.includes(n) ? q*(paga(p.numeri) + 1) : meta ? q/2 : 0;
+					incasso += premio;
+					if(premio){
+						vinte[k] = premio;
+					}
+				});
+				return {n, incasso, vinte, speso: totale()};
+			}
+
+			function gira(){
+				if(inGiro || $('popup').classList.contains('vedi')){
+					return;
+				}
+				clearTimeout(timer);
+				nuovaMano();
+				illumina([]);
+				const giro = ordine();
+				const i = casuale(giro.length);
+				const esito = calcola(giro[i]);
+				const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+				inGiro = true;
+				stato.giri++;
+				stato.storia[stato.variante].unshift(giro[i]);
+				stato.storia[stato.variante].length = Math.min(1000, stato.storia[stato.variante].length);
+				salva(esito.incasso);
+				lancio = {
+					inizio: performance.now(),
+					durata: calmo ? 1200 : stato.rapida ? 3200 : 7500,
+					meta: i*TAU/giro.length,
+					strada: TAU*((calmo ? 1 : stato.rapida ? 6 : 11) + casuale(1000)/1000),
+					colpi: [.72, .768, .845, .923, .99],
+					esito
+				};
+				$('cilindro').classList.add('vedi');
+				rulla();
+				comandi();
+				disegnaPile();
+				avviso('Rien ne va plus!');
+			}
+
+			function fermata(){
+				const {n, incasso, vinte, speso} = lancio.esito;
+				const netto = incasso - speso;
+				const c = colore(n);
+				lancio = null;
+				inGiro = false;
+				if(rotolio){
+					rotolio.gain.setTargetAtTime(0, audio.currentTime, .02);
+				}
+				ultime = speso ? {...puntate} : ultime;
+				puntate = {};
+				passi = [];
+				vincenti = vinte;
+				numeroUscito = n;
+				ultimoNetto = speso ? netto : 0;
+				stato.credito += incasso;
+				$('esito').className = 'vedi ' + c;
+				$('esito').children[0].textContent = nome(n);
+				$('esito').children[1].textContent = speso ? segno(netto) : NOMI[c];
+				aggiorna();
+				const tratti = c === 'v' ? '' : ', ' + (n%2 ? 'dispari' : 'pari') + ', ' + (n < 19 ? 'manque' : 'passe');
+				avviso(nome(n) + ' ' + NOMI[c] + tratti + (speso ? incasso ? '. Incassi ' + cifra(incasso) + ' (netto ' + segno(netto) + ')' : '. Nessuna vincita' : ''));
+				if(incasso > speso){
+					fanfara();
+				}
+				annuncia(nome(n) + ', ' + NOMI[c] + tratti);
+				timer = setTimeout(() => {
+					$('cilindro').classList.remove('vedi');
+					if(stato.credito < 1 && !totale()){
+						finito();
+					}
+				}, 2200);
+			}
+
+			function accendi(){
+				try{
+					audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+					if(audio.state === 'suspended'){
+						audio.resume();
+					}
+				}catch(e){
+					audio = null;
+				}
+				return stato.suono && audio;
+			}
+
+			function tic(tono, durata, forza){
+				if(!accendi()){
+					return;
+				}
+				const o = audio.createOscillator();
+				const v = audio.createGain();
+				o.type = 'triangle';
+				o.frequency.value = tono;
+				v.gain.setValueAtTime(forza, audio.currentTime);
+				v.gain.exponentialRampToValueAtTime(.0001, audio.currentTime + durata);
+				o.connect(v).connect(audio.destination);
+				o.start();
+				o.stop(audio.currentTime + durata);
+			}
+
+			function rulla(){
+				if(!accendi()){
+					return;
+				}
+				if(!rotolio){
+					const b = audio.createBuffer(1, 2*audio.sampleRate, audio.sampleRate);
+					const d = b.getChannelData(0);
+					const f = audio.createBiquadFilter();
+					const r = audio.createBufferSource();
+					d.forEach((_, i) => d[i] = 2*Math.random() - 1);
+					f.type = 'bandpass';
+					f.frequency.value = 620;
+					f.Q.value = 1.6;
+					r.buffer = b;
+					r.loop = true;
+					rotolio = audio.createGain();
+					rotolio.gain.value = 0;
+					r.connect(f).connect(rotolio).connect(audio.destination);
+					r.start();
+				}
+			}
+
+			function fanfara(){
+				[523, 659, 784, 1047].forEach((t, i) => setTimeout(() => tic(t, .35, .16), 110*i));
+			}
+
+			function annuncia(testo){
+				if(stato.voce && 'speechSynthesis' in window){
+					const f = new SpeechSynthesisUtterance(testo);
+					f.lang = 'it-IT';
+					speechSynthesis.cancel();
+					speechSynthesis.speak(f);
+				}
+			}
+
+			function avviso(testo){
+				$('messaggio').textContent = testo;
+			}
+
+			function comandi(){
+				const vuoto = !totale();
+				$('annulla').disabled = inGiro || !passi.length;
+				$('pulisci').disabled = inGiro || vuoto;
+				$('raddoppia').disabled = inGiro || vuoto || totale() > stato.credito;
+				$('ripeti').disabled = inGiro || !Object.keys(ultime).length;
+				$('gira').disabled = inGiro;
+			}
+
+			function aggiorna(){
+				$('credito').textContent = cifra(stato.credito);
+				$('puntata').textContent = cifra(totale());
+				$('netto').textContent = segno(ultimoNetto);
+				$('storia').innerHTML = stato.storia[stato.variante].slice(0, 40).map(n => `<span class="uscito ${colore(n)}">${nome(n)}</span>`).join('');
+				comandi();
+				disegnaPile();
+				salva(totale());
+			}
+
+			function mostraFiches(){
+				$('fiches').innerHTML = TAGLI.map(t => `<button data-t="${t[0]}" class="${t[0] === taglio ? 'scelta' : ''}" aria-label="Fiche da ${t[0]}"><svg viewBox="0 0 48 48">${fiche(24, 23, 21, t[0], String(t[0]))}</svg></button>`).join('') + `<button data-t="0" class="${taglio ? '' : 'scelta'}" title="Togli una puntata" aria-label="Togli una puntata"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="#0a3c29" stroke="#f6eedb" stroke-width="2"/><path d="M16 16L32 32M32 16L16 32" stroke="#f6eedb" stroke-width="4" stroke-linecap="round"/></svg></button>`;
+			}
+
+			function adatta(){
+				const w = innerWidth;
+				const h = innerHeight;
+				modo = w >= 1000 && h >= 540 && w > h ? 'desk' : w >= 700 && h >= 850 ? 'tab' : w > h ? 'land' : 'port';
+				document.body.className = modo + (americana() ? ' usa' : '') + (document.body.classList.contains('annunci') && !americana() ? ' annunci' : '');
+				$('raddoppia').textContent = modo === 'port' || modo === 'land' ? '×2' : 'Raddoppia';
+				$('annunci').textContent = document.body.classList.contains('annunci') ? 'Tappeto' : 'Annunci';
+				const piccolo = modo === 'port' || modo === 'land';
+				const casa = $('cilindro');
+				$('ruota').style.display = 'none';
+				const lato = Math.floor(piccolo ? Math.min(w, h)*.95 : Math.min(casa.clientWidth, casa.clientHeight));
+				$('ruota').style.display = '';
+				const densita = Math.min(2, devicePixelRatio || 1);
+				dimensione = Math.max(0, lato);
+				$('ruota').width = dimensione*densita;
+				$('ruota').height = dimensione*densita;
+				$('ruota').style.width = dimensione + 'px';
+				$('ruota').style.height = dimensione + 'px';
+				if(dimensione){
+					creaRuota(dimensione*densita);
+				}
+				disegnaTappeto();
+				disegnaPista();
+			}
+
+			function apri(titolo, corpo){
+				$('titolo').textContent = titolo;
+				$('corpo').innerHTML = corpo;
+				$('popup').classList.add('vedi');
+				$('finestra').scrollTop = 0;
+			}
+
+			function chiudi(){
+				$('popup').classList.remove('vedi');
+			}
+
+			function finito(){
+				apri('Credito esaurito', `<p>Il banco ha preso tutto. Ricomincia con ${cifra(PARTENZA)} fiches virtuali.</p><div class="scelte"><button class="attiva" data-o="ricarica">Nuove fiches</button></div>`);
+			}
+
+			function statistiche(){
+				const usciti = stato.storia[stato.variante];
+				const tot = usciti.length;
+				const conta = f => usciti.filter(f).length;
+				const quota = f => conta(f) + ' (' + cifra(Math.round(1000*conta(f)/tot)/10) + '%)';
+				const numeri = (americana() ? [0, 37] : [0]).concat(Array.from({length: 36}, (_, i) => i + 1));
+				const volte = numeri.map(n => conta(u => u === n));
+				const massimo = Math.max(1, ...volte);
+				const ritardi = numeri.map(n => [n, usciti.indexOf(n) < 0 ? tot : usciti.indexOf(n)]).sort((a, b) => b[1] - a[1]).slice(0, 5);
+				const righe = [['Rosso', n => colore(n) === 'r'], ['Nero', n => colore(n) === 'n'], ['Pari', n => n && n < 37 && n%2 === 0], ['Dispari', n => n < 37 && n%2 === 1], ['1-18', n => n && n < 19], ['19-36', n => n > 18 && n < 37], ['Zero', n => colore(n) === 'v']];
+				apri('Statistiche', tot ? `<p>Ultimi ${tot} giri, roulette ${stato.variante}.</p><h3>Uscite per numero</h3><div id="barre">${numeri.map((n, i) => `<div class="barra">${volte[i] || ''}<div class="${colore(n)}" style="height:${Math.round(50*volte[i]/massimo)}px"></div>${nome(n)}</div>`).join('')}</div><h3>Combinazioni</h3><table>${righe.map(r => `<tr><td>${r[0]}</td><td>${quota(r[1])}</td></tr>`).join('')}</table><h3>Numeri in ritardo</h3><p>${ritardi.map(r => nome(r[0]) + ' da ' + r[1] + ' giri').join(', ')}.</p><p>La ruota non ha memoria: un numero in ritardo ha la stessa probabilità di tutti gli altri.</p>` : '<p>Nessun giro ancora: lancia la pallina e torna qui.</p>');
+			}
+
+			function regole(){
+				const righe = [['Pieno', 'un numero', '35:1'], ['Cavallo', 'due numeri vicini, fiche sulla linea che li divide', '17:1'], ['Terzina', 'tre numeri in fila, fiche sul bordo verso le dozzine', '11:1'], ['Carré', "quattro numeri, fiche sull'incrocio", '8:1'], ['Sestina', 'due terzine vicine, fiche sul bordo tra le due', '5:1'], ['Dozzina e colonna', 'dodici numeri', '2:1'], ['Rosso/nero, pari/dispari, 1-18/19-36', 'diciotto numeri', '1:1']];
+				apri('Regole e pagamenti', `<p>Scegli una fiche e tocca il tappeto. Tenendo premuto e trascinando vedi quali numeri stai coprendo; la puntata parte quando rilasci. Per togliere una puntata usa la fiche con la croce o il tasto destro del mouse. La barra spaziatrice lancia la pallina.</p><h3>Pagamenti</h3><table>${righe.map(r => `<tr><td><b>${r[0]}</b><br>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table><p>Con lo zero si giocano anche 0-1-2 e 0-2-3 (11:1) e 0-1-2-3 (8:1). Nell'americana ci sono 0-1-2, 0-00-2 e 00-2-3 (11:1) e la cinquina 0-00-1-2-3 (6:1).</p><h3>Annunci (europea e francese)</h3><table><tr><td><b>Voisins du zéro</b><br>2 su 0-2-3, 1 su 4-7, 12-15, 18-21, 19-22, 32-35, 2 su 25-26-28-29</td><td>9 fiches</td></tr><tr><td><b>Tiers du cylindre</b><br>5-8, 10-11, 13-16, 23-24, 27-30, 33-36</td><td>6 fiches</td></tr><tr><td><b>Orphelins</b><br>1, 6-9, 14-17, 17-20, 31-34</td><td>5 fiches</td></tr><tr><td><b>Jeu zéro</b><br>26, 0-3, 12-15, 32-35</td><td>4 fiches</td></tr><tr><td><b>Vicini</b><br>un numero della pista e quelli accanto sulla ruota</td><td>da 3 a 9 fiches</td></tr></table><h3>Varianti e vantaggio del banco</h3><table><tr><td><b>Europea</b><br>uno zero</td><td>2,70%</td></tr><tr><td><b>Francese</b><br>con lo zero le puntate 1:1 perdono solo metà (la partage)</td><td>1,35% sulle 1:1, 2,70% sulle altre</td></tr><tr><td><b>Americana</b><br>zero e doppio zero</td><td>5,26%, 7,89% sulla cinquina</td></tr></table>`);
+			}
+
+			function opzioni(){
+				const tasto = (o, t, si) => `<button data-o="${o}" class="${si ? 'attiva' : ''}" aria-pressed="${si}">${t}</button>`;
+				apri('Opzioni', `<h3>Variante</h3><div class="scelte">${tasto('europea', 'Europea', stato.variante === 'europea')}${tasto('francese', 'Francese', stato.variante === 'francese')}${tasto('americana', 'Americana', americana())}</div><h3>Suoni</h3><div class="scelte">${tasto('suono', stato.suono ? 'Suoni accesi' : 'Suoni spenti', stato.suono)}${tasto('voce', stato.voce ? 'Voce del croupier accesa' : 'Voce del croupier spenta', stato.voce)}</div><h3>Durata del giro</h3><div class="scelte">${tasto('normale', 'Normale', !stato.rapida)}${tasto('rapida', 'Rapida', stato.rapida)}</div><h3>Partita</h3><p>${cifra(stato.giri)} giri giocati, ${cifra(stato.ricariche)} ricariche.</p><div class="scelte">${tasto('ricarica', 'Ricomincia da ' + cifra(PARTENZA), false)}${tasto('azzera', 'Azzera anche le statistiche', false)}</div>`);
+			}
+
+			function scegli(o){
+				if(inGiro){
+					return;
+				}
+				if(o in stato.storia){
+					cambia({});
+					nuovaMano();
+					passi = [];
+					ultime = {};
+					biglia = null;
+					stato.variante = o;
+					creaCatalogo();
+					adatta();
+				}
+				if(o === 'suono' || o === 'voce'){
+					stato[o] = !stato[o];
+				}
+				if(o === 'rapida' || o === 'normale'){
+					stato.rapida = o === 'rapida';
+				}
+				if(o === 'ricarica' || o === 'azzera'){
+					puntate = {};
+					passi = [];
+					ultime = {};
+					ultimoNetto = 0;
+					nuovaMano();
+					stato.credito = PARTENZA;
+					stato.ricariche = o === 'azzera' ? 0 : stato.ricariche + 1;
+					stato.giri = o === 'azzera' ? 0 : stato.giri;
+					stato.storia = o === 'azzera' ? {europea: [], francese: [], americana: []} : stato.storia;
+					chiudi();
+					avviso('Nuova partita: faites vos jeux');
+				}else{
+					opzioni();
+				}
+				aggiorna();
+			}
+
+			function cambiaVicini(d){
+				vicini = Math.max(1, Math.min(4, vicini + d));
+				$('quanti').textContent = vicini;
+			}
+
+			$('gira').addEventListener('click', gira);
+
+			$('annulla').addEventListener('click', annulla);
+
+			$('pulisci').addEventListener('click', pulisci);
+
+			$('raddoppia').addEventListener('click', raddoppia);
+
+			$('ripeti').addEventListener('click', ripeti);
+
+			$('meno').addEventListener('click', () => cambiaVicini(-1));
+
+			$('piu').addEventListener('click', () => cambiaVicini(1));
+
+			$('b_statistiche').addEventListener('click', () => {
+				if(!inGiro){
+					statistiche();
+				}
+			});
+
+			$('b_regole').addEventListener('click', regole);
+
+			$('b_opzioni').addEventListener('click', () => {
+				if(!inGiro){
+					opzioni();
+				}
+			});
+
+			$('chiudi').addEventListener('click', chiudi);
+
+			$('popup').addEventListener('click', e => {
+				if(e.target === $('popup')){
+					chiudi();
+				}
+			});
+
+			$('corpo').addEventListener('click', e => {
+				if(e.target.dataset.o){
+					scegli(e.target.dataset.o);
+				}
+			});
+
+			$('annunci').addEventListener('click', () => {
+				document.body.classList.toggle('annunci');
+				adatta();
+			});
+
+			$('cilindro').addEventListener('click', () => {
+				if(!inGiro){
+					$('cilindro').classList.remove('vedi');
+				}
+			});
+
+			$('pista').addEventListener('pointerover', mostraPista);
+
+			$('pista').addEventListener('pointerleave', () => illumina([]));
+
+			$('pista').addEventListener('click', toccaPista);
+
+			$('fiches').addEventListener('click', e => {
+				const b = e.target.closest('button');
+				if(b){
+					taglio = +b.dataset.t;
+					mostraFiches();
+					avviso(taglio ? 'Fiche da ' + taglio : 'Tocca una puntata per toglierla');
+				}
+			});
+
+			document.addEventListener('click', e => {
+				if(e.target.closest('button') && e.detail){
+					document.activeElement.blur();
+				}
+			});
+
+			document.addEventListener('keydown', e => {
+				const aperto = $('popup').classList.contains('vedi');
+				if(e.key === 'Escape'){
+					chiudi();
+				}
+				if(e.key === ' ' && !aperto && document.activeElement === document.body){
+					e.preventDefault();
+					if(!e.repeat){
+						gira();
+					}
+				}
+				if(e.key.toLowerCase() === 'z' && (e.ctrlKey || e.metaKey) && !aperto){
+					annulla();
+				}
+			});
+
+			addEventListener('resize', adatta);
+
+			carica();
+
+			creaCatalogo();
+
+			mostraFiches();
+
+			aggiorna();
+
+			adatta();
+
+			avviso('Faites vos jeux: scegli una fiche e tocca il tappeto');
+
+			requestAnimationFrame(fotogramma);
+
+			if(stato.credito < 1){
+				finito();
+			}
+		</script>
+	</body>
+</html>

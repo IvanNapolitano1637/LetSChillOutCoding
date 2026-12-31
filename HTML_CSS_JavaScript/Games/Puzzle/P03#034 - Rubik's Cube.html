@@ -235,6 +235,18 @@
 				bottom: 28px;
 				left: 8px;
 			}
+			.rot-level{
+				top: 8px;
+				right: 8px;
+			}
+			.level-icon{
+				width: 1.2em;
+				height: 1.2em;
+				fill: none;
+				stroke: currentColor;
+				stroke-width: 2;
+				vertical-align: -.2em;
+			}
 			.bottom{
 				flex-shrink: 0;
 				background: var(--surf);
@@ -641,6 +653,30 @@
 			.leg-mb{
 				margin-bottom: 1rem;
 			}
+			.modes{
+				gap: 0;
+				font-size: .72rem;
+				color: var(--txt);
+			}
+			.modes .lr{
+				min-height: 28px;
+				cursor: pointer;
+			}
+			.modes input{
+				flex-shrink: 0;
+				width: 16px;
+				height: 16px;
+				margin: 0;
+				accent-color: var(--acc);
+				color-scheme: dark;
+				cursor: pointer;
+			}
+			.leg-mb.modes{
+				font-size: .85rem;
+			}
+			.leg-mb.modes .lr{
+				min-height: 42px;
+			}
 			@media (min-width: 900px){
 				body{
 					flex-direction: column;
@@ -789,6 +825,9 @@
 					display: grid;
 					grid-template-columns: 1fr 1fr;
 					gap: 4px;
+				}
+				.btn-level{
+					grid-column: 1/-1;
 				}
 			}
 			@media (max-width: 899px){
@@ -1023,6 +1062,9 @@
 			@media (min-width: 900px) and (pointer: coarse){
 				.btn, .ab-d{
 					min-height: 44px;
+				}
+				.modes .lr{
+					min-height: 40px;
 				}
 				.lang-btn{
 					padding: 5px 6px;
@@ -1414,6 +1456,27 @@
 					</button>
 					<button class="btn" onclick="orbitCam('z', 1);">&#8635; CW</button>
 					<button class="btn" onclick="orbitCam('z', -1);">&#8634; CCW</button>
+					<button class="btn btn-level" onclick="levelView();">
+						<svg class="level-icon" viewBox="0 0 24 24">
+							<rect x="7" y="5" width="10" height="10"/>
+							<path d="M2 19H22"/>
+						</svg>
+						<span data-i18n="level">Level</span>
+					</button>
+				</div>
+				<div class="leg modes" role="radiogroup" data-i18n-title="dragMode">
+					<label class="lr">
+						<input type="radio" name="view-mode-desk" value="free" checked>
+						<span data-i18n="modeFree">Free rotation</span>
+					</label>
+					<label class="lr">
+						<input type="radio" name="view-mode-desk" value="auto">
+						<span data-i18n="modeAuto">Level on release</span>
+					</label>
+					<label class="lr">
+						<input type="radio" name="view-mode-desk" value="lock">
+						<span data-i18n="modeLock">Always level</span>
+					</label>
 				</div>
 				<div class="pt" data-i18n="actions">Actions</div>
 				<div class="bg">
@@ -1443,6 +1506,12 @@
 					<button class="rot-btn rot-right" onclick="orbitCam('y', 1);">&#9654;</button>
 					<button class="rot-btn rot-cw" onclick="orbitCam('z', 1);">&#8635;</button>
 					<button class="rot-btn rot-ccw" onclick="orbitCam('z', -1);">&#8634;</button>
+					<button class="rot-btn rot-level" onclick="levelView();" data-i18n-title="level">
+						<svg class="level-icon" viewBox="0 0 24 24">
+							<rect x="7" y="5" width="10" height="10"/>
+							<path d="M2 19H22"/>
+						</svg>
+					</button>
 				</div>
 			</div>
 			<aside class="sb r desktop-sidebar">
@@ -1568,6 +1637,21 @@
 		<div class="drawer-overlay" id="drawer-overlay" onclick="closeDrawer();"></div>
 		<div class="drawer" id="drawer">
 			<div class="drawer-handle"></div>
+			<h3 data-i18n="dragMode">When dragging the cube</h3>
+			<div class="leg leg-mb modes" role="radiogroup" data-i18n-title="dragMode">
+				<label class="lr">
+					<input type="radio" name="view-mode-mobile" value="free" checked>
+					<span data-i18n="modeFree">Free rotation</span>
+				</label>
+				<label class="lr">
+					<input type="radio" name="view-mode-mobile" value="auto">
+					<span data-i18n="modeAuto">Level on release</span>
+				</label>
+				<label class="lr">
+					<input type="radio" name="view-mode-mobile" value="lock">
+					<span data-i18n="modeLock">Always level</span>
+				</label>
+			</div>
 			<h3 data-i18n="algorithms">Algorithms</h3>
 			<div class="al" id="al-m"></div>
 			<h3 data-i18n="colors">Colors</h3>
@@ -32906,7 +32990,8 @@
 				en: {
 					title: "Rubik's Cube 3D", moves: 'Moves', time: 'Time', record: 'Record',
 					faceMoves: 'Face Moves', viewRot: 'View Rotation', actions: 'Actions',
-					left: 'Left', right: 'Right', up: 'Up', down: 'Down',
+					left: 'Left', right: 'Right', up: 'Up', down: 'Down', level: 'Level',
+					dragMode: 'When dragging the cube', modeFree: 'Free rotation', modeAuto: 'Level on release', modeLock: 'Always level',
 					scramble: 'Scramble', reset: 'Reset', undo: 'Undo', history: 'History',
 					algorithms: 'Algorithms', keyboard: 'Keyboard', colors: 'Colors',
 					algSexy: 'Sexy Move', algSune: 'Sune', algAntiSune: 'Anti-Sune', algTPerm: 'T-Perm',
@@ -32923,7 +33008,8 @@
 				it: {
 					title: 'Cubo di Rubik 3D', moves: 'Mosse', time: 'Tempo', record: 'Record',
 					faceMoves: 'Mosse facce', viewRot: 'Rotazione vista', actions: 'Azioni',
-					left: 'Sin', right: 'Dex', up: 'Su', down: 'Giu',
+					left: 'Sin', right: 'Dex', up: 'Su', down: 'Giu', level: 'Raddrizza',
+					dragMode: 'Trascinando il cubo', modeFree: 'Rotazione libera', modeAuto: 'Dritto al rilascio', modeLock: 'Sempre in piano',
 					scramble: 'Mescola', reset: 'Reset', undo: 'Annulla', history: 'Cronologia',
 					algorithms: 'Algoritmi', keyboard: 'Tastiera', colors: 'Colori',
 					algSexy: 'Mossa sexy', algSune: 'Sune', algAntiSune: 'Anti-Sune', algTPerm: 'Permutazione T',
@@ -32940,7 +33026,8 @@
 				fr: {
 					title: 'Cube Rubik 3D', moves: 'Coups', time: 'Temps', record: 'Record',
 					faceMoves: 'Mouvements', viewRot: 'Rotation vue', actions: 'Actions',
-					left: 'Gauche', right: 'Droite', up: 'Haut', down: 'Bas',
+					left: 'Gauche', right: 'Droite', up: 'Haut', down: 'Bas', level: 'Redresser',
+					dragMode: 'En faisant glisser le cube', modeFree: 'Rotation libre', modeAuto: 'Droit au rel\xe2cher', modeLock: 'Toujours droit',
 					scramble: 'M\xe9langer', reset: 'R\xe9init.', undo: 'Annuler', history: 'Historique',
 					algorithms: 'Algorithmes', keyboard: 'Clavier', colors: 'Couleurs',
 					algSexy: 'Mouvement sexy', algSune: 'Sune', algAntiSune: 'Anti-Sune', algTPerm: 'Permutation T',
@@ -32957,7 +33044,8 @@
 				es: {
 					title: 'Cubo de Rubik 3D', moves: 'Movim.', time: 'Tiempo', record: 'R\xe9cord',
 					faceMoves: 'Movimientos', viewRot: 'Rotar vista', actions: 'Acciones',
-					left: 'Izq.', right: 'Der.', up: 'Arriba', down: 'Abajo',
+					left: 'Izq.', right: 'Der.', up: 'Arriba', down: 'Abajo', level: 'Nivelar',
+					dragMode: 'Al arrastrar el cubo', modeFree: 'Rotaci\xf3n libre', modeAuto: 'Nivelar al soltar', modeLock: 'Siempre nivelado',
 					scramble: 'Mezclar', reset: 'Reset', undo: 'Deshacer', history: 'Historial',
 					algorithms: 'Algoritmos', keyboard: 'Teclado', colors: 'Colores',
 					algSexy: 'Movimiento sexy', algSune: 'Sune', algAntiSune: 'Anti-Sune', algTPerm: 'Permutaci\xf3n T',
@@ -32974,7 +33062,8 @@
 				de: {
 					title: "Rubik's W\xfcrfel 3D", moves: 'Z\xfcge', time: 'Zeit', record: 'Rekord',
 					faceMoves: 'Fl\xe4chenz\xfcge', viewRot: 'Ansicht drehen', actions: 'Aktionen',
-					left: 'Links', right: 'Rechts', up: 'Oben', down: 'Unten',
+					left: 'Links', right: 'Rechts', up: 'Oben', down: 'Unten', level: 'Ausrichten',
+					dragMode: 'Beim Ziehen des W\xfcrfels', modeFree: 'Freie Drehung', modeAuto: 'Beim Loslassen gerade', modeLock: 'Immer gerade',
 					scramble: 'Mischen', reset: 'Reset', undo: 'R\xfcckg.', history: 'Verlauf',
 					algorithms: 'Algorithmen', keyboard: 'Tastatur', colors: 'Farben',
 					algSexy: 'Sexy-Zug', algSune: 'Sune', algAntiSune: 'Anti-Sune', algTPerm: 'T-Permutation',
@@ -32991,7 +33080,8 @@
 				pt: {
 					title: 'Cubo de Rubik 3D', moves: 'Movim.', time: 'Tempo', record: 'Recorde',
 					faceMoves: 'Movimentos', viewRot: 'Rodar vista', actions: 'A\xe7\xf5es',
-					left: 'Esq.', right: 'Dir.', up: 'Cima', down: 'Baixo',
+					left: 'Esq.', right: 'Dir.', up: 'Cima', down: 'Baixo', level: 'Nivelar',
+					dragMode: 'Ao arrastar o cubo', modeFree: 'Rota\xe7\xe3o livre', modeAuto: 'Nivelar ao soltar', modeLock: 'Sempre nivelado',
 					scramble: 'Baralhar', reset: 'Reset', undo: 'Desfazer', history: 'Hist\xf3rico',
 					algorithms: 'Algoritmos', keyboard: 'Teclado', colors: 'Cores',
 					algSexy: 'Movimento sexy', algSune: 'Sune', algAntiSune: 'Anti-Sune', algTPerm: 'Permuta\xe7\xe3o T',
@@ -33008,7 +33098,8 @@
 				ro: {
 					title: 'Cubul Rubik 3D', moves: 'Mi\u0219c\u0103ri', time: 'Timp', record: 'Record',
 					faceMoves: 'Mi\u0219c\u0103ri fe\u021be', viewRot: 'Rotire vedere', actions: 'Ac\u021biuni',
-					left: 'St\xe2nga', right: 'Dreapta', up: 'Sus', down: 'Jos',
+					left: 'St\xe2nga', right: 'Dreapta', up: 'Sus', down: 'Jos', level: '\xcendreapt\u0103',
+					dragMode: 'C\xe2nd tragi cubul', modeFree: 'Rotire liber\u0103', modeAuto: 'Drept la eliberare', modeLock: 'Mereu drept',
 					scramble: 'Amestecare', reset: 'Reset', undo: 'Anulare', history: 'Istoric',
 					algorithms: 'Algoritmi', keyboard: 'Tastatur\u0103', colors: 'Culori',
 					algSexy: 'Mi\u0219carea sexy', algSune: 'Sune', algAntiSune: 'Anti-Sune', algTPerm: 'Permutarea T',
@@ -33025,7 +33116,8 @@
 				uk: {
 					title: '\u041a\u0443\u0431 \u0420\u0443\u0431\u0456\u043a\u0430 3D', moves: '\u0425\u043e\u0434\u0438', time: '\u0427\u0430\u0441', record: '\u0420\u0435\u043a\u043e\u0440\u0434',
 					faceMoves: '\u0425\u043e\u0434\u0438 \u0433\u0440\u0430\u043d\u0435\u0439', viewRot: '\u041e\u0431\u0435\u0440\u0442\u0430\u043d\u043d\u044f', actions: '\u0414\u0456\u0457',
-					left: '\u041b\u0456\u0432\u043e', right: '\u041f\u0440\u0430\u0432\u043e', up: '\u0412\u0433\u043e\u0440\u0443', down: '\u0412\u043d\u0438\u0437',
+					left: '\u041b\u0456\u0432\u043e', right: '\u041f\u0440\u0430\u0432\u043e', up: '\u0412\u0433\u043e\u0440\u0443', down: '\u0412\u043d\u0438\u0437', level: '\u0412\u0438\u0440\u0456\u0432\u043d\u044f\u0442\u0438',
+					dragMode: '\u041f\u0456\u0434 \u0447\u0430\u0441 \u043f\u0435\u0440\u0435\u0442\u044f\u0433\u0443\u0432\u0430\u043d\u043d\u044f \u043a\u0443\u0431\u0430', modeFree: '\u0412\u0456\u043b\u044c\u043d\u0435 \u043e\u0431\u0435\u0440\u0442\u0430\u043d\u043d\u044f', modeAuto: '\u0420\u0456\u0432\u043d\u043e \u043f\u0456\u0441\u043b\u044f \u0432\u0456\u0434\u043f\u0443\u0441\u043a\u0430\u043d\u043d\u044f', modeLock: '\u0417\u0430\u0432\u0436\u0434\u0438 \u0440\u0456\u0432\u043d\u043e',
 					scramble: '\u041f\u0435\u0440\u0435\u043c\u0456\u0448\u0430\u0442\u0438', reset: '\u0421\u043a\u0438\u043d\u0443\u0442\u0438', undo: '\u0421\u043a\u0430\u0441\u0443\u0432\u0430\u0442\u0438', history: '\u0406\u0441\u0442\u043e\u0440\u0456\u044f',
 					algorithms: '\u0410\u043b\u0433\u043e\u0440\u0438\u0442\u043c\u0438', keyboard: '\u041a\u043b\u0430\u0432\u0456\u0430\u0442\u0443\u0440\u0430', colors: '\u041a\u043e\u043b\u044c\u043e\u0440\u0438',
 					algSexy: '\u041f\u0456\u0444-\u043f\u0430\u0444', algSune: '\u0421\u0443\u043d\u0435', algAntiSune: '\u0410\u043d\u0442\u0438-\u0421\u0443\u043d\u0435', algTPerm: 'T-\u043f\u0435\u0440\u0435\u0441\u0442\u0430\u043d\u043e\u0432\u043a\u0430',
@@ -33042,7 +33134,8 @@
 				el: {
 					title: '\u039a\u03cd\u03b2\u03bf\u03c2 Rubik 3D', moves: '\u039a\u03b9\u03bd\u03ae\u03c3\u03b5\u03b9\u03c2', time: '\u03a7\u03c1\u03cc\u03bd\u03bf\u03c2', record: '\u03a1\u03b5\u03ba\u03cc\u03c1',
 					faceMoves: '\u039a\u03b9\u03bd\u03ae\u03c3\u03b5\u03b9\u03c2', viewRot: '\u03a3\u03c4\u03c1\u03bf\u03c6\u03ae', actions: '\u0395\u03bd\u03ad\u03c1\u03b3\u03b5\u03b9\u03b5\u03c2',
-					left: '\u0391\u03c1\u03b9\u03c3\u03c4.', right: '\u0394\u03b5\u03be\u03b9\u03ac', up: '\u0391\u03bd\u03c9', down: '\u039a\u03ac\u03c4\u03c9',
+					left: '\u0391\u03c1\u03b9\u03c3\u03c4.', right: '\u0394\u03b5\u03be\u03b9\u03ac', up: '\u0391\u03bd\u03c9', down: '\u039a\u03ac\u03c4\u03c9', level: '\u0395\u03c5\u03b8\u03c5\u03b3\u03c1\u03ac\u03bc\u03bc\u03b9\u03c3\u03b7',
+					dragMode: '\u038c\u03c4\u03b1\u03bd \u03c3\u03ad\u03c1\u03bd\u03b5\u03b9\u03c2 \u03c4\u03bf\u03bd \u03ba\u03cd\u03b2\u03bf', modeFree: '\u0395\u03bb\u03b5\u03cd\u03b8\u03b5\u03c1\u03b7 \u03c3\u03c4\u03c1\u03bf\u03c6\u03ae', modeAuto: '\u038a\u03c3\u03b9\u03bf\u03c2 \u03c3\u03c4\u03b7\u03bd \u03ac\u03c6\u03b5\u03c3\u03b7', modeLock: '\u03a0\u03ac\u03bd\u03c4\u03b1 \u03af\u03c3\u03b9\u03bf\u03c2',
 					scramble: '\u0391\u03bd\u03b1\u03ba\u03ac\u03c4\u03b5\u03c5\u03c3\u03b7', reset: '\u0395\u03c0\u03b1\u03bd\u03b1\u03c6.', undo: '\u0391\u03bd\u03b1\u03af\u03c1\u03b5\u03c3\u03b7', history: '\u0399\u03c3\u03c4\u03bf\u03c1\u03b9\u03ba\u03cc',
 					algorithms: '\u0391\u03bb\u03b3\u03cc\u03c1\u03b9\u03b8\u03bc\u03bf\u03b9', keyboard: '\u03a0\u03bb\u03b7\u03ba\u03c4\u03c1\u03bf\u03bb\u03cc\u03b3\u03b9\u03bf', colors: '\u03a7\u03c1\u03ce\u03bc\u03b1\u03c4\u03b1',
 					algSexy: '\u03a3\u03ad\u03be\u03b9 \u03ba\u03af\u03bd\u03b7\u03c3\u03b7', algSune: '\u03a3\u03bf\u03cd\u03bd\u03b5', algAntiSune: '\u0391\u03bd\u03c4\u03b9-\u03a3\u03bf\u03cd\u03bd\u03b5', algTPerm: '\u039c\u03b5\u03c4\u03ac\u03b8\u03b5\u03c3\u03b7 T',
@@ -33059,7 +33152,8 @@
 				la: {
 					title: 'Cubus Rubici 3D', moves: 'Motus', time: 'Tempus', record: 'Recordum',
 					faceMoves: 'Motus faciei', viewRot: 'Rotatio visus', actions: 'Actiones',
-					left: 'Sinister', right: 'Dexter', up: 'Sursum', down: 'Deorsum',
+					left: 'Sinister', right: 'Dexter', up: 'Sursum', down: 'Deorsum', level: 'Ad libellam',
+					dragMode: 'Dum cubus trahitur', modeFree: 'Rotatio libera', modeAuto: 'Rectus post tractum', modeLock: 'Semper rectus',
 					scramble: 'Miscere', reset: 'Renovare', undo: 'Revocare', history: 'Historia',
 					algorithms: 'Algorithmi', keyboard: 'Claviatura', colors: 'Colores',
 					algSexy: 'Motus venustus', algSune: 'Sune', algAntiSune: 'Anti-Sune', algTPerm: 'Permutatio T',
@@ -33076,7 +33170,8 @@
 				zh: {
 					title: '\u9b54\u65b9\u9b543D', moves: '\u6b65\u6570', time: '\u65f6\u95f4', record: '\u8bb0\u5f55',
 					faceMoves: '\u9762\u64cd\u4f5c', viewRot: '\u8c03\u6574\u89c6\u89d2', actions: '\u64cd\u4f5c',
-					left: '\u5de6', right: '\u53f3', up: '\u4e0a', down: '\u4e0b',
+					left: '\u5de6', right: '\u53f3', up: '\u4e0a', down: '\u4e0b', level: '\u8c03\u5e73',
+					dragMode: '\u62d6\u52a8\u9b54\u65b9\u65f6', modeFree: '\u81ea\u7531\u65cb\u8f6c', modeAuto: '\u677e\u5f00\u540e\u8c03\u5e73', modeLock: '\u59cb\u7ec8\u6c34\u5e73',
 					scramble: '\u6253\u4e71', reset: '\u91cd\u7f6e', undo: '\u64a4\u9500', history: '\u5386\u53f2',
 					algorithms: '\u516c\u5f0f', keyboard: '\u952e\u76d8', colors: '\u989c\u8272',
 					algSexy: '\u4e0a\u5de6\u4e0b\u53f3', algSune: '\u5c0f\u9c7c\u516c\u5f0f', algAntiSune: '\u53cd\u5c0f\u9c7c\u516c\u5f0f', algTPerm: 'T \u7f6e\u6362',
@@ -33093,7 +33188,8 @@
 				ja: {
 					title: '\u30eb\u30fc\u30d3\u30c3\u30af\u30ad\u30e5\u30fc\u30d6 3D', moves: '\u624b\u6570', time: '\u6642\u9593', record: '\u8a18\u9332',
 					faceMoves: '\u9762\u306e\u5c55\u958b', viewRot: '\u8996\u70b9\u56de\u8ee2', actions: '\u64cd\u4f5c',
-					left: '\u5de6', right: '\u53f3', up: '\u4e0a', down: '\u4e0b',
+					left: '\u5de6', right: '\u53f3', up: '\u4e0a', down: '\u4e0b', level: '\u6c34\u5e73\u306b\u3059\u308b',
+					dragMode: '\u30ad\u30e5\u30fc\u30d6\u3092\u30c9\u30e9\u30c3\u30b0\u3059\u308b\u3068\u304d', modeFree: '\u81ea\u7531\u56de\u8ee2', modeAuto: '\u96e2\u3059\u3068\u6c34\u5e73', modeLock: '\u5e38\u306b\u6c34\u5e73',
 					scramble: '\u30b7\u30e3\u30c3\u30d5\u30eb', reset: '\u30ea\u30bb\u30c3\u30c8', undo: '\u623b\u3059', history: '\u5c65\u6b74',
 					algorithms: '\u30a2\u30eb\u30b4\u30ea\u30ba\u30e0', keyboard: '\u30ad\u30fc\u30dc\u30fc\u30c9', colors: '\u8272',
 					algSexy: '\u30bb\u30af\u30b7\u30fc\u30e0\u30fc\u30d6', algSune: '\u30b9\u30fc\u30f3', algAntiSune: '\u30a2\u30f3\u30c1\u30b9\u30fc\u30f3', algTPerm: 'T\u30d1\u30fc\u30e0',
@@ -33877,6 +33973,11 @@
 						el.textContent = t[key];
 					}
 				});
+				document.querySelectorAll('[data-i18n-title]').forEach(el => {
+					const text = t[el.dataset.i18nTitle];
+					el.title = text;
+					el.setAttribute('aria-label', text);
+				});
 				document.querySelectorAll('.lang-btn').forEach(btn => {
 					btn.classList.toggle('active', btn.dataset.lang === lang);
 				});
@@ -34406,10 +34507,7 @@
 							return;
 						}
 						isCamAnim = false;
-						refreshMoveBtns();
-						if(animQ.length && !isCubeAnim){
-							pump();
-						}
+						viewMode === 'free' ? cameraReady() : levelView();
 					}
 					requestAnimationFrame(step);
 				}
@@ -35143,6 +35241,70 @@
 					const front = FACE_AXES[map.F];
 					const right = new THREE.Vector3().crossVectors(up, front);
 					const pos = new THREE.Vector3().addScaledVector(up, Math.cos(0.85)).addScaledVector(right, Math.sin(0.85)*Math.sin(0.6)).addScaledVector(front, Math.sin(0.85)*Math.cos(0.6));
+					turnCamera(pos, up, onDone);
+				}
+
+				let viewMode = 'free';
+				const MAX_ELEVATION = 44.9*Math.PI/180;
+
+				function cameraReady(){
+					refreshMoveBtns();
+					if(animQ.length && !isCubeAnim){
+						pump();
+					}
+				}
+
+				function raise(pos, up, angle){
+					const dir = pos.clone().normalize();
+					const elevation = Math.asin(dir.dot(up));
+					const target = Math.max(-MAX_ELEVATION, Math.min(MAX_ELEVATION, elevation + angle));
+					return pos.applyAxisAngle(new THREE.Vector3().crossVectors(up, dir).normalize(), elevation - target);
+				}
+
+				function levelView(){
+					if(isCamAnim){
+						setTimeout(levelView, 40);
+						return;
+					}
+					const up = FACE_AXES[getVisualFaceMap().U];
+					const pos = camera.position.clone();
+					turnCamera(viewMode === 'lock' ? raise(pos, up, 0) : pos, up, cameraReady);
+				}
+
+				function setViewMode(mode){
+					viewMode = mode;
+					document.querySelectorAll('.modes input').forEach(el => {
+						el.checked = el.value === mode;
+					});
+					if(mode !== 'free'){
+						levelView();
+					}
+				}
+
+				function dragView(dx, dy){
+					if(viewMode === 'lock'){
+						const up = FACE_AXES[getVisualFaceMap().U];
+						raise(camera.position, up, dy).applyAxisAngle(up, -dx);
+						camera.up.copy(up);
+					}else{
+						const vRight = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion);
+						const vUp = new THREE.Vector3(0, 1, 0).applyQuaternion(camera.quaternion);
+						const q = new THREE.Quaternion();
+						q.setFromAxisAngle(vUp, -dx);
+						camera.position.applyQuaternion(q);
+						camera.up.applyQuaternion(q);
+						q.setFromAxisAngle(vRight, -dy);
+						camera.position.applyQuaternion(q);
+						camera.up.applyQuaternion(q);
+					}
+					camera.lookAt(0, 0, 0);
+				}
+
+				function endDrag(){
+					viewMode === 'auto' ? levelView() : refreshMoveBtns();
+				}
+
+				function turnCamera(pos, up, onDone){
 					const q0 = camera.quaternion.clone();
 					const q1 = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(pos, new THREE.Vector3(), up));
 					const t0 = performance.now();
@@ -35263,21 +35425,14 @@
 					const dy = e.clientY - my;
 					mx = e.clientX;
 					my = e.clientY;
-					const vRight = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion);
-					const vUp = new THREE.Vector3(0, 1, 0).applyQuaternion(camera.quaternion);
-					const q = new THREE.Quaternion();
-					q.setFromAxisAngle(vUp, -dx*0.007);
-					camera.position.applyQuaternion(q);
-					camera.up.applyQuaternion(q);
-					q.setFromAxisAngle(vRight, -dy*0.007);
-					camera.position.applyQuaternion(q);
-					camera.up.applyQuaternion(q);
-					camera.lookAt(0, 0, 0);
+					dragView(dx*0.007, dy*0.007);
 				});
 
 				window.addEventListener('mouseup', () => {
-					drag = false;
-					refreshMoveBtns();
+					if(drag){
+						drag = false;
+						endDrag();
+					}
 				});
 
 				canvas.addEventListener('wheel', e => {
@@ -35308,16 +35463,7 @@
 						const dy = e.touches[0].clientY - t0y;
 						t0x = e.touches[0].clientX;
 						t0y = e.touches[0].clientY;
-						const vRight = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion);
-						const vUp = new THREE.Vector3(0, 1, 0).applyQuaternion(camera.quaternion);
-						const q = new THREE.Quaternion();
-						q.setFromAxisAngle(vUp, -dx*0.009);
-						camera.position.applyQuaternion(q);
-						camera.up.applyQuaternion(q);
-						q.setFromAxisAngle(vRight, -dy*0.009);
-						camera.position.applyQuaternion(q);
-						camera.up.applyQuaternion(q);
-						camera.lookAt(0, 0, 0);
+						dragView(dx*0.009, dy*0.009);
 					}
 					if(e.touches.length === 2){
 						const dx = e.touches[0].clientX - e.touches[1].clientX, dy = e.touches[0].clientY - e.touches[1].clientY;
@@ -35330,11 +35476,25 @@
 
 				canvas.addEventListener('touchend', () => {
 					tDragging = false;
-					refreshMoveBtns();
+					endDrag();
 				}, {passive: true});
 
+				document.querySelectorAll('.modes input').forEach(el => {
+					el.addEventListener('change', () => {
+						setViewMode(el.value);
+						try{
+							localStorage.setItem('rubikViewMode', el.value);
+						}catch(e){
+						}
+					});
+				});
+
+				document.querySelectorAll('.modes').forEach(el => {
+					el.addEventListener('pointerup', () => setTimeout(() => document.activeElement.blur()));
+				});
+
 				document.addEventListener('keydown', e => {
-					if(e.target.tagName === 'INPUT'){
+					if(e.target.type === 'radio' && e.key.startsWith('Arrow')){
 						return;
 					}
 					const k = e.key.toUpperCase();
@@ -35391,6 +35551,13 @@
 				buildCube();
 
 				updateUndoBtn();
+
+				try{
+					const saved = localStorage.getItem('rubikViewMode');
+					setViewMode(['auto', 'lock'].includes(saved) ? saved : 'free');
+				}catch(e){
+					setViewMode('free');
+				}
 
 				wake(1500);
 
